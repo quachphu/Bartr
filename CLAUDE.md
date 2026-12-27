@@ -2,7 +2,7 @@
 
 Clothing exchange app for college students. Phone app first; the website only explains the company.
 Read `docs/architecture.md` before adding files. Before design work, read `docs/design/design-plan.md`
-(what we make) and `docs/design/workflow.md` (how). Safety rules: `docs/product/safety-and-legal.md`.
+(what we make), `docs/design/core-flows.md` (onboarding and AI listing) and `docs/design/workflow.md` (how). Safety rules: `docs/product/safety-and-legal.md`.
 
 ## Commands
 
