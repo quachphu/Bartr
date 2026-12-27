@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  gap: var(--spacing-xs);
+  min-height: 100dvh;
+  padding: var(--spacing-lg);
+  box-sizing: border-box;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+p {
+  color: var(--color-text-secondary);
+}

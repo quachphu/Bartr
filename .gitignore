@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Builds
+.next/
+out/
+dist/
+web-build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Expo and native
+.expo/
+expo-env.d.ts
+apps/mobile/ios/
+apps/mobile/android/
+.metro-health-check*
+
+# Secrets: only the .example files may be committed
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.jks
+*.keystore
+*.mobileprovision
+
+# Personal settings
+.claude/settings.local.json
+.vercel
+.DS_Store
+*.log
+
+# Apple's guideline text. The skill uses it on your computer, but its licence
+# does not allow us to publish it. Restore it with: npm run skills:apple
+.claude/skills/apple-design/references/hig/*
+!.claude/skills/apple-design/references/hig/liquid-glass.md
+.claude/skills/apple-design/references/hig-lookup.md
+# Downloaded by the impeccable skill on first use
+.claude/skills/impeccable/scripts/bin/
+
+# Private links and notes for Claude on this computer
+CLAUDE.local.md
