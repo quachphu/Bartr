@@ -135,6 +135,8 @@ A rate limit is the most times one person can do something in a period.
 
 ## Policy documents
 
+First drafts are in [docs/policies](../policies/README.md). They are not in force.
+
 Students do not read eleven documents, so each one starts with a short plain summary. The rule also
 appears on the screen where it matters. For example, the late rule is shown next to the borrow dates.
 

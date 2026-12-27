@@ -3,7 +3,8 @@
 One Figma file serves two goals: the CECS 491B Milestone 1 submission, and the real app. We design the
 real app and then check it against the course list. We do not make a separate school version.
 
-`workflow.md` explains the method and the skills. This file says what we will make.
+`workflow.md` explains the method and the skills. This file says what we will make. `core-flows.md` plans
+onboarding and AI listing in detail.
 
 **Status:** proposal. The team approves the screen list and the look before anything is drawn.
 
@@ -65,7 +66,8 @@ IDs are used in the map, the layer names and later the code. This is the full fi
 
 **Onboarding rule:** students can look around before joining. We ask for each thing only when it is
 needed: camera at the first photo, notifications after the first offer, bank details at the first
-cash-out. There is no long tour. The goal is one useful action in the first session.
+cash-out. There is no long tour. The goal is one useful action in the first session. Details are in
+[core-flows.md](core-flows.md).
 
 ### B. List an item with AI
 
