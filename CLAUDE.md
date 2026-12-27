@@ -1,7 +1,8 @@
 # BARTR
 
 Clothing exchange app for college students. Phone app first; the website only explains the company.
-Read `docs/architecture.md` before adding files and `docs/design/workflow.md` before design work.
+Read `docs/architecture.md` before adding files. Before design work, read `docs/design/design-plan.md`
+(what we make) and `docs/design/workflow.md` (how). Safety rules: `docs/product/safety-and-legal.md`.
 
 ## Commands
 
@@ -18,6 +19,14 @@ Read `docs/architecture.md` before adding files and `docs/design/workflow.md` be
 - Every screen needs light, dark, large text, empty, loading, error and offline states.
 - Touch targets are at least 48. Text contrast is at least 4.5:1.
 
+## Product rules
+
+- 18 and older only. Never ask for a birthday, a face scan or an ID card.
+- Every price shown includes all required fees.
+- Ask permission before a photo goes to an AI company. The manual form always works.
+- AI only drafts listings. It never answers questions about refunds, fees or safety.
+- Never write "escrow". No text messages. Fonts are bundled, never loaded from another server.
+
 ## When skills disagree
 
 1. Phone app: `apple-design` on iOS and Material 3 on Android decide structure and navigation.
@@ -30,6 +39,7 @@ Read `docs/architecture.md` before adding files and `docs/design/workflow.md` be
 ## Safety
 
 - This repository is public. Never commit keys, student data, private links or business plans.
+- Do not install the taste skills (`Leonxlnx/taste-skill` or any skill named taste).
 - Do not publish Apple's guideline text. `.gitignore` keeps it on the computer.
 - `session-reels` reads past Claude sessions. Check every clip for private details before sharing.
 - Change the Figma file only when asked, and look at what is there first.

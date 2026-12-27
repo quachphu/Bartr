@@ -30,17 +30,9 @@ it after 40 screens takes days.
 
 ## Screens to confirm in step 1
 
-This is a starting list, not a decision.
-
-1. **Onboarding:** welcome, school email check, profile, first value
-2. **List an item:** camera, AI fills the details, student corrects, publish
-3. **Find an item:** feed, search, filters, item page
-4. **Make a deal:** buy, swap with optional cash, borrow with dates, ask for a free item
-5. **Meet:** choose a campus place, QR code, confirm the handoff, return a borrowed item
-6. **Talk and trust:** chat, ratings, report, block
-7. **Account:** profile, payments, notifications, help, delete account
-
-Each screen also needs: loading, empty, error, offline, dark mode and largest text size.
+The full list, with IDs, states and the course requirements, is in [design-plan.md](design-plan.md).
+Rules that change screens, such as prices, age and AI permission, are in
+[safety-and-legal.md](../product/safety-and-legal.md).
 
 ## What to ask Claude
 
@@ -74,7 +66,8 @@ Figma says these make the biggest difference to the code an AI writes from a des
 - **Make a component** for anything used more than once.
 - **Name layers** by purpose: `ItemCard`, not `Frame 1268`.
 - **Add annotations** for behavior a picture cannot show.
-- **Pages in the file:** Cover, Foundations, Components, one page per flow, Archive.
+- **Pages in the file:** listed in [design-plan.md](design-plan.md). All app flows share one page, because
+  Figma connects only frames on the same page.
 - **The two kits are for reference.** Reuse system parts such as the keyboard and status bar. BARTR's own
   look comes from our foundations.
 
