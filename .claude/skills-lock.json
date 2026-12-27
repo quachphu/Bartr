@@ -1,0 +1,138 @@
+{
+  "collection": "quachphu/UI-UX-Frontent",
+  "collectionCommit": "e905b03d347aa76a0d6e85abce28b665081923ec",
+  "excluded": ["design-taste-frontend", "taste-copywriting", "extract-taste", "refine-taste"],
+  "skills": {
+    "a11y-debugging": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause"
+    },
+    "animate-expo": {
+      "source": "emilkowalski/skills",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "license": "MIT"
+    },
+    "apple-design": {
+      "source": "dickwu/apple-design-skill",
+      "commit": "eb3fb3a0dccdd957c53a48a28c258cd9163d942b",
+      "license": "MIT, except Apple text (not published here)"
+    },
+    "baseline-ui": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "chrome-devtools": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause"
+    },
+    "chrome-devtools-cli": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause"
+    },
+    "claude-automation-recommender": {
+      "source": "anthropics/claude-plugins-official",
+      "license": "Apache-2.0"
+    },
+    "component-canvas": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "cookie-debugging": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause"
+    },
+    "create-canvas": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "create-design-md": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "debug-optimize-lcp": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause"
+    },
+    "device-frames": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "figma-designer": {
+      "source": "elayadesign/ai-design-skills",
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "license": "MIT"
+    },
+    "figma-generate-design": {
+      "source": "figma/mcp-server-guide",
+      "commit": "e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e",
+      "license": "Figma, no open licence stated"
+    },
+    "filming-software": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "fixing-accessibility": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "fixing-metadata": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "fixing-motion-performance": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "frontend-design": {
+      "source": "anthropics/claude-plugins-official",
+      "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
+      "license": "Apache-2.0"
+    },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "version": "4.13.16",
+      "license": "Apache-2.0"
+    },
+    "improve-ui": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "inspect-in-devtools": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause"
+    },
+    "memory-leak-debugging": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause"
+    },
+    "photographing-software": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "session-reels": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    },
+    "troubleshooting": {
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "BSD-3-Clause"
+    },
+    "ui-skills-root": {
+      "source": "ibelick/skills",
+      "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a",
+      "license": "MIT"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "BARTR",
+    "slug": "bartr",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "scheme": "bartr",
+    "userInterfaceStyle": "automatic",
+    "web": { "output": "single" },
+    "plugins": ["expo-router", "expo-splash-screen"],
+    "experiments": { "typedRoutes": true, "reactCompiler": true }
+  }
+}

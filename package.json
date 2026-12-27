@@ -1,0 +1,30 @@
+{
+  "name": "bartr",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "^22.18.0 || >=24.3.0"
+  },
+  "scripts": {
+    "mobile": "npm run start --workspace @bartr/mobile",
+    "web": "npm run dev --workspace @bartr/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "skills:check": "node scripts/check-skills.mjs",
+    "skills:apple": "node .claude/skills/apple-design/scripts/pull-hig.mjs --no-prune",
+    "check": "npm run format:check && npm run skills:check && npm run lint && npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "prettier": "3.10.3",
+    "typescript": "~6.0.3"
+  }
+}
