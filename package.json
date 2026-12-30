@@ -13,18 +13,33 @@
     "mobile": "npm run start --workspace @bartr/mobile",
     "web": "npm run dev --workspace @bartr/web",
     "lint": "npm run lint --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "tsc --project supabase/functions && npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "skills:check": "node scripts/check-skills.mjs",
     "skills:apple": "node .claude/skills/apple-design/scripts/pull-hig.mjs --no-prune",
-    "check": "npm run format:check && npm run skills:check && npm run lint && npm run typecheck && npm run test"
+    "guard": "node tools/guards/check-files.mjs && node tools/guards/check-migrations.mjs",
+    "test:tools": "node --test \"tools/**/*.test.mjs\" \"supabase/functions/tests/*.test.ts\"",
+    "test:db": "node supabase/tests/run-local.mjs",
+    "test:web": "npm run e2e --workspace @bartr/web",
+    "check": "npm run format:check && npm run skills:check && npm run guard && npm run lint && npm run typecheck && npm run test:tools && npm run test:db && npm run test",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "test:stripe": "node --env-file=supabase/functions/.env --test tools/stripe/test-payments.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-pgtap": "0.1.3",
     "eslint": "^9.39.5",
     "prettier": "3.10.3",
-    "typescript": "~6.0.3"
+    "stripe": "23.4.0",
+    "supabase": "3.7.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "8.77.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "fsevents": false
   }
 }

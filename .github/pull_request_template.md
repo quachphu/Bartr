@@ -2,7 +2,23 @@
 
 ## How I checked it
 
+<!-- Paste the result, not only the command. -->
+
 - [ ] `npm run check` passes
+- [ ] A new test failed before the change and passes after it
+
+## Risk
+
+<!-- Low: text, look, docs. Medium: a normal feature. High: money, sign-in, permissions, database, private data, CI. -->
+
+- Level:
+- What could go wrong:
+- How to undo it:
+
+For high risk only:
+
+- [ ] A person read every changed line
+- [ ] Tested: sent twice, sent by the wrong person, and stopped half way
 
 For screens only:
 

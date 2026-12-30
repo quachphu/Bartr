@@ -6,8 +6,28 @@
     "orientation": "portrait",
     "scheme": "bartr",
     "userInterfaceStyle": "automatic",
-    "web": { "output": "single" },
-    "plugins": ["expo-router", "expo-splash-screen"],
-    "experiments": { "typedRoutes": true, "reactCompiler": true }
+    "web": {
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-splash-screen",
+      [
+        "@stripe/stripe-react-native",
+        {
+          "enableGooglePay": true
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
   }
 }

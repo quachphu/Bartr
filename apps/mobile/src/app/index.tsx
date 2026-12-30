@@ -1,4 +1,4 @@
-import { spacing } from '@bartr/design-tokens';
+import { appText, space } from '@bartr/design-tokens';
 import { StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -14,14 +14,14 @@ export default function SetupScreen() {
         BARTR
       </Text>
       <Text style={[styles.body, { color: theme.textSecondary }]}>
-        The app runs. Screens come after the Figma design.
+        The app runs. Designed screens come next.
       </Text>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, justifyContent: 'center', padding: spacing.lg, gap: spacing.xs },
-  title: { fontSize: 28, fontWeight: '700' },
-  body: { fontSize: 17, lineHeight: 24 },
+  screen: { flex: 1, justifyContent: 'center', padding: space[24], gap: space[8] },
+  title: { fontSize: appText.titleLg.size, lineHeight: appText.titleLg.lineHeight },
+  body: { fontSize: appText.body.size, lineHeight: appText.body.lineHeight },
 });

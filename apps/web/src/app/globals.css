@@ -12,9 +12,9 @@ body {
 main {
   display: grid;
   align-content: center;
-  gap: var(--spacing-xs);
+  gap: var(--space-8);
   min-height: 100dvh;
-  padding: var(--spacing-lg);
+  padding: var(--space-24);
   box-sizing: border-box;
 }
 

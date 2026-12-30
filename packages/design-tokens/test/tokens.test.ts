@@ -25,19 +25,37 @@ test('light and dark have the same color names', () => {
 for (const scheme of schemes) {
   const c = color[scheme];
 
-  test(`${scheme}: text is readable on every background (4.5:1)`, () => {
-    for (const text of [c.textPrimary, c.textSecondary]) {
-      for (const background of [c.bgPrimary, c.bgSecondary]) {
-        const ratio = contrast(text, background);
-        assert.ok(ratio >= 4.5, `${text} on ${background} is ${ratio.toFixed(2)}:1`);
-      }
+  const pages = [c.bgPrimary, c.bgSurface, c.bgSecondary, c.bgTertiary];
+  // Each pair: words, then what is behind them.
+  const readable: [string, string][] = [
+    ...[c.textPrimary, c.textSecondary].flatMap((text) =>
+      pages.map((page): [string, string] => [text, page]),
+    ),
+    [c.textAccent, c.bgPrimary],
+    [c.textAccent, c.bgSurface],
+    [c.textInverse, c.actionPrimary],
+    [c.textInverse, c.actionPrimaryPressed],
+    [c.textInverse, c.actionAccent],
+    [c.textOnPhoto, c.bgCamera],
+    [c.statusSuccessText, c.statusSuccessBg],
+    [c.statusWarningText, c.statusWarningBg],
+    [c.statusErrorText, c.statusErrorBg],
+    [c.statusInfoText, c.statusInfoBg],
+  ];
+
+  test(`${scheme}: text is readable on its background (4.5:1)`, () => {
+    for (const [text, background] of readable) {
+      const ratio = contrast(text, background);
+      assert.ok(ratio >= 4.5, `${text} on ${background} is ${ratio.toFixed(2)}:1`);
     }
   });
 
-  test(`${scheme}: borders can be seen (3:1)`, () => {
-    for (const background of [c.bgPrimary, c.bgSecondary]) {
-      const ratio = contrast(c.borderDefault, background);
-      assert.ok(ratio >= 3, `${c.borderDefault} on ${background} is ${ratio.toFixed(2)}:1`);
+  test(`${scheme}: borders of fields and the focus ring can be seen (3:1)`, () => {
+    for (const border of [c.borderDefault, c.borderStrong, c.borderFocus]) {
+      for (const background of [c.bgPrimary, c.bgSurface, c.bgSecondary]) {
+        const ratio = contrast(border, background);
+        assert.ok(ratio >= 3, `${border} on ${background} is ${ratio.toFixed(2)}:1`);
+      }
     }
   });
 }
@@ -48,6 +66,7 @@ test('touch targets and motion stay inside the platform limits', () => {
 });
 
 test('CSS variable names match the Figma names', () => {
-  assert.match(toCssVariables('light'), /--color-bg-primary:#FFFFFF;/);
-  assert.match(toCssVariables('dark'), /--spacing-md:16px;/);
+  assert.match(toCssVariables('light'), /--color-bg-primary:#FCFAF5;/);
+  assert.match(toCssVariables('light'), /--color-action-primary-pressed:#543D30;/);
+  assert.match(toCssVariables('dark'), /--space-16:16px;/);
 });

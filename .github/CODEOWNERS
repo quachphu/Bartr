@@ -1,0 +1,9 @@
+# These parts can move money, open private data or turn off a check.
+# GitHub asks the owner to look at every change here.
+/supabase/              @quachphu
+/tools/                 @quachphu
+/.github/               @quachphu
+/.githooks/             @quachphu
+/.claude/settings.json  @quachphu
+/.claude/hooks/         @quachphu
+/.npmrc                 @quachphu
