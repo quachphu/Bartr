@@ -1,21 +1,40 @@
 # BARTR
 
 Clothing exchange app for college students. Phone app first; the website only explains the company.
-Read `docs/architecture.md` before adding files. Before design work, read `docs/design/design-plan.md`
-(what we make), `docs/design/core-flows.md` (onboarding and AI listing) and `docs/design/workflow.md` (how). Safety rules: `docs/product/safety-and-legal.md`.
+
+Read before you start:
+
+- Adding files: `docs/architecture.md`
+- Building anything: `docs/engineering/how-we-build.md`
+- Screens: `docs/design/design-plan.md`, `docs/design/core-flows.md`, `docs/design/workflow.md`
+- Money: `docs/engineering/payments.md`. Safety: `docs/product/safety-and-legal.md`
+
+Rules for the database, payments, phone app and website are in `.claude/rules` and load by themselves.
 
 ## Commands
 
-- `npm run check`: formatting, skills, lint, types, tests. Run it before saying work is done.
+- `npm run check`: everything below that needs no internet. Run it before saying work is done.
+- `npm run test:db`: database tests. `npm run test:tools`: lint rules, guards and backend functions.
+- `npm run test:web`: opens the website in Chrome. `npm run test:stripe`: Stripe's test system.
 - `npm run mobile`, `npm run web`: start the apps.
 - `npm run build --workspace @bartr/mobile`: builds the iOS and Android bundles without Xcode.
 - Add app packages with `npx expo install <name>` in `apps/mobile`, never plain `npm install`.
 
+## How to work
+
+- Write the test first and see it fail for the right reason. Then write the smallest code that passes.
+- Show proof: paste the command and its result. Never say "should work".
+- If a check blocks you, fix the cause. Do not weaken the check, skip the test or turn off the rule.
+- The same mistake twice becomes a lint rule, a database check or a test. Do not only add a sentence here.
+- One pull request does one thing. Never push to `main`. A person merges.
+- The hosted Supabase project and live Stripe are changed by a person, not by Claude.
+- Business rules that are not decided (fees, limits, answer times) are questions. Do not invent them.
+
 ## Design rules
 
-- Design order: brief, foundations, components, screens, prototype, code. Do not skip ahead.
-- Onboarding and AI photo-to-listing are core flows. Design them first and check they are in scope.
-- Use values from `packages/design-tokens`. Its current colors are placeholders, not the brand.
+- Build a screen only when its Figma frame exists. Order: brief, foundations, components, screens, code.
+- Onboarding and AI photo-to-listing are core flows.
+- Use values from `packages/design-tokens`. They are copied from Figma. Change Figma first.
 - Every screen needs light, dark, large text, empty, loading, error and offline states.
 - Touch targets are at least 48. Text contrast is at least 4.5:1.
 

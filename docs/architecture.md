@@ -2,7 +2,8 @@
 
 ## Main rules
 
-1. **One repository, one language.** The app, the website and later the backend all use TypeScript.
+1. **One repository, one language.** The app, the website and the backend all use TypeScript.
+   Database changes use SQL.
 2. **The phone app comes first.** Students do everything in the app. The website only explains BARTR.
 3. **Business rules live in the backend.** The app shows information and sends requests. Prices,
    permissions and exchange steps are never decided on the phone.
@@ -11,16 +12,45 @@
 5. **No secrets in the apps.** Every value that starts with `EXPO_PUBLIC_` or `NEXT_PUBLIC_` can be
    read by anyone.
 
+## How the parts connect
+
+```mermaid
+flowchart LR
+  phone[Phone app] -->|calls a function, such as feed_v1| api[api schema]
+  web[Website] --> forms[Contact and job forms]
+  forms --> api
+  api --> app[(app schema: tables, ledger, jobs)]
+  app -->|job| worker[Workers]
+  worker --> stripe[Stripe]
+  worker --> ai[Claude: listing drafts]
+  worker --> push[Push and email]
+  stripe -->|signed event| hook[stripe-webhook function]
+  hook --> api
+```
+
+The parts below the `api` schema are one program with clear modules, on one Postgres database. Slow work
+is saved as a **job** in the same step as the change, and a worker does it after. If Stripe or the AI is
+down, the job waits and nothing is lost. Only the stripe-webhook function exists today.
+
+**Backup, before the first real student:** the live database, a copy that can go back to any recent
+minute, and a nightly encrypted copy at another company. We practice restoring it. A backup that was
+never restored does not count.
+
 ## Where new code goes
 
-| You are adding            | Put it in                                 |
-| ------------------------- | ----------------------------------------- |
-| A screen address (route)  | `apps/mobile/src/app`                     |
-| A shared button or input  | `apps/mobile/src/components`              |
-| One feature, such as chat | `apps/mobile/src/features/<feature-name>` |
-| Colors and theme code     | `apps/mobile/src/theme`                   |
-| A website page            | `apps/web/src/app`                        |
-| A design value            | `packages/design-tokens/src`              |
+| You are adding             | Put it in                                 |
+| -------------------------- | ----------------------------------------- |
+| A screen address (route)   | `apps/mobile/src/app`                     |
+| A shared button or input   | `apps/mobile/src/components`              |
+| One feature, such as chat  | `apps/mobile/src/features/<feature-name>` |
+| Colors and theme code      | `apps/mobile/src/theme`                   |
+| A website page             | `apps/web/src/app`                        |
+| A design value             | `packages/design-tokens/src`              |
+| Code the phone needs once  | `apps/mobile/src/lib`                     |
+| A database change          | `supabase/migrations`                     |
+| A database test            | `supabase/tests/database`                 |
+| Code that calls Stripe, AI | `supabase/functions/<name>`               |
+| A rule that stops mistakes | `tools/lint` or `tools/guards`            |
 
 Route files stay small: they read the address and show a component from `features`. A feature does not
 import from another feature. If two need the same thing, move it to `components`.
@@ -32,7 +62,6 @@ Router treats every file in `src/app` as a screen.
 
 | Folder            | When                                                             |
 | ----------------- | ---------------------------------------------------------------- |
-| `supabase/`       | First backend work: database changes, functions and their tests  |
 | `packages/shared` | First time the apps and backend need the same types              |
 | `apps/admin`      | First admin work. Separate from the website, with stricter login |
 
