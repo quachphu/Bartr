@@ -1,0 +1,132 @@
+// BARTR's own lint rules. Each one stops a mistake that must never come back.
+// A message says what to do instead, because Claude reads it and fixes the cause.
+// Add a rule here when a review finds the same mistake twice. Tests: rules.test.mjs.
+
+const featureOf = (path) => /[\\/]src[\\/]features[\\/]([^\\/]+)[\\/]/.exec(path)?.[1];
+const rule = (message, create) => ({
+  meta: { type: 'problem', schema: [], messages: { found: message } },
+  create,
+});
+const testCalls = new Set(['test', 'it', 'describe']);
+
+export const rules = {
+  'no-escrow': rule(
+    'Never write "escrow". Stripe does not provide it. Write: "We pay the seller after you both confirm the handoff."',
+    (context) => {
+      const check = (node, text) => {
+        if (/escrow/i.test(text)) context.report({ node, messageId: 'found' });
+      };
+      return {
+        Literal: (node) => typeof node.value === 'string' && check(node, node.value),
+        TemplateElement: (node) => check(node, node.value.raw),
+        JSXText: (node) => check(node, node.value),
+        Identifier: (node) => check(node, node.name),
+      };
+    },
+  ),
+
+  'no-table-access': rule(
+    'Phones and the website never open a table. Add a versioned function in the api schema and call supabase.rpc("name_v1").',
+    (context) => ({
+      CallExpression(node) {
+        const { callee } = node;
+        if (callee.type !== 'MemberExpression') return;
+        const method = callee.property.name;
+        const isFileStorage =
+          callee.object.type === 'MemberExpression' && callee.object.property.name === 'storage';
+        const isBuiltIn =
+          callee.object.type === 'Identifier' &&
+          /^(Array|Buffer|Object|[A-Z]\w*Array)$/.test(callee.object.name);
+        const opensTable = method === 'from' && !isFileStorage && !isBuiltIn;
+        const opensSchema = method === 'schema' && node.arguments[0]?.value !== 'api';
+        const hasText = typeof node.arguments[0]?.value === 'string';
+        if (hasText && (opensTable || opensSchema)) context.report({ node, messageId: 'found' });
+      },
+    }),
+  ),
+
+  'no-raw-color': rule(
+    'Do not type a color. Use a name from @bartr/design-tokens. If it is missing, add it in Figma first.',
+    (context) => {
+      const color = /^(#([\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})|(rgb|hsl|oklch)a?\(.*\))$/i;
+      return {
+        Literal(node) {
+          if (typeof node.value === 'string' && color.test(node.value.trim())) {
+            context.report({ node, messageId: 'found' });
+          }
+        },
+      };
+    },
+  ),
+
+  'no-secret-in-app': rule(
+    'Everyone can read what is inside an app. Keep this value in the backend (supabase secrets) and call a function.',
+    (context) => {
+      const secretName = /(SECRET|SERVICE_ROLE|PRIVATE|PASSWORD|WEBHOOK|DATABASE_URL)/;
+      const secretValue = /^(sk|rk)_(live|test)_|^sb_secret_|^whsec_|^sk-ant-/;
+      return {
+        MemberExpression(node) {
+          const name = node.property.name ?? node.property.value;
+          const isEnv =
+            node.object.type === 'MemberExpression' && node.object.property.name === 'env';
+          if (isEnv && secretName.test(String(name))) context.report({ node, messageId: 'found' });
+        },
+        Literal(node) {
+          if (typeof node.value === 'string' && secretValue.test(node.value)) {
+            context.report({ node, messageId: 'found' });
+          }
+        },
+      };
+    },
+  ),
+
+  'no-cross-feature-import': rule(
+    'A feature must not import another feature. Move the shared part to src/components or src/lib.',
+    (context) => {
+      const here = featureOf(context.filename);
+      return {
+        ImportDeclaration(node) {
+          if (!here) return;
+          const from = String(node.source.value);
+          const target =
+            /^@\/features\/([^/]+)/.exec(from)?.[1] ??
+            (from.startsWith('.')
+              ? featureOf(new URL(from, `file://${context.filename}`).pathname + '/')
+              : undefined);
+          if (target && target !== here) context.report({ node, messageId: 'found' });
+        },
+      };
+    },
+  ),
+
+  'no-skipped-test': rule(
+    'Do not skip or single out a test. Fix the test or the code, so the whole set always runs.',
+    (context) => ({
+      CallExpression({ callee }) {
+        const chained =
+          callee.type === 'MemberExpression' &&
+          testCalls.has(callee.object.name) &&
+          ['only', 'skip', 'todo', 'fixme'].includes(callee.property.name);
+        const short =
+          callee.type === 'Identifier' && /^(fit|fdescribe|xit|xtest|xdescribe)$/.test(callee.name);
+        if (chained || short) context.report({ node: callee, messageId: 'found' });
+      },
+    }),
+  ),
+
+  'explain-disable': rule(
+    'Fix the cause. If the rule is truly wrong here, name the rule and give the reason: eslint-disable-next-line rule-name -- reason',
+    (context) => ({
+      Program() {
+        for (const comment of context.sourceCode.getAllComments()) {
+          const text = comment.value.trim();
+          if (!/^eslint-disable/.test(text)) continue;
+          const [, names, reason] =
+            /^eslint-disable(?:-next-line|-line)?\s*([^\s-][^]*?)?(?:\s--\s*(.+))?$/.exec(text) ??
+            [];
+          if (!names || !reason) context.report({ loc: comment.loc, messageId: 'found' });
+        }
+      },
+    }),
+  ),
+};
