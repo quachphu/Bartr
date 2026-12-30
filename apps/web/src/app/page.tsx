@@ -3,7 +3,7 @@ export default function HomePage() {
   return (
     <main>
       <h1>BARTR</h1>
-      <p>The website runs. Pages come after the Figma design.</p>
+      <p>The website runs. Designed pages come next.</p>
     </main>
   );
 }
