@@ -58,13 +58,14 @@ student sees when we need to ask or explain. Check how it looks on each phone wh
 
 ### Ask later, not now
 
-| We ask for    | At this moment                 | If the student says no                           |
-| ------------- | ------------------------------ | ------------------------------------------------ |
-| Camera        | First photo (B2)               | Choose photos from the library                   |
-| AI permission | Before the first AI draft (B1) | The normal form                                  |
-| Notifications | After the first offer (D5)     | Deals tab shows a badge, important news by email |
-| Card          | Checkout (D1)                  | They can still swap, or ask for free items       |
-| Bank details  | First cash-out (F5)            | The balance stays in the account                 |
+| We ask for    | At this moment                     | If the student says no                           |
+| ------------- | ---------------------------------- | ------------------------------------------------ |
+| Camera        | First photo (B2)                   | Choose photos from the library                   |
+| AI permission | Before the first AI draft (B1)     | The normal form                                  |
+| Notifications | After the first offer (D5)         | Deals tab shows a badge, important news by email |
+| Card          | Checkout (D1)                      | They can still swap, or ask for free items       |
+| Bank details  | First cash-out (F5)                | The balance stays in the account                 |
+| Date of birth | Only Stripe, when sales grow (F5c) | Payouts pause later. Everything else works       |
 
 Each request first has one sentence from us with the reason. The phone's own question comes after it.
 

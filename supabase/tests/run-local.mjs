@@ -27,6 +27,8 @@ const supabaseStart = `
   grant usage on schema public to anon, authenticated, service_role;
   alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
   alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+  create function public.rls_auto_enable() returns event_trigger language plpgsql security definer
+    set search_path = pg_catalog, pg_temp as $$ begin null; end; $$;
   create schema auth;
   create table auth.users (id uuid primary key, email text);
   create function auth.uid() returns uuid language sql stable as

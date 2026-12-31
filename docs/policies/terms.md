@@ -17,6 +17,8 @@ BARTR. Be honest, meet in public, and follow the rules.
 - Shows listings, offers and messages.
 - Helps you plan a meetup and confirm the handoff with a code.
 - Passes payments through Stripe. We pay the seller after you both confirm the handoff.
+- Receives the buyer's payment **for the seller**, as the seller's agent. When the buyer has paid BARTR, the
+  buyer has paid the seller. [LAWYER: this sentence decides if BARTR needs a money licence]
 - Reviews reports and helps with problems, as our policies describe.
 
 ## What BARTR does not do
