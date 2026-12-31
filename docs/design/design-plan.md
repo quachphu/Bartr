@@ -123,17 +123,24 @@ cash-out. There is no long tour. The goal is one useful action in the first sess
 
 ### F. Trust, money and account
 
-| ID  | Screen            | Main parts                                               |
-| --- | ----------------- | -------------------------------------------------------- |
-| F1  | Report            | What, reason, photos, what happens next, report number   |
-| F2  | Block             | What the other person can and cannot see                 |
-| F3  | Problem with deal | Not as described, no-show, damaged, late. Photos, status |
-| F4  | Profile           | My items, rating, items kept in use                      |
-| F5  | Money             | Balance, table of payments, cash-out                     |
-| F6  | Notifications     | List, and settings with promotions off                   |
-| F7  | Settings          | Account, AI permission, blocked people, policies, help   |
-| F8  | Delete account    | What is deleted, what stays, open deals first, confirm   |
-| F9  | Help              | Answers written by people, contact                       |
+| ID  | Screen            | Main parts                                                       |
+| --- | ----------------- | ---------------------------------------------------------------- |
+| F1  | Report            | What, reason, photos, what happens next, report number           |
+| F2  | Block             | What the other person can and cannot see                         |
+| F3  | Problem with deal | Not as described, no-show, damaged, late. Photos, status         |
+| F4  | Profile           | My items, rating, items kept in use                              |
+| F5  | Money             | Balance, table of payments, how your money works, cash-out       |
+| F5a | Set up payouts    | Three steps, legal name filled in, then Stripe's own form        |
+| F5b | Cash out          | Amount, fee, bank, on its way, completed                         |
+| F5c | More details      | Date of birth and last 4 digits, asked by Stripe when sales grow |
+| F5d | Not confirmed     | Photo of an ID, try again, contact us. The balance stays         |
+| F5e | Bank said no      | Amount and fee are back, add the bank again                      |
+| F5f | Payment waits     | A report is open, or the balance limit is reached                |
+| F5g | Reminder          | Money that was not collected                                     |
+| F6  | Notifications     | List, and settings with promotions off                           |
+| F7  | Settings          | Account, AI permission, blocked people, policies, help           |
+| F8  | Delete account    | What is deleted, what stays, open deals first, confirm           |
+| F9  | Help              | Answers written by people, contact                               |
 
 ### G. System screens
 

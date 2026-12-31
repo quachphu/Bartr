@@ -12,7 +12,60 @@ before real money is used.
 | The meeting does not happen | Cancel the hold. Nothing was charged   | Nothing                       |
 | Seller cashes out           | Set up payouts once, then a transfer   | Balance moves to "on its way" |
 
-A seller does not set up a Stripe account to list an item. We ask only at the first cash-out.
+A seller does not set up anything to join, list, negotiate, swap, give away or **sell**. We ask at the first
+cash-out.
+
+## When a seller sets up Stripe
+
+**Decision: at the first cash-out.** We tested it in the sandbox, and `npm run test:stripe` tests it again.
+
+- The buyer pays BARTR's Stripe balance. This works when the seller has no Stripe account.
+- Stripe refuses to move money to a seller who is not ready (`insufficient_capabilities_for_transfer`). So
+  no mistake in our code can pay an unknown person.
+- We create the seller's account in the background when the student taps **Begin**, not when they join.
+
+| Moment                    | Stripe asks for                                 | Without it                      |
+| ------------------------- | ----------------------------------------------- | ------------------------------- |
+| First cash-out            | Name (we fill it in), a bank account, the terms | The money stays in the balance  |
+| About $1,500 received     | Date of birth, last 4 digits of the SSN or ITIN | Payouts stop at about $3,000    |
+| Any time Stripe is unsure | A photo of an ID                                | Payouts stop. BARTR still works |
+
+The amounts are Stripe's rules for our setup in December 2026. They can change, so the code never contains
+them. It reads what Stripe asks for.
+
+The seller sees Stripe's form inside the app. Because we use the `express` setup, Stripe first confirms the
+person in a **Stripe window**. We cannot remove or restyle that window. They never see a Stripe
+dashboard and never make a separate Stripe account by themselves.
+
+### Every kind of exchange
+
+| Exchange                  | Seller needs Stripe     | Money                                                                |
+| ------------------------- | ----------------------- | -------------------------------------------------------------------- |
+| Sale                      | Only to cash out        | Hold, then charge when both confirm                                  |
+| Swap with cash            | Only to cash out        | The cash part works like a sale                                      |
+| Swap without cash, a gift | Never                   | None                                                                 |
+| Borrow                    | Only if paid for damage | The fee goes to BARTR. The deposit is a hold on the borrower's card  |
+| Damage or loss            | Only to cash out        | A person decides, we charge that part, it enters the owner's balance |
+| Refund                    | No                      | **First** take the seller's part back, **then** refund the buyer     |
+
+The order of a refund matters. In the sandbox Stripe refused a refund because the money was already with the
+seller. Stripe also keeps its fee after a refund, so BARTR needs a small amount of its own money in the
+balance.
+
+### Risks, and how we make them small
+
+| Risk                                                   | What we do                                                                                               |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| An unknown person sells                                | School email first. Money stays with us until Stripe knows them. [DECIDE: highest balance, example $500] |
+| A buyer disputes after a cash-out                      | BARTR pays Stripe and takes it back from the seller if it can. This is our cost in the chosen setup      |
+| The check fails                                        | The balance stays. Fix it, send an ID, or ask us. Never a dead end                                       |
+| The bank sends the money back                          | Stripe tells us why. The amount and our fee return to the balance                                        |
+| Students from other countries                          | They need a US bank account. **Ask Stripe** what it accepts without an SSN or ITIN                       |
+| Nobody collects the money                              | Reminders. Stripe holds US money for **at most 2 years**. State law on unclaimed money: 3 years          |
+| Holding money for others needs a licence in California | An exception exists if a written contract makes BARTR the seller's agent. The terms must say it          |
+| BARTR's bank gets student money                        | Manual payouts for BARTR's own balance. Ask Stripe for "funds segregation"                               |
+
+We never write "escrow". Stripe does not offer it.
 
 ## Decisions
 
@@ -69,7 +122,7 @@ A renewed hold can be refused. Then we tell both people and a person looks at it
 automatically because a renewal failed. For a short moment two holds can be visible on a debit card, so
 the damage hold needs a low limit.
 
-**The team decides:** days to pick up, extra days before "late", time to report damage, highest item value.
+The rules and how other companies do it are in [borrowing rules](borrowing-rules.md).
 
 ## Build order
 
@@ -82,19 +135,30 @@ The detailed plan is [here](../superpowers/plans/2026-12-30-stripe-connect.md).
 5. Seller setup and cash-out.
 6. Refunds, disputes and a daily comparison between Stripe and our ledger.
 
-`npm run test:stripe` runs hold, capture, refund and cancel in Stripe's test system.
+`npm run test:stripe` runs holds, charges, refunds, disputes and the seller setup in Stripe's test system.
 
 ## Open questions
 
-- **When a seller sets up Stripe.** The app design asks at the first cash-out. Stripe's build guide says to
-  charge only when the seller is ready. We must choose one.
+- **Agent of the seller.** A lawyer writes this sentence into the terms, and confirms it for sales, swap cash
+  and damage payments.
+- **Paying with the balance.** The design lets students buy with their balance. A lawyer must confirm that
+  this stored balance is allowed.
+- **Who carries a loss.** Our setup makes BARTR pay when a seller's balance goes below zero. Stripe advises
+  new companies to let Stripe carry it. The owner chose this setup. It cannot be changed for an account later.
+- **No SSN and no ITIN.** Ask Stripe support what these students can use.
 - **Protecting student balances.** BARTR's Stripe payouts must be manual, so money that belongs to students
   is never sent to BARTR's bank. Stripe also has a preview called funds segregation. Ask for it.
-- **Holding student balances.** A lawyer must confirm how long money may stay in the balance.
+- **Holding student balances.** A lawyer must confirm how long money may stay, and when we send reminders.
 - **Who owns the Stripe account.** Going live needs a legal company name and an owner.
 
 ## Sources
 
+- [What Stripe asks a seller](https://docs.stripe.com/connect/required-verification-information)
+- [The form inside the app](https://docs.stripe.com/connect/supported-embedded-components/account-onboarding)
+- [How long money can stay](https://docs.stripe.com/connect/manual-payouts)
+- [California: agent of the payee](https://dfpi.ca.gov/rules-enforcement/laws-and-regulations/opinion-letters-by-law-subject/agent-of-payee-exemption-online-platform-for-goods-or-services/)
+- [California: unclaimed money](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1520.)
+- [Depop, which also asks later](https://depophelp.zendesk.com/hc/en-gb/articles/9057092334865-How-do-I-get-paid-US)
 - [Separate charges and transfers](https://docs.stripe.com/connect/separate-charges-and-transfers)
 - [Place a hold](https://docs.stripe.com/payments/place-a-hold-on-a-payment-method)
 - [Extended holds](https://docs.stripe.com/payments/extended-authorization)

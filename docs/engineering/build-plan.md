@@ -6,17 +6,17 @@ What exists, what is missing, and the order we build it in. Screen IDs come from
 
 ## Where we are
 
-| Area                | We have                                                         | Missing                                                     |
-| ------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
-| Design              | Every screen in Figma, tokens copied into the code              | Components in code                                          |
-| Phone app           | It starts, session storage, Supabase client                     | Every real screen                                           |
-| Backend             | Locked `app` and `api` schemas, tests, one health function      | Students, items, offers, deals, ledger, jobs, chat, reports |
-| Payments            | Signed event receiver, hold, charge, refund tested in a sandbox | Seller accounts, payments for real deals, cash-out          |
-| AI listing          | The plan                                                        | Photo storage, the AI function, a test set of real photos   |
-| Website             | An empty page with security headers and browser tests           | All pages, contact and job forms                            |
-| Staff tool          | Nothing                                                         | Reports, refunds and account review. Needed before launch   |
-| Checks              | Lint, types, tests, database, browser, security reading         | A robot that uses the phone app, load test, restore test    |
-| Running it for real | A hosted database project, still empty                          | Backups, error alerts, email sending, store accounts        |
+| Area                | We have                                                                                         | Missing                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Design              | Every screen in Figma, tokens copied into the code                                              | Components in code                                          |
+| Phone app           | It starts, session storage, Supabase client                                                     | Every real screen                                           |
+| Backend             | Locked `app` and `api` schemas, tests, one health function                                      | Students, items, offers, deals, ledger, jobs, chat, reports |
+| Payments            | Signed event receiver. Hold, charge, refund, seller setup and failed payout tested in a sandbox | Seller accounts, payments for real deals, cash-out          |
+| AI listing          | The plan                                                                                        | Photo storage, the AI function, a test set of real photos   |
+| Website             | An empty page with security headers and browser tests                                           | All pages, contact and job forms                            |
+| Staff tool          | Nothing                                                                                         | Reports, refunds and account review. Needed before launch   |
+| Checks              | Lint, types, tests, database, browser, security reading                                         | A robot that uses the phone app, load test, restore test    |
+| Running it for real | A hosted database project, still empty                                                          | Backups, error alerts, email sending, store accounts        |
 
 ## Parts
 
@@ -27,7 +27,7 @@ A part is finished when its last column is true on two real phones, not when the
 | 1   | Components and joining    | A1–A6, G1–G5                 | A guest looks around. A student joins with a school code. One student cannot read another |
 | 2   | List an item              | B1–B8                        | A real item is listed in under a minute, with AI and without it                           |
 | 3   | Find                      | C1–C7                        | Search and filters are fast with 100,000 test items                                       |
-| 4   | Seller accounts, payments | F5                           | The [Stripe plan](../superpowers/plans/2026-12-30-stripe-connect.md) passes its last task |
+| 4   | Seller accounts, payments | F5, F5a–F5g                  | The [Stripe plan](../superpowers/plans/2026-12-30-stripe-connect.md) passes its last task |
 | 5   | Buy, swap, give away      | D1, D2, D4–D7, E1, E2, E4–E7 | Two phones finish each type. Two people cannot get the same item                          |
 | 6   | Borrow and return         | D3, E8, E9                   | A borrow, a late return and a damage report end correctly                                 |
 | 7   | Chat, alerts, ratings     | E3, E10, F6                  | A blocked person cannot write. An alert arrives once                                      |
@@ -47,14 +47,22 @@ Parts 1 to 6 depend on each other in this order. 7, 8 and 9 can start after 5.
 5. `npm run check`, `/code-review`, and `/security-review` for money, sign-in and private data.
 6. One pull request. A person merges. A person sends the database change to the hosted project.
 
+## Before students join
+
+Everything runs in a sandbox until part 11. The places are in [environments.md](environments.md). The owner of the
+project and the company decides everything marked `[DECIDE]`.
+
 ## Accounts and services we need
 
-| Needed before | What                                               | Why                                                            |
-| ------------- | -------------------------------------------------- | -------------------------------------------------------------- |
-| Part 1        | A domain and an email sending service              | Supabase's own test email is only for a few messages           |
-| Part 2        | A Claude API key with a monthly limit              | The AI draft. The key stays in the backend                     |
-| Part 1        | An Expo account                                    | Builds for real phones                                         |
-| Part 4        | Apple Developer account                            | Apple Pay needs a merchant ID, and TestFlight needs an account |
-| Part 5        | Google Play developer account                      | Google asks new accounts for a test period with real testers   |
-| Part 11       | A paid database plan, a second company for backups | Going back to any minute, and a copy outside                   |
-| Part 11       | Legal company name and owner, tax permit           | Live Stripe, stores, policies, sales tax                       |
+We do **not** have a domain, an email sending service or an Apple Developer account yet. They do not stop parts 1
+to 4: we test with the local inbox, the simulator and card payments.
+
+| Needed before                 | What                                               | Why                                                            |
+| ----------------------------- | -------------------------------------------------- | -------------------------------------------------------------- |
+| First tester outside the team | A domain and an email sending service              | Supabase's test email sends 2 an hour, only to our team        |
+| Part 2                        | A Claude API key with a monthly limit              | The AI draft. The key stays in the backend                     |
+| Part 1                        | An Expo account                                    | Builds for real phones                                         |
+| First real iPhone             | Apple Developer account                            | Apple Pay needs a merchant ID, and TestFlight needs an account |
+| Part 5                        | Google Play developer account                      | Google asks new accounts for a test period with real testers   |
+| Part 11                       | A paid database plan, a second company for backups | Going back to any minute, and a copy outside                   |
+| Part 11                       | Legal company name and owner, tax permit           | Live Stripe, stores, policies, sales tax                       |

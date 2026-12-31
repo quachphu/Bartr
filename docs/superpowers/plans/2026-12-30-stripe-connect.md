@@ -10,6 +10,8 @@
 
 **Spec:** [payments.md](../../engineering/payments.md) and the locked configuration below.
 
+**Decision:** a seller sets up Stripe at the first cash-out. A buyer can pay before that. Reasons and risks are in the spec.
+
 **Status:** waiting for a person's OK. Task 1 needs `app.users` from part 1 of the [build plan](../../engineering/build-plan.md). Tasks 5 to 8 need deals from part 5.
 
 ## Global Constraints
@@ -20,17 +22,20 @@
 - API version `2026-12-16.endive`, written in code. Webhook endpoints use the same version.
 - Test keys only (`sk_test_`, `rk_test_`). A Stripe account id never comes from the phone.
 - Amounts are whole cents from our own database. Every create call has an idempotency key from our own row id.
+- Ask only for what Stripe needs now. Never set `collectionOptions` to `eventually_due`, and never write Stripe's amounts ($1,500, $3,000) in code.
+- A live key works only when `APP_ENV` is `production`. A test key never works there.
 - Every webhook checks its signature and stops when the secret is missing.
 
 ## What exists
 
-| Found                                              | Use                                                           |
-| -------------------------------------------------- | ------------------------------------------------------------- |
-| `supabase/functions/stripe-webhook`                | Extend. It handles normal events, not the short "thin" events |
-| `app.stripe_events`                                | Extend with the kind of event                                 |
-| `tools/stripe/test-payments.mjs`                   | Extend with seller and dispute tests                          |
-| `@stripe/stripe-react-native`                      | Has onboarding and the notification banner for the phone      |
-| No user table, no checkout, no old Stripe accounts | Nothing to migrate                                            |
+| Found                                              | Use                                                                |
+| -------------------------------------------------- | ------------------------------------------------------------------ |
+| `supabase/functions/stripe-webhook`                | Extend. It handles normal events, not the short "thin" events      |
+| `app.stripe_events`                                | Extend with the kind of event                                      |
+| `tools/stripe/test-payments.mjs`                   | Holds, charges, refunds                                            |
+| `tools/stripe/test-sellers.mjs`                    | Proves the timing: pay first, set up later, failed payout, dispute |
+| `@stripe/stripe-react-native`                      | Has onboarding and the notification banner for the phone           |
+| No user table, no checkout, no old Stripe accounts | Nothing to migrate                                                 |
 
 **One difference from Stripe's guide:** it says to load Connect.js in a web page. Our sellers are in the phone
 app, so we use the same onboarding part from Stripe's React Native package. The banner is in the package, but
@@ -55,11 +60,12 @@ fails, stop and ask.
 
 ## Review Focus
 
-1. A student taps "Set up payouts" twice on slow Wi-Fi: one Stripe account, not two. (Task 1)
-2. Events arrive in the wrong order: an old "not ready" must not replace a newer "ready". (Task 2)
-3. The hold ends one minute before both scan: no handoff without money, and a clear message. (Task 6)
-4. Stripe takes the money but our worker stops before saving: the retry finds it and does not charge again. (Task 5)
-5. A refund after the seller already cashed out: the transfer is reversed, and a debt is visible to staff. (Task 8)
+1. A student sells for months and never sets up payouts: nothing fails, reminders go out, and staff see the money before Stripe's 2-year limit. (Task 7)
+2. A student taps "Begin" twice on slow Wi-Fi: one Stripe account, not two. (Task 1)
+3. Events arrive in the wrong order: an old "not ready" must not replace a newer "ready". (Task 2)
+4. The hold ends one minute before both scan: no handoff without money, and a clear message. (Task 6)
+5. Stripe takes the money but our worker stops before saving: the retry finds it and does not charge again. (Task 5)
+6. A refund after the seller already cashed out: the transfer is reversed, and a debt is visible to staff. (Task 8)
 
 ## Tasks
 
@@ -75,7 +81,8 @@ fails, stop and ask.
 
 - [ ] Write database tests: the second save returns the first account; a student cannot run the function (`42501`); `security_problems()` is empty.
 - [ ] Write handler tests: no session gives 401; the created account equals the locked configuration exactly; the idempotency key is `payout-account:<user id>`; two calls create one account; an account id in the request body is ignored; a Stripe connection error gives 503 and no details.
-- [ ] See them fail. Build. The account session enables `account_onboarding` and `notification_banner`. Prefill email, country `US` and entity type `individual`.
+- [ ] See them fail. Build. The account session enables `account_onboarding` and `notification_banner`. Prefill email, legal name, BARTR's website, country `US` and entity type `individual`. The account is created at the first tap on **Begin** (F5a), never when a student joins.
+- [ ] Test `_shared/stripe.ts`: `sk_live_` with `APP_ENV=staging` stops the function, `sk_test_` with `APP_ENV=production` stops it too.
 - [ ] `npm run check`. Commit.
 
 ### Task 2: Know when a seller is ready
@@ -93,7 +100,7 @@ fails, stop and ask.
 **Files:** Create `apps/mobile/src/features/money/{payout-setup,payout-banner,use-payout-status}.tsx`. Test: `apps/mobile/test/payout-setup.test.tsx`.
 
 - [ ] Test first on a phone build that `ConnectNotificationBanner` loads for a sandbox seller. If not, stop and ask.
-- [ ] Write tests: not started, in progress, "Stripe needs more information", ready, no connection. Closing the form without finishing never shows "ready".
+- [ ] Write tests: not started, not finished, being checked, more details (F5c), ID photo or not confirmed (F5d), ready, no connection. Closing the form without finishing never shows "ready".
 - [ ] Build from the Figma frame F5 with our colors. After closing, ask our backend for the state.
 - [ ] A person finishes onboarding on the simulator with Stripe's test identity. The state becomes `active`. Commit.
 
@@ -130,14 +137,16 @@ fails, stop and ask.
 
 **Interfaces — produces:** `api.request_cash_out_v1(p_amount_cents bigint, p_key uuid) returns jsonb`
 
-- [ ] Write tests: refused unless the state is `active`; two taps move the money once; a refused transfer returns the money to the balance; `payout.failed` tells the seller to check the bank details.
+- [ ] Write tests: a sale enters the balance when the seller has no Stripe account; the balance limit stops new offers and nothing else; a payment with an open report cannot be cashed out, the rest can.
+- [ ] Write a daily job and its test: reminders after 6 and 11 months, and a list for staff of money older than 18 months.
+- [ ] Write tests: every transfer uses `source_transaction` and stays inside the amount of that payment; refused unless the state is `active`; two taps move the money once; a refused transfer returns the money to the balance; `payout.failed` returns the amount and the fee, saves the reason, and shows F5e.
 - [ ] See them fail. Build. Commit.
 
 ### Task 8: Refunds, disputes and the full run
 
 **Files:** Modify `worker/`, `stripe-webhook/`, `tools/stripe/test-payments.mjs`. Create `docs/engineering/payments-runbook.md`.
 
-- [ ] Write tests for `charge.refunded` and `charge.dispute.created`: one ledger entry each; the seller's part comes back with a transfer reversal; money the seller no longer has becomes a debt that staff can see.
+- [ ] Write tests for `charge.refunded` and `charge.dispute.created`: one ledger entry each; the seller's part comes back **first** with a transfer reversal, then the buyer is refunded; money the seller no longer has becomes a debt that staff can see.
 - [ ] Write a daily comparison between Stripe and the ledger. A planted difference of one cent is found.
 - [ ] Run `stripe listen` with both endpoints. Finish Stripe's list: one seller `active`, one payment, one refund, one dispute with card `4000000000000259`, and the money in the right place.
 - [ ] Write the runbook: replay an event, find a payment, return money, and what a person must do before live mode, including **manual payouts for BARTR's own Stripe balance**.

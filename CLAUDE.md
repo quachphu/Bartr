@@ -7,6 +7,8 @@ Read before you start:
 - Adding files: `docs/architecture.md`
 - Building anything: `docs/engineering/how-we-build.md`
 - Screens: `docs/design/design-plan.md`, `docs/design/core-flows.md`, `docs/design/workflow.md`
+- Local, staging, production: `docs/engineering/environments.md`
+- Borrowing: `docs/engineering/borrowing-rules.md`
 - Money: `docs/engineering/payments.md`. Safety: `docs/product/safety-and-legal.md`
 
 Rules for the database, payments, phone app and website are in `.claude/rules` and load by themselves.
