@@ -18,7 +18,7 @@ exception when others then
 end;
 $$;
 
-select plan(18);
+select plan(20);
 
 select has_schema('app');
 select has_schema('api');
@@ -42,9 +42,25 @@ select ok(
   'a new function is closed to students'
 );
 
+-- Supabase adds helper functions to public. None of them may stay open to phones.
+select is_empty(
+  $$ select p.proname from pg_proc p
+     where p.pronamespace = 'public'::regnamespace
+       and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
+       and (has_function_privilege('anon', p.oid, 'execute')
+         or has_function_privilege('authenticated', p.oid, 'execute')) $$,
+  'phones cannot run any function in public'
+);
+
 -- The safety report finds a mistake, so an empty report can be trusted.
 create table app.unsafe_example (id int primary key);
 create view api.unsafe_view as select 1 as id;
+create function public.open_example() returns int language sql set search_path = '' as 'select 1';
+grant execute on function public.open_example() to anon;
+select ok(
+  exists (select 1 from app.security_problems() where object_name like 'public.open_example%'),
+  'the report finds a public function that phones can run'
+);
 create function api.unsafe_function() returns int language sql security definer as 'select 1';
 select ok(
   exists (select 1 from app.security_problems() where object_name = 'app.unsafe_example'),
@@ -69,6 +85,7 @@ drop table app.unsafe_money;
 drop table app.unsafe_example;
 drop view api.unsafe_view;
 drop function api.unsafe_function();
+drop function public.open_example();
 
 select is_empty('select * from app.security_problems()', 'the database has no security problems');
 

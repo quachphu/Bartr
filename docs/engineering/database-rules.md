@@ -20,7 +20,7 @@ our second wall: if a function has a mistake, the table still refuses.
 - a table without RLS, or open to phones
 - a table or view in `api`, or anything in `public`
 - a `security definer` function without `set search_path = ''`
-- a function that everyone can run
+- a function that everyone can run, or any function in `public` that a phone can run
 - a money column that is not whole cents
 
 ## Two ways to test
