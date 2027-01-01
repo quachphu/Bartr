@@ -79,7 +79,7 @@
       "enabled": true,
       // Specifies an ordered list of seed files to load during db reset.
       // Supports glob patterns relative to supabase directory: "./seeds/*.sql"
-      "sql_paths": [],
+      "sql_paths": ["./seed.sql"],
     },
 
     "network_restrictions": {
@@ -336,11 +336,14 @@
     // },
 
     // This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
-    // "hook": {
-    //   "before_user_created": {
-    //     "enabled": true,
-    //     "uri": "pg-functions://postgres/auth/before-user-created-hook"
-    //   },
+    // BARTR: only a school email of an open campus may create a user. The hosted project needs the same
+    // setting: Authentication > Hooks.
+    "hook": {
+      "before_user_created": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/app/before_user_created",
+      },
+    },
     //   // This hook runs before a token is issued and allows you to add additional claims based on the authentication method used.
     //   "custom_access_token": {
     //     "enabled": true,

@@ -44,6 +44,35 @@ Source: [Supabase pricing](https://supabase.com/pricing) and
    test key in production. (Task 1 of the [Stripe plan](../superpowers/plans/2026-12-30-stripe-connect.md))
 5. Staging always gets a change first.
 
+## Try the app on one computer
+
+Terminal 1 starts the practice backend. It needs no Docker and no internet, runs the real database functions, sends no email, and
+prints the sign-in code. It forgets everything when it stops.
+
+```bash
+npm run dev:backend
+```
+
+Terminal 2 starts the app. Write the address from terminal 1 in `apps/mobile/.env.local` once.
+
+```bash
+npm run mobile
+```
+
+`npm run dev:backend -- --everything` also switches on payments and borrowing, with made-up prices, to look at those screens.
+The practice backend is not Supabase. GitHub runs the database tests on the real one.
+
+## Open joining on a hosted project
+
+Nobody can join until a person does all of this. Each line is a wall on purpose.
+
+1. Authentication > Hooks: switch on "Before user created" with the function `app.before_user_created`.
+2. Authentication > Emails: our own email service, a code of 6 digits, valid for 10 minutes.
+3. Authentication > Rate limits. **Open question:** many students share one network address on campus, so a low limit
+   per address can lock out a whole building. Test it on the campus Wi-Fi before the launch.
+4. Add the approved policies to `app.policy_versions`, the approved meetup places to `app.campus_places`, and open the campus
+   in `app.campuses`.
+
 ## Send a change to staging
 
 A person does this after the merge. Claude is blocked from these commands.

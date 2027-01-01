@@ -4,39 +4,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { PGlite } from '@electric-sql/pglite';
-import { btree_gin } from '@electric-sql/pglite/contrib/btree_gin';
-import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist';
-import { pgtap } from '@electric-sql/pglite-pgtap';
+import { openDatabase } from './local-database.mjs';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const migrationsFolder = join(here, '..', 'migrations');
-const testsFolder = join(here, 'database');
-const sqlFiles = (folder, ending) =>
-  readdirSync(folder)
-    .filter((name) => name.endsWith(ending))
-    .sort();
+const testsFolder = join(dirname(fileURLToPath(import.meta.url)), 'database');
+const seed = readFileSync(join(testsFolder, '..', '..', 'seed.sql'), 'utf8');
 
-// Supabase makes these before our first migration runs.
-const supabaseStart = `
-  create role anon nologin;
-  create role authenticated nologin;
-  create role service_role nologin bypassrls;
-  create schema extensions;
-  grant usage on schema extensions to anon, authenticated, service_role;
-  grant usage on schema public to anon, authenticated, service_role;
-  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-  alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
-  create function public.rls_auto_enable() returns event_trigger language plpgsql security definer
-    set search_path = pg_catalog, pg_temp as $$ begin null; end; $$;
-  create schema auth;
-  create table auth.users (id uuid primary key, email text);
-  create function auth.uid() returns uuid language sql stable as
-    $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-`;
-
-const migrations = sqlFiles(migrationsFolder, '.sql');
-const tests = sqlFiles(testsFolder, '.test.sql');
+const tests = readdirSync(testsFolder)
+  .filter((name) => name.endsWith('.test.sql'))
+  .sort();
 if (tests.length === 0) throw new Error('No database tests found.');
 
 let failed = 0;
@@ -44,12 +19,10 @@ let passed = 0;
 
 for (const test of tests) {
   // A new database for each file, so one test cannot help or break another.
-  const db = await PGlite.create({ extensions: { btree_gin, btree_gist, pgtap } });
+  const db = await openDatabase();
+  // GitHub starts the database with the made-up settings in it, so we do the same.
+  await db.exec(seed);
   try {
-    await db.exec(supabaseStart);
-    for (const name of migrations) {
-      await db.exec(readFileSync(join(migrationsFolder, name), 'utf8'));
-    }
     const results = await db.exec(readFileSync(join(testsFolder, test), 'utf8'));
     const lines = results
       .flatMap((result) => result.rows.flatMap((row) => Object.values(row)))
@@ -74,5 +47,22 @@ for (const test of tests) {
   }
 }
 
-console.log(`${passed} database checks passed, ${failed} test files failed.`);
+// The same reading of every function as `supabase db lint` on GitHub.
+const db = await openDatabase();
+await db.exec('create extension plpgsql_check');
+const { rows: remarks } = await db.query(`
+  select fn.oid::regprocedure::text as name, remark.lineno, remark.level, remark.message, remark.detail
+  from pg_proc fn
+  join pg_language language on language.oid = fn.prolang and language.lanname = 'plpgsql'
+  cross join lateral plpgsql_check_function_tb(fn.oid, fatal_errors => false) remark
+  where fn.pronamespace::regnamespace::text in ('app', 'api')
+    and fn.prorettype <> 'trigger'::regtype
+  order by 1, 2`);
+await db.close();
+for (const { name, lineno, level, message, detail } of remarks) {
+  console.error(`FAIL ${name} line ${lineno}: ${level}, ${message}. ${detail ?? ''}`);
+}
+if (remarks.length > 0) failed += 1;
+
+console.log(`${passed} database checks passed, ${failed} failed.`);
 process.exit(failed > 0 ? 1 : 0);

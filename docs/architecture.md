@@ -28,6 +28,9 @@ flowchart LR
   hook --> api
 ```
 
+Why this shape, and where the first drawings differ: [system design review](engineering/design-review.md).
+What could go wrong: [threat model](engineering/threat-model.md).
+
 The parts below the `api` schema are one program with clear modules, on one Postgres database. Slow work
 is saved as a **job** in the same step as the change, and a worker does it after. If Stripe or the AI is
 down, the job waits and nothing is lost. Only the stripe-webhook function exists today.

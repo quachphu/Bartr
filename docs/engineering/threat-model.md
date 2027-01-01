@@ -1,0 +1,49 @@
+# What could go wrong, and what stops it
+
+Read this before you touch sign-in, permissions, money, photos or messages. One line is one danger.
+"Built" means that a test fails when the wall is missing.
+
+## Who might do it
+
+A curious student, a cheater in a deal, someone who stole a phone or an email account, a robot, a bad package, and we
+ourselves by mistake.
+
+## What we protect
+
+| Level        | Examples                                                          | Who may see it                |
+| ------------ | ----------------------------------------------------------------- | ----------------------------- |
+| Public       | Item, price, photos                                               | Everyone                      |
+| Campus       | Preferred name, username, reviews                                 | Verified students of a campus |
+| Private      | Messages, meetup place and time                                   | The two people in the deal    |
+| Restricted   | School email, the answer "18 or older", full name, sizes          | Only the student and BARTR    |
+| Never stored | Card number, SSN, ID photo, birthday, face scan, precise location | Nobody                        |
+
+## Dangers
+
+| Danger                                               | Wall                                                                                                                                                                                                                  | State                               |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| A student reads or changes the row of another        | Tables are closed. Only functions in `api`, and each checks `auth.uid()`                                                                                                                                              | Built, per function                 |
+| A new table or function is open by mistake           | `app.security_problems()` must be empty                                                                                                                                                                               | Built                               |
+| A private key is inside an app or in Git             | Lint rule, file guard at commit, GitHub secret scan                                                                                                                                                                   | Built                               |
+| Claude reads `.env` or changes the hosted project    | Denied in `.claude/settings.json` and by the command guard                                                                                                                                                            | Built                               |
+| Someone who is not a student joins                   | Only email endings of an open campus. The sign-in hook and `join_v1` both check it                                                                                                                                    | Built. The hook must be switched on |
+| Someone guesses the code                             | 10 minutes, one use, and a limit per network address. Supabase does not count tries per code, so a large attack from many addresses is **not** fully stopped. Before launch: a robot check (CAPTCHA) or a longer code | Partly                              |
+| Someone finds out who has an account                 | Login always sends a code. "No account yet" is shown only after the right code                                                                                                                                        | Built                               |
+| The same request arrives twice                       | Idempotency key on every function that changes something                                                                                                                                                              | Built, per function                 |
+| Two students take the same item                      | Row lock and a database constraint                                                                                                                                                                                    | Part 5                              |
+| A fake message from "Stripe"                         | Signature check, inbox table, no work without both                                                                                                                                                                    | Built                               |
+| A price is changed on the phone                      | The phone sends only what it wants. The database decides the price                                                                                                                                                    | Part 5                              |
+| A photo hides where somebody lives                   | Location data is removed before the photo leaves the phone, and again on the server                                                                                                                                   | Part 2                              |
+| Text inside a photo gives orders to the AI           | The AI only fills a fixed form, and the student confirms every field                                                                                                                                                  | Part 2                              |
+| A stolen phone shows private data                    | The session is in the secure storage of the phone. "Log out everywhere" ends the other ones                                                                                                                           | Storage built                       |
+| A bad package                                        | Only versions at least 7 days old, no install scripts, a check of new packages on every change                                                                                                                        | Built                               |
+| The website shows a harmful frame or leaks to others | Browser rules in `next.config.ts`. The Google form loads only after a tap                                                                                                                                             | Built                               |
+
+## When it happens anyway
+
+1. Close the switch (`paid_deals`, `borrowing`, `new_sellers`) or the function. Do this first.
+2. Change the key that leaked. A deleted key in Git is still a leaked key.
+3. Write down what was seen, by whom, and since when. Tell the team at once.
+4. Add the test that would have found it.
+
+People outside BARTR report a problem through the contact page of the website.
