@@ -18,6 +18,7 @@ import { contactEmail, writeToUs } from '@/lib/contact';
 import { enter } from '@/lib/enter';
 import { deleteAllDrafts, useSavedDrafts } from '@/lib/draft-store';
 import { useMe, usePreferences, useStart } from '@/lib/queries';
+import { forgetSearches } from '@/lib/recent-searches';
 import { logOut } from '@/lib/sign-in';
 import { useTheme } from '@/theme/use-theme';
 
@@ -76,6 +77,7 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
       // The next person on this phone must not see anything of this student.
       client.clear();
       deleteAllDrafts();
+      forgetSearches();
       setAsks(false);
       enter('/welcome');
     },
@@ -105,6 +107,12 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
               detail="Your listings and your drafts"
               onPress={() => router.push('/my-items')}
             />
+            <LinkRow
+              icon="heart"
+              title="Saved"
+              detail="Items and searches that you saved"
+              onPress={() => router.push('/saved')}
+            />
             {canUseAi && (
               <LinkRow
                 icon="needle"
@@ -116,6 +124,18 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
           </Group>
           <Group title="My preferences">
             <SavedAnswers answers={answers} />
+          </Group>
+          <Group title="Privacy">
+            <LinkRow
+              icon="user"
+              title="View my profile as others see it"
+              onPress={() => router.push(`/students/${me.username}`)}
+            />
+            <LinkRow
+              icon="block"
+              title="Blocked students"
+              onPress={() => router.push('/settings/blocked')}
+            />
           </Group>
         </>
       ) : (

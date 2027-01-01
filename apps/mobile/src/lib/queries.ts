@@ -6,23 +6,32 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
+import { useEffect } from 'react';
+
 import {
   allowAi,
   askForDraft,
   BackendError,
   getCampusPlaces,
+  getBlockedStudents,
   getFeed,
   getItem,
   getItemChoices,
   getMe,
   getMyItems,
+  getNotices,
   getPreferences,
+  getSavedItems,
+  getSearches,
   getStart,
+  getStudent,
+  readNotices,
+  saveItem,
   savePreferences,
   type Answers,
+  type Filters,
   type Me,
   type PhotoPart,
-  type Way,
 } from './backend';
 import { readPhotoText } from './draft-files';
 import { addPhoto } from './draft-store';
@@ -81,13 +90,74 @@ export const useItemChoices = () =>
 export const useItem = (id: string) =>
   useQuery({ queryKey: ['items', id], queryFn: () => getItem(id) });
 export const useMyItems = () => useQuery({ queryKey: ['items', 'mine'], queryFn: getMyItems });
-export const useFeed = (way: Way | null) =>
+export const useFeed = (filters: Filters, on = true) =>
   useInfiniteQuery({
-    queryKey: ['items', 'feed', way],
-    queryFn: ({ pageParam }) => getFeed(way, pageParam),
+    queryKey: ['items', 'feed', filters],
+    queryFn: ({ pageParam }) => getFeed(filters, pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: (page) => page.next,
+    // The old items stay on the screen until the new ones are here.
+    placeholderData: (before) => before,
+    enabled: on,
   });
+export const useSavedItems = () =>
+  useQuery({ queryKey: ['items', 'saved'], queryFn: getSavedItems });
+export const searchesKey = ['searches'] as const;
+export const useSearches = () => useQuery({ queryKey: searchesKey, queryFn: getSearches });
+export const useStudent = (username: string) =>
+  useQuery({ queryKey: ['items', 'student', username], queryFn: () => getStudent(username) });
+export const useBlockedStudents = () =>
+  useQuery({ queryKey: ['items', 'blocked'], queryFn: getBlockedStudents });
+
+const noticesKey = ['notices'] as const;
+/** Alerts inside the app. It asks again each minute while the app is open. */
+export const useNotices = (on = true) =>
+  useQuery({
+    queryKey: noticesKey,
+    queryFn: getNotices,
+    enabled: on,
+    refetchInterval: 60_000,
+  });
+/** The new ones stay marked until the student leaves the screen. Then the dot on Home goes away. */
+export function useReadNoticesWhenLeaving() {
+  const client = useQueryClient();
+  useEffect(
+    () => () => {
+      // Without a connection they stay new, and that is right.
+      readNotices().then(
+        () => client.invalidateQueries({ queryKey: noticesKey }),
+        () => undefined,
+      );
+    },
+    [client],
+  );
+}
+
+/** Puts a new answer in every list that shows this item. */
+function withSaved(data: unknown, id: string, saved: boolean): unknown {
+  if (Array.isArray(data)) return data.map((part) => withSaved(part, id, saved));
+  if (typeof data !== 'object' || data === null) return data;
+  if ('id' in data && data.id === id && 'saved' in data) return { ...data, saved };
+  return Object.fromEntries(
+    Object.entries(data).map(([name, part]) => [name, withSaved(part, id, saved)]),
+  );
+}
+
+/** The heart changes at once. Without a connection it goes back. */
+export function useSaveItem(id: string) {
+  const client = useQueryClient();
+  const show = (saved: boolean) =>
+    client.setQueriesData({ queryKey: ['items'] }, (data: unknown) => withSaved(data, id, saved));
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: (saved: boolean) => saveItem(id, saved),
+    onMutate: show,
+    onError: (_problem, saved) => show(!saved),
+    // The list of saved items is not refreshed at once, so a wrong tap there can be taken back.
+    onSuccess: () =>
+      void client.invalidateQueries({ queryKey: ['items', 'saved'], refetchType: 'none' }),
+  });
+}
 
 /** Everything that shows items asks again: Home, the lists, the page of the item and my items. */
 export function useChangeItems<Values, Answer>(change: (values: Values) => Promise<Answer>) {

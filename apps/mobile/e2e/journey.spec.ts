@@ -56,7 +56,7 @@ async function join(page: Page, codes: Map<string, string>, email: string) {
   await button(page, 'Continue').click();
 
   await button(page, 'Terms of Service').click();
-  await expect(heading(page, 'Terms of Service')).toBeVisible();
+  await expect(heading(page, 'Terms of Service').first()).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Back').last().click();
   await agreeToAll(page);

@@ -1,7 +1,7 @@
 # App check
 
-The result of the [UX checklist](ux-checklist.md) for the real app, not for Figma. State: parts 1 and 2 of the
-[build plan](../engineering/build-plan.md), 105 Figma screens with 49 addresses in the app.
+The result of the [UX checklist](ux-checklist.md) for the real app, not for Figma. State: parts 1 to 3 of the
+[build plan](../engineering/build-plan.md).
 
 - **Computer**: a test does it on every pull request.
 - **Eye**: Claude looked at every picture, and put 15 of them next to Figma. A person still has to do it.
@@ -59,27 +59,33 @@ Each one runs in Chrome at two phone sizes, in light and dark, with a practice b
 | The connection stops while publishing, then the same button works                         | Pass   |
 | A draft waits after the app is closed, can be deleted, and leaves the phone with a logout | Pass   |
 | A guest sees an item without its owner. A member sees the owner. A removed item says so   | Pass   |
+| Search, filter, sort, save an item and a search, and the alert for a new match            | Pass   |
+| Hide an item, open the page of a student, block, unblock                                  | Pass   |
+| A guest searches, finds nothing, and can create an account                                | Pass   |
 | With payments and borrowing on: all eight steps of the tour, with prices                  | Pass   |
 
 ## What the app does differently from Figma, on purpose
 
-| Where                                                     | Difference                                                           | Reason                                                                                 |
-| --------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Tour and first screen                                     | Without payments the app speaks only about swapping and giving away  | Apple does not accept promises about features that are switched off                    |
-| No account (1.38)                                         | Shown after the right code, not before                               | Before it, anybody could find out who has an account                                   |
-| Promises, no account, first preference (1.07, 1.38, 1.08) | No Back. Each one has a second button instead                        | The code is used up, or the account exists already. Back would lead to a finished step |
-| Your data, in six places                                  | "in your profile" instead of "in Settings" or "in Help"              | The settings and the help center come later                                            |
-| Home                                                      | No search and no saved items. An empty campus says that BARTR is new | Search is part 3. We never show invented items                                         |
-| Shoe sizes                                                | EU and UK sizes too                                                  | International students know these                                                      |
-| Joining                                                   | No photo, location or notification questions                         | We ask only when the app uses it                                                       |
-| Terms, privacy, guideline                                 | A note says that they are drafts                                     | A lawyer has not read them. Nobody can join before they are published                  |
-
-| List tab | Guests see why they need an account before they take photos. After the first answer about AI, a short page offers photos or the form | Nobody takes photos that cannot be published, and an open draft is easy to find |
-| Ways to offer an item (4.07) | Only swap and give away | Money and borrowing are switched off |
-| Size from another country (4.28) | The listing shows both sizes, for example "M / EU 48" | The label on the item and the page must say the same |
-| Size without a label (4.24) | "Not sure" is possible, when width and length are there | Nobody has to guess a letter |
-| Page of another student's item (3.22) | No buttons to swap, request or write yet | Offers are part 5 and messages are part 7. **BARTR must not open before part 5** |
-| Published (4.44, 4.50) | "View my listing" instead of sharing | An item has no public page yet |
+| Where                                                     | Difference                                                                                                                           | Reason                                                                                 |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Tour and first screen                                     | Without payments the app speaks only about swapping and giving away                                                                  | Apple does not accept promises about features that are switched off                    |
+| No account (1.38)                                         | Shown after the right code, not before                                                                                               | Before it, anybody could find out who has an account                                   |
+| Promises, no account, first preference (1.07, 1.38, 1.08) | No Back. Each one has a second button instead                                                                                        | The code is used up, or the account exists already. Back would lead to a finished step |
+| Your data, in six places                                  | "in your profile" instead of "in Settings" or "in Help"                                                                              | The settings and the help center come later                                            |
+| Home                                                      | An empty campus says that BARTR is new                                                                                               | We never show invented items                                                           |
+| Filters, sorting (2.04, 2.05)                             | No price, no reviews. "Only my sizes" is new                                                                                         | Money is switched off and reviews are part 8. Students set their sizes already         |
+| Saved (2.07)                                              | One list, no own lists                                                                                                               | Enough for the first version                                                           |
+| Page of a student (3.08)                                  | No cover photo, reviews, follow or message                                                                                           | Reviews and messages are parts 7 and 8. Following is not a part of the first version   |
+| Notifications (2.10)                                      | Only inside the app                                                                                                                  | Alerts on the phone need the store accounts                                            |
+| Shoe sizes                                                | EU and UK sizes too                                                                                                                  | International students know these                                                      |
+| Joining                                                   | No photo, location or notification questions                                                                                         | We ask only when the app uses it                                                       |
+| Terms, privacy, guideline                                 | A note says that they are drafts                                                                                                     | A lawyer has not read them. Nobody can join before they are published                  |
+| List tab                                                  | Guests see why they need an account before they take photos. After the first answer about AI, a short page offers photos or the form | Nobody takes photos that cannot be published, and an open draft is easy to find        |
+| Ways to offer an item (4.07)                              | Only swap and give away                                                                                                              | Money and borrowing are switched off                                                   |
+| Size from another country (4.28)                          | The listing shows both sizes, for example "M / EU 48"                                                                                | The label on the item and the page must say the same                                   |
+| Size without a label (4.24)                               | "Not sure" is possible, when width and length are there                                                                              | Nobody has to guess a letter                                                           |
+| Page of another student's item (3.22)                     | No buttons to swap, request or write yet                                                                                             | Offers are part 5 and messages are part 7. **BARTR must not open before part 5**       |
+| Published (4.44, 4.50)                                    | "View my listing" instead of sharing                                                                                                 | An item has no public page yet                                                         |
 
 The full list of buttons that wait for a later part, each with its reason, is in `tools/design/built-screens.json`.
 

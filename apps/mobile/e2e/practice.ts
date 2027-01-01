@@ -3,6 +3,7 @@ import { test as base, expect, type Page } from '@playwright/test';
 import { createClient } from '@supabase/supabase-js';
 
 import { backendAddress } from './addresses';
+import { photoFile } from './photo-file.mjs';
 
 type Backend = { url: string; codes: Map<string, string>; close: () => Promise<void> };
 
@@ -59,8 +60,8 @@ export const button = (page: Page, name: string) => page.getByRole('button', { n
 export const heading = (page: Page, name: string | RegExp) =>
   page.getByRole('heading', { name, exact: true });
 
-/** A student who joined before the test. journey.spec.ts walks through joining itself. */
-export async function becomeMember(page: Page, { url, codes }: Backend, name = 'Maya') {
+/** A student who joined before the test, on another phone. journey.spec.ts walks through joining itself. */
+export async function newMember({ url, codes }: Backend, name: string) {
   const email = newEmail();
   const student = createClient(url, 'practice-key', {
     db: { schema: 'api' },
@@ -80,14 +81,48 @@ export async function becomeMember(page: Page, { url, codes }: Backend, name = '
   });
   expect(joined.error).toBeNull();
   await student.rpc('accept_promises_v1');
+  return { student, session: data.session };
+}
+type Student = Awaited<ReturnType<typeof newMember>>['student'];
 
+/** Puts an item on the campus without the screens. listing.spec.ts walks through them. */
+export async function share(
+  student: Student,
+  item: { title: string; photo?: string; [detail: string]: unknown },
+) {
+  const { photo: name = 'camel-coat', ...changes } = item;
+  const body = await photoFile(name);
+  const [front, back] = await Promise.all(
+    ['front', 'back'].map(async (part) => {
+      const { data } = await student.functions.invoke<{ id: string }>('listing-photos', { body });
+      return { id: data!.id, part };
+    }),
+  );
+  const { data, error } = await student.rpc('publish_item_v1', {
+    p_key: crypto.randomUUID(),
+    p_item: {
+      ...{ type: 'Coat', size: 'M', size_is_estimate: false, measurements: {}, color: 'Brown' },
+      ...{ material: null, brand: null, description: 'Worn a few times.', condition: 'Good' },
+      ...{ photos: [front, back], is_mine_and_genuine: true },
+      swap: { kinds: ['Anything'], sizes: ['M'], wish: '' },
+      ...changes,
+    },
+  });
+  expect(error).toBeNull();
+  return (data as { id: string }).id;
+}
+
+/** Logs a new student in on this page. */
+export async function becomeMember(page: Page, backend: Backend, name = 'Maya') {
+  const { student, session } = await newMember(backend, name);
   await page.goto('/welcome');
   await page.evaluate(
-    (session) => localStorage.setItem('sb-127-auth-token', session),
-    JSON.stringify(data.session),
+    (text) => localStorage.setItem('sb-127-auth-token', text),
+    JSON.stringify(session),
   );
   await page.goto('/home');
   await expect(button(page, 'Add your first item')).toBeVisible();
+  return student;
 }
 
 let pictures = 0;

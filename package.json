@@ -24,6 +24,7 @@
     "guard": "node tools/guards/check-files.mjs && node tools/guards/check-migrations.mjs",
     "test:tools": "node --test \"tools/**/*.test.mjs\" \"supabase/functions/tests/*.test.ts\"",
     "test:db": "node supabase/tests/run-local.mjs",
+    "test:speed": "node supabase/tests/speed.mjs",
     "test:web": "npm run e2e --workspace @bartr/web",
     "test:app": "npm run e2e --workspace @bartr/mobile",
     "check": "npm run format:check && npm run skills:check && npm run guard && npm run lint && npm run typecheck && npm run test:tools && npm run test:db && npm run test",

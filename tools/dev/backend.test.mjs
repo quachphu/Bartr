@@ -113,7 +113,7 @@ test('a student photographs, drafts and publishes an item, and a guest sees it',
   assert.equal(published.error, null);
 
   const guest = phone();
-  const { data: feed } = await guest.rpc('feed_v1');
+  const { data: feed } = await guest.rpc('feed_v2');
   assert.deepEqual(
     feed.items.map((item) => item.photo),
     [photos[0].id],

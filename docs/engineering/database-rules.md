@@ -25,10 +25,11 @@ our second wall: if a function has a mistake, the table still refuses.
 
 ## Two ways to test
 
-| Command                                         | Runs on                             | When                  |
-| ----------------------------------------------- | ----------------------------------- | --------------------- |
-| `npm run test:db`                               | A small Postgres inside Node        | Always, takes seconds |
-| `npx supabase db start && npx supabase test db` | The real Supabase database (Docker) | On GitHub, or at home |
+| Command                                         | Runs on                             | When                         |
+| ----------------------------------------------- | ----------------------------------- | ---------------------------- |
+| `npm run test:db`                               | A small Postgres inside Node        | Always, takes seconds        |
+| `npm run test:speed`                            | The search with 100,000 items       | After a change of the search |
+| `npx supabase db start && npx supabase test db` | The real Supabase database (Docker) | On GitHub, or at home        |
 
 Both use the same files in `supabase/tests/database`.
 

@@ -31,6 +31,7 @@ type ItemViewProps = {
   photos: readonly string[];
   onBack?: () => void;
   onClose?: () => void;
+  actions?: ReactNode;
   footer?: ReactNode;
   /** Between the photo and the name, such as "Other students will see your listing like this." */
   note?: ReactNode;
@@ -42,12 +43,13 @@ type ItemViewProps = {
 
 /** The page of an item. The preview before publishing is the same component, so it never lies. */
 export function ItemView(props: ItemViewProps) {
-  const { item, photos, onBack, onClose, footer, note, headline, children } = props;
+  const { item, photos, onBack, onClose, actions, footer, note, headline, children } = props;
   const theme = useTheme();
   return (
     <Screen
       onBack={onBack}
       onClose={onClose}
+      actions={actions}
       footer={footer}
       hero={<Photos photos={photos} title={item.title} />}
     >

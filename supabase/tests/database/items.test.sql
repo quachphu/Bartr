@@ -77,7 +77,7 @@ language sql as $$ select pg_temp.ask(student, format('api.publish_item_v1(%L, %
 create function pg_temp.feed(student uuid, way text default null) returns jsonb
 language sql as $$
   select coalesce(jsonb_agg(item -> 'title'), '[]')
-  from jsonb_array_elements(pg_temp.ask(student, format('api.feed_v1(%L, null)', way)) -> 'items') as item;
+  from jsonb_array_elements(pg_temp.ask(student, format('api.feed_v2(%L::jsonb)', case when way is null then '{}' else jsonb_build_object('ways', jsonb_build_array(way)) end)) -> 'items') as item;
 $$;
 
 select plan(68);
@@ -175,10 +175,10 @@ select is(pg_temp.feed(pg_temp.far()), '[]', 'another campus does not see it');
 select is(pg_temp.feed(null), '["Green hoodie", "Navy wool blazer"]', 'a guest can look around');
 select is(pg_temp.feed(null, 'gift'), '["Green hoodie"]', 'only gifts');
 select is(pg_temp.feed(null, 'swap'), '["Navy wool blazer"]', 'only swaps');
-select is(pg_temp.ask(null, 'api.feed_v1(''loan'', null)') -> 'items', '[]', 'there is nothing to borrow while borrowing is not built');
-select is(pg_temp.ask(null, format('api.feed_v1(null, %L)', (select id from made where name = 'hoodie'))) #> '{items,0,title}',
+select is(pg_temp.ask(null, 'api.feed_v2(''{"ways": ["loan"]}'')'), '"filters_invalid"', 'there is nothing to borrow while borrowing is not built');
+select is(pg_temp.ask(null, format('api.feed_v2(''{}'', %L)', (select id from made where name = 'hoodie'))) #> '{items,0,title}',
   '"Navy wool blazer"', 'the next page starts after the last item');
-select is(pg_temp.ask(null, 'api.feed_v1(null, null)') #> '{items,0}' ?| array['owner', 'owner_id', 'gift', 'campus'], false, 'the feed names nobody');
+select is(pg_temp.ask(null, 'api.feed_v2()') #> '{items,0}' ?| array['owner', 'owner_id', 'gift', 'campus'], false, 'the feed names nobody');
 
 -- One item.
 create function pg_temp.see(student uuid, which text) returns jsonb
