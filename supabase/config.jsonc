@@ -143,6 +143,12 @@
         "file_size_limit": "5MB",
         "allowed_mime_types": ["image/jpeg"],
       },
+      // Photos of both items at the handoff. Private: only our server opens them, for the two students.
+      "exchange-photos": {
+        "public": false,
+        "file_size_limit": "5MB",
+        "allowed_mime_types": ["image/jpeg"],
+      },
     },
 
     // Allow connections via S3 compatible clients
@@ -458,6 +464,7 @@
     // Only for students who are logged in. Each function also asks the sign-in service who it is.
     "listing-photos": { "verify_jwt": true },
     "listing-draft": { "verify_jwt": true },
+    "exchange-photos": { "verify_jwt": true },
   },
 
   "edge_runtime": {

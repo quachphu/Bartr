@@ -93,8 +93,9 @@ Then check: the security page of the project shows no warning, and `api.health_v
 
 Also by a person, after the migrations. Selling and lending stay off, because their switches are separate.
 
-1. Create the public bucket `listing-photos` from `supabase/config.jsonc`: 5 MB, only JPEG.
-2. Deploy the functions `listing-photos` and `listing-draft`.
+1. Create the buckets from `supabase/config.jsonc`, 5 MB and only JPEG: `listing-photos` is public, `exchange-photos` is
+   **private**.
+2. Deploy the functions `listing-photos`, `listing-draft` and `exchange-photos`.
 3. For AI only: make a key at the AI company, **set a monthly limit there first**, and save it as the secret
    `ANTHROPIC_API_KEY` of the functions. Never put it in the app or in Git.
 4. Test 100 real photos on staging. Then switch on `ai_drafts` in `app.feature_flags`. While it is off, the app never mentions AI.

@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { buffer } from 'node:stream/consumers';
 
+import { handleExchangePhoto } from '../../supabase/functions/exchange-photos/handler.ts';
 import { handleListingDraft } from '../../supabase/functions/listing-draft/handler.ts';
 import { handleListingPhoto } from '../../supabase/functions/listing-photos/handler.ts';
 import { openDatabase } from '../../supabase/tests/local-database.mjs';
@@ -134,6 +135,8 @@ export async function startBackend({
   }
 
   const files = new Map();
+  const privateFiles = new Map();
+  let ownAddress = '';
   const studentOf = async (request) =>
     userOf({ headers: { authorization: request.headers.get('authorization') } })?.sub ?? null;
   // The real server functions. Only the storage and the AI are replaced.
@@ -163,6 +166,21 @@ export async function startBackend({
             p_input_tokens: inputTokens,
             p_output_tokens: outputTokens,
           }),
+      }),
+    'exchange-photos': (request) =>
+      handleExchangePhoto(request, {
+        studentOf,
+        newPhoto: (student, exchange, item) =>
+          ask('new_exchange_photo_v1', { p_student: student, p_exchange: exchange, p_item: item }),
+        photoStored: (photo) => ask('exchange_photo_stored_v1', { p_photo: photo }),
+        photos: (student, exchange) =>
+          ask('exchange_photos_v1', { p_student: student, p_exchange: exchange }),
+        store: async (photo, bytes) => void privateFiles.set(photo, bytes),
+        shortLinks: async (photos) =>
+          photos.map(
+            (photo) =>
+              `${ownAddress}/storage/v1/object/sign/exchange-photos/${photo}.jpg?token=${sign(photo)}`,
+          ),
       }),
   };
 
@@ -211,19 +229,30 @@ export async function startBackend({
   };
 
   async function answer(request) {
-    const { pathname } = new URL(request.url, 'http://localhost');
+    const { pathname, search, searchParams } = new URL(request.url, 'http://localhost');
     if (request.method === 'OPTIONS') return { status: 204 };
     const photo = /^\/storage\/v1\/object\/public\/listing-photos\/([\w-]+)\.jpg$/.exec(
       pathname,
     )?.[1];
     if (photo) return files.has(photo) ? { status: 200, file: files.get(photo) } : { status: 404 };
+    const secretPhoto = /^\/storage\/v1\/object\/sign\/exchange-photos\/([\w-]+)\.jpg$/.exec(
+      pathname,
+    )?.[1];
+    if (secretPhoto) {
+      return searchParams.get('token') === sign(secretPhoto)
+        ? { status: 200, file: privateFiles.get(secretPhoto) }
+        : { status: 400 };
+    }
     const sent = await buffer(request);
     const serverFunction = serverFunctions[/^\/functions\/v1\/([\w-]+)$/.exec(pathname)?.[1]];
     if (serverFunction) {
       const response = await serverFunction(
-        new Request(`http://localhost${pathname}`, {
+        new Request(`http://localhost${pathname}${search}`, {
           method: request.method,
-          headers: { authorization: request.headers.authorization ?? '' },
+          headers: {
+            authorization: request.headers.authorization ?? '',
+            'content-type': request.headers['content-type'] ?? '',
+          },
           ...(request.method === 'POST' && { body: sent }),
         }),
       );
@@ -246,9 +275,10 @@ export async function startBackend({
   });
   // Only this computer can reach it.
   await new Promise((resolve) => server.listen(port, '127.0.0.1', resolve));
+  ownAddress = `http://127.0.0.1:${server.address().port}`;
 
   return {
-    url: `http://127.0.0.1:${server.address().port}`,
+    url: ownAddress,
     close: async () => {
       server.closeAllConnections();
       await new Promise((resolve) => server.close(resolve));
