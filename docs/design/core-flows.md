@@ -50,13 +50,14 @@ student sees when we need to ask or explain. Check how it looks on each phone wh
 
 ### Say it early
 
-Nobody should find out after the work is done. We say the same short sentence in four places:
+Nobody should find out after the work is done. We say the same short sentence in five places:
 
-1. **In the tour:** "To earn money, you confirm your identity once with Stripe. You need an SSN or an ITIN, and a US
-   bank account. Buying, borrowing, swapping without cash and giving away do not need it."
-2. **When the student chooses "Sell" or "Lend" (B5)**, before the price: "About a few minutes, one time."
-3. **On the draft:** "Saved. You can publish it when your earnings setup is done."
-4. **In Profile:** the state of the three parts: student, payment, earnings. It says "Ready to earn", never "identity verified".
+1. **In the tour:** "If you want to earn money, Stripe, our payment partner, checks your details once. You need an SSN
+   or an ITIN, and a US bank account. Buying, borrowing, swapping without cash and giving away do not need it."
+2. **When joining (1.42)**: what needs no check, what needs only a card, and what needs a check by Stripe.
+3. **When the student chooses "Sell" or "Lend" (B5)**, before the price: "One time. Often the check takes a few minutes, sometimes longer."
+4. **On the draft:** "Saved. You can publish it when your earnings setup is done."
+5. **In Profile:** the state of the three parts: student, payment, earnings. It says "Ready to earn", never "identity verified".
 
 We never show a dollar limit, and we never ask for these details in our own screens.
 

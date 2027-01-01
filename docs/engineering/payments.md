@@ -18,11 +18,24 @@ The report time is [DECIDE: 24 hours] after a sale or a swap with cash. A loan e
 the 48 hour inspection.
 
 Who can earn, when, and why we use Express: [student accounts](seller-accounts.md). What happens when a step fails:
-[when money goes wrong](payment-recovery.md).
+[when money goes wrong](payment-recovery.md). Every case in one list: [Stripe cases](stripe-cases.md).
 
 **Why the seller waits until the report time ends.** In the sandbox, a stand-in seller withdrew $20. Then we took the
 transfer back and refunded the buyer's full $25. The buyer got the money. The seller's Stripe balance was **$20 below zero**,
 Stripe kept its card fee, and BARTR is responsible for both. Waiting a short time is the cheapest protection we have.
+
+### When the seller gets money
+
+| Step                                         | Usual time, United States                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------- |
+| The card is charged at the handoff           | At once                                                                   |
+| The card money arrives in our Stripe balance | 2 business days                                                           |
+| The seller's part is ready to withdraw       | The later one: the end of the report time, or the arrival of the money    |
+| "Withdraw" to the bank                       | 1 to 2 business days                                                      |
+| The **first** payout of a new Stripe account | Usually 7 to 14 days. Not confirmed for sellers of a platform: ask Stripe |
+
+So the app says "about 2 business days", never "tomorrow". We use `source_transaction` for each transfer: it waits for the money
+of this sale. Without it, a transfer fails when our balance is too small, and Stripe does not try again.
 
 ### Every kind of exchange
 
@@ -139,6 +152,7 @@ The detailed plan is [here](../superpowers/plans/2026-12-30-stripe-connect.md).
 - [How long money can stay](https://docs.stripe.com/connect/manual-payouts)
 - [California: agent of the payee](https://dfpi.ca.gov/rules-enforcement/laws-and-regulations/opinion-letters-by-law-subject/agent-of-payee-exemption-online-platform-for-goods-or-services/)
 - [California: unclaimed money](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1520.)
+- [When payouts arrive](https://docs.stripe.com/payouts)
 - [Separate charges and transfers](https://docs.stripe.com/connect/separate-charges-and-transfers)
 - [Place a hold](https://docs.stripe.com/payments/place-a-hold-on-a-payment-method)
 - [Extended holds](https://docs.stripe.com/payments/extended-authorization)

@@ -34,7 +34,7 @@ confirmed.
 
 **Move**
 
-5. Back goes exactly one step back. Nothing that was typed is lost.
+5. Back goes exactly one step back. Nothing that was typed is lost. See [the rules for Back](#back-close-and-messages).
 6. Every button and row that looks tappable works. Every path ends on a screen with a next step.
 7. Closing Stripe's page, the camera or a payment page returns to a clear state.
 8. A student who cannot do something sees what still works.
@@ -58,9 +58,21 @@ confirmed.
 
 **For everybody**
 
-20. Text contrast 4.5:1. Touch size 44 points. Color is never the only sign.
+20. Text contrast 4.5:1. Touch size at least 48. Color is never the only sign.
 21. Large text, dark mode and a small phone: nothing is cut or covered.
 22. VoiceOver and TalkBack read the button's action, not "button".
+
+## Back, Close and messages
+
+| Situation                                         | What the student uses | Where it goes                                                         |
+| ------------------------------------------------- | --------------------- | --------------------------------------------------------------------- |
+| Any normal screen                                 | Back (arrow)          | The screen before, exactly as it was                                  |
+| Something was sent, paid, published or confirmed  | Close (X)             | Exchanges, Home or Payments. Not the form, so nothing is sent twice   |
+| A dialog or a sheet                               | Close, or outside it  | The same screen below                                                 |
+| The earnings setup, in the middle                 | Save and leave        | A question first, then the screen where the student started           |
+| The other student answers, or Stripe has finished | A message at the top  | Only if the student selects it. **No screen changes by itself**       |
+| Loading                                           | Nothing to select     | The only screens that move on alone. After a few seconds they say why |
+| The app opens from a notification                 | Back                  | The list this item belongs to, never outside the app                  |
 
 ## Paths to walk, forward and back
 
@@ -73,3 +85,33 @@ confirmed.
 | Give away                                     | Action needed, paused, not available                 | Return: inspect later, report, answer, decision, review |
 | Chat, report, block                           | Card refused, refund, bank dispute                   | Overdue, comes back, new card hold works and fails      |
 | Notifications, help, settings, delete account | Withdrawal returned by the bank, debt after a refund | Missing item, no decision in time                       |
+
+## Result of the design check, December 31, 2026
+
+This is a check of the Figma prototype, not of the app. "Links" means a script followed every connection. "By hand" means the
+button was selected in the running prototype and the right screen opened.
+
+| Check                                                     | How                                  | Result                                                           |
+| --------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------- |
+| Every button has a target                                 | Links, 4,053 actions on 720 screens  | Pass. 0 broken                                                   |
+| No dead end                                               | Links, all screens                   | Pass. Every screen has a way forward, Back or Close              |
+| Every screen can be reached                               | Links, all screens                   | Pass. Special states are in the review list (18.13)              |
+| Nothing overlaps or is cut off                            | Measured, all screens                | Pass. 0 found                                                    |
+| Each screen has one number                                | All screens                          | Pass                                                             |
+| Back                                                      | Links, 540 buttons. 4 by hand        | Fixed 6 that jumped to another place                             |
+| No screen moves on alone                                  | Links                                | Fixed 9. Only 3 loading screens do it                            |
+| What looks tappable works                                 | Buttons, rows, chips, arrows, photos | Fixed. 27 photos now open large                                  |
+| Buy, swap, borrow, get a free item                        | By hand, from the item to the end    | Pass                                                             |
+| Lend: the request, the handoff and the return             | By hand                              | Pass                                                             |
+| Earnings setup to "Your listing is published"             | By hand, forward, back and leave     | Pass                                                             |
+| Setup errors: code, number, photo, loading, no connection | Links. The ID photo by hand          | Pass                                                             |
+| Words of this page                                        | A search in 10,274 texts             | Pass                                                             |
+| Dark colors                                               | 26 main screens                      | Open. The other screens follow in code                           |
+| Large text                                                | 5 main screens                       | Open. Test in the app                                            |
+| Size of touch areas                                       | Measured                             | Open. Some are 28 to 40 high. In code each one needs at least 48 |
+| Borrowing switched off                                    | Only 10.54 exists                    | Open. Lend, the filter and the tour page must be hidden too      |
+| The Stripe form and its sign-in                           | Drawn by us, not the real form       | Open. [Phone test](../engineering/express-device-test.md)        |
+| VoiceOver, TalkBack, real camera, real payment            | Not possible in Figma                | Open. Test in the app                                            |
+| Students who did not build BARTR                          | Not done                             | Open. Ask five students to sell, borrow and withdraw             |
+
+Repeat the whole table with the real app before launch. In the app, the link checks become automatic tests.
