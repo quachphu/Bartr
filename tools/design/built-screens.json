@@ -1,0 +1,162 @@
+{
+  "routes": {
+    "index": "Decides which screen opens first. It has no look of its own.",
+    "+not-found": "For an old or wrong link. Figma has no frame for it yet.",
+    "welcome": ["0.01"],
+    "tour/[page]": [
+      "0.02",
+      "0.03",
+      "0.04",
+      "0.05",
+      "0.06",
+      "0.07",
+      "0.08",
+      "0.09",
+      "0.10",
+      "0.11",
+      "0.12",
+      "0.13",
+      "0.14",
+      "0.15",
+      "0.16",
+      "0.17",
+      "0.18",
+      "0.19",
+      "0.20",
+      "0.21"
+    ],
+    "join/age": ["1.01"],
+    "join/not-yet": ["1.32"],
+    "join/email": ["1.02", "1.33", "1.34"],
+    "join/code": ["1.03", "1.35", "1.36"],
+    "join/name": ["1.04", "1.37"],
+    "join/username": ["1.05"],
+    "join/agree": ["1.06"],
+    "join/promises": ["1.07"],
+    "login/index": ["1.30"],
+    "login/code": ["1.31"],
+    "login/new": ["1.38"],
+    "login/help": ["1.39"],
+    "preferences/index": ["1.08"],
+    "preferences/sections": ["1.11"],
+    "preferences/sizes": ["1.12"],
+    "preferences/size/[group]": ["1.13", "1.14", "1.15", "1.16"],
+    "preferences/measurements": ["1.17"],
+    "preferences/style": ["1.18"],
+    "preferences/goals": ["1.19"],
+    "preferences/places": ["1.23"],
+    "preferences/times": ["1.24"],
+    "preferences/visible": ["1.27"],
+    "preferences/review": ["1.28"],
+    "preferences/done": ["1.29"],
+    "policies/[document]": ["16.24", "16.25", "16.26"],
+    "(tabs)/home": ["2.11", "2.18"],
+    "(tabs)/profile": ["14.01", "16.01", "16.09"]
+  },
+  "renamed": {
+    "N": "Noor",
+    "E": "Eli"
+  },
+  "leftOut": {
+    "everywhere": {
+      "Search": "Items are not built yet (part 2 of the build plan)",
+      "List": "Items are not built yet (part 2 of the build plan)",
+      "Exchanges": "Exchanges are not built yet (part 3 of the build plan)"
+    },
+    "2.11": {
+      "Search clothes": "Items are not built yet (part 2 of the build plan)",
+      "Buy": "Money is switched off",
+      "Swap": "Items are not built yet (part 2 of the build plan)",
+      "Borrow": "Money is switched off",
+      "Free": "Items are not built yet (part 2 of the build plan)",
+      "Free (2)": "Items are not built yet (part 2 of the build plan)",
+      "Swap only": "Items are not built yet (part 2 of the build plan)",
+      "$…": "Items are not built yet (part 2 of the build plan)",
+      "$… (2)": "Items are not built yet (part 2 of the build plan)",
+      "$… (3)": "Items are not built yet (part 2 of the build plan)",
+      "$… (4)": "Items are not built yet (part 2 of the build plan)",
+      "$… (5)": "Items are not built yet (part 2 of the build plan)",
+      "$… (6)": "Items are not built yet (part 2 of the build plan)",
+      "Borrow for one evening": "Money is switched off"
+    },
+    "2.18": {
+      "Search clothes": "Items are not built yet (part 2 of the build plan)",
+      "Saved": "Items are not built yet (part 2 of the build plan)",
+      "Buy": "Money is switched off",
+      "Swap": "Items are not built yet (part 2 of the build plan)",
+      "Borrow": "Money is switched off",
+      "Free": "Items are not built yet (part 2 of the build plan)",
+      "Free (2)": "Items are not built yet (part 2 of the build plan)",
+      "Swap only": "Items are not built yet (part 2 of the build plan)",
+      "$…": "Items are not built yet (part 2 of the build plan)",
+      "$… (2)": "Items are not built yet (part 2 of the build plan)",
+      "$… (3)": "Items are not built yet (part 2 of the build plan)",
+      "$… (4)": "Items are not built yet (part 2 of the build plan)",
+      "$… (5)": "Items are not built yet (part 2 of the build plan)",
+      "$… (6)": "Items are not built yet (part 2 of the build plan)",
+      "Borrow for one evening": "Money is switched off",
+      "Notifications": "Nothing is sent yet, so nothing could be listed",
+      "Add your first item": "Items are not built yet (part 2 of the build plan)",
+      "Save three items you like": "Items are not built yet (part 2 of the build plan)",
+      "Learn how payments work": "Money is switched off",
+      "See three short tips": "Items are not built yet (part 2 of the build plan)"
+    },
+    "14.01": {
+      "$…": "Items are not built yet (part 2 of the build plan)",
+      "Add": "Items are not built yet (part 2 of the build plan)",
+      "Events": "Items are not built yet (part 2 of the build plan)",
+      "Found here": "Items are not built yet (part 2 of the build plan)",
+      "Free": "Items are not built yet (part 2 of the build plan)",
+      "Interview": "Items are not built yet (part 2 of the build plan)",
+      "Looks": "Items are not built yet (part 2 of the build plan)",
+      "My items": "Items are not built yet (part 2 of the build plan)",
+      "New": "Items are not built yet (part 2 of the build plan)",
+      "Saved": "Items are not built yet (part 2 of the build plan)",
+      "Winter": "Items are not built yet (part 2 of the build plan)",
+      "24": "Items are not built yet (part 2 of the build plan)",
+      "31": "Items are not built yet (part 2 of the build plan)",
+      "9": "Items are not built yet (part 2 of the build plan)",
+      "Exchanged": "Exchanges are not built yet (part 3 of the build plan)",
+      "Exchanged (2)": "Exchanges are not built yet (part 3 of the build plan)",
+      "4.8": "Exchanges are not built yet (part 3 of the build plan)",
+      "Impact": "Exchanges are not built yet (part 3 of the build plan)",
+      "Payments": "Money is switched off",
+      "Edit profile": "This setting is not built yet",
+      "Share profile": "A profile has no public page yet",
+      "Action": "A layer name of the settings button. Settings are not built yet",
+      "Help": "The app has \"Contact our team\" until the help center is built"
+    },
+    "16.01": {
+      "AI for new listings": "This setting is not built yet",
+      "About BARTR": "This setting is not built yet",
+      "Appearance and text size": "This setting is not built yet",
+      "Blocked students": "This setting is not built yet",
+      "Location": "This setting is not built yet",
+      "Notifications": "This setting is not built yet",
+      "Personal information": "This setting is not built yet",
+      "Privacy and safety": "This setting is not built yet",
+      "Your data and your rights": "This setting is not built yet",
+      "Delete Account": "Not built yet. Apple and Google require it before the app is in the stores",
+      "Payments": "Money is switched off",
+      "Help": "The app has \"Contact our team\" until the help center is built",
+      "Sizes and style": "Two rows in the profile: Sizes, Style",
+      "Terms and policies": "Three rows in the profile, one for each document"
+    },
+    "1.28": {
+      "Notifications": "Nothing is sent yet, so there is no choice to review",
+      "Photo": "Profile photos need photo storage, which is not built yet"
+    },
+    "1.03": {
+      "4": "A layer name. The code field is there"
+    },
+    "16.24": {
+      "Action": "A layer name of the share button. The documents are drafts, so they are not shared yet"
+    },
+    "16.25": {
+      "Action": "A layer name of the share button. The documents are drafts, so they are not shared yet"
+    },
+    "16.26": {
+      "Action": "A layer name of the share button. The documents are drafts, so they are not shared yet"
+    }
+  }
+}

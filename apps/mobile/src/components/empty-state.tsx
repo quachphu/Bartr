@@ -32,7 +32,14 @@ export function EmptyState({ icon, title, text, action, onAction }: EmptyStatePr
 }
 
 const styles = StyleSheet.create({
-  empty: { alignItems: 'center', gap: space[24], padding: space[24], paddingVertical: space[32] },
+  empty: {
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space[24],
+    padding: space[24],
+    paddingVertical: space[32],
+  },
   words: { gap: space[8] },
   centered: { textAlign: 'center' },
 });

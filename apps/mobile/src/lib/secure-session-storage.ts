@@ -11,6 +11,10 @@ const options: SecureStore.SecureStoreOptions = {
   keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
 };
 
+// When a student does not want to stay logged in, the session lives only here and ends with the app.
+const memory = new Map<string, string>();
+let staysLoggedIn = true;
+
 const pieceKey = (key: string, index: number) => `${key}.${index}`;
 
 async function countPieces(key: string): Promise<number> {
@@ -18,6 +22,7 @@ async function countPieces(key: string): Promise<number> {
 }
 
 async function removeItem(key: string): Promise<void> {
+  memory.delete(key);
   const count = await countPieces(key);
   await SecureStore.deleteItemAsync(key);
   for (let index = 0; index < count; index += 1) {
@@ -26,6 +31,8 @@ async function removeItem(key: string): Promise<void> {
 }
 
 async function getItem(key: string): Promise<string | null> {
+  const inMemory = memory.get(key);
+  if (inMemory !== undefined) return inMemory;
   const count = await countPieces(key);
   if (count === 0) return null;
 
@@ -40,6 +47,10 @@ async function getItem(key: string): Promise<string | null> {
 
 async function setItem(key: string, value: string): Promise<void> {
   await removeItem(key);
+  if (!staysLoggedIn) {
+    memory.set(key, value);
+    return;
+  }
   const encoded = encodeURIComponent(value);
   const count = Math.ceil(encoded.length / PIECE_LENGTH);
   for (let index = 0; index < count; index += 1) {
@@ -50,4 +61,9 @@ async function setItem(key: string, value: string): Promise<void> {
   await SecureStore.setItemAsync(key, String(count), options);
 }
 
-export const secureSessionStorage = { getItem, setItem, removeItem };
+/** Ask this before the code is checked, because the session is saved right after. */
+function stayLoggedIn(stay: boolean): void {
+  staysLoggedIn = stay;
+}
+
+export const secureSessionStorage = { getItem, setItem, removeItem, stayLoggedIn };

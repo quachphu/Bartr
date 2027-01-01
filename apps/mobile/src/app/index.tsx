@@ -1,27 +1,20 @@
-import { appText, space } from '@bartr/design-tokens';
-import { StyleSheet, Text } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Redirect } from 'expo-router';
 
-import { useTheme } from '@/theme/use-theme';
+import { QueryGate } from '@/components/query-gate';
+import { findStartPlace } from '@/lib/start-place';
 
-/** Setup check only. The first designed screen replaces this file. */
-export default function SetupScreen() {
-  const theme = useTheme();
-
+export default function StartRoute() {
+  const client = useQueryClient();
+  const place = useQuery({
+    queryKey: ['start-place'],
+    queryFn: () => findStartPlace(client),
+    gcTime: 0,
+    staleTime: 0,
+  });
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: theme.bgPrimary }]}>
-      <Text accessibilityRole="header" style={[styles.title, { color: theme.textPrimary }]}>
-        BARTR
-      </Text>
-      <Text style={[styles.body, { color: theme.textSecondary }]}>
-        The app runs. Designed screens come next.
-      </Text>
-    </SafeAreaView>
+    <QueryGate query={place} back={false}>
+      {(href) => <Redirect href={href} />}
+    </QueryGate>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, justifyContent: 'center', padding: space[24], gap: space[8] },
-  title: { fontSize: appText.titleLg.size, lineHeight: appText.titleLg.lineHeight },
-  body: { fontSize: appText.body.size, lineHeight: appText.body.lineHeight },
-});

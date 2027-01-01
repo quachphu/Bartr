@@ -13,9 +13,11 @@ type TextFieldProps = Omit<TextInputProps, 'style' | 'onFocus' | 'onBlur'> & {
   help?: string;
   /** What is wrong and how to fix it. It replaces the help text. */
   problem?: string;
+  /** A sign in front of the typed words that belongs to all answers, such as @. */
+  before?: string;
 };
 
-export function TextField({ label, help, problem, ...input }: TextFieldProps) {
+export function TextField({ label, help, problem, before, ...input }: TextFieldProps) {
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
   const edge = problem ? 'statusErrorText' : focused ? 'borderFocus' : 'borderDefault';
@@ -33,6 +35,11 @@ export function TextField({ label, help, problem, ...input }: TextFieldProps) {
           },
         ]}
       >
+        {before && (
+          <View aria-hidden>
+            <AppText color="textSecondary">{before}</AppText>
+          </View>
+        )}
         <TextInput
           accessibilityLabel={label}
           accessibilityHint={help}
@@ -69,7 +76,7 @@ const styles = StyleSheet.create({
     minHeight: 52,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space[8],
+    gap: space[4],
     borderRadius: radius.sm,
     paddingHorizontal: space[16],
   },
@@ -78,6 +85,8 @@ const styles = StyleSheet.create({
     minWidth: 0,
     lineHeight: undefined,
     paddingVertical: space[12],
+    // Only browsers draw this second edge.
+    outlineStyle: 'solid',
     outlineWidth: 0,
   },
 });

@@ -23,7 +23,7 @@ export function OptionCard({ title, text, icon, selected, single, onPress }: Opt
       accessibilityRole={single ? 'radio' : 'checkbox'}
       accessibilityLabel={title}
       accessibilityHint={text}
-      accessibilityState={{ checked: selected }}
+      aria-checked={selected}
       onPress={onPress}
       style={({ pressed }) => [
         styles.card,

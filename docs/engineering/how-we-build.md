@@ -27,6 +27,7 @@ If something breaks, use `superpowers:systematic-debugging`: find the cause befo
 | Does it still work after every change?     | Playwright tests in `apps/web/e2e` |
 | Does this page look and behave right now?  | Playwright MCP                     |
 | Why is it slow, or why did a request fail? | Chrome DevTools MCP                |
+| Does a whole path of the app work?         | `npm run test:app`, in Chrome      |
 | Does the phone app look right?             | iPhone simulator                   |
 
 ## The walls, from first to last

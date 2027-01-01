@@ -5,6 +5,7 @@ node_modules/
 .next/
 out/
 dist/
+dist-web/
 web-build/
 coverage/
 playwright-report/

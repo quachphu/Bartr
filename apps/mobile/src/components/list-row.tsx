@@ -75,7 +75,7 @@ export function SwitchRow({
     <Pressable
       accessibilityRole="switch"
       accessibilityLabel={nameOf(row)}
-      accessibilityState={{ checked: on }}
+      aria-checked={on}
       onPress={() => onChange(!on)}
       style={[styles.row, { borderColor: theme.borderSubtle }]}
     >

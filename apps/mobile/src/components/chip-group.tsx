@@ -40,7 +40,8 @@ export function ChipGroup({ label, options, selected, onChange, max, single }: C
               key={option}
               accessibilityRole={single ? 'radio' : 'checkbox'}
               accessibilityLabel={option}
-              accessibilityState={{ checked: on, disabled: off }}
+              aria-checked={on}
+              aria-disabled={off}
               disabled={off}
               onPress={() => press(option)}
               hitSlop={{ top: 2, bottom: 2 }}

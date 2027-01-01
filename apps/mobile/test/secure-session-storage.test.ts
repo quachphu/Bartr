@@ -73,3 +73,17 @@ test('the session never leaves this phone through a backup', async () => {
     { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY },
   );
 });
+
+test('a student who does not stay logged in leaves nothing on the phone', async () => {
+  await secureSessionStorage.setItem('session', 'old');
+  secureSessionStorage.stayLoggedIn(false);
+  await secureSessionStorage.setItem('session', 'new');
+
+  expect(await secureSessionStorage.getItem('session')).toBe('new');
+  expect(mockSaved.size).toBe(0);
+
+  secureSessionStorage.stayLoggedIn(true);
+  await secureSessionStorage.setItem('session', 'newer');
+  expect(await secureSessionStorage.getItem('session')).toBe('newer');
+  expect(mockSaved.size).toBeGreaterThan(0);
+});
