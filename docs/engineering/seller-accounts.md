@@ -68,23 +68,27 @@ sandbox did not enforce them, and Stripe can ask at any time. We say: "Stripe ma
 
 ## Express or "none"?
 
-**Decision: stay with `express`.** "None" removes one sign-in window. It moves work to BARTR that never ends.
+**Decision: stay with `express`.** With both types, Stripe's form opens **inside BARTR**. The real difference is one step:
+with Express the student first signs in at Stripe with a phone number and a code. "None" removes this step and moves work to
+BARTR that never ends. The sign-in also protects the bank account if somebody steals a BARTR account.
 
-| Topic                    | `express`                                                                                                            | `none`                                                                               | Better         |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------- |
-| Identity checks          | Stripe collects them, also when rules change                                                                         | BARTR must collect them, and ask again when rules change                             | Express        |
-| Negative balances        | **BARTR pays**                                                                                                       | **BARTR pays**                                                                       | Same           |
-| Disputes                 | **BARTR pays**, because the charge is on our account                                                                 | **BARTR pays**                                                                       | Same           |
-| Seller support           | Stripe and BARTR                                                                                                     | BARTR only                                                                           | Express        |
-| Restrictions and repair  | Stripe contacts the seller. Our banner and the Express Dashboard show it                                             | We must see it, explain it and collect the answer                                    | Express        |
-| Bank account and payouts | The seller changes the bank in Stripe's pages. After the form was opened, our API could not                          | Our API can. So can a thief who breaks into our backend                              | Express        |
-| Tax forms                | **BARTR files.** Delivery through the Express Dashboard is ready                                                     | **BARTR files.** We must build consent and delivery, or invite them later            | Express        |
-| Security and privacy     | Our server can never accept the terms. After the student opens the form, it also cannot write an SSN. We tested both | Our server could. A mistake is more dangerous. Stripe advises our own 2-step sign-in | Express        |
-| Cost from Stripe         | $2 each month with a payout, and 0.25% + 25¢ for each payout                                                         | The same                                                                             | Same           |
-| Cost to build and keep   | Lower                                                                                                                | Higher. With our own forms, a review at least every six months                       | Express        |
-| React Native and Expo    | Same package. Stripe's sign-in opens in a secure window                                                              | Same package. The window can be switched off                                         | None, a little |
-| Look and feel            | One step that looks like Stripe, with our name, color and icon                                                       | Everything looks like BARTR                                                          | None           |
-| Change later             | Not possible for an existing account                                                                                 | Not possible for an existing account                                                 | Same           |
+No seller account exists yet, so changing is free **today**. Later each seller needs a new account and a new check.
+
+| Topic                    | `express`                                                                                                            | `none`                                                                                                                      | Better         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| Identity checks          | Stripe asks, also when rules change                                                                                  | Stripe's form can still ask inside the app. But BARTR must notice each new rule, ask again in time, and show Stripe's terms | Express        |
+| Negative balances        | **BARTR pays**                                                                                                       | **BARTR pays**                                                                                                              | Same           |
+| Disputes                 | **BARTR pays**, because the charge is on our account                                                                 | **BARTR pays**                                                                                                              | Same           |
+| Seller support           | Stripe and BARTR                                                                                                     | BARTR only                                                                                                                  | Express        |
+| Restrictions and repair  | Stripe contacts the seller. Our banner and the Express Dashboard show it                                             | We must see it, explain it and collect the answer                                                                           | Express        |
+| Bank account and payouts | The seller changes the bank in Stripe's pages. After the form was opened, our API could not                          | Our API can. So can a thief who breaks into our backend                                                                     | Express        |
+| Tax forms                | **BARTR files.** Delivery through the Express Dashboard is ready                                                     | **BARTR files.** We must build consent and delivery, or invite them later                                                   | Express        |
+| Security and privacy     | Our server can never accept the terms. After the student opens the form, it also cannot write an SSN. We tested both | Our server could. A mistake is more dangerous. Stripe advises our own 2-step sign-in                                        | Express        |
+| Cost from Stripe         | $2 each month with a payout, and 0.25% + 25¢ for each payout                                                         | The same                                                                                                                    | Same           |
+| Cost to build and keep   | Lower                                                                                                                | Higher: our own 2-step sign-in, all support, and the follow-up of each request                                              | Express        |
+| React Native and Expo    | Same package. Stripe's sign-in opens in a secure window                                                              | Same package. The window can be switched off                                                                                | None, a little |
+| Look and feel            | The form has our colors and fonts. One step before it is Stripe's sign-in, with our name, color and icon             | The same form, without the sign-in step                                                                                     | None           |
+| Change later             | Not possible for an existing account                                                                                 | Not possible for an existing account                                                                                        | Same           |
 
 Stripe's own table calls Express work "low" and the fully own version "significantly higher", and says it
 fits companies "with significant engineering resources".
@@ -103,6 +107,18 @@ that possible:
 - Money in the old account is paid out before it is closed.
 
 ## What stays inside BARTR with Express
+
+The student does not leave BARTR and does not read Stripe's website:
+
+1. Our own screen says why, what to have ready, and that Stripe checks the details.
+2. Stripe's sign-in opens in a secure window **over** the app, with our name, color and icon. A phone number and a code.
+3. `ConnectAccountOnboarding` shows the questions inside the app, with our colors. Stripe updates it when rules change.
+4. Closing it is not an answer. We read the account again and show the real state.
+5. If one thing is missing later, we open **only that question** (`collectionOptions` with `only`).
+
+We cannot draw the questions ourselves. Our Figma screens show their order and our colors. The exact text, the order and the
+number of steps come from Stripe, so the [phone test](express-device-test.md) decides if "4 steps" and "about 5 minutes" are true.
+How long the check takes, and what we do while it runs: [every Stripe case](stripe-cases.md#how-long-the-check-takes).
 
 | Page                          | Where                                                                                        |
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
