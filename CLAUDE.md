@@ -5,7 +5,8 @@ Clothing exchange app for college students. Phone app first; the website only ex
 Read before you start:
 
 - Adding files: `docs/architecture.md`
-- Building anything: `docs/engineering/how-we-build.md`
+- Building anything: `docs/engineering/how-we-build.md`, `docs/engineering/threat-model.md`
+- What a student can do, and what is built: `docs/design/feature-map.md`
 - Screens: `docs/design/design-plan.md`, `docs/design/core-flows.md`, `docs/design/workflow.md`
 - Local, staging, production: `docs/engineering/environments.md`
 - Who may earn money, and Stripe Express: `docs/engineering/seller-accounts.md`
@@ -29,7 +30,7 @@ Rules for the database, payments, phone app and website are in `.claude/rules` a
 ## How to work
 
 - Write the test first and see it fail for the right reason. Then write the smallest code that passes.
-- Show proof: paste the command and its result. Never say "should work".
+- Show proof with the `verify` skill: the command, its result, a screenshot. Never say "should work".
 - If a check blocks you, fix the cause. Do not weaken the check, skip the test or turn off the rule.
 - The same mistake twice becomes a lint rule, a database check or a test. Do not only add a sentence here.
 - One pull request does one thing. Never push to `main`. A person merges.
