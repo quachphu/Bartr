@@ -39,7 +39,7 @@ The suggestions are starting points, not facts or law.
 | 5   | Time to answer an offer                     | 48 hours                                      | Refunds                     |
 | 6   | Time to report a problem after a handoff    | 24 hours                                      | Buyer protection, refunds   |
 | 7   | How late counts as a no-show                | 15 minutes                                    | Refunds, guidelines         |
-| 8   | Highest item value and deposit              | A low limit for the first months              | Borrowing, buyer protection |
+| 8   | Highest item value and card hold            | A low limit for the first months              | Borrowing, buyer protection |
 | 9   | Late rule for borrowed items                | A fixed amount for each day, with a top limit | Borrowing                   |
 | 10  | Who pays card costs when a deal is canceled | BARTR                                         | Refunds, fees               |
 | 11  | How long each kind of data is kept          | See the table in the privacy draft            | Privacy, deletion           |

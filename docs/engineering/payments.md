@@ -7,53 +7,52 @@ before real money is used.
 
 | Moment                                                | Stripe                                  | BARTR's ledger                   |
 | ----------------------------------------------------- | --------------------------------------- | -------------------------------- |
-| Before selling, lending or receiving cash             | Financial verification                  | Nothing                          |
+| Before selling, lending or receiving cash             | Earnings setup                          | Nothing                          |
 | The buyer pays in the app after the offer is accepted | Hold the buyer's card (manual capture)  | Nothing yet                      |
 | Both confirm the handoff                              | Take the money (capture)                | The seller's part is "waiting"   |
 | The report time ends, and no report is open           | Transfer to the seller's Stripe balance | The seller's part is "available" |
 | The student withdraws                                 | Payout to the bank                      | "On its way", then "paid"        |
 | The meeting does not happen                           | Cancel the hold. Nothing was charged    | Nothing                          |
 
-The report time is [DECIDE: 24 hours] after a sale or a swap, and 48 hours after a loan comes back.
+The report time is [DECIDE: 24 hours] after a sale or a swap with cash. A loan ends when the lender taps "Accept and complete", or after
+the 48 hour inspection.
 
-Who needs verification, when, and why we use Express: [student accounts](seller-accounts.md).
+Who can earn, when, and why we use Express: [student accounts](seller-accounts.md). What happens when a step fails:
+[when money goes wrong](payment-recovery.md).
 
-**Why the seller waits until the report time ends.** We tested a refund after the seller had already withdrawn.
-The seller's Stripe balance went **below zero**, and BARTR has to pay when the seller does not. Waiting a short time is
-the cheapest protection we have.
+**Why the seller waits until the report time ends.** In the sandbox, a stand-in seller withdrew $20. Then we took the
+transfer back and refunded the buyer's full $25. The buyer got the money. The seller's Stripe balance was **$20 below zero**,
+Stripe kept its card fee, and BARTR is responsible for both. Waiting a short time is the cheapest protection we have.
 
 ### Every kind of exchange
 
-| Exchange                  | Who must be verified        | Money                                                                                                    |
-| ------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Sale                      | Seller                      | Hold, charge at the handoff, transfer after the report time                                              |
-| Swap with cash            | The student who receives it | The cash part works like a sale                                                                          |
-| Swap without cash, a gift | Nobody                      | None                                                                                                     |
-| Loan                      | Lender                      | The price is charged at the pickup. The deposit is a hold                                                |
-| Damage or loss            | Lender, already verified    | A person decides, we take that part of the hold, then transfer it                                        |
-| Refund                    | Nobody                      | Not transferred yet: refund. Already transferred: **first** take the seller's part back, **then** refund |
-
-Stripe keeps its fee after a refund, so BARTR needs a small amount of its own money in the balance.
+| Exchange                  | Who must be ready to earn   | Money                                                                                                           |
+| ------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Sale                      | Seller                      | Hold, charge at the handoff, transfer after the report time                                                     |
+| Swap with cash            | The student who receives it | The cash part works like a sale                                                                                 |
+| Swap without cash, a gift | Nobody                      | None                                                                                                            |
+| Loan                      | Lender                      | The rental price and the service fee are charged at the pickup. The item's value is a card hold                 |
+| Damage or loss            | Lender                      | A person decides, we take that part of the hold, then transfer it                                               |
+| Refund                    | Nobody                      | Not transferred yet: refund. Already transferred: ask for the seller's part back, then refund **in every case** |
 
 ### Withdrawing
 
 Each payout costs BARTR 0.25% + 25 cents, and $2 in each month a student receives one. A single withdrawal of $30
-costs about $2.33. So payouts are `manual`: the student chooses when, and BARTR does not pay for many small
-ones. [DECIDE: does the student pay a fee, and how much?] It can be taken back from the transfer before the
-payout. We tested this.
+costs about $2.33. So payouts are `manual` and the student chooses when. Our calculation shows that free withdrawals
+lose money on almost every small deal, because there is no wallet and all earnings must leave through a payout.
 
-### Risks, and how we make them small
+**Proposal:** the student pays a small withdrawal cost. The app shows it before the first listing and before each withdrawal,
+and says "Wait and withdraw several deals together to pay it once". [DECIDE: the amount] A lender always receives the full
+rental price first. Only the withdrawal has a cost.
 
-| Risk                                           | What we do                                                                                            |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| An unknown person sells                        | Not possible. Verification comes before the listing is public                                         |
-| A buyer disputes after the payout              | BARTR pays Stripe and takes it back from the seller if it can. [DECIDE: lower limits for new sellers] |
-| Stripe pauses a seller in the middle of a deal | No new earnings. The buyer is safe. The seller's part waits until Stripe is satisfied                 |
-| The bank sends the money back                  | Stripe tells us why. The amount and our fee return                                                    |
-| Students without an SSN or ITIN                | They cannot earn for now. [Ask Stripe](seller-accounts.md#questions-for-stripe)                       |
-| Money stays and nobody withdraws it            | Reminders. Stripe holds US money for **at most 2 years**. State law on unclaimed money: 3 years       |
-| Holding money for others needs a licence       | California has an exception if a written contract makes BARTR the seller's agent. The terms say it    |
-| BARTR's bank gets student money                | Manual payouts for BARTR's own balance. Ask Stripe for "funds segregation"                            |
+### Risks outside one payment
+
+| Risk                                     | What we do                                                                                         |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Students without an SSN or ITIN          | They cannot earn for now. [Ask Stripe](seller-accounts.md#questions-for-stripe)                    |
+| Money stays and nobody withdraws it      | Reminders. Stripe holds US money for **at most 2 years**. State law on unclaimed money: 3 years    |
+| Holding money for others needs a licence | California has an exception if a written contract makes BARTR the seller's agent. The terms say it |
+| BARTR's bank gets student money          | Manual payouts for BARTR's own balance. Ask Stripe for "funds segregation"                         |
 
 Version one does **not** let students pay with their earnings. The money is already in the seller's Stripe
 account then, and a stored balance can have its own legal rules.
@@ -102,17 +101,13 @@ collect sales tax, and a tax adviser confirms it.
 We use **standard holds only**. Stripe refused a longer hold for our account, and it belongs to a special price
 plan (IC+). A loan is at most 72 hours, so one standard hold is enough when the item comes back on time.
 
-| Rule                                                        | Why                                                                                                                                                           |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The **borrower confirms the hold in the app at the pickup** | A hold with the student present lasts 7 days. On Visa a hold placed by our server alone lasts only 4 days and 18 hours. A full loan needs 6 days and 12 hours |
-| Read `capture_before` after each hold                       | The card decides, not our calculation. Less than the loan length + 84 hours left: no handoff. For 72 hours that is 6 days and 12 hours                        |
-| Never place the deposit hold when the offer is accepted     | The time would run before the loan starts                                                                                                                     |
-| One hold can be used once                                   | After we take a part, the rest is released                                                                                                                    |
+The **borrower confirms the hold in the app at the pickup**. With the student present it lasts 7 days on every card brand. A
+Visa hold that our server places alone lasts only 4 days and 18 hours. `capture_before` decides, not our calculation.
 
 The same is true for a **sale**. The buyer confirms the payment in the app after the seller accepts, and the
 meeting is within 5 days. If our server placed that hold alone, a Visa hold would end before day 5.
 
-The full timeline is in [borrowing rules](borrowing-rules.md).
+All times and the cases late, damaged and missing are in [borrowing rules](borrowing-rules.md).
 
 ## Build order
 
@@ -120,7 +115,7 @@ The detailed plan is [here](../superpowers/plans/2026-12-30-stripe-connect.md).
 
 1. Receive events safely. **Done**, with tests.
 2. Ledger: two lines for every movement, whole cents, never edited.
-3. Financial verification, then the hold when an offer is accepted.
+3. Earnings setup, then the hold when an offer is accepted.
 4. Capture when both confirm. Cancel when the time ends.
 5. Transfer after the report time, and withdrawals.
 6. Refunds, disputes and a daily comparison between Stripe and our ledger.
@@ -131,8 +126,7 @@ The detailed plan is [here](../superpowers/plans/2026-12-30-stripe-connect.md).
 
 - **Agent of the seller.** A lawyer writes this sentence into the terms, and confirms it for sales, swap cash
   and damage payments.
-- **Who carries a loss.** Our setup makes BARTR pay when a seller's balance goes below zero. Stripe recommends this for our payment type, because the charge is on our account. So BARTR needs a
-  reserve of its own money. [DECIDE: how much]
+- **Who carries a loss.** Our setup makes BARTR pay when a seller's balance goes below zero. Stripe recommends this for our payment type, because the charge is on our account. So BARTR needs a [reserve of its own money](payment-recovery.md#the-company-reserve)
 - **Protecting student balances.** BARTR's Stripe payouts must be manual, so money that belongs to students
   is never sent to BARTR's bank. Stripe also has a preview called funds segregation. Ask for it.
 - **Holding student balances.** A lawyer must confirm how long money may stay, and when we send reminders.

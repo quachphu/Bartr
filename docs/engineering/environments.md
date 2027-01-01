@@ -62,7 +62,7 @@ Then check: the security page of the project shows no warning, and `api.health_v
 ## The website
 
 `bartrinc.com` belongs to us and is managed at Squarespace. The website runs on Vercel, in the project
-`bartr-web`. These records connect the two. Change only these. The email records (MX, TXT, DKIM) stay with Google.
+`bartr-web`. These records connect the two since December 31, 2026. Change only these. The email records (MX, TXT, DKIM) stay with Google.
 
 | Record | Name  | Value                                 |
 | ------ | ----- | ------------------------------------- |

@@ -48,21 +48,23 @@ them.
 
 ## What to read
 
-| Document                                                | What it answers                                 |
-| ------------------------------------------------------- | ----------------------------------------------- |
-| [Product brief](PRODUCT.md)                             | Who is BARTR for, and what must it never do?    |
-| [Design plan](docs/design/design-plan.md)               | Which screens do we make, and in which order?   |
-| [Core flows](docs/design/core-flows.md)                 | How do onboarding and AI listing work?          |
-| [Design workflow](docs/design/workflow.md)              | Which skill do we use at each step?             |
-| [Architecture](docs/architecture.md)                    | Where does new code go?                         |
-| [How we build](docs/engineering/how-we-build.md)        | Which steps, tools and checks do we use?        |
-| [Database rules](docs/engineering/database-rules.md)    | How do we keep student data safe?               |
-| [Payment plan](docs/engineering/payments.md)            | How does money move?                            |
-| [Borrowing rules](docs/engineering/borrowing-rules.md)  | How do we protect both students and BARTR?      |
-| [Student accounts](docs/engineering/seller-accounts.md) | Who may earn money, and when?                   |
-| [Environments](docs/engineering/environments.md)        | Where do we build, test and run BARTR?          |
-| [Safety and legal](docs/product/safety-and-legal.md)    | Which risks do we handle, and when?             |
-| [Policy drafts](docs/policies/README.md)                | What will the policies say? They are not final. |
+| Document                                                      | What it answers                                 |
+| ------------------------------------------------------------- | ----------------------------------------------- |
+| [Product brief](PRODUCT.md)                                   | Who is BARTR for, and what must it never do?    |
+| [Design plan](docs/design/design-plan.md)                     | Which screens do we make, and in which order?   |
+| [Core flows](docs/design/core-flows.md)                       | How do onboarding and AI listing work?          |
+| [Design workflow](docs/design/workflow.md)                    | Which skill do we use at each step?             |
+| [Architecture](docs/architecture.md)                          | Where does new code go?                         |
+| [How we build](docs/engineering/how-we-build.md)              | Which steps, tools and checks do we use?        |
+| [Database rules](docs/engineering/database-rules.md)          | How do we keep student data safe?               |
+| [Payment plan](docs/engineering/payments.md)                  | How does money move?                            |
+| [Borrowing rules](docs/engineering/borrowing-rules.md)        | How do we protect both students and BARTR?      |
+| [Student accounts](docs/engineering/seller-accounts.md)       | Who may earn money, and when?                   |
+| [When money goes wrong](docs/engineering/payment-recovery.md) | What if a refund or a hold fails?               |
+| [UX checklist](docs/design/ux-checklist.md)                   | Is this screen finished?                        |
+| [Environments](docs/engineering/environments.md)              | Where do we build, test and run BARTR?          |
+| [Safety and legal](docs/product/safety-and-legal.md)          | Which risks do we handle, and when?             |
+| [Policy drafts](docs/policies/README.md)                      | What will the policies say? They are not final. |
 
 ## How we work
 

@@ -65,22 +65,22 @@ IDs are used in the map, the layer names and later the code. This is the full fi
 | A6  | What do you want? | Clear my closet, find something, borrow for an event. Decides the next step |
 
 **Onboarding rule:** students can look around before joining. We ask for each thing only when it is
-needed: camera at the first photo, notifications after the first offer, the earnings verification before the first
+needed: camera at the first photo, notifications after the first offer, the earnings setup before the first
 sale or loan. There is no long tour. The goal is one useful action in the first session. Details are in
 [core-flows.md](core-flows.md).
 
 ### B. List an item with AI
 
-| ID  | Screen           | Main parts                                                             |
-| --- | ---------------- | ---------------------------------------------------------------------- |
-| B1  | AI permission    | What is sent, to which company, "Use AI", "Fill in myself"             |
-| B2  | Camera           | Guide frame, front, back and tag steps, "No tag", photo library        |
-| B3  | Working          | Photos stay visible, fields appear, "Fill in myself" is always there   |
-| B4  | Check details    | AI fields with "Check this" marks, size, condition, damage photos      |
-| B5  | Ways to exchange | Sell, swap, borrow, give away. More than one can be on                 |
-| B6  | Price and rules  | Price, what the buyer pays, what you receive, borrow value and deposit |
-| B7  | Preview          | Exactly what others see, publish                                       |
-| B8  | Published        | Success, share, list another                                           |
+| ID  | Screen           | Main parts                                                                           |
+| --- | ---------------- | ------------------------------------------------------------------------------------ |
+| B1  | AI permission    | What is sent, to which company, "Use AI", "Fill in myself"                           |
+| B2  | Camera           | Guide frame, front, back and tag steps, "No tag", photo library                      |
+| B3  | Working          | Photos stay visible, fields appear, "Fill in myself" is always there                 |
+| B4  | Check details    | AI fields with "Check this" marks, size, condition, damage photos                    |
+| B5  | Ways to exchange | Sell, swap, borrow, give away. More than one can be on                               |
+| B6  | Price and rules  | Price, what the buyer pays, what you receive, rental price, item value, longest time |
+| B7  | Preview          | Exactly what others see, publish                                                     |
+| B8  | Published        | Success, share, list another                                                         |
 
 ### C. Find
 
@@ -92,55 +92,55 @@ sale or loan. There is no long tour. The goal is one useful action in the first 
 | C4  | Item          | Photos, full price, size and measurements, condition, owner, protection, actions |
 | C5  | Price details | Small sheet that explains what is inside the price                               |
 | C6  | Saved         | Items, and a state for items that are gone                                       |
-| C7  | Student       | First name, verified badge, rating, items, block and report                      |
+| C7  | Student       | First name, "Student" badge, rating, items, block and report                     |
 
 ### D. Make a deal
 
-| ID  | Screen          | Main parts                                                        |
-| --- | --------------- | ----------------------------------------------------------------- |
-| D1  | Buy: checkout   | Item, total, protection, Apple Pay, Google Pay or card            |
-| D2  | Swap: choose    | My items, optional cash from either side, both items side by side |
-| D3  | Borrow: dates   | Calendar with busy days, fee, deposit, late rule                  |
-| D4  | Free: request   | Short message, pick-up times                                      |
-| D5  | Offer sent      | What happens next, when it expires, cancel                        |
-| D6  | Offer received  | Accept, decline, counter offer                                    |
-| D7  | Payment problem | What failed, nothing was charged twice, try another way           |
+| ID  | Screen          | Main parts                                                                      |
+| --- | --------------- | ------------------------------------------------------------------------------- |
+| D1  | Buy: checkout   | Item, total, protection, Apple Pay, Google Pay or card                          |
+| D2  | Swap: choose    | My items, optional cash from either side, both items side by side               |
+| D3  | Borrow: dates   | Pick-up and return time, at most 72 hours. Rental price, service fee, card hold |
+| D4  | Free: request   | Short message, pick-up times                                                    |
+| D5  | Offer sent      | What happens next, when it expires, cancel                                      |
+| D6  | Offer received  | Accept, decline, counter offer                                                  |
+| D7  | Payment problem | What failed, nothing was charged twice, try another way                         |
 
 ### E. Meet and finish
 
-| ID  | Screen          | Main parts                                                           |
-| --- | --------------- | -------------------------------------------------------------------- |
-| E1  | Deals           | Inbox and list: needs you, active, finished                          |
-| E2  | Deal            | Timeline, item, person, next step, get help, cancel                  |
-| E3  | Chat            | Item at the top, messages, safety note, block and report             |
-| E4  | Plan the meetup | Public campus places, times, share with a friend                     |
-| E5  | Show code       | QR code, time left, check the item first                             |
-| E6  | Scan code       | Camera, wrong code, expired code, "Not confirmed yet" without signal |
-| E7  | Handoff done    | Small celebration, what happens with the money                       |
-| E8  | Borrowed item   | Hours left, ask for more time, return plan                           |
-| E9  | Return          | Before and after photos, scan, deposit result                        |
-| E10 | Rate            | Stars, short reasons, optional comment                               |
+| ID  | Screen          | Main parts                                                                                                       |
+| --- | --------------- | ---------------------------------------------------------------------------------------------------------------- |
+| E1  | Deals           | Inbox and list: needs you, active, finished                                                                      |
+| E2  | Deal            | Timeline, item, person, next step, get help, cancel                                                              |
+| E3  | Chat            | Item at the top, messages, safety note, block and report                                                         |
+| E4  | Plan the meetup | Public campus places, times, share with a friend                                                                 |
+| E5  | Show code       | QR code, time left, check the item first                                                                         |
+| E6  | Scan code       | Camera, wrong code, expired code, "Not confirmed yet" without signal                                             |
+| E7  | Handoff done    | Small celebration, what happens with the money                                                                   |
+| E8  | Borrowed item   | Hours left, return plan, overdue, missing item                                                                   |
+| E9  | Return          | Before and after photos, scan, "Accept and complete" or "Inspect later", report, answer, decision, new card hold |
+| E10 | Rate            | Stars, short reasons, optional comment                                                                           |
 
 ### F. Trust, money and account
 
-| ID  | Screen            | Main parts                                                                                            |
-| --- | ----------------- | ----------------------------------------------------------------------------------------------------- |
-| F1  | Report            | What, reason, photos, what happens next, report number                                                |
-| F2  | Block             | What the other person can and cannot see                                                              |
-| F3  | Problem with deal | Not as described, no-show, damaged, late. Photos, status                                              |
-| F4  | Profile           | My items, rating, items kept in use                                                                   |
-| F5  | Earnings          | What waits and why, what is available, list of payments, withdraw                                     |
-| F5a | Start to earn     | What you need, why, what works without it. Then Stripe's pages                                        |
-| F5b | Withdraw          | Amount, cost, bank, on its way, completed                                                             |
-| F5c | Verification      | One screen for each state: not finished, being checked, verified, action needed, paused, not possible |
-| F5d | No SSN or ITIN    | What still works, who can help                                                                        |
-| F5e | Bank said no      | Amount and fee are back, change the bank account                                                      |
-| F5f | Payment waits     | A report is open, or the report time has not ended                                                    |
-| F5g | Reminder          | Money that was not withdrawn                                                                          |
-| F6  | Notifications     | List, and settings with promotions off                                                                |
-| F7  | Settings          | Account, AI permission, blocked people, policies, help                                                |
-| F8  | Delete account    | What is deleted, what stays, open deals first, confirm                                                |
-| F9  | Help              | Answers written by people, contact                                                                    |
+| ID  | Screen            | Main parts                                                                                                  |
+| --- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| F1  | Report            | What, reason, photos, what happens next, report number                                                      |
+| F2  | Block             | What the other person can and cannot see                                                                    |
+| F3  | Problem with deal | Not as described, no-show, damaged, late. Photos, status                                                    |
+| F4  | Profile           | My items, rating, items kept in use                                                                         |
+| F5  | Earnings          | What waits and why, what is available, list of payments, withdraw                                           |
+| F5a | Start to earn     | What you need, why, what works without it. Then Stripe's pages                                              |
+| F5b | Withdraw          | Amount, cost, bank, on its way, completed                                                                   |
+| F5c | Earnings setup    | One screen for each state: not finished, being checked, ready to earn, action needed, paused, not available |
+| F5d | No SSN or ITIN    | What still works, who can help                                                                              |
+| F5e | Bank said no      | Amount and fee are back, change the bank account                                                            |
+| F5f | Payment waits     | A report is open, or the report time has not ended                                                          |
+| F5g | Reminder          | Money that was not withdrawn                                                                                |
+| F6  | Notifications     | List, and settings with promotions off                                                                      |
+| F7  | Settings          | Account, AI permission, blocked people, policies, help                                                      |
+| F8  | Delete account    | What is deleted, what stays, open deals first, confirm                                                      |
+| F9  | Help              | Answers written by people, contact                                                                          |
 
 ### G. System screens
 

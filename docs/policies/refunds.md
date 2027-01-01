@@ -31,6 +31,6 @@ then "Refund sent". We never show a refund as finished before it is.
 ## Other cases
 
 - **Swap with cash:** the cash follows the table above.
-- **Borrowing:** before the start date, the fee and deposit come back in full. After that, see
+- **Borrowing:** before the pickup nothing was charged, so there is nothing to refund. After that, see
   [Borrowing and Damage](borrowing.md).
 - **You were charged twice or by mistake:** tap "Get help" on the deal. We correct it in full.

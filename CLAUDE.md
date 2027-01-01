@@ -9,6 +9,8 @@ Read before you start:
 - Screens: `docs/design/design-plan.md`, `docs/design/core-flows.md`, `docs/design/workflow.md`
 - Local, staging, production: `docs/engineering/environments.md`
 - Who may earn money, and Stripe Express: `docs/engineering/seller-accounts.md`
+- Failed payments, refunds, company reserve, limits: `docs/engineering/payment-recovery.md`
+- Words and checks for every screen: `docs/design/ux-checklist.md`
 - Borrowing: `docs/engineering/borrowing-rules.md`
 - Money: `docs/engineering/payments.md`. Safety: `docs/product/safety-and-legal.md`
 
