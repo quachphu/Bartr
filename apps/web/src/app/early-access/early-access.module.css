@@ -1,0 +1,128 @@
+.page {
+  display: grid;
+  gap: var(--space-32);
+  padding: var(--space-32) var(--space-20) var(--space-64);
+}
+
+.page > * {
+  min-width: 0;
+}
+
+.words {
+  display: grid;
+  align-content: start;
+  gap: var(--space-16);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.facts svg,
+.message svg {
+  flex: none;
+}
+
+.email {
+  display: inline-block;
+  padding-block: var(--space-12);
+  color: inherit;
+}
+
+.answers {
+  display: grid;
+  gap: var(--space-16);
+  margin: var(--space-8) 0 0;
+}
+
+.answers dd {
+  margin: var(--space-4) 0 0;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-20);
+  padding: var(--space-20);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+}
+
+.message {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.message div {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.actions {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.actions button {
+  width: 100%;
+}
+
+.opening:empty {
+  display: none;
+}
+
+.form {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  /* Google does not tell us the height. Measure again when the questions change. */
+  height: 6000px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color-scheme: light;
+}
+
+.sent {
+  height: 640px;
+}
+
+@media (min-width: 900px) {
+  .form {
+    height: 5100px;
+  }
+
+  .sent {
+    height: 640px;
+  }
+
+  .page {
+    grid-template-columns: minmax(0, 33rem) minmax(0, 40rem);
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--space-64);
+    padding: var(--space-80) var(--page-side) 120px;
+  }
+
+  .words {
+    gap: var(--space-24);
+  }
+
+  .card {
+    padding: var(--space-32);
+  }
+
+  .actions button {
+    width: auto;
+  }
+}

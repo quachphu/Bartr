@@ -6,6 +6,8 @@
  * `color.light.bgPrimary`, and Figma `space/16` is `space[16]`.
  */
 
+export { iconStrokeWidth, icons, logo, type IconName } from './icons.ts';
+
 export type ColorScheme = 'light' | 'dark';
 
 export const color = {
@@ -181,4 +183,34 @@ export function toCssVariables(scheme: ColorScheme): string {
   const spaces = Object.entries(space).map(([name, value]) => `--space-${name}:${value}px;`);
   const corners = Object.entries(radius).map(([name, value]) => `--radius-${name}:${value}px;`);
   return [...colors, ...spaces, ...corners].join('');
+}
+
+/** On a phone the website uses the app's sizes, as the phone frames in Figma do. */
+const phoneText: Record<keyof typeof webText, TextStyle> = {
+  display: appText.display,
+  h1: appText.display,
+  h2: appText.titleLg,
+  h3: appText.titleMd,
+  bodyLg: appText.body,
+  body: appText.body,
+  label: webText.label,
+  small: webText.small,
+};
+
+const round = (value: number) => Number(value.toFixed(4));
+
+/** Sizes are in rem, so a visitor who chooses larger text in the browser gets it. */
+const textRule = (name: string, style: TextStyle) =>
+  `.text-${toKebab(name)}{` +
+  `font-family:var(--font-${toKebab(style.font)});font-weight:${style.weight};` +
+  `font-size:${round(style.size / 16)}rem;line-height:${round(style.lineHeight / style.size)};` +
+  `letter-spacing:${round(style.letterSpacing / style.size)}em}`;
+
+/** Website text as classes, for example `text-h1` and `text-body-lg`. */
+export function toCssTextClasses(): string {
+  const rules = (styles: Record<string, TextStyle>) =>
+    Object.entries(styles)
+      .map(([name, style]) => textRule(name, style))
+      .join('');
+  return `${rules(phoneText)}@media(min-width:900px){${rules(webText)}}`;
 }

@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { color, duration, minTouchTarget, toCssVariables, type ColorScheme } from '../src/index.ts';
+import {
+  color,
+  duration,
+  minTouchTarget,
+  toCssTextClasses,
+  toCssVariables,
+  type ColorScheme,
+} from '../src/index.ts';
 
 const schemes: ColorScheme[] = ['light', 'dark'];
 
@@ -69,4 +76,19 @@ test('CSS variable names match the Figma names', () => {
   assert.match(toCssVariables('light'), /--color-bg-primary:#FCFAF5;/);
   assert.match(toCssVariables('light'), /--color-action-primary-pressed:#543D30;/);
   assert.match(toCssVariables('dark'), /--space-16:16px;/);
+});
+
+test('website text uses phone sizes first and the larger sizes on a wide screen', () => {
+  const css = toCssTextClasses();
+  const [phone = '', wide = ''] = css.split('@media');
+
+  assert.match(
+    phone,
+    /\.text-h1\{font-family:var\(--font-libre-caslon-display\)[^}]*font-size:2\.5rem/,
+  );
+  assert.match(wide, /\.text-h1\{[^}]*font-size:3\.75rem;line-height:1\.1333/);
+  assert.ok(
+    !/font-size:[\d.]+px/.test(css),
+    'sizes are in rem, so the text setting of the browser works',
+  );
 });
