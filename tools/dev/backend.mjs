@@ -20,6 +20,7 @@ const headers = {
 
 const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
 
+/** @param {{ port?: number, everything?: boolean, onCode?: (email: string, code: string) => void }} options */
 export async function startBackend({ port = 54321, everything = false, onCode = () => {} } = {}) {
   const db = await openDatabase();
   await db.exec(readFileSync(seed, 'utf8'));

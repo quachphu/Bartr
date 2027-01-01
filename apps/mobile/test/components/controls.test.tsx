@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 import { useState } from 'react';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Button } from '@/components/button';
 import { CheckboxRow } from '@/components/checkbox-row';
@@ -115,4 +116,21 @@ test('rows, checkboxes and cards say what they are', async () => {
   await user.press(screen.getByRole('checkbox', { name: 'I agree' }));
   expect(press.mock.calls.slice(1)).toEqual([[false], [true]]);
   expect(screen.getByRole('radio', { name: 'I am 18 or older' })).toBeChecked();
+});
+
+test('small buttons and chips can be pressed in an area of 48, although they look 44 high', async () => {
+  await render(
+    <>
+      <Button small label="Change" onPress={jest.fn()} />
+      <ChipGroup label="Size" options={['S']} selected={[]} onChange={jest.fn()} />
+    </>,
+  );
+  for (const part of [
+    screen.getByRole('button', { name: 'Change' }),
+    screen.getByRole('checkbox', { name: 'S' }),
+  ]) {
+    const { minHeight } = StyleSheet.flatten(part.props.style as StyleProp<ViewStyle>) ?? {};
+    const { top, bottom } = part.props.hitSlop as { top: number; bottom: number };
+    expect(Number(minHeight) + top + bottom).toBeGreaterThanOrEqual(48);
+  }
 });

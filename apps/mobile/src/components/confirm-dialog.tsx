@@ -1,5 +1,5 @@
 import { radius, space } from '@bartr/design-tokens';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme/use-theme';
 
@@ -22,15 +22,21 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
   const { visible, title, text, confirm, cancel, onConfirm, onCancel, loading } = props;
   const theme = useTheme();
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
+    <Modal
+      aria-label={title}
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onCancel}
+    >
       <View style={styles.place}>
-        <Pressable
+        <View
           aria-hidden
-          tabIndex={-1}
-          onPress={onCancel}
+          onStartShouldSetResponder={() => true}
+          onResponderRelease={onCancel}
           style={[StyleSheet.absoluteFill, { backgroundColor: theme.bgCamera, opacity: 0.6 }]}
         />
-        <View accessibilityViewIsModal style={[styles.box, { backgroundColor: theme.bgSurface }]}>
+        <View style={[styles.box, { backgroundColor: theme.bgSurface }]}>
           <ScrollView contentContainerStyle={styles.content} bounces={false}>
             <View style={styles.words}>
               <AppText kind="titleMd" heading>

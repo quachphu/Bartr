@@ -8,7 +8,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/theme/use-theme';
 
@@ -22,6 +22,8 @@ type ScreenProps = {
   onClose?: () => void;
   /** The buttons. The main one comes last. */
   footer?: ReactNode;
+  /** A picture that starts at the top edge, behind the clock of the phone. */
+  hero?: ReactNode;
   /** Something above the scrolling part, such as the logo on Home. */
   header?: ReactNode;
   /** A screen above the tab bar already has space at the bottom. */
@@ -32,17 +34,17 @@ type ScreenProps = {
 const veryLargeText = 1.5;
 
 export function Screen(props: ScreenProps) {
-  const { children, title, onBack, onClose, footer, header, aboveTabs } = props;
+  const { children, title, onBack, onClose, footer, header, hero, aboveTabs } = props;
   const theme = useTheme();
   const { fontScale } = useWindowDimensions();
   const footerScrolls = fontScale >= veryLargeText;
   const leave = onBack ?? onClose;
+  const edges: Edge[] = ['left', 'right'];
+  if (!hero) edges.push('top');
+  if (!aboveTabs) edges.push('bottom');
 
   return (
-    <SafeAreaView
-      edges={aboveTabs ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']}
-      style={[styles.screen, { backgroundColor: theme.bgPrimary }]}
-    >
+    <SafeAreaView edges={edges} style={[styles.screen, { backgroundColor: theme.bgPrimary }]}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.fill}
@@ -59,16 +61,17 @@ export function Screen(props: ScreenProps) {
                 {title}
               </AppText>
             )}
-            <View style={styles.balance} />
+            <View style={styles.otherSide} />
           </View>
         )}
         {header}
         <ScrollView
           style={styles.fill}
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, !leave && !header && !hero && styles.noBar]}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
         >
+          {hero && <View style={styles.hero}>{hero}</View>}
           {children}
           {footer && footerScrolls && <View style={styles.actions}>{footer}</View>}
         </ScrollView>
@@ -93,7 +96,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[8],
   },
   title: { flex: 1, textAlign: 'center' },
-  balance: { width: 48 },
+  otherSide: { width: 48 },
   content: {
     flexGrow: 1,
     gap: space[24],
@@ -105,6 +108,9 @@ const styles = StyleSheet.create({
     maxWidth: 640,
     alignSelf: 'center',
   },
+  noBar: { paddingTop: space[24] },
+  // The content has side space. The picture goes over it to the edge.
+  hero: { marginTop: -space[8], marginHorizontal: -space[20] },
   actions: { gap: space[8] },
   footer: {
     paddingTop: space[12],

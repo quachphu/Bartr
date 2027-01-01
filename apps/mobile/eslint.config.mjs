@@ -6,5 +6,5 @@ import { bartrConfig } from '../../tools/lint/config.mjs';
 export default defineConfig([
   expo,
   bartrConfig(import.meta.dirname),
-  { ignores: ['dist/*', '.expo/*'] },
+  { ignores: ['dist/*', 'dist-web/*', '.expo/*'] },
 ]);

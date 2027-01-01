@@ -2,29 +2,30 @@
 
 What a student can do, how they get there, and what must be true. The numbers are Figma screens.
 Every button of every screen is in `tools/design/figma-map.json`, and a test follows all of them.
+`tools/design/built-screens.json` says which screens are in the app and why a button is left out. A test compares both.
 
-**State:** _Built_ works in the app. _Part 1_ to _Part 10_ is the part of the [build plan](../engineering/build-plan.md) that builds it.
+**State:** _Built_ works in the app, tested in Chrome at phone size. Real phones: see [app check](app-check.md). _Part 1_ to _Part 10_ is the part of the [build plan](../engineering/build-plan.md) that builds it.
 
-| The student wants to     | Starts at                     | Screens        | Must be true                                                                                      | State                       |
-| ------------------------ | ----------------------------- | -------------- | ------------------------------------------------------------------------------------------------- | --------------------------- |
-| Learn how BARTR works    | First opening                 | 0.01 to 0.21   | Shows only what is switched on. Back goes one step. No account needed                             | Part 1                      |
-| Look around as a guest   | End of the tour               | 2.11, 2.31     | Sees items, never names. Every locked action offers "Create an account"                           | Part 1                      |
-| Create an account        | Tour, guest home              | 1.01 to 1.07   | 18 or older, a school email of an open campus, the code, name, username, terms                    | Part 1                      |
-| Set preferences          | After joining, or the profile | 1.08 to 1.29   | Every step can be skipped. Nothing typed is lost                                                  | Part 1                      |
-| Log in again             | Welcome, end of the tour      | 1.30, 1.31     | Same answer for an email with and without an account                                              | Part 1                      |
-| Find an item             | Home, Search                  | 2.01 to 2.37   | Only items of the own campus. Blocked students are not shown                                      | Part 3                      |
-| List an item from photos | The List button               | 4.01 to 4.57   | Asks before a photo goes to the AI. The manual form always works. The student confirms each field | Part 2                      |
-| Swap                     | An item                       | 9.01 to 9.43   | One offer per item at a time. Both confirm at the meetup                                          | Part 5                      |
-| Give away, ask for free  | An item                       | 12.01 to 12.39 | The giver chooses. The others get a polite message                                                | Part 5                      |
-| Plan a meetup            | An accepted offer             | 7.01 to 7.14   | Only public campus places                                                                         | Part 5                      |
-| Meet and confirm         | The exchange                  | 8.01 to 8.25   | The code works once, for these two students, for a short time                                     | Part 5                      |
-| Chat                     | An item or exchange           | 13.01 to 13.43 | Only the two students. A message that failed can be sent again                                    | Part 7                      |
-| Get help, report, block  | Every exchange and profile    | 17.01 to 17.45 | A block works both ways at once                                                                   | Part 8                      |
-| Buy and sell             | An item                       | 5.01 to 6.18   | The total is shown first. The seller is ready to earn.                                            | Part 5, switch `paid_deals` |
-| Earn and withdraw        | Profile, Payments             | 15.01 to 15.57 | Stripe decides who can earn. Costs are shown before the withdrawal                                | Part 4                      |
-| Borrow and lend          | An item                       | 10.01 to 11.34 | At most 72 hours, one loan for a new student.                                                     | Part 6, switch `borrowing`  |
-| Change or delete my data | Settings                      | 16.01 to 16.51 | A copy, a correction and the deletion work without writing to us                                  | Part 8                      |
-| Join early access        | Website                       | Website 05     | Google loads only after a tap                                                                     | Built                       |
+| The student wants to     | Starts at                     | Screens        | Must be true                                                                                      | State                                 |
+| ------------------------ | ----------------------------- | -------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Learn how BARTR works    | First opening                 | 0.01 to 0.21   | Shows only what is switched on. Back goes one step. No account needed                             | Built                                 |
+| Look around as a guest   | End of the tour               | 2.11, 2.31     | Sees items, never names. Every locked action offers "Create an account"                           | Built, items follow in part 2         |
+| Create an account        | Tour, guest home              | 1.01 to 1.07   | 18 or older, a school email of an open campus, the code, name, username, terms                    | Built                                 |
+| Set preferences          | After joining, or the profile | 1.08 to 1.29   | Every step can be skipped. Nothing typed is lost                                                  | Built, photo and notifications follow |
+| Log in again             | Welcome, end of the tour      | 1.30, 1.31     | Same answer for an email with and without an account                                              | Built                                 |
+| Find an item             | Home, Search                  | 2.01 to 2.37   | Only items of the own campus. Blocked students are not shown                                      | Part 3                                |
+| List an item from photos | The List button               | 4.01 to 4.57   | Asks before a photo goes to the AI. The manual form always works. The student confirms each field | Part 2                                |
+| Swap                     | An item                       | 9.01 to 9.43   | One offer per item at a time. Both confirm at the meetup                                          | Part 5                                |
+| Give away, ask for free  | An item                       | 12.01 to 12.39 | The giver chooses. The others get a polite message                                                | Part 5                                |
+| Plan a meetup            | An accepted offer             | 7.01 to 7.14   | Only public campus places                                                                         | Part 5                                |
+| Meet and confirm         | The exchange                  | 8.01 to 8.25   | The code works once, for these two students, for a short time                                     | Part 5                                |
+| Chat                     | An item or exchange           | 13.01 to 13.43 | Only the two students. A message that failed can be sent again                                    | Part 7                                |
+| Get help, report, block  | Every exchange and profile    | 17.01 to 17.45 | A block works both ways at once                                                                   | Part 8                                |
+| Buy and sell             | An item                       | 5.01 to 6.18   | The total is shown first. The seller is ready to earn.                                            | Part 5, switch `paid_deals`           |
+| Earn and withdraw        | Profile, Payments             | 15.01 to 15.57 | Stripe decides who can earn. Costs are shown before the withdrawal                                | Part 4                                |
+| Borrow and lend          | An item                       | 10.01 to 11.34 | At most 72 hours, one loan for a new student.                                                     | Part 6, switch `borrowing`            |
+| Change or delete my data | Settings                      | 16.01 to 16.51 | A copy, a correction and the deletion work without writing to us                                  | Part 8                                |
+| Join early access        | Website                       | Website 05     | Google loads only after a tap                                                                     | Built                                 |
 
 ## How to keep it true
 

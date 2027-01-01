@@ -9,6 +9,8 @@ import { AppText } from './app-text';
 type Look = 'primary' | 'secondary' | 'quiet' | 'danger';
 type ButtonProps = {
   label: string;
+  /** A link inside the page, to something to read. */
+  underlined?: boolean;
   onPress: () => void;
   look?: Look;
   small?: boolean;
@@ -34,6 +36,7 @@ export function Button({
   onPress,
   look = 'primary',
   small = false,
+  underlined = false,
   disabled = false,
   loading = false,
 }: ButtonProps) {
@@ -51,7 +54,8 @@ export function Button({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled: off, busy: loading }}
+      aria-disabled={off}
+      aria-busy={loading}
       disabled={off}
       onPress={onPress}
       onFocus={() => setFocused(true)}
@@ -61,6 +65,8 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         small ? styles.small : styles.large,
+        // Words without a box start where the text above starts.
+        small && look === 'quiet' && { marginLeft: -space[16] },
         { backgroundColor: background(pressed) },
         edge && { borderWidth: 1, borderColor: theme[disabled ? 'borderSubtle' : edge] },
         focused && { outlineWidth: 3, outlineColor: theme.borderFocus, outlineOffset: 2 },
@@ -71,7 +77,11 @@ export function Button({
           <ActivityIndicator size="small" color={theme[words[look]]} />
         </View>
       )}
-      <AppText kind="button" color={disabled ? 'textSecondary' : words[look]} style={styles.label}>
+      <AppText
+        kind="button"
+        color={disabled ? 'textSecondary' : words[look]}
+        style={[styles.label, underlined && styles.underlined]}
+      >
         {label}
       </AppText>
     </Pressable>
@@ -90,4 +100,5 @@ const styles = StyleSheet.create({
   large: { minHeight: 52, paddingHorizontal: space[24] },
   small: { minHeight: minTouchTarget - 4, paddingHorizontal: space[16], alignSelf: 'flex-start' },
   label: { textAlign: 'center', flexShrink: 1 },
+  underlined: { textDecorationLine: 'underline' },
 });
