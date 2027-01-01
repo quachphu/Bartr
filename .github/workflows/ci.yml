@@ -15,6 +15,20 @@ concurrency:
 # Every action is fixed to one exact commit, so nobody can change what runs here.
 # Dependabot opens a pull request when a new version exists.
 jobs:
+  # A pull request into another branch can be merged and still never reach main. It happened with #11.
+  goes-to-main:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ "$BASE" != "main" ]; then
+            echo "::error::Change the base of this pull request to main. Now it goes to $BASE."
+            exit 1
+          fi
+
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15

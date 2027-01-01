@@ -47,5 +47,22 @@ for (const test of tests) {
   }
 }
 
-console.log(`${passed} database checks passed, ${failed} test files failed.`);
+// The same reading of every function as `supabase db lint` on GitHub.
+const db = await openDatabase();
+await db.exec('create extension plpgsql_check');
+const { rows: remarks } = await db.query(`
+  select fn.oid::regprocedure::text as name, remark.lineno, remark.level, remark.message, remark.detail
+  from pg_proc fn
+  join pg_language language on language.oid = fn.prolang and language.lanname = 'plpgsql'
+  cross join lateral plpgsql_check_function_tb(fn.oid, fatal_errors => false) remark
+  where fn.pronamespace::regnamespace::text in ('app', 'api')
+    and fn.prorettype <> 'trigger'::regtype
+  order by 1, 2`);
+await db.close();
+for (const { name, lineno, level, message, detail } of remarks) {
+  console.error(`FAIL ${name} line ${lineno}: ${level}, ${message}. ${detail ?? ''}`);
+}
+if (remarks.length > 0) failed += 1;
+
+console.log(`${passed} database checks passed, ${failed} failed.`);
 process.exit(failed > 0 ? 1 : 0);
