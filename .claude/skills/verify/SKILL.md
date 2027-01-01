@@ -18,7 +18,7 @@ command with its result, and a screenshot.
 
 | Change   | How                                                                                                     |
 | -------- | ------------------------------------------------------------------------------------------------------- |
-| Phone    | `npm run mobile`. Attach the iPhone simulator and press every button         |
+| Phone    | `npm run dev:backend`, then `npm run mobile`. Attach the iPhone simulator and press every button         |
 | Website  | `npm run build --workspace @bartr/web`, start it, and open it in Chrome at 1440 and 402 wide             |
 | Database | `npm run test:db`. Try it as a guest, as another student, twice, and with two students at the same time |
 

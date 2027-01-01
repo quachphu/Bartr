@@ -32,6 +32,8 @@ our second wall: if a function has a mistake, the table still refuses.
 
 Both use the same files in `supabase/tests/database`.
 
+An error that the app explains is one short word, such as `username_taken`: `raise exception 'username_taken'`.
+
 ## Change the database
 
 1. Write a test and see it fail.

@@ -23,7 +23,7 @@ Rules for the database, payments, phone app and website are in `.claude/rules` a
 - `npm run check`: everything below that needs no internet. Run it before saying work is done.
 - `npm run test:db`: database tests. `npm run test:tools`: lint rules, guards and backend functions.
 - `npm run test:web`: opens the website in Chrome. `npm run test:stripe`: Stripe's test system.
-- `npm run mobile`, `npm run web`: start the apps.
+- `npm run mobile`, `npm run web`: start the apps. `npm run dev:backend`: a practice backend without Docker.
 - `npm run build --workspace @bartr/mobile`: builds the iOS and Android bundles without Xcode.
 - Add app packages with `npx expo install <name>` in `apps/mobile`, never plain `npm install`.
 

@@ -11,6 +11,7 @@
   },
   "scripts": {
     "mobile": "npm run start --workspace @bartr/mobile",
+    "dev:backend": "node tools/dev/start-backend.mjs",
     "web": "npm run dev --workspace @bartr/web",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "tsc --project supabase/functions && npm run typecheck --workspaces --if-present",
