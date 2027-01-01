@@ -7,6 +7,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { btree_gin } from '@electric-sql/pglite/contrib/btree_gin';
 import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist';
 import { pgtap } from '@electric-sql/pglite-pgtap';
+import { plpgsql_check } from '@electric-sql/pglite-plpgsql-check';
 
 const migrationsFolder = join(dirname(fileURLToPath(import.meta.url)), '..', 'migrations');
 
@@ -32,7 +33,7 @@ const supabaseStart = `
 
 /** A new, empty database with every migration. */
 export async function openDatabase() {
-  const db = await PGlite.create({ extensions: { btree_gin, btree_gist, pgtap } });
+  const db = await PGlite.create({ extensions: { btree_gin, btree_gist, pgtap, plpgsql_check } });
   await db.exec(supabaseStart);
   for (const name of readdirSync(migrationsFolder).sort()) {
     if (name.endsWith('.sql')) await db.exec(readFileSync(join(migrationsFolder, name), 'utf8'));

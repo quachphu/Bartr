@@ -308,7 +308,7 @@ create function app.before_user_created(event jsonb) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 begin
   perform app.campus_of_email(event #>> '{user,email}');
-  return '{}';
+  return '{}'::jsonb;
 exception when raise_exception then
   return jsonb_build_object('error', jsonb_build_object('http_code', 403, 'message', sqlerrm));
 end;
