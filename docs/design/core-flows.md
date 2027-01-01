@@ -48,6 +48,18 @@ The backend enforces this. Hiding it only on the screen is not enough.
 downloaded and launched. So the request happens at first launch, **also for guests**. A2 is the screen a
 student sees when we need to ask or explain. Check how it looks on each phone when we build it.
 
+### Say it early
+
+Nobody should find out after the work is done. We say the same short sentence in four places:
+
+1. **In the tour:** "To earn money, you confirm your identity once with Stripe. You need an SSN or an ITIN, and a US
+   bank account. Buying, borrowing, swapping without cash and giving away do not need it."
+2. **When the student chooses "Sell" or "Lend" (B5)**, before the price: "About a few minutes, one time."
+3. **On the draft:** "Saved. Ready to publish after your verification."
+4. **In Profile:** the state of the three parts: student, payment, earnings.
+
+We never show a dollar limit, and we never ask for these details in our own screens.
+
 ### Where A6 leads
 
 | Choice              | Next screen              | First useful action   |
@@ -58,14 +70,14 @@ student sees when we need to ask or explain. Check how it looks on each phone wh
 
 ### Ask later, not now
 
-| We ask for    | At this moment                     | If the student says no                           |
-| ------------- | ---------------------------------- | ------------------------------------------------ |
-| Camera        | First photo (B2)                   | Choose photos from the library                   |
-| AI permission | Before the first AI draft (B1)     | The normal form                                  |
-| Notifications | After the first offer (D5)         | Deals tab shows a badge, important news by email |
-| Card          | Checkout (D1)                      | They can still swap, or ask for free items       |
-| Bank details  | First cash-out (F5)                | The balance stays in the account                 |
-| Date of birth | Only Stripe, when sales grow (F5c) | Payouts pause later. Everything else works       |
+| We ask for                 | At this moment                                    | If the student says no                                                               |
+| -------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Camera                     | First photo (B2)                                  | Choose photos from the library                                                       |
+| AI permission              | Before the first AI draft (B1)                    | The normal form                                                                      |
+| Notifications              | After the first offer (D5)                        | Deals tab shows a badge, important news by email                                     |
+| Card                       | Checkout (D1)                                     | They can still swap, or ask for free items                                           |
+| Financial verification     | Before the first thing that can earn money (F5a)  | The draft stays. Buying, borrowing, giving away and swapping without cash still work |
+| Date of birth, SSN or ITIN | Only Stripe asks, inside F5a. BARTR never sees it | The same                                                                             |
 
 Each request first has one sentence from us with the reason. The phone's own question comes after it.
 

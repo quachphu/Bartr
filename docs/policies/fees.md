@@ -21,7 +21,7 @@
 | Swap + cash | [DECIDE]                                | [DECIDE]                 |
 | Borrow      | [DECIDE], and a deposit that comes back | [DECIDE]                 |
 | Give away   | [DECIDE: free]                          | Nothing                  |
-| Cash-out    | Does not apply                          | [DECIDE]                 |
+| Withdraw    | Does not apply                          | [DECIDE]                 |
 
 Listing an item is free. [DECIDE]
 

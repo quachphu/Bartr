@@ -1,4 +1,4 @@
-// Proves when a seller must set up Stripe, against the real Stripe test system. No real money moves.
+// Proves what a seller must set up and who carries a loss, against the real Stripe test system. No real money moves.
 // npm run test:stripe
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -124,6 +124,57 @@ describe('sellers', { concurrency: true }, () => {
     const seller = await createSeller('express');
 
     assert.deepEqual(asksForBirthdayOrSsn(needs(seller, 'currently_due')), []);
+  });
+
+  test('a seller can be "active" while Stripe does not know who the person is, so we check more', async () => {
+    const seller = await createReadySeller(bankAccount('000123456789'));
+
+    assert.equal(transfersStatus(seller), 'active');
+    assert.notDeepEqual(asksForBirthdayOrSsn(needs(seller, 'eventually_due')), []);
+  });
+
+  test('after an Express seller opens the form, our server cannot accept terms, write an SSN or change the type', async () => {
+    const { id } = await createSeller('express');
+    await stripe.accountSessions.create({
+      account: id,
+      components: { account_onboarding: { enabled: true } },
+    });
+    const accepted = { date: new Date().toISOString(), ip: '8.8.8.8', user_agent: 'test' };
+    const change = (fields) => stripe.v2.core.accounts.update(id, fields);
+
+    await Promise.all([
+      assert.rejects(
+        change({ identity: { attestations: { terms_of_service: { account: accepted } } } }),
+        { code: 'tos_acceptance_on_behalf_not_allowed' },
+      ),
+      assert.rejects(
+        change({
+          identity: { individual: { id_numbers: [{ type: 'us_ssn_last_4', value: '0000' }] } },
+        }),
+        { code: 'forbidden' },
+      ),
+      assert.rejects(change({ dashboard: 'none' }), /cannot change dashboard/),
+    ]);
+  });
+
+  test('a refund after the seller withdrew leaves a debt that BARTR must cover', async () => {
+    const [payment, seller] = await Promise.all([
+      buy(),
+      createReadySeller(bankAccount('000123456789')),
+    ]);
+    const account = { stripeAccount: seller.id };
+    const transfer = await paySeller(payment, seller.id);
+    const payout = await until(
+      () =>
+        stripe.payouts.create({ amount: 2000, currency: 'usd' }, account).catch((error) => error),
+      (answer) => !(answer instanceof Error),
+    );
+    assert.ok(!(payout instanceof Error), payout.message);
+
+    await stripe.transfers.createReversal(transfer.id, {}, once());
+
+    const balance = await stripe.balance.retrieve({}, account);
+    assert.equal(balance.available[0].amount, -2000);
   });
 
   test('the app can open the Stripe form and the banner for this seller', async () => {

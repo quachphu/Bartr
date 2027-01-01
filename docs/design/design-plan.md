@@ -65,8 +65,8 @@ IDs are used in the map, the layer names and later the code. This is the full fi
 | A6  | What do you want? | Clear my closet, find something, borrow for an event. Decides the next step |
 
 **Onboarding rule:** students can look around before joining. We ask for each thing only when it is
-needed: camera at the first photo, notifications after the first offer, bank details at the first
-cash-out. There is no long tour. The goal is one useful action in the first session. Details are in
+needed: camera at the first photo, notifications after the first offer, the earnings verification before the first
+sale or loan. There is no long tour. The goal is one useful action in the first session. Details are in
 [core-flows.md](core-flows.md).
 
 ### B. List an item with AI
@@ -117,30 +117,30 @@ cash-out. There is no long tour. The goal is one useful action in the first sess
 | E5  | Show code       | QR code, time left, check the item first                             |
 | E6  | Scan code       | Camera, wrong code, expired code, "Not confirmed yet" without signal |
 | E7  | Handoff done    | Small celebration, what happens with the money                       |
-| E8  | Borrowed item   | Days left, renew, return plan                                        |
+| E8  | Borrowed item   | Hours left, ask for more time, return plan                           |
 | E9  | Return          | Before and after photos, scan, deposit result                        |
 | E10 | Rate            | Stars, short reasons, optional comment                               |
 
 ### F. Trust, money and account
 
-| ID  | Screen            | Main parts                                                       |
-| --- | ----------------- | ---------------------------------------------------------------- |
-| F1  | Report            | What, reason, photos, what happens next, report number           |
-| F2  | Block             | What the other person can and cannot see                         |
-| F3  | Problem with deal | Not as described, no-show, damaged, late. Photos, status         |
-| F4  | Profile           | My items, rating, items kept in use                              |
-| F5  | Money             | Balance, table of payments, how your money works, cash-out       |
-| F5a | Set up payouts    | Three steps, legal name filled in, then Stripe's own form        |
-| F5b | Cash out          | Amount, fee, bank, on its way, completed                         |
-| F5c | More details      | Date of birth and last 4 digits, asked by Stripe when sales grow |
-| F5d | Not confirmed     | Photo of an ID, try again, contact us. The balance stays         |
-| F5e | Bank said no      | Amount and fee are back, add the bank again                      |
-| F5f | Payment waits     | A report is open, or the balance limit is reached                |
-| F5g | Reminder          | Money that was not collected                                     |
-| F6  | Notifications     | List, and settings with promotions off                           |
-| F7  | Settings          | Account, AI permission, blocked people, policies, help           |
-| F8  | Delete account    | What is deleted, what stays, open deals first, confirm           |
-| F9  | Help              | Answers written by people, contact                               |
+| ID  | Screen            | Main parts                                                                                            |
+| --- | ----------------- | ----------------------------------------------------------------------------------------------------- |
+| F1  | Report            | What, reason, photos, what happens next, report number                                                |
+| F2  | Block             | What the other person can and cannot see                                                              |
+| F3  | Problem with deal | Not as described, no-show, damaged, late. Photos, status                                              |
+| F4  | Profile           | My items, rating, items kept in use                                                                   |
+| F5  | Earnings          | What waits and why, what is available, list of payments, withdraw                                     |
+| F5a | Start to earn     | What you need, why, what works without it. Then Stripe's pages                                        |
+| F5b | Withdraw          | Amount, cost, bank, on its way, completed                                                             |
+| F5c | Verification      | One screen for each state: not finished, being checked, verified, action needed, paused, not possible |
+| F5d | No SSN or ITIN    | What still works, who can help                                                                        |
+| F5e | Bank said no      | Amount and fee are back, change the bank account                                                      |
+| F5f | Payment waits     | A report is open, or the report time has not ended                                                    |
+| F5g | Reminder          | Money that was not withdrawn                                                                          |
+| F6  | Notifications     | List, and settings with promotions off                                                                |
+| F7  | Settings          | Account, AI permission, blocked people, policies, help                                                |
+| F8  | Delete account    | What is deleted, what stays, open deals first, confirm                                                |
+| F9  | Help              | Answers written by people, contact                                                                    |
 
 ### G. System screens
 

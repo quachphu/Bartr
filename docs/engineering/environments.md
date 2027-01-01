@@ -59,10 +59,21 @@ from `supabase/config.jsonc`. Look closely at **exposed schemas**: only `api` ma
 
 Then check: the security page of the project shows no warning, and `api.health_v1` answers.
 
+## The website
+
+`bartrinc.com` belongs to us and is managed at Squarespace. The website runs on Vercel, in the project
+`bartr-web`. These records connect the two. Change only these. The email records (MX, TXT, DKIM) stay with Google.
+
+| Record | Name  | Value                                 |
+| ------ | ----- | ------------------------------------- |
+| A      | `@`   | `216.198.79.1` and `64.29.17.1`       |
+| CNAME  | `www` | `4317d9fe871f1623.vercel-dns-017.com` |
+
+We use Vercel's free plan. Check that it allows a business website before BARTR earns money.
+
 ## Not here yet
 
 | Missing                 | What we do until then                                                      | Needed before                  |
 | ----------------------- | -------------------------------------------------------------------------- | ------------------------------ |
-| Domain                  | Vercel gives a free address                                                | The public website             |
 | Email sending service   | Local emails open in the local inbox. Staging: 2 an hour, only to our team | Students outside the team join |
 | Apple Developer account | The iPhone simulator, and card payments without Apple Pay                  | TestFlight, Apple Pay          |

@@ -13,8 +13,8 @@
 
 ## Before you delete
 
-Finish or cancel open deals, return borrowed items, and cash out your balance. The app shows what is still
-open. [LAWYER: balance that a student does not cash out]
+Finish or cancel open deals, return borrowed items, and withdraw your earnings. The app shows what is still
+open. [LAWYER: earnings that a student does not withdraw]
 
 ## What happens
 

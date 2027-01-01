@@ -4,14 +4,14 @@
 > students as a real policy. `[DECIDE]` needs the team. `[LAWYER]` needs a lawyer.
 
 **Short version:** Take photos before and after. Bring it back clean and on time. The deposit is a hold on
-your card, not a charge.
+your card, not a charge. You confirm it at the pickup.
 
 [LAWYER: this whole page. A paid borrow may count as a rental, and deposits may have special rules.]
 
 ## Before you borrow
 
 The request screen shows the borrow price, deposit, item value, return date and late rule together. The
-owner sets the item value, up to [DECIDE: $100]. A borrow lasts 1 to 7 days. The deposit is never higher than that value.
+owner sets the item value, up to [DECIDE: $100]. A borrow lasts at most 72 hours. The deposit is never higher than that value.
 
 ## At the pickup
 
@@ -26,7 +26,7 @@ Ask for a new date in the app. It counts only after the owner says yes.
 ## At the return
 
 Meet, take photos again, and scan. If the item is fine, the hold on the card ends at once. The owner can report
-hidden damage within [DECIDE: 48 hours].
+hidden damage within 48 hours.
 
 ## When something goes wrong
 
@@ -36,12 +36,12 @@ hidden damage within [DECIDE: 48 hours].
 | Small damage or a stain             | Fair cost of cleaning or repair, from the deposit                                |
 | Large damage, or lost               | Up to the agreed value. Never more                                               |
 | Late                                | A reminder first. Then [DECIDE: $2.00 for each day], never more than the deposit |
-| Not returned after [DECIDE: 7 days] | We treat it as lost, and a person reviews the account                            |
+| Not returned after [DECIDE: 3 days] | We treat it as lost, and a person reviews the account                            |
 | Owner does not come to the return   | It does not count as late                                                        |
 
 ## How we decide
 
-We take nothing from the deposit until the borrower had [DECIDE: 48 hours] to answer. A person compares the
+We take nothing from the deposit until the borrower had [DECIDE: 24 hours] to answer. A person compares the
 photos, hears both sides and explains the decision. Each student can ask for one more review.
 
 ## What we cannot promise

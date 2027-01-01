@@ -32,6 +32,23 @@ The parts below the `api` schema are one program with clear modules, on one Post
 is saved as a **job** in the same step as the change, and a worker does it after. If Stripe or the AI is
 down, the job waits and nothing is lost. Only the stripe-webhook function exists today.
 
+### One student, three separate states
+
+```mermaid
+flowchart LR
+  student[Student verified<br/>school email, 18+] --> free[Buy, borrow, give away,<br/>swap without cash, drafts]
+  card[Payment setup<br/>saved card] --> free
+  student --> earn{May earn?<br/>Stripe decides}
+  earn -->|yes| money[Sell, lend,<br/>receive swap cash]
+  earn -->|not yet| draft[The draft is saved]
+  draft --> form[Stripe's form in the app]
+  form --> earn
+```
+
+One database function, `app.can_earn`, answers the question. A public listing, an accepted offer and the
+handoff all ask it. Details: [student accounts](engineering/seller-accounts.md),
+[payments](engineering/payments.md), [borrowing](engineering/borrowing-rules.md).
+
 **Backup, before the first real student:** the live database, a copy that can go back to any recent
 minute, and a nightly encrypted copy at another company. We practice restoring it. A backup that was
 never restored does not count.

@@ -74,7 +74,7 @@ must say what to do instead.
 2. Listings, photos and the AI draft.
 3. Browse and search, for guests too.
 4. Offers, deals, handoff with a code, and the ledger.
-5. Chat, alerts, borrowing and returns, cash-out.
+5. Chat, alerts, borrowing and returns, earnings.
 6. Reports and blocking, load test, restore test, security test.
 
 ## Sources
