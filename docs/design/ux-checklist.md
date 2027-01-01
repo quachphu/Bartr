@@ -5,20 +5,23 @@ only a feeling.
 
 ## One word for one thing
 
-| We say                                          | We do not say                          | Because                                           |
-| ----------------------------------------------- | -------------------------------------- | ------------------------------------------------- |
-| **Earnings setup**                              | Verification, KYC, payout setup        | It is not an identity check by BARTR              |
-| **Ready to earn**                               | Verified, approved, identity confirmed | Stripe only tells us that it can pay this account |
-| **Earnings**                                    | Balance, wallet                        | Students cannot spend it in the app               |
-| **Withdraw**                                    | Cash out, payout                       | One verb everywhere                               |
-| **Withdrawal cost**                             | Payout fee                             | It says what it is                                |
-| **Rental price**                                | Borrow price, fee                      | The lender sets it and receives all of it         |
-| **Service fee**                                 | Protection fee, insurance              | Nothing is guaranteed                             |
-| **Card hold**                                   | Deposit, charge                        | No money leaves the card                          |
-| **Return by**                                   | Due date, deadline                     | Clear, with day and time                          |
-| **Overdue**                                     | Late fee, penalty                      | There is no late fee                              |
-| **Accept and complete**, **Inspect later**      | Confirm, OK, skip                      | The two choices at the return                     |
-| **Lender**, **borrower**, **buyer**, **seller** | Owner, renter, customer                | The same words in every message                   |
+| We say                                          | We do not say                               | Because                                                         |
+| ----------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------- |
+| **Earnings setup**                              | Verification, KYC, payout setup             | It is not an identity check by BARTR                            |
+| **Ready to earn**                               | Verified, approved, identity confirmed      | Stripe only tells us that it can pay this account               |
+| **Earnings**                                    | Balance, wallet                             | Students cannot spend it in the app                             |
+| **Withdraw**                                    | Cash out, payout                            | One verb everywhere                                             |
+| **Withdrawal cost**                             | Payout fee                                  | It says what it is                                              |
+| **Rental price**                                | Borrow price, fee                           | The lender sets it and receives all of it                       |
+| **Service fee**                                 | Buyer protection, protection fee, insurance | The fee of BARTR, on purchases and loans. Nothing is guaranteed |
+| **Card hold**                                   | Deposit, charge                             | No money leaves the card                                        |
+| **Return by**                                   | Due date, deadline                          | Clear, with day and time                                        |
+| **Overdue**                                     | Late fee, penalty                           | There is no late fee                                            |
+| **Accept and complete**, **Inspect later**      | Confirm, OK, skip                           | The two choices at the return                                   |
+| **Lender**, **borrower**, **buyer**, **seller** | Owner, renter, customer                     | The same words in every message                                 |
+
+"Buyer Protection" is only the name of the policy page. "Verified student" means only that the school email was
+confirmed.
 
 ## The list
 

@@ -17,7 +17,7 @@ Borrowing is behind a **feature flag**. The other ways to exchange can start wit
 | Late fee              | **None**                                                                                         |
 | Who can lend          | Only a student who is [ready to earn](seller-accounts.md). There is no other way for now         |
 | How many at once      | A new user can have **one** active loan as a borrower                                            |
-| Card hold             | Up to the item's value. The borrower confirms it in the app **at the pickup**                    |
+| Card hold             | The item's value, never more. The borrower confirms it in the app **at the pickup**              |
 | No hold               | No handoff                                                                                       |
 | Photos                | Both students, at the pickup and at the return                                                   |
 | Inspection            | **48 hours** after the return, only when the lender chooses "Inspect later"                      |
