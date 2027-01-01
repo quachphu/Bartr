@@ -38,6 +38,11 @@ $$;
 
 select plan(62);
 
+-- Start without the made-up settings of seed.sql. The rollback at the end brings them back.
+delete from app.price_rules;
+delete from app.policy_versions;
+update app.feature_flags set is_on = false;
+
 insert into app.campuses (id, name, short_name, is_open) values
   ('c0000000-0000-4000-8000-000000000001', 'Example State University', 'Example', true),
   ('c0000000-0000-4000-8000-000000000002', 'Closed College', 'Closed', false);
