@@ -42,6 +42,22 @@ export function Screen(props: ScreenProps) {
   const edges: Edge[] = ['left', 'right'];
   if (!hero) edges.push('top');
   if (!aboveTabs) edges.push('bottom');
+  const bar = leave && (
+    <View pointerEvents="box-none" style={styles.bar}>
+      <IconButton
+        on={hero ? 'photo' : 'page'}
+        label={onBack ? 'Back' : 'Close'}
+        icon={onBack ? 'chevronLeft' : 'close'}
+        onPress={leave}
+      />
+      {title && (
+        <AppText kind="bodyStrong" maxFontSizeMultiplier={1.6} style={styles.title}>
+          {title}
+        </AppText>
+      )}
+      <View style={styles.otherSide} />
+    </View>
+  );
 
   return (
     <SafeAreaView edges={edges} style={[styles.screen, { backgroundColor: theme.bgPrimary }]}>
@@ -49,21 +65,14 @@ export function Screen(props: ScreenProps) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.fill}
       >
-        {leave && (
-          <View style={styles.bar}>
-            <IconButton
-              label={onBack ? 'Back' : 'Close'}
-              icon={onBack ? 'chevronLeft' : 'close'}
-              onPress={leave}
-            />
-            {title && (
-              <AppText kind="bodyStrong" maxFontSizeMultiplier={1.6} style={styles.title}>
-                {title}
-              </AppText>
-            )}
-            <View style={styles.otherSide} />
-          </View>
-        )}
+        {leave &&
+          (hero ? (
+            <SafeAreaView edges={['top']} pointerEvents="box-none" style={styles.overHero}>
+              {bar}
+            </SafeAreaView>
+          ) : (
+            bar
+          ))}
         {header}
         <ScrollView
           style={styles.fill}
@@ -95,6 +104,8 @@ const styles = StyleSheet.create({
     paddingVertical: space[4],
     paddingHorizontal: space[8],
   },
+  // The picture starts at the top edge, and the button stays over it.
+  overHero: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1 },
   title: { flex: 1, textAlign: 'center' },
   otherSide: { width: 48 },
   content: {

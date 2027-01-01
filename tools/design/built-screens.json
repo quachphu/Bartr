@@ -50,76 +50,98 @@
     "preferences/review": ["1.28"],
     "preferences/done": ["1.29"],
     "policies/[document]": ["16.24", "16.25", "16.26"],
-    "(tabs)/home": ["2.11", "2.18"],
-    "(tabs)/profile": ["14.01", "16.01", "16.09"]
+    "(tabs)/home": ["2.11", "2.12", "2.18"],
+    "(tabs)/profile": ["14.01", "16.01", "16.09"],
+    "(tabs)/list": ["4.01"],
+    "new-item/photos": ["4.02", "4.03", "4.12", "4.13", "4.21", "18.16"],
+    "new-item/reading": ["4.04", "4.14", "4.15"],
+    "new-item/details": ["4.05", "4.06", "4.11", "4.20", "14.28", "18.17"],
+    "new-item/label": ["4.22"],
+    "new-item/label-tips": ["4.23"],
+    "new-item/measure": ["4.24", "4.25", "4.26"],
+    "new-item/country": ["4.28"],
+    "new-item/way": ["4.07"],
+    "new-item/swap": ["4.29", "14.40"],
+    "new-item/gift": ["4.31"],
+    "new-item/preview": ["4.16", "4.27", "4.34", "4.36"],
+    "new-item/published": ["4.44", "4.50"],
+    "items/[id]": ["3.07", "3.22", "3.36"],
+    "my-items/index": ["14.09", "14.10"],
+    "my-items/[id]": ["14.12", "14.14", "14.32"],
+    "my-items/remove": ["14.15", "14.33"],
+    "settings/ai": ["16.15"]
   },
   "renamed": {
     "N": "Noor",
-    "E": "Eli"
+    "E": "Eli",
+    "Icon close area": "Close",
+    "Back (2)": "Back",
+    "Camera light": "Turn on the camera light",
+    "Edit details, photos or price": "Edit details or photos",
+    "View more jackets": "View other items"
   },
   "leftOut": {
     "everywhere": {
-      "Search": "Items are not built yet (part 2 of the build plan)",
-      "List": "Items are not built yet (part 2 of the build plan)",
-      "Exchanges": "Exchanges are not built yet (part 3 of the build plan)"
+      "Search": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Exchanges": "Exchanges are not built yet (part 5 of the build plan)"
     },
     "2.11": {
-      "Search clothes": "Items are not built yet (part 2 of the build plan)",
+      "Search clothes": "Search and saved items are not built yet (part 3 of the build plan)",
       "Buy": "Money is switched off",
-      "Swap": "Items are not built yet (part 2 of the build plan)",
+      "Swap": "Search and saved items are not built yet (part 3 of the build plan)",
       "Borrow": "Money is switched off",
-      "Free": "Items are not built yet (part 2 of the build plan)",
-      "Free (2)": "Items are not built yet (part 2 of the build plan)",
-      "Swap only": "Items are not built yet (part 2 of the build plan)",
-      "$…": "Items are not built yet (part 2 of the build plan)",
-      "$… (2)": "Items are not built yet (part 2 of the build plan)",
-      "$… (3)": "Items are not built yet (part 2 of the build plan)",
-      "$… (4)": "Items are not built yet (part 2 of the build plan)",
-      "$… (5)": "Items are not built yet (part 2 of the build plan)",
-      "$… (6)": "Items are not built yet (part 2 of the build plan)",
+      "Free": "An example item or folder",
+      "Free (2)": "An example item or folder",
+      "Swap only": "An example item or folder",
+      "$…": "An example item or folder",
+      "$… (2)": "An example item or folder",
+      "$… (3)": "An example item or folder",
+      "$… (4)": "An example item or folder",
+      "$… (5)": "An example item or folder",
+      "$… (6)": "An example item or folder",
       "Borrow for one evening": "Money is switched off"
     },
     "2.18": {
-      "Search clothes": "Items are not built yet (part 2 of the build plan)",
-      "Saved": "Items are not built yet (part 2 of the build plan)",
+      "Search clothes": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Saved": "Search and saved items are not built yet (part 3 of the build plan)",
       "Buy": "Money is switched off",
-      "Swap": "Items are not built yet (part 2 of the build plan)",
+      "Swap": "Search and saved items are not built yet (part 3 of the build plan)",
       "Borrow": "Money is switched off",
-      "Free": "Items are not built yet (part 2 of the build plan)",
-      "Free (2)": "Items are not built yet (part 2 of the build plan)",
-      "Swap only": "Items are not built yet (part 2 of the build plan)",
-      "$…": "Items are not built yet (part 2 of the build plan)",
-      "$… (2)": "Items are not built yet (part 2 of the build plan)",
-      "$… (3)": "Items are not built yet (part 2 of the build plan)",
-      "$… (4)": "Items are not built yet (part 2 of the build plan)",
-      "$… (5)": "Items are not built yet (part 2 of the build plan)",
-      "$… (6)": "Items are not built yet (part 2 of the build plan)",
+      "Free": "An example item or folder",
+      "Free (2)": "An example item or folder",
+      "Swap only": "An example item or folder",
+      "$…": "An example item or folder",
+      "$… (2)": "An example item or folder",
+      "$… (3)": "An example item or folder",
+      "$… (4)": "An example item or folder",
+      "$… (5)": "An example item or folder",
+      "$… (6)": "An example item or folder",
       "Borrow for one evening": "Money is switched off",
       "Notifications": "Nothing is sent yet, so nothing could be listed",
-      "Add your first item": "Items are not built yet (part 2 of the build plan)",
-      "Save three items you like": "Items are not built yet (part 2 of the build plan)",
+      "Add your first item": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Save three items you like": "Search and saved items are not built yet (part 3 of the build plan)",
       "Learn how payments work": "Money is switched off",
-      "See three short tips": "Items are not built yet (part 2 of the build plan)"
+      "See three short tips": "Search and saved items are not built yet (part 3 of the build plan)"
     },
     "14.01": {
-      "$…": "Items are not built yet (part 2 of the build plan)",
-      "Add": "Items are not built yet (part 2 of the build plan)",
-      "Events": "Items are not built yet (part 2 of the build plan)",
-      "Found here": "Items are not built yet (part 2 of the build plan)",
-      "Free": "Items are not built yet (part 2 of the build plan)",
-      "Interview": "Items are not built yet (part 2 of the build plan)",
-      "Looks": "Items are not built yet (part 2 of the build plan)",
-      "My items": "Items are not built yet (part 2 of the build plan)",
-      "New": "Items are not built yet (part 2 of the build plan)",
-      "Saved": "Items are not built yet (part 2 of the build plan)",
-      "Winter": "Items are not built yet (part 2 of the build plan)",
-      "24": "Items are not built yet (part 2 of the build plan)",
-      "31": "Items are not built yet (part 2 of the build plan)",
-      "9": "Items are not built yet (part 2 of the build plan)",
-      "Exchanged": "Exchanges are not built yet (part 3 of the build plan)",
-      "Exchanged (2)": "Exchanges are not built yet (part 3 of the build plan)",
-      "4.8": "Exchanges are not built yet (part 3 of the build plan)",
-      "Impact": "Exchanges are not built yet (part 3 of the build plan)",
+      "$…": "An example item or folder",
+      "Add": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Events": "An example item or folder",
+      "Found here": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Free": "An example item or folder",
+      "Interview": "An example item or folder",
+      "Looks": "Search and saved items are not built yet (part 3 of the build plan)",
+      "My items": "Search and saved items are not built yet (part 3 of the build plan)",
+      "New": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Saved": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Winter": "An example item or folder",
+      "24": "Search and saved items are not built yet (part 3 of the build plan)",
+      "31": "Search and saved items are not built yet (part 3 of the build plan)",
+      "9": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Exchanged": "Exchanges are not built yet (part 5 of the build plan)",
+      "Exchanged (2)": "Exchanges are not built yet (part 5 of the build plan)",
+      "4.8": "Exchanges are not built yet (part 5 of the build plan)",
+      "Impact": "Exchanges are not built yet (part 5 of the build plan)",
       "Payments": "Money is switched off",
       "Edit profile": "This setting is not built yet",
       "Share profile": "A profile has no public page yet",
@@ -157,6 +179,65 @@
     },
     "16.26": {
       "Action": "A layer name of the share button. The documents are drafts, so they are not shared yet"
+    },
+    "2.12": {
+      "Saved": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Notifications": "Nothing is sent yet, so nothing could be listed",
+      "Search clothes": "Search and saved items are not built yet (part 3 of the build plan)",
+      "Borrow": "Money is switched off"
+    },
+    "18.16": {
+      "(the whole screen)": "The message stays while the light is on. The light button turns it off"
+    },
+    "4.04": {
+      "(the whole screen)": "The prototype moves on by itself. The app waits for \"View the draft\""
+    },
+    "4.26": {
+      "See how students will see it": "The preview before publishing shows it, and the field already says the words"
+    },
+    "4.27": {
+      "Back to the details": "The preview has \"Edit the details\""
+    },
+    "4.07": {
+      "Lend": "Money is switched off",
+      "Offer it in more than one way": "The first version has one way for each item. Selling and lending need it first"
+    },
+    "4.44": {
+      "Share this listing": "An item has no public page yet, so a link would open nothing"
+    },
+    "4.50": {
+      "Share this listing": "An item has no public page yet, so a link would open nothing"
+    },
+    "3.07": {
+      "Action": "Report and share need the safety center, which is not built yet",
+      "$…": "Similar items need the search (part 3 of the build plan)",
+      "$… (2)": "Similar items need the search (part 3 of the build plan)"
+    },
+    "3.22": {
+      "Action": "Report and share need the safety center, which is not built yet",
+      "D": "Other students have no public profile yet",
+      "Swap for this item": "Offers are not built yet (part 5 of the build plan)",
+      "Message Daniel": "Messages are not built yet (part 7 of the build plan)"
+    },
+    "3.36": {
+      "Action": "Report and share need the safety center, which is not built yet",
+      "Total price. View the details": "Money is switched off"
+    },
+    "14.09": {
+      "Action": "The button \"List an item\" on the same screen does this"
+    },
+    "14.10": {
+      "Action": "The button \"List an item\" on the same screen does this",
+      "Cream sweater": "An example item"
+    },
+    "14.12": {
+      "1 offer to buy": "Offers are not built yet (part 5 of the build plan)",
+      "1 request to borrow": "Offers are not built yet (part 5 of the build plan)",
+      "Days when it is available": "Money is switched off",
+      "Action": "An item has no public page yet, so a link would open nothing"
+    },
+    "16.15": {
+      "Read how we use AI": "The document about AI is a draft. The screen links to the Privacy Policy"
     }
   }
 }

@@ -2,7 +2,7 @@ import { appTabs, TabButton } from '@/components/tab-button';
 import { useTheme } from '@/theme/use-theme';
 import { Tabs } from 'expo-router';
 
-/** Only tabs that exist. Search, List and Exchanges join when their screens are built. */
+/** Only tabs that exist. Search and Exchanges join when their screens are built. */
 export default function TabsLayout() {
   const theme = useTheme();
   return (

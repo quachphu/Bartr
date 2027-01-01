@@ -1,9 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { button, expect, expectGoodScreen, newEmail, test } from './practice';
-
-const heading = (page: Page, name: string | RegExp) =>
-  page.getByRole('heading', { name, exact: true });
+import { button, expect, expectGoodScreen, heading, newEmail, test } from './practice';
 
 async function agreeToAll(page: Page) {
   for (const document of ['Terms of Service', 'Community Guidelines', 'Privacy Policy']) {

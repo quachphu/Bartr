@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme/use-theme';
 
 import { AppText } from './app-text';
+import { CheckMark } from './check-mark';
 
 type ChipGroupProps = {
   label: string;
@@ -13,9 +14,13 @@ type ChipGroupProps = {
   /** The most answers a student can choose. */
   max?: number;
   single?: boolean;
+  help?: string;
+  /** AI chose the answer. A press on it, or on another one, confirms. */
+  toCheck?: boolean;
 };
 
-export function ChipGroup({ label, options, selected, onChange, max, single }: ChipGroupProps) {
+export function ChipGroup(props: ChipGroupProps) {
+  const { label, options, selected, onChange, max, single, help, toCheck = false } = props;
   const theme = useTheme();
   const full = max !== undefined && selected.length >= max;
   const press = (option: string) => {
@@ -26,7 +31,10 @@ export function ChipGroup({ label, options, selected, onChange, max, single }: C
 
   return (
     <View style={styles.group}>
-      <AppText kind="label">{label}</AppText>
+      <View style={styles.top}>
+        <AppText kind="label">{label}</AppText>
+        {toCheck && <CheckMark />}
+      </View>
       <View
         accessibilityRole={single ? 'radiogroup' : undefined}
         accessibilityLabel={label}
@@ -40,6 +48,7 @@ export function ChipGroup({ label, options, selected, onChange, max, single }: C
               key={option}
               accessibilityRole={single ? 'radio' : 'checkbox'}
               accessibilityLabel={option}
+              accessibilityHint={on && toCheck ? 'Chosen by AI. Please confirm this.' : undefined}
               aria-checked={on}
               aria-disabled={off}
               disabled={off}
@@ -49,12 +58,15 @@ export function ChipGroup({ label, options, selected, onChange, max, single }: C
                 styles.chip,
                 { borderColor: theme[off ? 'borderSubtle' : 'borderDefault'] },
                 pressed && { backgroundColor: theme.bgTertiary },
-                on && { backgroundColor: theme.actionPrimary, borderColor: theme.actionPrimary },
+                on &&
+                  (toCheck
+                    ? [styles.stitched, { borderColor: theme.borderStitch }]
+                    : { backgroundColor: theme.actionPrimary, borderColor: theme.actionPrimary }),
               ]}
             >
               <AppText
                 kind="label"
-                color={on ? 'textInverse' : off ? 'textDisabled' : 'textPrimary'}
+                color={on && !toCheck ? 'textInverse' : off ? 'textDisabled' : 'textPrimary'}
               >
                 {option}
               </AppText>
@@ -62,12 +74,19 @@ export function ChipGroup({ label, options, selected, onChange, max, single }: C
           );
         })}
       </View>
+      {help && (
+        <AppText kind="caption" color="textSecondary">
+          {help}
+        </AppText>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   group: { gap: space[12] },
+  top: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: space[8] },
+  stitched: { borderStyle: 'dashed', borderWidth: 1.5 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space[8] },
   chip: {
     minHeight: minTouchTarget - 4,

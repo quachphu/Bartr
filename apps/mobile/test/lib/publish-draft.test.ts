@@ -1,0 +1,91 @@
+import * as backend from '@/lib/backend';
+import { addPhoto, changeDraft, currentDraft, deleteAllDrafts } from '@/lib/draft-store';
+import { publishDraft } from '@/lib/publish-draft';
+
+const mockFiles = new Map<string, string>();
+jest.mock('@/lib/supabase', () => ({ supabase: {} }));
+jest.mock('expo-crypto', () => {
+  let count = 0;
+  return { randomUUID: () => `uuid-${String((count += 1))}` };
+});
+jest.mock('@/lib/draft-files', () => ({
+  readDrafts: () => mockFiles.get('drafts') ?? null,
+  writeDrafts: (text: string) => void mockFiles.set('drafts', text),
+  keepPhoto: async (uri: string) => {
+    mockFiles.set(uri, 'photo');
+    return uri;
+  },
+  uriOfFile: (name: string) => name,
+  readPhoto: async (name: string) => name,
+  deletePhoto: (name: string) => void mockFiles.delete(name),
+}));
+jest.mock('@/lib/backend', () => ({
+  ...jest.requireActual('@/lib/backend'),
+  sendPhoto: jest.fn(),
+  publishItem: jest.fn(),
+  changeItem: jest.fn(),
+}));
+const sendPhoto = jest.mocked(backend.sendPhoto);
+const publishItem = jest.mocked(backend.publishItem);
+const saved = () => JSON.parse(mockFiles.get('drafts') ?? '[]') as { title: string }[];
+
+beforeEach(async () => {
+  jest.resetAllMocks();
+  deleteAllDrafts();
+  mockFiles.clear();
+  changeDraft({ title: 'Blazer', way: 'swap', promise: true });
+  await addPhoto('front', 'front.jpg');
+  await addPhoto('back', 'back.jpg');
+});
+
+test('every change is saved on the phone, and a new front photo replaces the old one', async () => {
+  expect(saved()).toMatchObject([{ title: 'Blazer' }]);
+  await addPhoto('front', 'better.jpg');
+  expect(currentDraft().photos.map(({ file }) => file)).toEqual(['better.jpg', 'back.jpg']);
+  expect(mockFiles.has('front.jpg')).toBe(false);
+});
+
+test('after publishing, the draft and its photos are gone from the phone', async () => {
+  sendPhoto.mockResolvedValueOnce({ id: 'p1' }).mockResolvedValueOnce({ id: 'p2' });
+  publishItem.mockResolvedValue({ id: 'item-1' });
+  const { key } = currentDraft();
+
+  await expect(publishDraft()).resolves.toBe('item-1');
+  expect(publishItem).toHaveBeenCalledWith(
+    key,
+    expect.objectContaining({
+      photos: [
+        { id: 'p1', part: 'front' },
+        { id: 'p2', part: 'back' },
+      ],
+    }),
+  );
+  expect(saved()).toEqual([]);
+  expect([...mockFiles.keys()]).toEqual(['drafts']);
+});
+
+test('after a lost connection, only the missing photo is sent again, with the same key', async () => {
+  sendPhoto
+    .mockResolvedValueOnce({ id: 'p1' })
+    .mockRejectedValueOnce(new backend.BackendError('offline'));
+  const { key } = currentDraft();
+  await expect(publishDraft()).rejects.toMatchObject({ code: 'offline' });
+  expect(publishItem).not.toHaveBeenCalled();
+  expect(saved()).toHaveLength(1);
+
+  sendPhoto.mockResolvedValueOnce({ id: 'p2' });
+  publishItem.mockResolvedValue({ id: 'item-1' });
+  await publishDraft();
+  expect(sendPhoto).toHaveBeenCalledTimes(3);
+  expect(publishItem).toHaveBeenCalledWith(key, expect.anything());
+});
+
+test('photos that the server deleted after a day are sent once more', async () => {
+  sendPhoto.mockImplementation(async () => ({ id: `p${String(sendPhoto.mock.calls.length)}` }));
+  publishItem
+    .mockRejectedValueOnce(new backend.BackendError('photo_unknown'))
+    .mockResolvedValueOnce({ id: 'item-1' });
+  await publishDraft();
+  expect(sendPhoto).toHaveBeenCalledTimes(4);
+  expect(publishItem.mock.calls[1]?.[1].photos.map(({ id }) => id)).toEqual(['p3', 'p4']);
+});
