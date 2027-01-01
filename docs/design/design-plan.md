@@ -154,8 +154,9 @@ sale or loan. There is no long tour. The goal is one useful action in the first 
 
 ### W. Website
 
-Home, how it works, safety, fees, help, policies, delete my account, remove an intimate image, one shared
-item, page not found. The website only explains BARTR. Students trade in the app.
+Home, early access, how it works, safety, fees, help, policies, delete my account, remove an intimate image, one
+shared item, page not found. **Before launch** the main button is "Join early access". **After launch** it is "Get the app".
+The early access form is a Google form. It opens inside our page only after a tap, because Google sets its own cookies. The website only explains BARTR. Students trade in the app.
 
 The admin tool for reports is needed for launch, but it is not part of this milestone.
 

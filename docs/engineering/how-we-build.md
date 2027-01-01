@@ -70,12 +70,7 @@ must say what to do instead.
 
 ## Build order
 
-1. Sign-in with a school email, the 18+ check, campus and profile.
-2. Listings, photos and the AI draft.
-3. Browse and search, for guests too.
-4. Offers, deals, handoff with a code, and the ledger.
-5. Chat, alerts, borrowing and returns, earnings.
-6. Reports and blocking, load test, restore test, security test.
+The order, the weeks and what to cut are in the [build plan](build-plan.md#the-order).
 
 ## Sources
 
