@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { openDatabase } from './local-database.mjs';
 
 const testsFolder = join(dirname(fileURLToPath(import.meta.url)), 'database');
+const seed = readFileSync(join(testsFolder, '..', '..', 'seed.sql'), 'utf8');
 
 const tests = readdirSync(testsFolder)
   .filter((name) => name.endsWith('.test.sql'))
@@ -19,6 +20,8 @@ let passed = 0;
 for (const test of tests) {
   // A new database for each file, so one test cannot help or break another.
   const db = await openDatabase();
+  // GitHub starts the database with the made-up settings in it, so we do the same.
+  await db.exec(seed);
   try {
     const results = await db.exec(readFileSync(join(testsFolder, test), 'utf8'));
     const lines = results
