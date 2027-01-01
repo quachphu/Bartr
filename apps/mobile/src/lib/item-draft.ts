@@ -69,6 +69,10 @@ export const blankDraft = (key: string, aiKey: string): ItemDraft => ({
 export const hasContent = ({ photos, title, description }: ItemDraft) =>
   photos.length > 0 || title.trim() !== '' || description.trim() !== '';
 
+/** Where a saved draft continues. Photos that wait for AI go there first. */
+export const placeOf = ({ wantsAi, photos }: ItemDraft) =>
+  wantsAi && photos.length > 0 ? '/new-item/photos' : '/new-item/details';
+
 /** What the first page still needs, in words that fit after "Please add". */
 export function missingDetails(draft: ItemDraft): string[] {
   const needed: [boolean, string][] = [

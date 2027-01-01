@@ -15,7 +15,7 @@ import { Screen } from '@/components/screen';
 import { photoUrl, type MyItem } from '@/lib/backend';
 import { deleteDraft, openDraft, photoSource, useSavedDrafts } from '@/lib/draft-store';
 import { goBack } from '@/lib/go-back';
-import { missingDetails, type ItemDraft } from '@/lib/item-draft';
+import { missingDetails, placeOf, type ItemDraft } from '@/lib/item-draft';
 import { dayWords, listWords, sizeWords, wayWords } from '@/lib/item-words';
 import { useMyItems } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
@@ -116,7 +116,7 @@ function Drafts() {
               status="Not finished"
               onPress={() => {
                 openDraft(draft.key);
-                router.push('/new-item/details');
+                router.push(placeOf(draft));
               }}
             />
             <Button

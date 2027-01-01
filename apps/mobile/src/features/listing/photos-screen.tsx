@@ -44,7 +44,7 @@ export function PhotosScreen({ only }: { only?: PhotoPart }) {
   const [dark, setDark] = useState<string>();
 
   const openNext = () => {
-    if (only === 'label' && wantsAi) router.replace('/new-item/reading');
+    if (only && wantsAi) router.replace('/new-item/reading');
     else if (only) goBack();
     else if (step === 'label') router.push(wantsAi ? '/new-item/reading' : '/new-item/details');
     else setStep(step === 'front' ? 'back' : 'label');

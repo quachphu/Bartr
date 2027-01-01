@@ -11,7 +11,7 @@ import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { changeDraft, openDraft, startDraft, useSavedDrafts } from '@/lib/draft-store';
-import type { ItemDraft } from '@/lib/item-draft';
+import { placeOf } from '@/lib/item-draft';
 import { useAllowAi, useMe, useStart } from '@/lib/queries';
 
 /** The List tab. Nobody takes photos before we know that the listing can be published. */
@@ -163,7 +163,10 @@ function Drafts() {
         icon="edit"
         title="Finish your last draft"
         detail={last.title.trim() || 'No title yet'}
-        onPress={() => continueDraft(last)}
+        onPress={() => {
+          openDraft(last.key);
+          router.push(placeOf(last));
+        }}
       />
       {drafts.length > 1 && (
         <LinkRow
@@ -175,9 +178,4 @@ function Drafts() {
       )}
     </View>
   );
-}
-
-function continueDraft({ key, wantsAi, photos }: ItemDraft) {
-  openDraft(key);
-  router.push(wantsAi && photos.length > 0 ? '/new-item/photos' : '/new-item/details');
 }

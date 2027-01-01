@@ -12,6 +12,7 @@ import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import type { Me, Preferences } from '@/lib/backend';
 import { openDraft, useSavedDrafts } from '@/lib/draft-store';
+import { placeOf } from '@/lib/item-draft';
 import { useMe, useMyItems, usePreferences } from '@/lib/queries';
 
 import { NewItems } from './new-items';
@@ -70,7 +71,7 @@ function OpenDraft() {
       detail={draft.title.trim() || 'Your photos are saved on this phone'}
       onPress={() => {
         openDraft(draft.key);
-        router.push('/new-item/details');
+        router.push(placeOf(draft));
       }}
     />
   );

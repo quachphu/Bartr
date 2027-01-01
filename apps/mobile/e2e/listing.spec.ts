@@ -381,7 +381,15 @@ test.describe('when AI cannot help', () => {
     }
     await expect(heading(page, 'We could not recognize a single item')).toBeVisible();
     await expectGoodScreen(page);
-    await button(page, 'Fill in the details myself').click();
+
+    // A new photo is read again at once.
+    await button(page, 'Take a new photo').click();
+    await expect(heading(page, 'Add a photo')).toBeVisible();
+    await choosePhotos(page, 'Library', 'green-hoodie');
+    await expect(heading(page, 'Add a photo')).toBeHidden();
+    await expect(heading(page, 'We could not recognize a single item').last()).toBeVisible();
+
+    await button(page, 'Fill in the details myself').last().click();
     await expect(button(page, 'Front photo')).toBeVisible();
     await expect(heading(page, 'Please describe your item')).toBeVisible();
   });
