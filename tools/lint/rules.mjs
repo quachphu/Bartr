@@ -7,6 +7,18 @@ const rule = (message, create) => ({
   meta: { type: 'problem', schema: [], messages: { found: message } },
   create,
 });
+const inScreens = (path) => /[\\/]src[\\/](app|components|features)[\\/]/.test(path);
+const calledName = ({ callee }) =>
+  callee.type === 'MemberExpression' ? callee.property.name : callee.name;
+/** Reports a call in screens and components. The same call in src/lib is allowed. */
+const noCallInScreens = (names) => (context) =>
+  inScreens(context.filename)
+    ? {
+        CallExpression(node) {
+          if (names.test(calledName(node))) context.report({ node, messageId: 'found' });
+        },
+      }
+    : {};
 const testCalls = new Set(['test', 'it', 'describe']);
 
 export const rules = {
@@ -112,6 +124,42 @@ export const rules = {
         if (chained || short) context.report({ node: callee, messageId: 'found' });
       },
     }),
+  ),
+
+  'no-effect': rule(
+    'Effects run at surprising moments and repeat. Do the work in the button, compute the value while drawing, or load data with useQuery. If a phone event needs listening, put one hook in src/lib.',
+    noCallInScreens(/^use(Layout|Insertion)?Effect$/),
+  ),
+
+  'no-timer': rule(
+    'A timer hides the real cause and breaks on slow phones. Wait for the event itself: onLoad, the end of the animation, or the answer of the request.',
+    noCallInScreens(/^(setTimeout|setInterval|setImmediate|requestAnimationFrame)$/),
+  ),
+
+  'no-dead-button': rule(
+    'Every button must do something. Connect it to the screen that tools/design/figma-map.json names, or leave the button out.',
+    (context) => {
+      const empty = (node) => {
+        if (node?.type === 'Identifier') return node.name === 'undefined';
+        if (node?.type === 'Literal') return ['', '#', null].includes(node.value);
+        if (!/Function/.test(node?.type)) return false;
+        const body = node.body.type === 'BlockStatement' ? node.body.body : [node.body];
+        return body.every((line) => {
+          const call = line.type === 'ExpressionStatement' ? line.expression : line;
+          if (call.type !== 'CallExpression') return false;
+          const { callee } = call;
+          return callee.name === 'alert' || callee.object?.name === 'console';
+        });
+      };
+      return {
+        JSXAttribute(node) {
+          if (!/^(onPress|onClick|href)$/.test(node.name.name) || !node.value) return;
+          const value =
+            node.value.type === 'JSXExpressionContainer' ? node.value.expression : node.value;
+          if (empty(value)) context.report({ node, messageId: 'found' });
+        },
+      };
+    },
   ),
 
   'explain-disable': rule(

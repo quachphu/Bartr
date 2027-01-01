@@ -19,6 +19,7 @@ export function SignUpForm() {
 
   function open() {
     window.clearTimeout(timer.current);
+    // eslint-disable-next-line bartr/no-timer -- a blocked frame sends no event, so only time can tell
     timer.current = window.setTimeout(() => setState('failed'), longestWait);
     setState('opening');
   }

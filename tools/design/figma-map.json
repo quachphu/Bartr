@@ -1,0 +1,6809 @@
+{
+  "0.01": {
+    "name": "Welcome",
+    "buttons": {
+      "Begin the tour": "0.02",
+      "I already have an account": "1.30"
+    }
+  },
+  "0.02": {
+    "name": "Five ways to exchange",
+    "buttons": {
+      "Back": "back",
+      "Show me how to sell": "0.03"
+    }
+  },
+  "0.03": {
+    "name": "Selling: confirm a detail",
+    "buttons": {
+      "Back": "back",
+      "Size": "0.04",
+      "Confirm the size": "0.04"
+    }
+  },
+  "0.04": {
+    "name": "Selling: confirmed",
+    "buttons": {
+      "Back": "back",
+      "Next: how you earn": "0.21"
+    }
+  },
+  "0.05": {
+    "name": "Buying: see the total",
+    "buttons": {
+      "Back": "back",
+      "Camel wool coat": "0.06",
+      "Show what is included": "0.06"
+    }
+  },
+  "0.06": {
+    "name": "Buying: price explained",
+    "buttons": {
+      "Back": "back",
+      "Continue to swapping": "0.07"
+    }
+  },
+  "0.07": {
+    "name": "Swapping: make an offer",
+    "buttons": {
+      "Back": "back",
+      "Suggest this swap": "0.08"
+    }
+  },
+  "0.08": {
+    "name": "Swapping: accepted",
+    "buttons": {
+      "Back": "back",
+      "Continue to borrowing": "0.09"
+    }
+  },
+  "0.09": {
+    "name": "Borrowing: choose a length",
+    "buttons": {
+      "Back": "back",
+      "24 hours": "0.10",
+      "48 hours": "0.19",
+      "72 hours": "0.18",
+      "Choose 24 hours": "0.10"
+    }
+  },
+  "0.10": {
+    "name": "Borrowing: card hold explained, 24 hours",
+    "buttons": {
+      "Back": "back",
+      "Continue to giving away": "0.11"
+    }
+  },
+  "0.11": {
+    "name": "Giving away: choose a student",
+    "buttons": {
+      "Back": "back",
+      "N": "0.12",
+      "E": "0.20",
+      "Choose Noor": "0.12"
+    }
+  },
+  "0.12": {
+    "name": "Giving away: chosen",
+    "buttons": {
+      "Back": "back",
+      "Continue to meeting safely": "0.13"
+    }
+  },
+  "0.13": {
+    "name": "Meeting safely",
+    "buttons": {
+      "Back": "back",
+      "Continue to a practice question": "0.14"
+    }
+  },
+  "0.14": {
+    "name": "Practice question",
+    "buttons": {
+      "Back": "back",
+      "Scan the code and discuss it later": "0.16",
+      "Do not scan, and select “Get help”": "0.15"
+    }
+  },
+  "0.15": {
+    "name": "Practice question: correct",
+    "buttons": {
+      "Back": "back",
+      "Scan the code and discuss it later": "0.16",
+      "Finish the tour": "0.17"
+    }
+  },
+  "0.16": {
+    "name": "Practice question: safer choice",
+    "buttons": {
+      "Back": "back",
+      "Do not scan, and select “Get help”": "0.15",
+      "Try again": "back"
+    }
+  },
+  "0.17": {
+    "name": "Tour completed",
+    "buttons": {
+      "Back": "back",
+      "Create my account": "1.01",
+      "Look around as a guest": "2.11",
+      "I already have an account": "1.30"
+    }
+  },
+  "0.18": {
+    "name": "Borrowing: card hold explained, 72 hours",
+    "buttons": {
+      "Back": "back",
+      "Continue to giving away": "0.11"
+    }
+  },
+  "0.19": {
+    "name": "Borrowing: card hold explained, 48 hours",
+    "buttons": {
+      "Back": "back",
+      "Continue to giving away": "0.11"
+    }
+  },
+  "0.20": {
+    "name": "Giving away: Eli chosen",
+    "buttons": {
+      "Back": "back",
+      "Continue to meeting safely": "0.13"
+    }
+  },
+  "0.21": {
+    "name": "Selling: how you earn",
+    "buttons": {
+      "Back": "back",
+      "Continue to buying": "0.05"
+    }
+  },
+  "1.01": {
+    "name": "Age check",
+    "buttons": {
+      "Back": "back",
+      "I am 18 or older": "1.02",
+      "I am under 18": "1.32"
+    }
+  },
+  "1.02": {
+    "name": "School email",
+    "buttons": {
+      "Back": "back",
+      "Send code": "1.03"
+    }
+  },
+  "1.03": {
+    "name": "Enter code",
+    "buttons": {
+      "Back": "back",
+      "4": "1.04",
+      "Change email": "1.02",
+      "Continue": "1.04"
+    }
+  },
+  "1.04": {
+    "name": "Your name",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.05"
+    }
+  },
+  "1.05": {
+    "name": "Choose a username",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.06"
+    }
+  },
+  "1.06": {
+    "name": "Terms and choices",
+    "buttons": {
+      "Back": "back",
+      "Terms of Service": "16.24",
+      "Community Guidelines": "16.26",
+      "Privacy Policy": "16.25",
+      "Create my account": "1.07"
+    }
+  },
+  "1.07": {
+    "name": "Our promises",
+    "buttons": {
+      "Back": "back",
+      "Community Guidelines": "16.26",
+      "Terms": "16.24",
+      "I agree to these promises": "1.08"
+    }
+  },
+  "1.08": {
+    "name": "Set your preferences",
+    "buttons": {
+      "Back": "back",
+      "Begin": "1.09",
+      "Continue later": "2.18"
+    }
+  },
+  "1.09": {
+    "name": "Your photo",
+    "buttons": {
+      "Back": "back",
+      "Take a photo": "1.10",
+      "Choose from my photos": "1.10",
+      "Skip this step": "1.11"
+    }
+  },
+  "1.10": {
+    "name": "Adjust photo",
+    "buttons": {
+      "Icon close area": "back",
+      "Use this photo": "1.11"
+    }
+  },
+  "1.11": {
+    "name": "Sections you wish to see",
+    "buttons": {
+      "Back": "back",
+      "Continue to sizes": "1.12",
+      "Skip this step": "1.18"
+    }
+  },
+  "1.12": {
+    "name": "Your sizes",
+    "buttons": {
+      "Back": "back",
+      "Tops": "1.13",
+      "Trousers and jeans": "1.14",
+      "Shoes": "1.15",
+      "Shirts with a collar": "1.16",
+      "Measurements": "1.17",
+      "Continue": "1.18",
+      "Skip this step": "1.18"
+    }
+  },
+  "1.13": {
+    "name": "Tops, dresses and coats",
+    "buttons": {
+      "Back": "back",
+      "My size is not listed": "1.17",
+      "Save": "back"
+    }
+  },
+  "1.14": {
+    "name": "Trousers and jeans",
+    "buttons": {
+      "Back": "back",
+      "My size is not listed": "1.17",
+      "Save": "back"
+    }
+  },
+  "1.15": {
+    "name": "Shoes",
+    "buttons": {
+      "Back": "back",
+      "My size is not listed": "1.17",
+      "Save": "back"
+    }
+  },
+  "1.16": {
+    "name": "Shirts with a collar",
+    "buttons": {
+      "Back": "back",
+      "My size is not listed": "1.17",
+      "Save": "back"
+    }
+  },
+  "1.17": {
+    "name": "Measurements",
+    "buttons": {
+      "Back": "back",
+      "Save": "back"
+    }
+  },
+  "1.18": {
+    "name": "Your style",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.19",
+      "Skip this step": "1.19"
+    }
+  },
+  "1.19": {
+    "name": "What brings you here",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.20",
+      "Skip this step": "1.20"
+    }
+  },
+  "1.20": {
+    "name": "Location explained",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.21",
+      "Choose places myself": "1.22"
+    }
+  },
+  "1.21": {
+    "name": "Phone asks for location",
+    "buttons": {
+      "Allow Once": "1.22",
+      "Allow While Using App": "1.22",
+      "Don’t Allow": "1.23"
+    }
+  },
+  "1.22": {
+    "name": "Your campus places",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.24",
+      "Skip this step": "1.24"
+    }
+  },
+  "1.23": {
+    "name": "Campus places without location",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.24",
+      "Skip this step": "1.24"
+    }
+  },
+  "1.24": {
+    "name": "When you are free",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.25",
+      "Skip this step": "1.25"
+    }
+  },
+  "1.25": {
+    "name": "Notifications explained",
+    "buttons": {
+      "Back": "back",
+      "Turn on notifications": "1.26",
+      "Not now": "1.27"
+    }
+  },
+  "1.26": {
+    "name": "Phone asks for notifications",
+    "buttons": {
+      "Allow": "1.27",
+      "Don’t Allow": "1.27"
+    }
+  },
+  "1.27": {
+    "name": "What others see",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.28"
+    }
+  },
+  "1.28": {
+    "name": "Please review your details",
+    "buttons": {
+      "Back": "back",
+      "Name shown to others": "14.23",
+      "Username": "14.23",
+      "Photo": "1.40",
+      "Sizes": "14.05",
+      "Style": "14.24",
+      "Meetup places": "14.06",
+      "Availability": "14.07",
+      "Notifications": "16.06",
+      "Everything is correct": "1.42"
+    }
+  },
+  "1.29": {
+    "name": "You are all set",
+    "buttons": {
+      "Go to Home": "2.18",
+      "View my profile": "14.01"
+    }
+  },
+  "1.30": {
+    "name": "Log in",
+    "buttons": {
+      "Back": "back",
+      "Send code": "1.31",
+      "I would like to create an account": "1.01"
+    }
+  },
+  "1.31": {
+    "name": "Log in code",
+    "buttons": {
+      "Back": "back",
+      "Change email": "1.30",
+      "Log in": "2.01",
+      "I cannot access this email": "1.39"
+    }
+  },
+  "1.32": {
+    "name": "Age check, not yet",
+    "buttons": {
+      "Back": "0.01",
+      "Return to the start": "0.01"
+    }
+  },
+  "1.33": {
+    "name": "School email, wrong email type",
+    "buttons": {
+      "Back": "back",
+      "Send code": "1.03"
+    },
+    "opensBy": "state"
+  },
+  "1.34": {
+    "name": "School email, school not open",
+    "buttons": {
+      "Back": "back",
+      "Browse items": "2.11",
+      "Inform me when it opens": "2.11"
+    },
+    "opensBy": "state"
+  },
+  "1.35": {
+    "name": "Enter code, wrong code",
+    "buttons": {
+      "Back": "1.02",
+      "Send a new code": "1.03",
+      "Continue": "1.03",
+      "Change email": "1.02"
+    },
+    "opensBy": "state"
+  },
+  "1.36": {
+    "name": "Enter code, code expired",
+    "buttons": {
+      "Back": "1.02",
+      "Send a new code": "1.03"
+    },
+    "opensBy": "state"
+  },
+  "1.37": {
+    "name": "Your name, missing answer",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.05"
+    },
+    "opensBy": "state"
+  },
+  "1.38": {
+    "name": "No account yet",
+    "buttons": {
+      "Back": "1.30",
+      "Create an account with this email": "1.01",
+      "Use another email": "1.30"
+    },
+    "opensBy": "state"
+  },
+  "1.39": {
+    "name": "Lost school email",
+    "buttons": {
+      "Back": "back",
+      "Contact our team": "17.10",
+      "Back to log in": "1.30"
+    }
+  },
+  "1.40": {
+    "name": "Change my photo (setup)",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Take a photo": "1.41",
+      "Choose from my photos": "1.41",
+      "Remove my photo": "close"
+    }
+  },
+  "1.41": {
+    "name": "Adjust my photo (setup)",
+    "buttons": {
+      "Icon close area": "1.28",
+      "Use this photo": "1.28"
+    }
+  },
+  "1.42": {
+    "name": "Before you earn money",
+    "buttons": {
+      "Back": "back",
+      "Continue": "1.29",
+      "How long the check takes": "15.57"
+    }
+  },
+  "2.01": {
+    "name": "Home",
+    "buttons": {
+      "Saved": "2.07",
+      "Notifications": "2.10",
+      "Search clothes": "2.02",
+      "Buy": "2.30",
+      "Swap": "2.28",
+      "Borrow": "2.27",
+      "Free": "2.29",
+      "$…": "3.01",
+      "$… (2)": "3.21",
+      "Free (2)": "12.01",
+      "$… (3)": "3.18",
+      "Borrow for one evening": "10.01",
+      "$… (4)": "3.19",
+      "$… (5)": "3.20",
+      "Swap only": "3.22",
+      "$… (6)": "10.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.02": {
+    "name": "Search",
+    "buttons": {
+      "Search clothes": "2.03",
+      "wool": "2.03",
+      "black dress": "2.22",
+      "shoes": "2.23",
+      "Coats": "2.06",
+      "Knits": "2.24",
+      "Shoes": "2.23",
+      "Dresses": "2.22",
+      "Trousers": "2.25",
+      "Bags": "2.26",
+      "Home": "2.01",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.03": {
+    "name": "Search, results",
+    "buttons": {
+      "wool": "2.02",
+      "Sort": "2.05",
+      "Filters: 2": "2.04",
+      "$…": "3.01",
+      "$… (2)": "3.18",
+      "Swap only": "3.22",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.04": {
+    "name": "Filters",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Show 3 items": "close",
+      "Clear all": "close"
+    }
+  },
+  "2.05": {
+    "name": "Sort",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Newest first": "close",
+      "Lowest price": "close",
+      "Best match for my sizes": "close",
+      "Best reviews": "close"
+    }
+  },
+  "2.06": {
+    "name": "Category: coats",
+    "buttons": {
+      "Newest first": "2.05",
+      "$…": "3.01",
+      "$… (2)": "3.19",
+      "Back": "back",
+      "Action": "2.04",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.07": {
+    "name": "Saved",
+    "buttons": {
+      "My lists": "2.08",
+      "Saved searches": "2.09",
+      "$…": "3.01",
+      "$… (2)": "10.01",
+      "$… (3)": "3.18",
+      "No longer available": "3.07",
+      "Back": "back"
+    }
+  },
+  "2.08": {
+    "name": "My lists",
+    "buttons": {
+      "Back": "back",
+      "$…": "10.01",
+      "$… (2)": "3.01",
+      "Add more items": "2.01"
+    }
+  },
+  "2.09": {
+    "name": "Saved searches",
+    "buttons": {
+      "Back": "back",
+      "Green velvet suit": "2.15",
+      "Wool coat, size S": "2.03",
+      "Shoes, size 8": "2.23",
+      "Start a new search": "2.02"
+    }
+  },
+  "2.10": {
+    "name": "Notifications",
+    "buttons": {
+      "Back": "back",
+      "Action": "16.06",
+      "Jordan would like to swap": "9.19",
+      "Meet Priya at 2:00": "8.02",
+      "Ana accepted your request": "10.07",
+      "A price changed": "2.07",
+      "Priya changed a listing": "5.31",
+      "Please answer a report": "17.33"
+    }
+  },
+  "2.11": {
+    "name": "Home, guest",
+    "buttons": {
+      "Create an account": "1.01",
+      "Search clothes": "2.31",
+      "Buy": "2.36",
+      "Swap": "2.34",
+      "Borrow": "2.33",
+      "Free": "2.35",
+      "$…": "3.06",
+      "$… (2)": "3.35",
+      "Free (2)": "3.37",
+      "$… (3)": "3.32",
+      "Borrow for one evening": "3.38",
+      "$… (4)": "3.33",
+      "$… (5)": "3.34",
+      "Swap only": "3.36",
+      "$… (6)": "3.38",
+      "Search": "2.31",
+      "List": "1.01",
+      "Exchanges": "1.01",
+      "Profile": "1.01"
+    }
+  },
+  "2.12": {
+    "name": "Home, new campus",
+    "buttons": {
+      "Saved": "2.07",
+      "Notifications": "2.10",
+      "Search clothes": "2.02",
+      "Buy": "2.30",
+      "Swap": "2.28",
+      "Borrow": "2.27",
+      "Free": "2.29",
+      "List an item": "4.01",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    },
+    "opensBy": "state"
+  },
+  "2.13": {
+    "name": "Home, loading",
+    "buttons": {
+      "Saved": "2.07",
+      "Notifications": "2.10",
+      "Search clothes": "2.02",
+      "Buy": "2.30",
+      "Swap": "2.28",
+      "Borrow": "2.27",
+      "Free": "2.29",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    },
+    "opensBy": "state"
+  },
+  "2.14": {
+    "name": "Home, offline",
+    "buttons": {
+      "Saved": "2.07",
+      "Notifications": "2.10",
+      "$…": "3.01",
+      "$… (2)": "3.21",
+      "$… (3)": "3.18",
+      "$… (4)": "3.20",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    },
+    "opensBy": "state"
+  },
+  "2.15": {
+    "name": "Search, no results",
+    "buttons": {
+      "green velvet suit": "2.02",
+      "Save this search": "2.09",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.16": {
+    "name": "Saved, empty",
+    "buttons": {
+      "Back": "back",
+      "Browse items": "2.01"
+    },
+    "opensBy": "state"
+  },
+  "2.17": {
+    "name": "Notifications, empty",
+    "buttons": {
+      "Back": "back",
+      "Browse items": "2.01"
+    },
+    "opensBy": "state"
+  },
+  "2.18": {
+    "name": "Home, first visit",
+    "buttons": {
+      "Saved": "2.07",
+      "Notifications": "2.10",
+      "Search clothes": "2.02",
+      "Buy": "2.30",
+      "Swap": "2.28",
+      "Borrow": "2.27",
+      "Free": "2.29",
+      "Add your first item": "4.01",
+      "Save three items you like": "2.01",
+      "Learn how payments work": "17.08",
+      "See three short tips": "2.19",
+      "$…": "3.01",
+      "$… (2)": "3.21",
+      "Free (2)": "12.01",
+      "$… (3)": "3.18",
+      "Borrow for one evening": "10.01",
+      "$… (4)": "3.19",
+      "$… (5)": "3.20",
+      "Swap only": "3.22",
+      "$… (6)": "10.01",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.19": {
+    "name": "Tip: search and ways",
+    "buttons": {
+      "Close tips": "close",
+      "Next tip": "2.20"
+    }
+  },
+  "2.20": {
+    "name": "Tip: list an item",
+    "buttons": {
+      "Close tips": "close",
+      "Next tip": "2.21"
+    }
+  },
+  "2.21": {
+    "name": "Tip: your exchanges",
+    "buttons": {
+      "Close tips": "close",
+      "Finish": "close"
+    }
+  },
+  "2.22": {
+    "name": "Search, results: black dress",
+    "buttons": {
+      "black dress": "2.02",
+      "Sort": "2.05",
+      "Filters": "2.04",
+      "$…": "10.01",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.23": {
+    "name": "Search, no results: shoes",
+    "buttons": {
+      "shoes": "2.02",
+      "Save this search": "2.09",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.24": {
+    "name": "Search, results: knits",
+    "buttons": {
+      "knits": "2.02",
+      "Sort": "2.05",
+      "Filters": "2.04",
+      "$…": "3.18",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.25": {
+    "name": "Search, results: trousers",
+    "buttons": {
+      "trousers": "2.02",
+      "Sort": "2.05",
+      "Filters": "2.04",
+      "Swap only": "3.22",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.26": {
+    "name": "Search, results: bags",
+    "buttons": {
+      "bags": "2.02",
+      "Sort": "2.05",
+      "Filters": "2.04",
+      "$…": "3.21",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.27": {
+    "name": "Filter: items to borrow",
+    "buttons": {
+      "Newest first": "2.05",
+      "$…": "10.01",
+      "Back": "back",
+      "Action": "2.04",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.28": {
+    "name": "Filter: items to swap",
+    "buttons": {
+      "Newest first": "2.05",
+      "$…": "3.01",
+      "Swap only": "3.22",
+      "Back": "back",
+      "Action": "2.04",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.29": {
+    "name": "Filter: free items",
+    "buttons": {
+      "Newest first": "2.05",
+      "Free": "12.01",
+      "Back": "back",
+      "Action": "2.04",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.30": {
+    "name": "Filter: items to buy",
+    "buttons": {
+      "Newest first": "2.05",
+      "$…": "3.01",
+      "$… (2)": "3.21",
+      "$… (3)": "3.18",
+      "$… (4)": "3.19",
+      "$… (5)": "3.20",
+      "Back": "back",
+      "Action": "2.04",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "2.31": {
+    "name": "Search, guest",
+    "buttons": {
+      "Search clothes": "2.37",
+      "wool": "2.37",
+      "black dress": "3.38",
+      "shoes": "2.32",
+      "Coats": "3.06",
+      "Knits": "3.32",
+      "Shoes": "2.32",
+      "Dresses": "3.38",
+      "Trousers": "3.36",
+      "Bags": "3.35",
+      "Home": "2.11",
+      "List": "1.01",
+      "Exchanges": "1.01",
+      "Profile": "1.01"
+    }
+  },
+  "2.32": {
+    "name": "Search, no results, guest",
+    "buttons": {
+      "shoes": "2.31",
+      "Create an account": "1.01",
+      "Home": "2.11",
+      "Search": "2.31",
+      "List": "1.01",
+      "Exchanges": "1.01",
+      "Profile": "1.01"
+    }
+  },
+  "2.33": {
+    "name": "Filter, guest: borrow",
+    "buttons": {
+      "Newest first": "2.05",
+      "$…": "3.38",
+      "Back": "back",
+      "Action": "2.04",
+      "Home": "2.11",
+      "Search": "2.31",
+      "List": "1.01",
+      "Exchanges": "1.01",
+      "Profile": "1.01"
+    }
+  },
+  "2.34": {
+    "name": "Filter, guest: swap",
+    "buttons": {
+      "Newest first": "2.05",
+      "$…": "3.06",
+      "Swap only": "3.36",
+      "Back": "back",
+      "Action": "2.04",
+      "Home": "2.11",
+      "Search": "2.31",
+      "List": "1.01",
+      "Exchanges": "1.01",
+      "Profile": "1.01"
+    }
+  },
+  "2.35": {
+    "name": "Filter, guest: free",
+    "buttons": {
+      "Newest first": "2.05",
+      "Free": "3.37",
+      "Back": "back",
+      "Action": "2.04",
+      "Home": "2.11",
+      "Search": "2.31",
+      "List": "1.01",
+      "Exchanges": "1.01",
+      "Profile": "1.01"
+    }
+  },
+  "2.36": {
+    "name": "Filter, guest: buy",
+    "buttons": {
+      "Newest first": "2.05",
+      "$…": "3.06",
+      "$… (2)": "3.35",
+      "$… (3)": "3.32",
+      "$… (4)": "3.33",
+      "$… (5)": "3.34",
+      "Back": "back",
+      "Action": "2.04",
+      "Home": "2.11",
+      "Search": "2.31",
+      "List": "1.01",
+      "Exchanges": "1.01",
+      "Profile": "1.01"
+    }
+  },
+  "2.37": {
+    "name": "Search, results, guest: wool",
+    "buttons": {
+      "wool": "2.31",
+      "Sort": "2.05",
+      "Filters": "2.04",
+      "$…": "3.06",
+      "$… (2)": "3.32",
+      "Swap only": "3.36",
+      "Home": "2.11",
+      "Search": "2.31",
+      "List": "1.01",
+      "Exchanges": "1.01",
+      "Profile": "1.01"
+    }
+  },
+  "3.01": {
+    "name": "Item",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.04",
+      "1 of 3": "3.02",
+      "Total price. View the details": "3.03",
+      "Suggest a lower price": "5.09",
+      "P": "3.08",
+      "Buy for $…": "5.01",
+      "Swap": "9.01",
+      "Message Priya": "13.08"
+    }
+  },
+  "3.02": {
+    "name": "Photos",
+    "buttons": {
+      "Icon close area": "back",
+      "Icon more area": "3.04"
+    }
+  },
+  "3.03": {
+    "name": "Price details",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "3.04": {
+    "name": "Item menu",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Share": "3.05",
+      "View Priya’s other items": "3.08",
+      "Hide this item": "2.01",
+      "Report this item": "17.13"
+    }
+  },
+  "3.05": {
+    "name": "Share an item",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Copy link": "18.09",
+      "Send in a BARTR message": "13.02",
+      "More apps": "18.10"
+    }
+  },
+  "3.06": {
+    "name": "Item, guest",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.40",
+      "Total price. View the details": "3.03",
+      "Create an account": "1.01",
+      "Continue browsing": "2.11"
+    }
+  },
+  "3.07": {
+    "name": "Item, gone",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.39",
+      "$…": "3.01",
+      "$… (2)": "3.20",
+      "View more jackets": "2.06"
+    }
+  },
+  "3.08": {
+    "name": "Student",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.25",
+      "4.9": "3.09",
+      "Follow": "3.26",
+      "Message": "13.08",
+      "$…": "3.01",
+      "$… (2)": "3.20"
+    }
+  },
+  "3.09": {
+    "name": "Reviews of Priya",
+    "buttons": {
+      "Back": "back"
+    }
+  },
+  "3.10": {
+    "name": "Profile of Ana",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.25",
+      "Follow": "3.26",
+      "Message": "13.15",
+      "Borrow, $…": "10.01",
+      "$…": "3.18"
+    }
+  },
+  "3.11": {
+    "name": "Profile of Theo",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.25",
+      "Follow": "3.26",
+      "Message": "13.30",
+      "Free": "12.01"
+    }
+  },
+  "3.12": {
+    "name": "Profile of Jordan",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.25",
+      "Follow": "3.26",
+      "Message": "13.20",
+      "$…": "3.19"
+    }
+  },
+  "3.13": {
+    "name": "Profile of Daniel",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.25",
+      "Follow": "3.26",
+      "Message": "13.27",
+      "Swap only": "3.22"
+    }
+  },
+  "3.14": {
+    "name": "Profile of Leila",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.25",
+      "Follow": "3.26",
+      "Message": "13.23",
+      "$…": "3.21"
+    }
+  },
+  "3.15": {
+    "name": "Profile of Noor",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.25",
+      "Follow": "3.26",
+      "Message": "13.32"
+    }
+  },
+  "3.18": {
+    "name": "Item: Cream cable sweater",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.39",
+      "Total price. View the details": "3.27",
+      "A": "3.10",
+      "Buy for $…": "5.16",
+      "Message Ana": "13.15"
+    }
+  },
+  "3.19": {
+    "name": "Item: Denim jacket",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.39",
+      "Total price. View the details": "3.28",
+      "J": "3.12",
+      "Buy for $…": "5.19",
+      "Message Jordan": "13.20"
+    }
+  },
+  "3.20": {
+    "name": "Item: White oxford shirt",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.39",
+      "Total price. View the details": "3.29",
+      "P": "3.08",
+      "Buy for $…": "5.22",
+      "Message Priya": "13.14"
+    }
+  },
+  "3.21": {
+    "name": "Item: Canvas tote",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.39",
+      "Total price. View the details": "3.30",
+      "L": "3.14",
+      "Buy for $…": "5.25",
+      "Message Leila": "13.23"
+    }
+  },
+  "3.22": {
+    "name": "Item: Grey wool trousers",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.39",
+      "D": "3.13",
+      "Swap for this item": "9.29",
+      "Message Daniel": "13.27"
+    }
+  },
+  "3.23": {
+    "name": "Profile of Sam",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.25",
+      "Follow": "3.26"
+    }
+  },
+  "3.24": {
+    "name": "Profile of Eli",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.25",
+      "Follow": "3.26"
+    }
+  },
+  "3.25": {
+    "name": "Student options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Share this profile": "18.09",
+      "Report this student": "17.13",
+      "Block this student": "17.15"
+    }
+  },
+  "3.26": {
+    "name": "Message: following",
+    "buttons": {
+      "(the whole screen)": "close",
+      "You will be informed about new items": "close"
+    }
+  },
+  "3.27": {
+    "name": "Price details: cream cable sweater",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "3.28": {
+    "name": "Price details: denim jacket",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "3.29": {
+    "name": "Price details: white oxford shirt",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "3.30": {
+    "name": "Price details: canvas tote",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "3.31": {
+    "name": "Reviews of Leila",
+    "buttons": {
+      "Back": "back"
+    }
+  },
+  "3.32": {
+    "name": "Item, guest: cream cable sweater",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.40",
+      "Total price. View the details": "3.27",
+      "Create an account": "1.01",
+      "Continue browsing": "2.11"
+    }
+  },
+  "3.33": {
+    "name": "Item, guest: denim jacket",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.40",
+      "Total price. View the details": "3.28",
+      "Create an account": "1.01",
+      "Continue browsing": "2.11"
+    }
+  },
+  "3.34": {
+    "name": "Item, guest: white oxford shirt",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.40",
+      "Total price. View the details": "3.29",
+      "Create an account": "1.01",
+      "Continue browsing": "2.11"
+    }
+  },
+  "3.35": {
+    "name": "Item, guest: canvas tote",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.40",
+      "Total price. View the details": "3.30",
+      "Create an account": "1.01",
+      "Continue browsing": "2.11"
+    }
+  },
+  "3.36": {
+    "name": "Item, guest: grey wool trousers",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.40",
+      "Total price. View the details": "3.03",
+      "Create an account": "1.01",
+      "Continue browsing": "2.11"
+    }
+  },
+  "3.37": {
+    "name": "Item, guest: green hoodie",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.40",
+      "Total price. View the details": "3.03",
+      "Create an account": "1.01",
+      "Continue browsing": "2.11"
+    }
+  },
+  "3.38": {
+    "name": "Item, guest: black slip dress",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.40",
+      "Total price. View the details": "3.03",
+      "Create an account": "1.01",
+      "Continue browsing": "2.11"
+    }
+  },
+  "3.39": {
+    "name": "Item options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Copy the link": "18.09",
+      "Share in another app": "18.10",
+      "Hide this item": "2.01",
+      "Report this item": "17.13"
+    }
+  },
+  "3.40": {
+    "name": "Item options, guest",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Copy the link": "18.09",
+      "Share in another app": "18.10",
+      "Report this item": "17.42"
+    }
+  },
+  "4.01": {
+    "name": "AI permission",
+    "buttons": {
+      "Back": "back",
+      "Allow and continue": "4.02",
+      "Fill in the details myself": "4.11"
+    }
+  },
+  "4.02": {
+    "name": "Camera",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Library": "4.04",
+      "Take photo": "4.21",
+      "Skip": "4.21"
+    }
+  },
+  "4.03": {
+    "name": "Camera, label",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Library": "4.04",
+      "Take photo": "4.04",
+      "No label": "4.22"
+    }
+  },
+  "4.04": {
+    "name": "Working",
+    "buttons": {
+      "(the whole screen)": "4.05",
+      "Back": "back",
+      "View the draft": "4.05",
+      "Fill in the details myself": "4.11"
+    }
+  },
+  "4.05": {
+    "name": "Check details",
+    "buttons": {
+      "Size": "4.06",
+      "The label is missing or not clear": "4.22",
+      "Add a photo": "18.17",
+      "Back": "4.20",
+      "Continue": "4.06"
+    }
+  },
+  "4.06": {
+    "name": "Check details, size corrected",
+    "buttons": {
+      "Back": "back",
+      "Continue": "4.07"
+    }
+  },
+  "4.07": {
+    "name": "Ways to exchange",
+    "buttons": {
+      "Sell": "4.08",
+      "Swap": "4.29",
+      "Lend": "4.30",
+      "Give away": "4.31",
+      "Offer it in more than one way": "4.32",
+      "Back": "4.06"
+    }
+  },
+  "4.08": {
+    "name": "Sell: your price",
+    "buttons": {
+      "Back": "4.07",
+      "View preview": "4.09"
+    }
+  },
+  "4.09": {
+    "name": "Preview",
+    "buttons": {
+      "Back": "back",
+      "Publish": "15.14",
+      "Edit the details": "4.06"
+    }
+  },
+  "4.10": {
+    "name": "Published",
+    "buttons": {
+      "Back": "2.01",
+      "List another item": "4.02",
+      "Share this listing": "4.17",
+      "Go to Home": "2.01"
+    }
+  },
+  "4.11": {
+    "name": "Check details, by hand",
+    "buttons": {
+      "Front": "18.28",
+      "Back": "18.29",
+      "Add": "18.17",
+      "The label is missing or not clear": "4.22",
+      "Back (2)": "back",
+      "Continue": "4.07"
+    }
+  },
+  "4.12": {
+    "name": "Camera, camera is off",
+    "buttons": {
+      "Back": "back",
+      "Open settings": "4.02",
+      "Choose from my photos": "4.04"
+    },
+    "opensBy": "state"
+  },
+  "4.13": {
+    "name": "Camera, photo is dark",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Library": "4.04",
+      "Take photo": "4.21",
+      "Skip": "4.21"
+    },
+    "opensBy": "state"
+  },
+  "4.14": {
+    "name": "Working, taking longer",
+    "buttons": {
+      "Back": "back",
+      "Front": "18.28",
+      "Back (2)": "18.29",
+      "Label": "18.30",
+      "Fill in the details myself": "4.11",
+      "Continue waiting": "4.05"
+    },
+    "opensBy": "state"
+  },
+  "4.15": {
+    "name": "Working, not clothing",
+    "buttons": {
+      "Back": "back",
+      "Front": "18.31",
+      "Take a new photo": "4.02",
+      "Fill in the details myself": "4.11"
+    },
+    "opensBy": "state"
+  },
+  "4.16": {
+    "name": "Preview, not published",
+    "buttons": {
+      "Back": "back",
+      "Try again": "4.10",
+      "Keep as a draft": "2.01"
+    },
+    "opensBy": "state"
+  },
+  "4.17": {
+    "name": "Share my listing",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Story": "4.18",
+      "Messages": "18.10",
+      "Email": "18.10",
+      "More": "18.10",
+      "Copy link": "18.09",
+      "Send in a BARTR message": "13.02",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.18": {
+    "name": "Story picture",
+    "buttons": {
+      "Back": "back",
+      "Choose an app": "18.10",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.19": {
+    "name": "Message: picture saved",
+    "buttons": {
+      "(the whole screen)": "close",
+      "The picture was saved to your photos": "close"
+    }
+  },
+  "4.20": {
+    "name": "Leave this draft",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Save and close": "2.01",
+      "Take new photos": "4.02",
+      "Continue editing": "close"
+    }
+  },
+  "4.21": {
+    "name": "Camera, back",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Library": "4.04",
+      "Take photo": "4.03",
+      "Skip": "4.03"
+    }
+  },
+  "4.22": {
+    "name": "About the label",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "It is blurred or worn": "4.23",
+      "It was cut out, or there is none": "4.24",
+      "It shows a size from another country": "4.28"
+    }
+  },
+  "4.23": {
+    "name": "We could not read the label",
+    "buttons": {
+      "Back": "4.03",
+      "Take a new photo": "4.03",
+      "Continue without the label": "4.24"
+    }
+  },
+  "4.24": {
+    "name": "Size without a label",
+    "buttons": {
+      "How to measure": "4.25",
+      "Back": "back",
+      "Use these details": "4.26"
+    }
+  },
+  "4.25": {
+    "name": "How to measure",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "I understand": "close"
+    }
+  },
+  "4.26": {
+    "name": "Check details, size estimated",
+    "buttons": {
+      "Back": "back",
+      "Continue": "4.07",
+      "See how students will see it": "4.27"
+    }
+  },
+  "4.27": {
+    "name": "How students see an estimated size",
+    "buttons": {
+      "Back": "back",
+      "Back to the details": "back"
+    }
+  },
+  "4.28": {
+    "name": "Size from another country",
+    "buttons": {
+      "Back": "back",
+      "Add measurements": "4.24",
+      "Use this size": "4.26"
+    }
+  },
+  "4.29": {
+    "name": "Swap: your wish",
+    "buttons": {
+      "Back": "4.07",
+      "View preview": "4.34"
+    }
+  },
+  "4.30": {
+    "name": "Lend: your rules",
+    "buttons": {
+      "Days when it is available": "4.40",
+      "What you should know before you lend": "11.29",
+      "Back": "4.07",
+      "View preview": "4.35"
+    }
+  },
+  "4.31": {
+    "name": "Give away: your gift",
+    "buttons": {
+      "Back": "4.07",
+      "View preview": "4.36"
+    }
+  },
+  "4.32": {
+    "name": "More than one way",
+    "buttons": {
+      "Back": "4.07",
+      "Continue": "4.33"
+    }
+  },
+  "4.33": {
+    "name": "More than one way: rules",
+    "buttons": {
+      "Days when it is available": "4.43",
+      "Back": "4.32",
+      "View preview": "4.37"
+    }
+  },
+  "4.34": {
+    "name": "Preview: swap",
+    "buttons": {
+      "Back": "back",
+      "Publish": "4.44",
+      "Edit the details": "4.06"
+    }
+  },
+  "4.35": {
+    "name": "Preview: lend",
+    "buttons": {
+      "Back": "back",
+      "Publish": "4.47",
+      "Edit the details": "4.06"
+    }
+  },
+  "4.36": {
+    "name": "Preview: give away",
+    "buttons": {
+      "Back": "back",
+      "Publish": "4.50",
+      "Edit the details": "4.06"
+    }
+  },
+  "4.37": {
+    "name": "Preview: more than one way",
+    "buttons": {
+      "Back": "back",
+      "Publish": "4.53",
+      "Edit the details": "4.06"
+    }
+  },
+  "4.40": {
+    "name": "Available days: lend",
+    "buttons": {
+      "Back": "back",
+      "Icon button": "4.56",
+      "Save": "4.30"
+    }
+  },
+  "4.43": {
+    "name": "Available days: more than one way",
+    "buttons": {
+      "Back": "back",
+      "Icon button": "4.57",
+      "Save": "4.33"
+    }
+  },
+  "4.44": {
+    "name": "Published: swap",
+    "buttons": {
+      "Back": "2.01",
+      "List another item": "4.02",
+      "Share this listing": "4.45",
+      "Go to Home": "2.01"
+    }
+  },
+  "4.45": {
+    "name": "Share my listing: swap",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Story": "4.46",
+      "Messages": "18.10",
+      "Email": "18.10",
+      "More": "18.10",
+      "Copy link": "18.09",
+      "Send in a BARTR message": "13.02",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.46": {
+    "name": "Story picture: swap",
+    "buttons": {
+      "Back": "back",
+      "Choose an app": "18.10",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.47": {
+    "name": "Published: lend",
+    "buttons": {
+      "Back": "2.01",
+      "List another item": "4.02",
+      "Share this listing": "4.48",
+      "Go to Home": "2.01"
+    }
+  },
+  "4.48": {
+    "name": "Share my listing: lend",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Story": "4.49",
+      "Messages": "18.10",
+      "Email": "18.10",
+      "More": "18.10",
+      "Copy link": "18.09",
+      "Send in a BARTR message": "13.02",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.49": {
+    "name": "Story picture: lend",
+    "buttons": {
+      "Back": "back",
+      "Choose an app": "18.10",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.50": {
+    "name": "Published: give away",
+    "buttons": {
+      "Back": "2.01",
+      "List another item": "4.02",
+      "Share this listing": "4.51",
+      "Go to Home": "2.01"
+    }
+  },
+  "4.51": {
+    "name": "Share my listing: give away",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Story": "4.52",
+      "Messages": "18.10",
+      "Email": "18.10",
+      "More": "18.10",
+      "Copy link": "18.09",
+      "Send in a BARTR message": "13.02",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.52": {
+    "name": "Story picture: give away",
+    "buttons": {
+      "Back": "back",
+      "Choose an app": "18.10",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.53": {
+    "name": "Published: more than one way",
+    "buttons": {
+      "Back": "2.01",
+      "List another item": "4.02",
+      "Share this listing": "4.54",
+      "Go to Home": "2.01"
+    }
+  },
+  "4.54": {
+    "name": "Share my listing: more than one way",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Story": "4.55",
+      "Messages": "18.10",
+      "Email": "18.10",
+      "More": "18.10",
+      "Copy link": "18.09",
+      "Send in a BARTR message": "13.02",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.55": {
+    "name": "Story picture: more than one way",
+    "buttons": {
+      "Back": "back",
+      "Choose an app": "18.10",
+      "Save the picture": "4.19"
+    }
+  },
+  "4.56": {
+    "name": "Available days in May: lend",
+    "buttons": {
+      "Back": "back",
+      "Icon button": "4.40",
+      "1": "11.01",
+      "2": "11.01",
+      "3": "11.01",
+      "4": "11.01",
+      "5": "11.01",
+      "6": "11.01",
+      "7": "11.01",
+      "10": "11.01",
+      "11": "11.01",
+      "12": "11.01",
+      "13": "11.01",
+      "14": "11.01",
+      "15": "11.01",
+      "16": "11.01",
+      "17": "11.01",
+      "18": "11.01",
+      "19": "11.01",
+      "20": "11.01",
+      "21": "11.01",
+      "24": "11.01",
+      "25": "11.01",
+      "26": "11.01",
+      "27": "11.01",
+      "28": "11.01",
+      "29": "11.01",
+      "30": "11.01",
+      "31": "11.01",
+      "Save": "4.30"
+    }
+  },
+  "4.57": {
+    "name": "Available days in May: more than one way",
+    "buttons": {
+      "Back": "back",
+      "Icon button": "4.43",
+      "1": "11.01",
+      "2": "11.01",
+      "3": "11.01",
+      "4": "11.01",
+      "5": "11.01",
+      "6": "11.01",
+      "7": "11.01",
+      "10": "11.01",
+      "11": "11.01",
+      "12": "11.01",
+      "13": "11.01",
+      "14": "11.01",
+      "15": "11.01",
+      "16": "11.01",
+      "17": "11.01",
+      "18": "11.01",
+      "19": "11.01",
+      "20": "11.01",
+      "21": "11.01",
+      "24": "11.01",
+      "25": "11.01",
+      "26": "11.01",
+      "27": "11.01",
+      "28": "11.01",
+      "29": "11.01",
+      "30": "11.01",
+      "31": "11.01",
+      "Save": "4.33"
+    }
+  },
+  "5.01": {
+    "name": "Buy: checkout",
+    "buttons": {
+      "Back": "back",
+      "Send my offer for $…": "5.02"
+    }
+  },
+  "5.02": {
+    "name": "Confirm payment",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Apple Pay": "5.03",
+      "Confirm with your phone": "5.04"
+    }
+  },
+  "5.03": {
+    "name": "Choose how to pay",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Apple Pay": "close",
+      "Card ending 4242": "close",
+      "Add a new card": "15.11"
+    }
+  },
+  "5.04": {
+    "name": "Sending your offer",
+    "buttons": {
+      "(the whole screen)": "5.05"
+    }
+  },
+  "5.05": {
+    "name": "Offer sent",
+    "buttons": {
+      "(the whole screen)": "18.20",
+      "Back": "2.01",
+      "View the exchange": "5.08",
+      "Withdraw my offer": "5.14"
+    }
+  },
+  "5.06": {
+    "name": "Alert: Priya accepted",
+    "buttons": {
+      "BARTR": "5.07"
+    },
+    "opensBy": "state"
+  },
+  "5.07": {
+    "name": "Priya accepted",
+    "buttons": {
+      "Change or cancel this exchange": "5.28",
+      "Back": "13.01",
+      "Plan the meetup": "7.01",
+      "Message Priya": "13.10"
+    }
+  },
+  "5.08": {
+    "name": "Exchange, waiting for answer",
+    "buttons": {
+      "(the whole screen)": "18.20",
+      "Back": "back",
+      "Action": "17.16",
+      "P": "3.08",
+      "Message Priya": "13.09",
+      "Withdraw my offer": "5.14"
+    }
+  },
+  "5.09": {
+    "name": "Offer a price",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Continue": "5.10"
+    }
+  },
+  "5.10": {
+    "name": "Confirm your lower offer",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Apple Pay": "5.03",
+      "Confirm with your phone": "5.04"
+    }
+  },
+  "5.11": {
+    "name": "Priya declined",
+    "buttons": {
+      "Back": "13.01",
+      "$…": "3.18",
+      "$… (2)": "3.20",
+      "Continue browsing": "2.01",
+      "Go to my exchanges": "13.01"
+    },
+    "opensBy": "state"
+  },
+  "5.12": {
+    "name": "Priya suggests a price",
+    "buttons": {
+      "Back": "back",
+      "Accept and pay $…": "5.32",
+      "Suggest another price": "5.09",
+      "No, thank you": "5.11"
+    },
+    "opensBy": "state"
+  },
+  "5.13": {
+    "name": "Payment problem",
+    "buttons": {
+      "Back": "back",
+      "Try again": "5.02",
+      "Continue later": "2.01"
+    },
+    "opensBy": "state"
+  },
+  "5.14": {
+    "name": "Offer sent, cancel",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Withdraw my offer": "13.01",
+      "Keep my offer": "close"
+    }
+  },
+  "5.15": {
+    "name": "Offer sent, turn on alerts",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Turn on notifications": "close",
+      "Not now": "close"
+    },
+    "opensBy": "state"
+  },
+  "5.16": {
+    "name": "Checkout: Cream cable sweater",
+    "buttons": {
+      "Back": "back",
+      "Send my offer for $…": "5.17"
+    }
+  },
+  "5.17": {
+    "name": "Confirm payment: Cream cable sweater",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Apple Pay": "5.03",
+      "Confirm with your phone": "5.18"
+    }
+  },
+  "5.18": {
+    "name": "Offer sent: Cream cable sweater",
+    "buttons": {
+      "Back": "2.01",
+      "View the exchange": "13.01",
+      "Withdraw my offer": "5.14"
+    }
+  },
+  "5.19": {
+    "name": "Checkout: Denim jacket",
+    "buttons": {
+      "Back": "back",
+      "Send my offer for $…": "5.20"
+    }
+  },
+  "5.20": {
+    "name": "Confirm payment: Denim jacket",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Apple Pay": "5.03",
+      "Confirm with your phone": "5.21"
+    }
+  },
+  "5.21": {
+    "name": "Offer sent: Denim jacket",
+    "buttons": {
+      "Back": "2.01",
+      "View the exchange": "13.01",
+      "Withdraw my offer": "5.14"
+    }
+  },
+  "5.22": {
+    "name": "Checkout: White oxford shirt",
+    "buttons": {
+      "Back": "back",
+      "Send my offer for $…": "5.23"
+    }
+  },
+  "5.23": {
+    "name": "Confirm payment: White oxford shirt",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Apple Pay": "5.03",
+      "Confirm with your phone": "5.24"
+    }
+  },
+  "5.24": {
+    "name": "Offer sent: White oxford shirt",
+    "buttons": {
+      "Back": "2.01",
+      "View the exchange": "13.01",
+      "Withdraw my offer": "5.14"
+    }
+  },
+  "5.25": {
+    "name": "Checkout: Canvas tote",
+    "buttons": {
+      "Back": "back",
+      "Send my offer for $…": "5.26"
+    }
+  },
+  "5.26": {
+    "name": "Confirm payment: Canvas tote",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Apple Pay": "5.03",
+      "Confirm with your phone": "5.27"
+    }
+  },
+  "5.27": {
+    "name": "Offer sent: Canvas tote",
+    "buttons": {
+      "Back": "2.01",
+      "View the exchange": "13.01",
+      "Withdraw my offer": "5.14"
+    }
+  },
+  "5.28": {
+    "name": "Buyer cancels",
+    "buttons": {
+      "Back": "back",
+      "Cancel this exchange": "5.29",
+      "Keep the exchange": "back"
+    }
+  },
+  "5.29": {
+    "name": "Buyer cancelled",
+    "buttons": {
+      "Back": "13.01",
+      "Go to my exchanges": "13.01",
+      "Look for a similar item": "2.03"
+    }
+  },
+  "5.30": {
+    "name": "Item no longer available",
+    "buttons": {
+      "Back": "2.01",
+      "$…": "3.18",
+      "$… (2)": "3.19",
+      "Continue looking": "2.01"
+    },
+    "opensBy": "state"
+  },
+  "5.31": {
+    "name": "Listing changed",
+    "buttons": {
+      "Back": "back",
+      "Right cuff": "18.32",
+      "Keep my offer": "5.08",
+      "Change my offer": "5.09",
+      "Withdraw my offer": "5.14"
+    }
+  },
+  "5.32": {
+    "name": "Confirm the price from Priya",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Apple Pay": "5.03",
+      "Confirm with your phone": "5.33"
+    },
+    "opensBy": "state"
+  },
+  "5.33": {
+    "name": "You agreed on a price",
+    "buttons": {
+      "Change or cancel this exchange": "5.28",
+      "Back": "13.01",
+      "Plan the meetup": "7.01",
+      "Message Priya": "13.10"
+    },
+    "opensBy": "state"
+  },
+  "6.01": {
+    "name": "Alert: offer to buy",
+    "buttons": {
+      "BARTR": "6.02"
+    },
+    "opensBy": "state"
+  },
+  "6.02": {
+    "name": "Someone wants to buy",
+    "buttons": {
+      "Back": "back",
+      "D": "3.13",
+      "Accept": "6.03",
+      "Suggest another price": "6.10",
+      "Decline": "6.11"
+    }
+  },
+  "6.03": {
+    "name": "You accepted",
+    "buttons": {
+      "View my listing": "14.31",
+      "Change or cancel this exchange": "6.13",
+      "Back": "13.01",
+      "View the plan from Daniel": "6.04",
+      "Message Daniel": "13.28"
+    }
+  },
+  "6.04": {
+    "name": "You are invited to meet",
+    "buttons": {
+      "Back": "back",
+      "Agree to this plan": "6.05",
+      "Suggest another time": "13.28"
+    }
+  },
+  "6.05": {
+    "name": "Meetup confirmed (sell)",
+    "buttons": {
+      "Back": "13.01",
+      "Add to my calendar": "7.10",
+      "Share with a friend": "7.11",
+      "Walking directions": "7.12",
+      "Change the plan": "13.29",
+      "I am on my way": "6.06"
+    }
+  },
+  "6.06": {
+    "name": "Meetup day (sell)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "D": "3.13",
+      "Message Daniel": "13.29",
+      "I will be late": "8.04",
+      "I do not feel comfortable": "8.16",
+      "I am here": "6.07"
+    }
+  },
+  "6.07": {
+    "name": "You are both here (sell)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Show my code": "6.08",
+      "I cannot find Daniel": "6.15"
+    }
+  },
+  "6.08": {
+    "name": "Show your code (sell)",
+    "buttons": {
+      "Back": "back",
+      "Scan a code": "6.17",
+      "Daniel has scanned the code": "6.09",
+      "Report a problem": "17.21"
+    }
+  },
+  "6.09": {
+    "name": "You sold it",
+    "buttons": {
+      "View my earnings": "15.01",
+      "Receipt": "15.05",
+      "Review Daniel": "8.10",
+      "List another item": "4.01"
+    }
+  },
+  "6.10": {
+    "name": "Suggest a price",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Send to Daniel": "13.01"
+    }
+  },
+  "6.11": {
+    "name": "Decline an offer",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Decline": "13.01",
+      "Go back": "close"
+    }
+  },
+  "6.12": {
+    "name": "Suggest a change to the buyer",
+    "buttons": {
+      "Sleeve": "18.30",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to Daniel": "13.28"
+    }
+  },
+  "6.13": {
+    "name": "Seller cancels",
+    "buttons": {
+      "Back": "back",
+      "Cancel this exchange": "6.14",
+      "Keep the exchange": "back"
+    }
+  },
+  "6.14": {
+    "name": "Seller cancelled",
+    "buttons": {
+      "Back": "13.01",
+      "Go to my exchanges": "13.01",
+      "Make it visible again": "14.12"
+    }
+  },
+  "6.15": {
+    "name": "Waiting for Daniel",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Send a message": "13.29",
+      "View the map": "7.12",
+      "Daniel has arrived": "back",
+      "Daniel did not arrive": "6.16"
+    }
+  },
+  "6.16": {
+    "name": "Daniel did not arrive",
+    "buttons": {
+      "Back": "13.01",
+      "Suggest another day": "13.29",
+      "View my listing": "14.12",
+      "Please tell us more": "17.21",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "6.17": {
+    "name": "Scan the code",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Show my code": "6.08",
+      "Code found": "6.09",
+      "Enter the code by hand": "6.18"
+    }
+  },
+  "6.18": {
+    "name": "Enter the code by hand",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "6.09",
+      "Scan instead": "6.17"
+    }
+  },
+  "7.01": {
+    "name": "Choose a place",
+    "buttons": {
+      "Library": "7.02",
+      "Student union": "7.02",
+      "Recreation center": "7.02",
+      "Bookstore": "7.02",
+      "Arts garden": "7.02",
+      "Library entrance": "7.02",
+      "Student union, first floor": "7.02",
+      "Recreation center lobby": "7.02",
+      "Campus bookstore": "7.02",
+      "Back": "back",
+      "Action": "8.16",
+      "Continue": "7.03"
+    }
+  },
+  "7.02": {
+    "name": "Place details",
+    "buttons": {
+      "Back": "back",
+      "Action": "7.11",
+      "Choose this place": "7.03",
+      "Walking directions": "7.12"
+    }
+  },
+  "7.03": {
+    "name": "Choose a day",
+    "buttons": {
+      "Back": "back",
+      "10": "7.04",
+      "12": "7.04",
+      "13": "7.04",
+      "14": "7.04",
+      "15": "7.04",
+      "16": "7.04",
+      "19": "7.04",
+      "20": "7.04",
+      "21": "7.04",
+      "22": "7.04",
+      "23": "7.04",
+      "26": "7.04",
+      "27": "7.04",
+      "28": "7.04",
+      "29": "7.04",
+      "30": "7.04",
+      "Monday, April 12": "7.04"
+    }
+  },
+  "7.04": {
+    "name": "Choose a time",
+    "buttons": {
+      "Back": "back",
+      "Suggest another time": "7.05",
+      "2:00 in the afternoon": "7.06"
+    }
+  },
+  "7.05": {
+    "name": "Suggest another time",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Use this time": "7.06"
+    }
+  },
+  "7.06": {
+    "name": "Check the plan",
+    "buttons": {
+      "Back": "back",
+      "Library entrance": "7.01",
+      "Monday, April 12": "7.03",
+      "2:00 in the afternoon": "7.04",
+      "Share the plan with a friend": "7.11",
+      "Send to Priya": "7.07"
+    }
+  },
+  "7.07": {
+    "name": "Plan the meetup, waiting for answer",
+    "buttons": {
+      "(the whole screen)": "18.21",
+      "Back": "13.01",
+      "View the exchange": "8.02",
+      "Change the plan": "7.01"
+    }
+  },
+  "7.08": {
+    "name": "Alert: Priya agreed to the plan",
+    "buttons": {
+      "BARTR": "7.09"
+    },
+    "opensBy": "state"
+  },
+  "7.09": {
+    "name": "Meetup confirmed",
+    "buttons": {
+      "Back": "13.01",
+      "Monday, April 12, at 2:00": "8.01",
+      "Add to my calendar": "7.10",
+      "Share with a friend": "7.11",
+      "Walking directions": "7.12",
+      "Change the plan": "7.13",
+      "Go to the exchange": "8.02"
+    }
+  },
+  "7.10": {
+    "name": "Add to calendar",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Phone calendar": "18.11",
+      "Google Calendar": "18.11"
+    }
+  },
+  "7.11": {
+    "name": "Share with a friend",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Send as a message": "18.10",
+      "Copy the text": "18.09"
+    }
+  },
+  "7.12": {
+    "name": "Walking directions",
+    "buttons": {
+      "Back": "back",
+      "Open in my maps app": "18.10",
+      "Back to the plan": "back"
+    }
+  },
+  "7.13": {
+    "name": "Change the plan",
+    "buttons": {
+      "Back": "back",
+      "Another time": "7.04",
+      "Another day": "7.03",
+      "Another place": "7.01",
+      "Send this change": "7.07",
+      "Cancel this exchange": "5.28"
+    }
+  },
+  "7.14": {
+    "name": "Priya suggests another time",
+    "buttons": {
+      "Back": "back",
+      "Agree on 3:30": "7.09",
+      "Suggest another time": "7.04"
+    },
+    "opensBy": "state"
+  },
+  "8.01": {
+    "name": "Reminder on the phone",
+    "buttons": {
+      "Meet Priya in 1 hour": "8.03",
+      "Daniel agreed to your plan": "6.05"
+    }
+  },
+  "8.02": {
+    "name": "Your exchange",
+    "buttons": {
+      "P": "3.08",
+      "Message Priya": "13.03",
+      "Change place or time": "7.13",
+      "Get help": "17.16",
+      "Cancel this exchange": "5.28",
+      "Back": "back",
+      "Action": "17.16",
+      "I am on my way": "8.03"
+    }
+  },
+  "8.03": {
+    "name": "Meetup day",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "P": "3.08",
+      "Message Priya": "13.03",
+      "I will be late": "8.04",
+      "I do not feel comfortable": "8.16",
+      "I am here": "8.05"
+    }
+  },
+  "8.04": {
+    "name": "I am late",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Send the message": "18.14",
+      "I cannot come today": "8.24"
+    }
+  },
+  "8.05": {
+    "name": "You are both here",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Check the coat": "8.06",
+      "I cannot find Priya": "8.12"
+    }
+  },
+  "8.06": {
+    "name": "Check the item",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Accept and complete": "8.07",
+      "The item is not as described": "8.14"
+    }
+  },
+  "8.07": {
+    "name": "Scan code",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Show my code": "8.21",
+      "Code found": "8.08",
+      "Enter the code by hand": "8.25"
+    }
+  },
+  "8.08": {
+    "name": "You have the coat",
+    "buttons": {
+      "Receipt": "8.09",
+      "Report a problem": "17.16",
+      "Exchange record": "8.22",
+      "Review Priya": "8.10",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "8.09": {
+    "name": "Receipt",
+    "buttons": {
+      "Back": "back",
+      "Send to my school email": "18.08",
+      "Report a problem": "17.16"
+    }
+  },
+  "8.10": {
+    "name": "Review Priya",
+    "buttons": {
+      "Back": "13.01",
+      "Send my review": "8.11",
+      "Not now": "13.01"
+    }
+  },
+  "8.11": {
+    "name": "Review sent",
+    "buttons": {
+      "Back": "13.01",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "8.12": {
+    "name": "Waiting for Priya",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Send a message": "13.11",
+      "View the map": "7.12",
+      "The other student has arrived": "back",
+      "The other student did not arrive": "8.13"
+    }
+  },
+  "8.13": {
+    "name": "Priya did not arrive",
+    "buttons": {
+      "Back": "13.01",
+      "Suggest another day": "13.11",
+      "Look for another item": "2.01",
+      "Please tell us more": "17.16",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "8.14": {
+    "name": "Not as described",
+    "buttons": {
+      "Photo 1": "18.32",
+      "Add": "18.17",
+      "Back": "back",
+      "Cancel and receive a refund of $…": "17.17",
+      "Agree on a lower price": "8.15"
+    }
+  },
+  "8.15": {
+    "name": "Agree on a lower price",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Ask Priya to accept": "8.07"
+    }
+  },
+  "8.16": {
+    "name": "I do not feel safe",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Call 911": "18.10",
+      "Call campus police": "18.10",
+      "Share my meetup place with a friend": "7.11",
+      "Leave and end the exchange": "8.17",
+      "I feel safe": "close"
+    }
+  },
+  "8.17": {
+    "name": "You left the meetup",
+    "buttons": {
+      "Back": "13.01",
+      "Tell us what happened": "17.13",
+      "Go to Home": "2.01"
+    }
+  },
+  "8.18": {
+    "name": "Scan code, wrong code",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Scan again": "8.07",
+      "Enter the code by hand": "8.25"
+    },
+    "opensBy": "state"
+  },
+  "8.19": {
+    "name": "Scan code, not confirmed yet",
+    "buttons": {
+      "Back": "back",
+      "Try again": "8.08"
+    },
+    "opensBy": "state"
+  },
+  "8.20": {
+    "name": "Scan code, camera is off",
+    "buttons": {
+      "Back": "back",
+      "Open settings": "8.07",
+      "Show my code": "8.21",
+      "Enter the code by hand": "8.25"
+    },
+    "opensBy": "state"
+  },
+  "8.21": {
+    "name": "Show your code to Priya",
+    "buttons": {
+      "Back": "back",
+      "Scan a code": "8.07",
+      "Priya has scanned the code": "8.08",
+      "Report a problem": "17.16"
+    }
+  },
+  "8.22": {
+    "name": "Exchange record",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.08",
+      "Get help with this exchange": "17.16"
+    }
+  },
+  "8.23": {
+    "name": "Priya cancelled",
+    "buttons": {
+      "Back": "13.01",
+      "Look for a similar item": "2.03",
+      "Send a kind reply": "13.10",
+      "Go to my exchanges": "13.01"
+    },
+    "opensBy": "state"
+  },
+  "8.24": {
+    "name": "I cannot come today",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Go to my exchanges": "13.01",
+      "Stay on this page": "close"
+    }
+  },
+  "8.25": {
+    "name": "Enter the code by hand",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "8.08",
+      "Scan instead": "8.07"
+    }
+  },
+  "9.01": {
+    "name": "Swap: choose",
+    "buttons": {
+      "Choose another item": "9.02",
+      "Back": "back",
+      "Send swap offer": "9.03"
+    }
+  },
+  "9.02": {
+    "name": "Choose what you give",
+    "buttons": {
+      "Back": "back",
+      "List a new item for this swap": "4.01",
+      "Offer the blazer": "back"
+    }
+  },
+  "9.03": {
+    "name": "Check your swap",
+    "buttons": {
+      "Apple Pay": "5.03",
+      "Back": "back",
+      "Send swap offer": "9.04"
+    }
+  },
+  "9.04": {
+    "name": "Swap offer sent",
+    "buttons": {
+      "(the whole screen)": "18.22",
+      "Back": "2.01",
+      "View my exchanges": "13.01",
+      "Take back the offer": "5.14"
+    }
+  },
+  "9.05": {
+    "name": "Alert: swap accepted",
+    "buttons": {
+      "BARTR": "9.06"
+    },
+    "opensBy": "state"
+  },
+  "9.06": {
+    "name": "Priya accepted the swap",
+    "buttons": {
+      "Change or cancel this swap": "9.34",
+      "Back": "13.01",
+      "Plan the meetup": "9.07",
+      "Message Priya": "13.12"
+    }
+  },
+  "9.07": {
+    "name": "Choose a place (swap)",
+    "buttons": {
+      "Library": "9.08",
+      "Student union": "9.08",
+      "Recreation center": "9.08",
+      "Bookstore": "9.08",
+      "Arts garden": "9.08",
+      "Library entrance": "9.08",
+      "Student union, first floor": "9.08",
+      "Recreation center lobby": "9.08",
+      "Campus bookstore": "9.08",
+      "Back": "back",
+      "Action": "8.16",
+      "Continue": "9.08"
+    }
+  },
+  "9.08": {
+    "name": "Choose a day (swap)",
+    "buttons": {
+      "Back": "back",
+      "10": "9.09",
+      "12": "9.09",
+      "13": "9.09",
+      "14": "9.09",
+      "15": "9.09",
+      "16": "9.09",
+      "19": "9.09",
+      "20": "9.09",
+      "21": "9.09",
+      "22": "9.09",
+      "23": "9.09",
+      "26": "9.09",
+      "27": "9.09",
+      "28": "9.09",
+      "29": "9.09",
+      "30": "9.09",
+      "Monday, April 12": "9.09"
+    }
+  },
+  "9.09": {
+    "name": "Choose a time (swap)",
+    "buttons": {
+      "Back": "back",
+      "Suggest another time": "9.10",
+      "2:00 in the afternoon": "9.10"
+    }
+  },
+  "9.10": {
+    "name": "Check the plan (swap)",
+    "buttons": {
+      "Back": "back",
+      "Library entrance": "9.07",
+      "Monday, April 12": "9.08",
+      "2:00 in the afternoon": "9.09",
+      "Share the plan with a friend": "7.11",
+      "Send to Priya": "9.11"
+    }
+  },
+  "9.11": {
+    "name": "Plan sent (swap)",
+    "buttons": {
+      "(the whole screen)": "18.23",
+      "Back": "13.01",
+      "View the exchange": "9.06",
+      "Change the plan": "9.07"
+    }
+  },
+  "9.12": {
+    "name": "Alert: Priya agreed to the plan",
+    "buttons": {
+      "BARTR": "9.13"
+    },
+    "opensBy": "state"
+  },
+  "9.13": {
+    "name": "Meetup confirmed (swap)",
+    "buttons": {
+      "Back": "13.01",
+      "Add to my calendar": "7.10",
+      "Share with a friend": "7.11",
+      "Walking directions": "7.12",
+      "Change the plan": "9.07",
+      "I am on my way": "9.14"
+    }
+  },
+  "9.14": {
+    "name": "Meetup day (swap)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "P": "3.08",
+      "Message Priya": "13.13",
+      "I will be late": "8.04",
+      "I do not feel comfortable": "8.16",
+      "I am here": "9.15"
+    }
+  },
+  "9.15": {
+    "name": "You are both here (swap)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Check both items": "9.32",
+      "I cannot find Priya": "9.37"
+    }
+  },
+  "9.16": {
+    "name": "Check the item (swap)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Accept and complete": "9.17",
+      "The item is not as described": "17.16"
+    }
+  },
+  "9.17": {
+    "name": "Scan the code (swap)",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Show my code": "9.40",
+      "Code found": "9.18",
+      "Enter the code by hand": "9.41"
+    }
+  },
+  "9.18": {
+    "name": "You both swapped with Priya",
+    "buttons": {
+      "Swap record": "9.36",
+      "Review Priya": "8.10",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "9.19": {
+    "name": "Swap offer from Jordan",
+    "buttons": {
+      "J": "3.12",
+      "Back": "back",
+      "Accept": "9.22",
+      "Change offer": "9.20",
+      "Decline": "9.21"
+    }
+  },
+  "9.20": {
+    "name": "Offer received, counter offer",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Send to Jordan": "13.01",
+      "Keep the offer as it is": "close"
+    }
+  },
+  "9.21": {
+    "name": "Offer received, decline",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Decline": "13.01",
+      "Go back": "close"
+    }
+  },
+  "9.22": {
+    "name": "Exchange, swap with jordan",
+    "buttons": {
+      "Back": "13.01",
+      "Action": "17.23",
+      "J": "3.12",
+      "Message Jordan": "13.21",
+      "Get help": "17.23",
+      "Show my code": "9.23"
+    }
+  },
+  "9.23": {
+    "name": "Show your code",
+    "buttons": {
+      "Back": "back",
+      "Scan a code": "9.42",
+      "Jordan has scanned the code": "9.24",
+      "Report a problem": "17.23"
+    }
+  },
+  "9.24": {
+    "name": "Exchange done, swap done",
+    "buttons": {
+      "Swap record": "9.39",
+      "Review Jordan": "8.10",
+      "View my earnings": "15.01"
+    }
+  },
+  "9.25": {
+    "name": "Swap, no items yet",
+    "buttons": {
+      "Back": "back",
+      "List an item": "4.01"
+    },
+    "opensBy": "state"
+  },
+  "9.26": {
+    "name": "Offer received, too late",
+    "buttons": {
+      "Back": "back",
+      "Message Jordan": "13.22"
+    },
+    "opensBy": "state"
+  },
+  "9.27": {
+    "name": "Priya suggests another swap",
+    "buttons": {
+      "Back": "back",
+      "Accept": "9.06",
+      "Change the plan": "9.01",
+      "No, thank you": "13.01"
+    },
+    "opensBy": "state"
+  },
+  "9.28": {
+    "name": "Show code, too old",
+    "buttons": {
+      "Back": "back",
+      "Show a new code": "9.23"
+    },
+    "opensBy": "state"
+  },
+  "9.29": {
+    "name": "Swap: Grey wool trousers",
+    "buttons": {
+      "Back": "back",
+      "Send swap offer": "9.30"
+    }
+  },
+  "9.30": {
+    "name": "Check your swap: trousers",
+    "buttons": {
+      "Apple Pay": "5.03",
+      "Back": "back",
+      "Send swap offer": "9.31"
+    }
+  },
+  "9.31": {
+    "name": "Swap offer sent: trousers",
+    "buttons": {
+      "Back": "2.01",
+      "View my exchanges": "13.01",
+      "Take back the offer": "5.14"
+    }
+  },
+  "9.32": {
+    "name": "Photograph both items",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Confirm my photos": "9.33"
+    }
+  },
+  "9.33": {
+    "name": "Both students confirmed",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Continue to the final check": "9.16"
+    }
+  },
+  "9.34": {
+    "name": "Cancel a swap",
+    "buttons": {
+      "Back": "back",
+      "Cancel this exchange": "9.35",
+      "Keep the exchange": "back"
+    }
+  },
+  "9.35": {
+    "name": "Swap cancelled",
+    "buttons": {
+      "Back": "13.01",
+      "Go to my exchanges": "13.01",
+      "Make my blazer visible again": "14.12"
+    }
+  },
+  "9.36": {
+    "name": "Swap record",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.08",
+      "Report hidden damage": "17.16"
+    }
+  },
+  "9.37": {
+    "name": "Waiting for Priya",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Send a message": "13.13",
+      "View the map": "7.12",
+      "Priya has arrived": "back",
+      "Priya did not arrive": "9.38"
+    }
+  },
+  "9.38": {
+    "name": "Priya did not arrive",
+    "buttons": {
+      "Back": "13.01",
+      "Suggest another day": "13.13",
+      "Look for another swap": "2.28",
+      "Please tell us more": "17.16",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "9.39": {
+    "name": "Swap record: Jordan",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.08",
+      "Report hidden damage": "17.23"
+    }
+  },
+  "9.40": {
+    "name": "Show your code",
+    "buttons": {
+      "Back": "back",
+      "Scan a code": "9.17",
+      "Priya has scanned the code": "9.18",
+      "Report a problem": "17.16"
+    }
+  },
+  "9.41": {
+    "name": "Enter the code by hand",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "9.18",
+      "Scan instead": "9.17"
+    }
+  },
+  "9.42": {
+    "name": "Scan the code",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Show my code": "9.23",
+      "Code found": "9.24",
+      "Enter the code by hand": "9.43"
+    }
+  },
+  "9.43": {
+    "name": "Enter the code by hand",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "9.24",
+      "Scan instead": "9.42"
+    }
+  },
+  "10.01": {
+    "name": "Item, borrow item",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.39",
+      "A": "3.10",
+      "Choose dates": "10.02"
+    }
+  },
+  "10.02": {
+    "name": "Borrow: dates",
+    "buttons": {
+      "Icon button": "10.29",
+      "Back": "back",
+      "Ask to borrow": "10.03"
+    }
+  },
+  "10.03": {
+    "name": "Check your request",
+    "buttons": {
+      "Read the borrowing rules": "10.43",
+      "Back": "back",
+      "Continue": "10.04"
+    }
+  },
+  "10.04": {
+    "name": "Confirm the request",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Card ending 4242": "5.03",
+      "Send my request": "10.05"
+    }
+  },
+  "10.05": {
+    "name": "Offer sent, borrow request",
+    "buttons": {
+      "(the whole screen)": "18.24",
+      "Back": "2.01",
+      "View the exchange": "10.17",
+      "Withdraw my request": "10.30"
+    }
+  },
+  "10.06": {
+    "name": "Alert: Ana accepted",
+    "buttons": {
+      "BARTR": "10.07"
+    },
+    "opensBy": "state"
+  },
+  "10.07": {
+    "name": "Ana accepted",
+    "buttons": {
+      "Change or cancel this loan": "10.31",
+      "Back": "13.01",
+      "Plan the pickup": "10.08",
+      "Message Ana": "13.16"
+    }
+  },
+  "10.08": {
+    "name": "Choose a place (borrow)",
+    "buttons": {
+      "Library": "10.09",
+      "Student union": "10.09",
+      "Recreation center": "10.09",
+      "Bookstore": "10.09",
+      "Arts garden": "10.09",
+      "Library entrance": "10.09",
+      "Student union, first floor": "10.09",
+      "Recreation center lobby": "10.09",
+      "Campus bookstore": "10.09",
+      "Back": "back",
+      "Action": "8.16",
+      "Continue": "10.09"
+    }
+  },
+  "10.09": {
+    "name": "Choose a day (borrow)",
+    "buttons": {
+      "Back": "back",
+      "10": "10.10",
+      "12": "10.10",
+      "13": "10.10",
+      "14": "10.10",
+      "15": "10.10",
+      "16": "10.10",
+      "19": "10.10",
+      "20": "10.10",
+      "21": "10.10",
+      "22": "10.10",
+      "23": "10.10",
+      "26": "10.10",
+      "27": "10.10",
+      "28": "10.10",
+      "29": "10.10",
+      "30": "10.10",
+      "Friday, April 16": "10.10"
+    }
+  },
+  "10.10": {
+    "name": "Choose a time (borrow)",
+    "buttons": {
+      "Back": "back",
+      "Suggest another time": "10.11",
+      "2:00 in the afternoon": "10.11"
+    }
+  },
+  "10.11": {
+    "name": "Check the plan (borrow)",
+    "buttons": {
+      "Back": "back",
+      "Library entrance": "10.08",
+      "Friday, April 16": "10.09",
+      "2:00 in the afternoon": "10.10",
+      "Share the plan with a friend": "7.11",
+      "Send to Ana": "10.12"
+    }
+  },
+  "10.12": {
+    "name": "Plan sent (borrow)",
+    "buttons": {
+      "(the whole screen)": "18.25",
+      "Back": "13.01",
+      "View the exchange": "10.17",
+      "Change the plan": "10.08"
+    }
+  },
+  "10.13": {
+    "name": "Alert: Ana agreed to the plan",
+    "buttons": {
+      "BARTR": "10.14"
+    },
+    "opensBy": "state"
+  },
+  "10.14": {
+    "name": "Meetup confirmed (borrow)",
+    "buttons": {
+      "Back": "13.01",
+      "Add to my calendar": "7.10",
+      "Share with a friend": "7.11",
+      "Walking directions": "7.12",
+      "Change the plan": "10.08",
+      "Go to the exchange": "10.17"
+    }
+  },
+  "10.15": {
+    "name": "Meetup day (borrow)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "A": "3.10",
+      "Message Ana": "13.17",
+      "I will be late": "8.04",
+      "I do not feel comfortable": "8.16",
+      "I am here": "10.16"
+    }
+  },
+  "10.16": {
+    "name": "You are both here (borrow)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Take photos together": "10.18",
+      "I cannot find Ana": "10.36"
+    }
+  },
+  "10.17": {
+    "name": "Borrowed item, before pickup",
+    "buttons": {
+      "Back": "back",
+      "Action": "17.25",
+      "I am on my way": "10.15",
+      "Cancel": "10.31"
+    }
+  },
+  "10.18": {
+    "name": "Photos at the pickup",
+    "buttons": {
+      "Back": "back",
+      "Front": "18.33",
+      "Back (2)": "18.33",
+      "Any mark": "18.17",
+      "Continue to the card hold": "10.22"
+    }
+  },
+  "10.19": {
+    "name": "Scan the code (borrow)",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Show my code": "10.38",
+      "Code found": "10.20",
+      "Enter the code by hand": "10.39"
+    }
+  },
+  "10.20": {
+    "name": "You have the dress",
+    "buttons": {
+      "We will remind you on Saturday": "16.06",
+      "Add the return to my calendar": "7.10",
+      "View my borrowed item": "10.21"
+    }
+  },
+  "10.21": {
+    "name": "Borrowed item",
+    "buttons": {
+      "Message Ana": "13.18",
+      "Report damage or loss": "10.34",
+      "Return it early": "10.33",
+      "Back": "back",
+      "Action": "17.25",
+      "Start the return": "10.23"
+    }
+  },
+  "10.22": {
+    "name": "Confirm the payment and the card hold",
+    "buttons": {
+      "Back": "back",
+      "Card ending 4242": "5.03",
+      "Pay $… and place the hold": "10.19",
+      "Cancel the loan": "10.31"
+    }
+  },
+  "10.23": {
+    "name": "Return",
+    "buttons": {
+      "Back": "back",
+      "Show my code to Ana": "10.40",
+      "Report damage": "10.34"
+    }
+  },
+  "10.24": {
+    "name": "Return, waiting for Ana",
+    "buttons": {
+      "Back": "13.01",
+      "Loan record": "10.35",
+      "If Ana chooses “Inspect later”": "10.46",
+      "See the answer from Ana": "10.47",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "10.25": {
+    "name": "Borrow: dates, dates just taken",
+    "buttons": {
+      "Icon button": "10.29",
+      "Back": "back",
+      "Ask to borrow": "10.03"
+    },
+    "opensBy": "state"
+  },
+  "10.26": {
+    "name": "Ana suggests other days",
+    "buttons": {
+      "Back": "back",
+      "Take April 26 to 28": "10.07",
+      "No, thank you": "13.01"
+    },
+    "opensBy": "state"
+  },
+  "10.27": {
+    "name": "Borrowed item, overdue",
+    "buttons": {
+      "Back": "back",
+      "Action": "17.25",
+      "Message Ana": "13.19",
+      "Start the return": "10.23"
+    },
+    "opensBy": "state"
+  },
+  "10.28": {
+    "name": "Ana reported damage",
+    "buttons": {
+      "Back": "back",
+      "I agree": "10.50",
+      "I do not agree": "17.26"
+    },
+    "opensBy": "state"
+  },
+  "10.29": {
+    "name": "Dates in May",
+    "buttons": {
+      "Icon button": "back",
+      "1": "10.02",
+      "2": "10.02",
+      "3": "10.02",
+      "4": "10.02",
+      "5": "10.02",
+      "6": "10.02",
+      "7": "10.02",
+      "10": "10.02",
+      "11": "10.02",
+      "12": "10.02",
+      "13": "10.02",
+      "14": "10.02",
+      "15": "10.02",
+      "16": "10.02",
+      "17": "10.02",
+      "18": "10.02",
+      "19": "10.02",
+      "20": "10.02",
+      "21": "10.02",
+      "24": "10.02",
+      "25": "10.02",
+      "26": "10.02",
+      "27": "10.02",
+      "28": "10.02",
+      "29": "10.02",
+      "30": "10.02",
+      "31": "10.02",
+      "Back": "back",
+      "Ask to borrow": "10.03"
+    }
+  },
+  "10.30": {
+    "name": "Request sent, cancel",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Withdraw my request": "13.01",
+      "Keep my request": "close"
+    }
+  },
+  "10.31": {
+    "name": "Borrower cancels",
+    "buttons": {
+      "Back": "back",
+      "Cancel the loan": "10.32",
+      "Keep the loan": "back"
+    }
+  },
+  "10.32": {
+    "name": "Loan cancelled",
+    "buttons": {
+      "Back": "13.01",
+      "Go to my exchanges": "13.01",
+      "Look for another item": "2.27"
+    }
+  },
+  "10.33": {
+    "name": "Return early",
+    "buttons": {
+      "Back": "back",
+      "Suggest an early return": "13.18",
+      "Keep the original date": "back"
+    }
+  },
+  "10.34": {
+    "name": "Lost or badly damaged",
+    "buttons": {
+      "Now": "18.33",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to Ana": "17.26"
+    }
+  },
+  "10.35": {
+    "name": "Loan record",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.08",
+      "Get help with this loan": "17.25"
+    }
+  },
+  "10.36": {
+    "name": "Waiting for Ana",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Send a message": "13.17",
+      "View the map": "7.12",
+      "Ana has arrived": "back",
+      "Ana did not arrive": "10.37"
+    }
+  },
+  "10.37": {
+    "name": "Ana did not arrive",
+    "buttons": {
+      "Back": "13.01",
+      "Suggest another day": "13.17",
+      "Look for another item": "2.27",
+      "Please tell us more": "17.25",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "10.38": {
+    "name": "Show your code (borrow)",
+    "buttons": {
+      "Back": "back",
+      "Scan a code": "10.19",
+      "Ana has scanned the code": "10.20",
+      "Report a problem": "17.25"
+    }
+  },
+  "10.39": {
+    "name": "Enter the code by hand (borrow)",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "10.20",
+      "Scan instead": "10.19"
+    }
+  },
+  "10.40": {
+    "name": "Show your code (return)",
+    "buttons": {
+      "Back": "10.23",
+      "Scan a code": "10.41",
+      "Ana has scanned the code": "10.24",
+      "Ana is not here": "10.53"
+    }
+  },
+  "10.41": {
+    "name": "Scan the code (return)",
+    "buttons": {
+      "Icon close area": "10.23",
+      "Camera light": "18.16",
+      "Show my code": "10.40",
+      "Code found": "10.24",
+      "Enter the code by hand": "10.42"
+    }
+  },
+  "10.42": {
+    "name": "Enter the code by hand (return)",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "10.24",
+      "Scan instead": "10.41"
+    }
+  },
+  "10.43": {
+    "name": "Borrowing rules",
+    "buttons": {
+      "Back": "back",
+      "I understand": "back",
+      "Read the full policy": "16.30"
+    }
+  },
+  "10.44": {
+    "name": "Card hold refused",
+    "buttons": {
+      "Back": "back",
+      "Use another card": "5.03",
+      "Cancel the loan": "10.31"
+    },
+    "opensBy": "state"
+  },
+  "10.45": {
+    "name": "One loan at a time",
+    "buttons": {
+      "Back": "back",
+      "View my borrowed item": "10.21",
+      "Look for an item to buy": "2.30"
+    },
+    "opensBy": "state"
+  },
+  "10.46": {
+    "name": "Ana inspects the dress",
+    "buttons": {
+      "Back": "back",
+      "What happens if Ana reports damage?": "10.43",
+      "Go to my exchanges": "13.01",
+      "Message Ana": "13.18"
+    }
+  },
+  "10.47": {
+    "name": "Loan complete",
+    "buttons": {
+      "Back": "13.01",
+      "Review Ana": "8.10",
+      "Loan record": "10.35"
+    }
+  },
+  "10.48": {
+    "name": "Confirm a new card hold",
+    "buttons": {
+      "Back": "back",
+      "Confirm the new hold": "17.26",
+      "Contact our team": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "10.49": {
+    "name": "Missing item: please answer",
+    "buttons": {
+      "Back": "back",
+      "I can return it now": "10.23",
+      "It is lost or damaged": "10.34",
+      "I already returned it": "17.25",
+      "Message Ana": "13.19",
+      "Contact our team": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "10.50": {
+    "name": "The decision",
+    "buttons": {
+      "Back": "back",
+      "I understand": "13.01",
+      "Ask for one more review": "18.05"
+    },
+    "opensBy": "state"
+  },
+  "10.51": {
+    "name": "A charge after the hold ended",
+    "buttons": {
+      "Back": "back",
+      "I understand": "13.01",
+      "I do not agree": "18.05"
+    },
+    "opensBy": "state"
+  },
+  "10.52": {
+    "name": "Open amount",
+    "buttons": {
+      "Back": "back",
+      "Pay with another card": "15.11",
+      "Contact our team": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "10.53": {
+    "name": "Ana did not come to the return",
+    "buttons": {
+      "Back": "back",
+      "Suggest a new time": "13.18",
+      "Get help": "17.25"
+    }
+  },
+  "10.54": {
+    "name": "Borrowing is not open yet",
+    "buttons": {
+      "Back": "back",
+      "Look around": "2.01",
+      "Read the borrowing rules": "10.43"
+    },
+    "opensBy": "state"
+  },
+  "11.01": {
+    "name": "When your item is free",
+    "buttons": {
+      "Back": "back",
+      "Icon button": "11.17",
+      "Save": "back"
+    }
+  },
+  "11.02": {
+    "name": "Alert: request to borrow",
+    "buttons": {
+      "BARTR": "11.03"
+    },
+    "opensBy": "state"
+  },
+  "11.03": {
+    "name": "Someone wants to borrow",
+    "buttons": {
+      "L": "3.14",
+      "Borrowed before": "3.31",
+      "Back": "back",
+      "Accept this request": "11.04",
+      "Suggest other days": "11.01",
+      "Decline": "11.14"
+    }
+  },
+  "11.04": {
+    "name": "You lend your blazer",
+    "buttons": {
+      "Back": "13.01",
+      "Change or cancel this loan": "11.18",
+      "View the plan from Leila": "11.05",
+      "Message Leila": "13.24"
+    }
+  },
+  "11.05": {
+    "name": "You are invited to meet (lend)",
+    "buttons": {
+      "Back": "back",
+      "Agree to this plan": "11.06",
+      "Suggest another time": "13.24"
+    }
+  },
+  "11.06": {
+    "name": "Meetup confirmed (lend)",
+    "buttons": {
+      "Back": "13.01",
+      "Add to my calendar": "7.10",
+      "Share with a friend": "7.11",
+      "Walking directions": "7.12",
+      "Change the plan": "13.25",
+      "I am on my way": "11.07"
+    }
+  },
+  "11.07": {
+    "name": "Meetup day (lend)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "L": "3.14",
+      "Message Leila": "13.25",
+      "I will be late": "8.04",
+      "I do not feel comfortable": "8.16",
+      "I am here": "11.08"
+    }
+  },
+  "11.08": {
+    "name": "You are both here (lend)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Take photos together": "11.09",
+      "I cannot find Leila": "11.22"
+    }
+  },
+  "11.09": {
+    "name": "Photos at the pickup (lend)",
+    "buttons": {
+      "Back": "back",
+      "Front": "18.28",
+      "Back (2)": "18.28",
+      "Any mark": "18.17",
+      "Show my code to Leila": "11.10"
+    }
+  },
+  "11.10": {
+    "name": "Show your code (lend)",
+    "buttons": {
+      "Back": "back",
+      "Scan a code": "11.24",
+      "Leila has scanned the code": "11.11",
+      "Report a problem": "17.27"
+    }
+  },
+  "11.11": {
+    "name": "Lent out",
+    "buttons": {
+      "Photos from the pickup": "11.21",
+      "Message Leila": "13.26",
+      "Back": "back",
+      "Action": "17.27",
+      "Leila has arrived for the return": "11.27"
+    }
+  },
+  "11.12": {
+    "name": "The two choices at the return",
+    "buttons": {
+      "Back": "back",
+      "Accept and complete": "11.30",
+      "Inspect later": "11.31",
+      "Report damage": "11.15"
+    }
+  },
+  "11.13": {
+    "name": "Your blazer is back",
+    "buttons": {
+      "Loan record": "11.21",
+      "Review Leila": "8.10",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "11.14": {
+    "name": "Decline a request",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Decline": "13.01",
+      "Go back": "close"
+    }
+  },
+  "11.15": {
+    "name": "Report damage",
+    "buttons": {
+      "Photo 1": "18.29",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to Leila": "11.16"
+    }
+  },
+  "11.16": {
+    "name": "Leila can answer",
+    "buttons": {
+      "Back": "13.01",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "11.17": {
+    "name": "Free days in May",
+    "buttons": {
+      "Back": "back",
+      "Icon button": "back",
+      "1": "11.01",
+      "2": "11.01",
+      "3": "11.01",
+      "4": "11.01",
+      "5": "11.01",
+      "6": "11.01",
+      "7": "11.01",
+      "10": "11.01",
+      "11": "11.01",
+      "12": "11.01",
+      "13": "11.01",
+      "14": "11.01",
+      "15": "11.01",
+      "16": "11.01",
+      "17": "11.01",
+      "18": "11.01",
+      "19": "11.01",
+      "20": "11.01",
+      "21": "11.01",
+      "24": "11.01",
+      "25": "11.01",
+      "26": "11.01",
+      "27": "11.01",
+      "28": "11.01",
+      "29": "11.01",
+      "30": "11.01",
+      "31": "11.01",
+      "Save": "back"
+    }
+  },
+  "11.18": {
+    "name": "Lender cancels",
+    "buttons": {
+      "Back": "back",
+      "Cancel the loan": "11.19",
+      "Keep the loan": "back"
+    }
+  },
+  "11.19": {
+    "name": "Loan cancelled by lender",
+    "buttons": {
+      "Back": "13.01",
+      "Go to my exchanges": "13.01",
+      "Manage my listing": "14.12"
+    }
+  },
+  "11.20": {
+    "name": "Item overdue",
+    "buttons": {
+      "Back": "13.01",
+      "Send a friendly reminder": "13.26",
+      "Leila has arrived": "11.27",
+      "Ask our team for help": "17.27"
+    },
+    "opensBy": "state"
+  },
+  "11.21": {
+    "name": "Loan record (lend)",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.08",
+      "Get help with this loan": "17.27"
+    }
+  },
+  "11.22": {
+    "name": "Waiting for Leila",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Send a message": "13.25",
+      "View the map": "7.12",
+      "Leila has arrived": "back",
+      "Leila did not arrive": "11.23"
+    }
+  },
+  "11.23": {
+    "name": "Leila did not arrive",
+    "buttons": {
+      "Back": "13.01",
+      "Suggest another day": "13.25",
+      "View my listing": "14.12",
+      "Please tell us more": "17.27",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "11.24": {
+    "name": "Scan the code (lend)",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Show my code": "11.10",
+      "Code found": "11.11",
+      "Enter the code by hand": "11.25"
+    }
+  },
+  "11.25": {
+    "name": "Enter the code by hand (lend)",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "11.11",
+      "Scan instead": "11.24"
+    }
+  },
+  "11.26": {
+    "name": "Show your code (return)",
+    "buttons": {
+      "Back": "11.11",
+      "Scan a code": "11.27",
+      "Leila has scanned the code": "11.12",
+      "Report a problem": "17.27"
+    }
+  },
+  "11.27": {
+    "name": "Scan the code (return)",
+    "buttons": {
+      "Icon close area": "11.11",
+      "Camera light": "18.16",
+      "Show my code": "11.26",
+      "Code found": "11.12",
+      "Enter the code by hand": "11.28"
+    }
+  },
+  "11.28": {
+    "name": "Enter the code by hand (return)",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "11.12",
+      "Scan instead": "11.27"
+    }
+  },
+  "11.29": {
+    "name": "Before you lend",
+    "buttons": {
+      "Back": "back",
+      "I understand": "back",
+      "Read the full policy": "16.30"
+    }
+  },
+  "11.30": {
+    "name": "Accept and complete: confirm",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Accept and complete": "11.13",
+      "Go back": "close"
+    }
+  },
+  "11.31": {
+    "name": "Inspect later",
+    "buttons": {
+      "Back": "back",
+      "Accept and complete": "11.30",
+      "Report damage": "11.15"
+    }
+  },
+  "11.32": {
+    "name": "Missing item case",
+    "buttons": {
+      "Back": "back",
+      "Leila has arrived": "11.27",
+      "Ask our team for help": "17.27"
+    },
+    "opensBy": "state"
+  },
+  "11.33": {
+    "name": "The decision (lender)",
+    "buttons": {
+      "Back": "back",
+      "I understand": "13.01",
+      "Ask for one more review": "18.05"
+    },
+    "opensBy": "state"
+  },
+  "11.34": {
+    "name": "Amount not received",
+    "buttons": {
+      "Back": "back",
+      "Go to my exchanges": "13.01",
+      "Contact our team": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "12.01": {
+    "name": "Item, free item",
+    "buttons": {
+      "Back": "back",
+      "Action": "3.39",
+      "T": "3.11",
+      "Request this item": "12.02"
+    }
+  },
+  "12.02": {
+    "name": "Free: request",
+    "buttons": {
+      "Back": "back",
+      "Ask Theo": "12.03"
+    }
+  },
+  "12.03": {
+    "name": "Offer sent, asked for free",
+    "buttons": {
+      "(the whole screen)": "18.26",
+      "Back": "2.01",
+      "View my exchanges": "13.01",
+      "Continue browsing": "2.01"
+    }
+  },
+  "12.04": {
+    "name": "Alert: Theo chose you",
+    "buttons": {
+      "BARTR": "12.05"
+    },
+    "opensBy": "state"
+  },
+  "12.05": {
+    "name": "Theo chose you",
+    "buttons": {
+      "Give my place to another student": "12.29",
+      "Back": "13.01",
+      "Plan the meetup": "12.06",
+      "I no longer need it": "12.29"
+    }
+  },
+  "12.06": {
+    "name": "Choose a place (free item)",
+    "buttons": {
+      "Library": "12.07",
+      "Student union": "12.07",
+      "Recreation center": "12.07",
+      "Bookstore": "12.07",
+      "Arts garden": "12.07",
+      "Library entrance": "12.07",
+      "Student union, first floor": "12.07",
+      "Recreation center lobby": "12.07",
+      "Campus bookstore": "12.07",
+      "Back": "back",
+      "Action": "8.16",
+      "Continue": "12.07"
+    }
+  },
+  "12.07": {
+    "name": "Choose a day (free item)",
+    "buttons": {
+      "Back": "back",
+      "10": "12.08",
+      "12": "12.08",
+      "13": "12.08",
+      "14": "12.08",
+      "15": "12.08",
+      "16": "12.08",
+      "19": "12.08",
+      "20": "12.08",
+      "21": "12.08",
+      "22": "12.08",
+      "23": "12.08",
+      "26": "12.08",
+      "27": "12.08",
+      "28": "12.08",
+      "29": "12.08",
+      "30": "12.08",
+      "Tuesday, April 13": "12.08"
+    }
+  },
+  "12.08": {
+    "name": "Choose a time (free item)",
+    "buttons": {
+      "Back": "back",
+      "Suggest another time": "12.09",
+      "2:00 in the afternoon": "12.09"
+    }
+  },
+  "12.09": {
+    "name": "Check the plan (free item)",
+    "buttons": {
+      "Back": "back",
+      "Library entrance": "12.06",
+      "Tuesday, April 13": "12.07",
+      "2:00 in the afternoon": "12.08",
+      "Share the plan with a friend": "7.11",
+      "Send to Theo": "12.10"
+    }
+  },
+  "12.10": {
+    "name": "Plan sent (free item)",
+    "buttons": {
+      "(the whole screen)": "18.27",
+      "Back": "13.01",
+      "View the exchange": "12.05",
+      "Change the plan": "12.06"
+    }
+  },
+  "12.11": {
+    "name": "Alert: Theo agreed to the plan",
+    "buttons": {
+      "BARTR": "12.12"
+    },
+    "opensBy": "state"
+  },
+  "12.12": {
+    "name": "Meetup confirmed (free item)",
+    "buttons": {
+      "Back": "13.01",
+      "Add to my calendar": "7.10",
+      "Share with a friend": "7.11",
+      "Walking directions": "7.12",
+      "Change the plan": "12.06",
+      "I am on my way": "12.13"
+    }
+  },
+  "12.13": {
+    "name": "Meetup day (free item)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "T": "3.11",
+      "Message Theo": "13.31",
+      "I will be late": "8.04",
+      "I do not feel comfortable": "8.16",
+      "I am here": "12.14"
+    }
+  },
+  "12.14": {
+    "name": "You are both here (free item)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Check the hoodie": "12.15",
+      "I cannot find Theo": "12.32"
+    }
+  },
+  "12.15": {
+    "name": "Check the item (free item)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Accept and complete": "12.16",
+      "I would like to decline the item": "12.29"
+    }
+  },
+  "12.16": {
+    "name": "Scan the code (free item)",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Show my code": "12.36",
+      "Code found": "12.17",
+      "Enter the code by hand": "12.37"
+    }
+  },
+  "12.17": {
+    "name": "The hoodie is yours",
+    "buttons": {
+      "Thank Theo with a review": "8.10",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "12.18": {
+    "name": "Alert: students asked",
+    "buttons": {
+      "BARTR": "12.19"
+    },
+    "opensBy": "state"
+  },
+  "12.19": {
+    "name": "Choose a student",
+    "buttons": {
+      "Back": "back",
+      "N": "3.15",
+      "S": "3.23",
+      "E": "3.24",
+      "Choose Noor": "12.20"
+    }
+  },
+  "12.20": {
+    "name": "Confirm the choice",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Choose Noor": "12.21",
+      "Go back": "close"
+    }
+  },
+  "12.21": {
+    "name": "Noor is chosen",
+    "buttons": {
+      "Back": "13.01",
+      "Withdraw this gift": "12.30",
+      "View the plan from Noor": "12.22",
+      "Message Noor": "13.32"
+    }
+  },
+  "12.22": {
+    "name": "You are invited to meet (give away)",
+    "buttons": {
+      "Back": "back",
+      "Agree to this plan": "12.23",
+      "Suggest another time": "13.32"
+    }
+  },
+  "12.23": {
+    "name": "Meetup confirmed (give away)",
+    "buttons": {
+      "Back": "13.01",
+      "Add to my calendar": "7.10",
+      "Share with a friend": "7.11",
+      "Walking directions": "7.12",
+      "Change the plan": "13.33",
+      "I am on my way": "12.24"
+    }
+  },
+  "12.24": {
+    "name": "Meetup day (give away)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "N": "3.15",
+      "Message Noor": "13.33",
+      "I will be late": "8.04",
+      "I do not feel comfortable": "8.16",
+      "I am here": "12.25"
+    }
+  },
+  "12.25": {
+    "name": "You are both here (give away)",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Show my code": "12.26",
+      "I cannot find Noor": "12.34"
+    }
+  },
+  "12.26": {
+    "name": "Show your code (give away)",
+    "buttons": {
+      "Back": "back",
+      "Scan a code": "12.38",
+      "Noor has scanned the code": "12.27",
+      "Report a problem": "17.31"
+    }
+  },
+  "12.27": {
+    "name": "You gave it away",
+    "buttons": {
+      "Review Noor": "8.10",
+      "List another item": "4.01",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "12.28": {
+    "name": "Theo chose someone else",
+    "buttons": {
+      "Back": "13.01",
+      "View all free items": "2.29",
+      "Inform me about new items": "2.09"
+    },
+    "opensBy": "state"
+  },
+  "12.29": {
+    "name": "Give your place back",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Yes, give my place to another student": "13.01",
+      "Keep it": "close"
+    }
+  },
+  "12.30": {
+    "name": "Giver changes mind",
+    "buttons": {
+      "Back": "back",
+      "Withdraw the gift": "12.31",
+      "Keep the exchange": "back"
+    }
+  },
+  "12.31": {
+    "name": "Gift withdrawn",
+    "buttons": {
+      "Back": "13.01",
+      "Go to my exchanges": "13.01",
+      "Choose another student": "12.19"
+    }
+  },
+  "12.32": {
+    "name": "Waiting for Theo",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Send a message": "13.31",
+      "View the map": "7.12",
+      "Theo has arrived": "back",
+      "Theo did not arrive": "12.33"
+    }
+  },
+  "12.33": {
+    "name": "Theo did not arrive",
+    "buttons": {
+      "Back": "13.01",
+      "Suggest another day": "13.31",
+      "View other free items": "2.29",
+      "Please tell us more": "17.29",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "12.34": {
+    "name": "Waiting for Noor",
+    "buttons": {
+      "Back": "back",
+      "Action": "8.16",
+      "Send a message": "13.33",
+      "View the map": "7.12",
+      "Noor has arrived": "back",
+      "Noor did not arrive": "12.35"
+    }
+  },
+  "12.35": {
+    "name": "Noor did not arrive",
+    "buttons": {
+      "Back": "13.01",
+      "Suggest another day": "13.33",
+      "Choose another student": "12.19",
+      "Please tell us more": "17.31",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "12.36": {
+    "name": "Show your code (free item)",
+    "buttons": {
+      "Back": "back",
+      "Scan a code": "12.16",
+      "Theo has scanned the code": "12.17",
+      "Report a problem": "17.29"
+    }
+  },
+  "12.37": {
+    "name": "Enter the code by hand (free item)",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "12.17",
+      "Scan instead": "12.16"
+    }
+  },
+  "12.38": {
+    "name": "Scan the code (give away)",
+    "buttons": {
+      "Icon close area": "back",
+      "Camera light": "18.16",
+      "Show my code": "12.26",
+      "Code found": "12.27",
+      "Enter the code by hand": "12.39"
+    }
+  },
+  "12.39": {
+    "name": "Enter the code by hand (give away)",
+    "buttons": {
+      "Back": "back",
+      "Confirm the code": "12.27",
+      "Scan instead": "12.38"
+    }
+  },
+  "13.01": {
+    "name": "Exchanges",
+    "buttons": {
+      "Messages": "13.02",
+      "Swap offer from Jordan": "9.19",
+      "Meet Priya on Monday at 2:00": "8.02",
+      "Daniel would like to buy your blazer": "6.02",
+      "Leila would like to borrow your blazer": "11.03",
+      "3 students asked for your loafers": "12.19",
+      "Black slip dress": "10.21",
+      "Green hoodie": "12.03",
+      "White oxford shirt": "15.02",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Profile": "14.01"
+    }
+  },
+  "13.02": {
+    "name": "Exchanges, messages",
+    "buttons": {
+      "Exchanges": "13.01",
+      "P": "13.03",
+      "A": "13.18",
+      "T": "13.30",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Profile": "14.01"
+    }
+  },
+  "13.03": {
+    "name": "Chat",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Camel wool coat": "8.02",
+      "Write a message": "13.40"
+    }
+  },
+  "13.04": {
+    "name": "Chat, options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "View profile": "3.08",
+      "Get help with this exchange": "17.16",
+      "Report a message": "17.13",
+      "Block Priya": "17.15"
+    }
+  },
+  "13.06": {
+    "name": "Exchanges, empty",
+    "buttons": {
+      "Browse items": "2.01",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    },
+    "opensBy": "state"
+  },
+  "13.07": {
+    "name": "Chat, message not sent",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Not sent. Select to try again": "13.03",
+      "Write a message": "13.42",
+      "Icon button": "13.03"
+    },
+    "opensBy": "state"
+  },
+  "13.08": {
+    "name": "Chat with Priya, question about the coat",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Camel wool coat": "3.01",
+      "Write a message": "13.42"
+    }
+  },
+  "13.09": {
+    "name": "Chat with Priya, offer sent",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Camel wool coat": "5.08",
+      "Write a message": "13.42"
+    }
+  },
+  "13.10": {
+    "name": "Chat with Priya, offer accepted",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Camel wool coat": "5.07",
+      "Write a message": "13.42"
+    }
+  },
+  "13.11": {
+    "name": "Chat with Priya, I am here",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Camel wool coat": "8.12",
+      "Write a message": "13.42"
+    }
+  },
+  "13.12": {
+    "name": "Chat with Priya, swap accepted",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Camel wool coat": "9.06",
+      "Write a message": "13.42"
+    }
+  },
+  "13.13": {
+    "name": "Chat with Priya, swap day",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Camel wool coat": "9.14",
+      "Write a message": "13.42"
+    }
+  },
+  "13.14": {
+    "name": "Chat with Priya, question about the shirt",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "White oxford shirt": "3.20",
+      "Write a message": "13.42"
+    }
+  },
+  "13.15": {
+    "name": "Chat with Ana, question about the sweater",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.34",
+      "Cream cable sweater": "3.18",
+      "Write a message": "13.42"
+    }
+  },
+  "13.16": {
+    "name": "Chat with Ana, request accepted",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.34",
+      "Black slip dress": "10.07",
+      "Write a message": "13.42"
+    }
+  },
+  "13.17": {
+    "name": "Chat with Ana, pickup day",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.34",
+      "Black slip dress": "10.15",
+      "Write a message": "13.42"
+    }
+  },
+  "13.18": {
+    "name": "Chat with Ana, while borrowed",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.34",
+      "Black slip dress": "10.21",
+      "Write a message": "13.42"
+    }
+  },
+  "13.19": {
+    "name": "Chat with Ana, late return",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.34",
+      "Black slip dress": "10.27",
+      "Write a message": "13.42"
+    },
+    "opensBy": "state"
+  },
+  "13.20": {
+    "name": "Chat with Jordan, question about the jacket",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.36",
+      "Denim jacket": "3.19",
+      "Write a message": "13.42"
+    }
+  },
+  "13.21": {
+    "name": "Chat with Jordan, swap agreed",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.36",
+      "Denim jacket": "9.22",
+      "Write a message": "13.42"
+    }
+  },
+  "13.22": {
+    "name": "Chat with Jordan, offer ended",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.36",
+      "Denim jacket": "3.19",
+      "Write a message": "13.42"
+    },
+    "opensBy": "state"
+  },
+  "13.23": {
+    "name": "Chat with Leila, question about the tote",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.38",
+      "Canvas tote": "3.21",
+      "Write a message": "13.42"
+    }
+  },
+  "13.24": {
+    "name": "Chat with Leila, plan for the loan",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.38",
+      "Navy wool blazer": "11.05",
+      "Write a message": "13.42"
+    }
+  },
+  "13.25": {
+    "name": "Chat with Leila, pickup agreed",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.38",
+      "Navy wool blazer": "11.06",
+      "Write a message": "13.42"
+    }
+  },
+  "13.26": {
+    "name": "Chat with Leila, while lent out",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.38",
+      "Navy wool blazer": "11.11",
+      "Write a message": "13.42"
+    }
+  },
+  "13.27": {
+    "name": "Chat with Daniel, question about the trousers",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.37",
+      "Grey wool trousers": "3.22",
+      "Write a message": "13.42"
+    }
+  },
+  "13.28": {
+    "name": "Chat with Daniel, plan for the sale",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.37",
+      "Navy wool blazer": "6.04",
+      "Write a message": "13.42"
+    }
+  },
+  "13.29": {
+    "name": "Chat with Daniel, meetup agreed",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.37",
+      "Navy wool blazer": "6.05",
+      "Write a message": "13.42"
+    }
+  },
+  "13.30": {
+    "name": "Chat with Theo, asked for free",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.35",
+      "Green hoodie": "12.03",
+      "Write a message": "13.42"
+    }
+  },
+  "13.31": {
+    "name": "Chat with Theo, meetup day",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.35",
+      "Green hoodie": "12.13",
+      "Write a message": "13.42"
+    }
+  },
+  "13.32": {
+    "name": "Chat with Noor, plan for the gift",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.39",
+      "Brown loafers": "12.22",
+      "Write a message": "13.42"
+    }
+  },
+  "13.33": {
+    "name": "Chat with Noor, meetup agreed",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.39",
+      "Brown loafers": "12.23",
+      "Write a message": "13.42"
+    }
+  },
+  "13.34": {
+    "name": "Chat with Ana, options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "View profile": "3.10",
+      "Get help with this exchange": "17.25",
+      "Report a message": "17.13",
+      "Block Ana": "17.15"
+    }
+  },
+  "13.35": {
+    "name": "Chat with Theo, options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "View profile": "3.11",
+      "Get help with this exchange": "17.29",
+      "Report a message": "17.13",
+      "Block Theo": "17.15"
+    }
+  },
+  "13.36": {
+    "name": "Chat with Jordan, options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "View profile": "3.12",
+      "Get help with this exchange": "17.23",
+      "Report a message": "17.13",
+      "Block Jordan": "17.15"
+    }
+  },
+  "13.37": {
+    "name": "Chat with Daniel, options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "View profile": "3.13",
+      "Get help with this exchange": "17.21",
+      "Report a message": "17.13",
+      "Block Daniel": "17.15"
+    }
+  },
+  "13.38": {
+    "name": "Chat with Leila, options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "View profile": "3.14",
+      "Get help with this exchange": "17.27",
+      "Report a message": "17.13",
+      "Block Leila": "17.15"
+    }
+  },
+  "13.39": {
+    "name": "Chat with Noor, options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "View profile": "3.15",
+      "Get help with this exchange": "17.31",
+      "Report a message": "17.13",
+      "Block Noor": "17.15"
+    }
+  },
+  "13.40": {
+    "name": "Chat, writing a message",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Camel wool coat": "8.02",
+      "Send": "13.41"
+    }
+  },
+  "13.41": {
+    "name": "Chat, message sent",
+    "buttons": {
+      "Back": "back",
+      "Action": "13.04",
+      "Camel wool coat": "8.02",
+      "Write a message": "13.40"
+    }
+  },
+  "13.42": {
+    "name": "Write a message",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Send": "13.43"
+    }
+  },
+  "13.43": {
+    "name": "Message: message sent",
+    "buttons": {
+      "(the whole screen)": "close",
+      "Your message was sent": "close"
+    }
+  },
+  "14.01": {
+    "name": "Profile",
+    "buttons": {
+      "Action": "16.01",
+      "4.8": "14.08",
+      "9": "14.17",
+      "24": "14.26",
+      "31": "14.26",
+      "Edit profile": "14.03",
+      "Share profile": "14.21",
+      "Payments": "15.01",
+      "Saved": "2.07",
+      "My items": "14.09",
+      "Help": "17.01",
+      "Interview": "14.20",
+      "Events": "14.36",
+      "Winter": "14.37",
+      "New": "14.19",
+      "Looks": "14.16",
+      "Impact": "14.17",
+      "Reviews": "14.08",
+      "$…": "14.12",
+      "Free": "12.19",
+      "Exchanged": "15.02",
+      "Found here": "15.03",
+      "Exchanged (2)": "14.11",
+      "Add": "4.01",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01"
+    }
+  },
+  "14.02": {
+    "name": "How others see my profile",
+    "buttons": {
+      "Back": "back",
+      "Action": "14.21",
+      "4.8": "14.08",
+      "Interview": "14.20",
+      "Events": "14.36",
+      "Winter": "14.37",
+      "$…": "14.12",
+      "Free": "12.19",
+      "Choose what others see": "16.11"
+    }
+  },
+  "14.03": {
+    "name": "Edit profile",
+    "buttons": {
+      "Change photo": "14.04",
+      "Change cover": "14.27",
+      "Name and username": "14.23",
+      "About you": "14.23",
+      "Style, colors and occasions": "14.24",
+      "Prompts": "14.25",
+      "Collections and looks": "14.16",
+      "My sizes": "14.05",
+      "Campus places": "14.06",
+      "Availability": "14.07",
+      "Location permission": "16.38",
+      "What others see": "16.11",
+      "Full name and contact details": "16.02",
+      "Your data and your rights": "16.34",
+      "Delete Account": "16.19",
+      "Back": "back",
+      "View my profile": "14.02"
+    }
+  },
+  "14.04": {
+    "name": "Change my photo",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Take a photo": "14.22",
+      "Choose from my photos": "14.22",
+      "Remove my photo": "close"
+    }
+  },
+  "14.05": {
+    "name": "My sizes",
+    "buttons": {
+      "Back": "back",
+      "Tops, dresses and coats": "1.13",
+      "Trousers and jeans": "1.14",
+      "Shoes": "1.15",
+      "Shirts with a collar": "1.16",
+      "Measurements": "1.17",
+      "Save changes": "back"
+    }
+  },
+  "14.06": {
+    "name": "Where I can meet",
+    "buttons": {
+      "Back": "back",
+      "Suggest a new place": "17.10",
+      "Save": "back"
+    }
+  },
+  "14.07": {
+    "name": "When I am free",
+    "buttons": {
+      "Back": "back",
+      "Save": "back"
+    }
+  },
+  "14.08": {
+    "name": "My reviews",
+    "buttons": {
+      "Back": "back",
+      "Report an unfair review": "17.13"
+    }
+  },
+  "14.09": {
+    "name": "My items",
+    "buttons": {
+      "Back": "14.01",
+      "Action": "4.01",
+      "Drafts": "14.10",
+      "Finished": "14.11",
+      "Navy wool blazer": "14.12",
+      "Brown loafers": "12.19",
+      "List an item": "4.01"
+    }
+  },
+  "14.10": {
+    "name": "My drafts",
+    "buttons": {
+      "Back": "14.01",
+      "Action": "4.01",
+      "On campus": "14.09",
+      "Finished": "14.11",
+      "Cream sweater": "4.05"
+    }
+  },
+  "14.11": {
+    "name": "My finished items",
+    "buttons": {
+      "Back": "14.01",
+      "Action": "4.01",
+      "On campus": "14.09",
+      "Drafts": "14.10",
+      "White oxford shirt": "15.02",
+      "Canvas tote": "13.01"
+    }
+  },
+  "14.12": {
+    "name": "My listing",
+    "buttons": {
+      "1 offer to buy": "6.02",
+      "1 request to borrow": "11.03",
+      "Edit details, photos or price": "14.28",
+      "Change how it can be exchanged": "14.29",
+      "Days when it is available": "11.01",
+      "Preview as others see it": "4.09",
+      "Pause this listing": "14.32",
+      "Remove this listing": "14.33",
+      "Back": "back",
+      "Action": "4.17"
+    }
+  },
+  "14.14": {
+    "name": "Item is paused",
+    "buttons": {
+      "Back": "14.09",
+      "Make it visible again": "back"
+    }
+  },
+  "14.15": {
+    "name": "Delete an item",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Remove": "14.38",
+      "Keep my listing": "close"
+    }
+  },
+  "14.16": {
+    "name": "Profile: looks",
+    "buttons": {
+      "Closet": "14.01",
+      "Impact": "14.17",
+      "Reviews": "14.08",
+      "Interview day": "14.20",
+      "Formal evening": "14.36",
+      "Add a look": "14.19",
+      "Action": "16.01",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "14.17": {
+    "name": "Profile: impact",
+    "buttons": {
+      "Closet": "14.01",
+      "Looks": "14.16",
+      "Reviews": "14.08",
+      "Action": "16.01",
+      "Home": "2.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "14.19": {
+    "name": "Add a look",
+    "buttons": {
+      "Back": "back",
+      "Publish this look": "14.16"
+    }
+  },
+  "14.20": {
+    "name": "Collection",
+    "buttons": {
+      "Back": "back",
+      "Action": "14.21",
+      "$…": "14.12",
+      "$… (2)": "3.20",
+      "Swap only": "3.22",
+      "Free": "12.19",
+      "Add": "2.01"
+    }
+  },
+  "14.21": {
+    "name": "Share my profile",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Copy link": "18.09",
+      "Share to a story": "18.10",
+      "Send as a message": "18.10"
+    }
+  },
+  "14.22": {
+    "name": "Adjust my photo",
+    "buttons": {
+      "Icon close area": "back",
+      "Use this photo": "14.03"
+    }
+  },
+  "14.23": {
+    "name": "Name and about",
+    "buttons": {
+      "Back": "back",
+      "Save changes": "back"
+    }
+  },
+  "14.24": {
+    "name": "Edit style",
+    "buttons": {
+      "Back": "back",
+      "Save changes": "back"
+    }
+  },
+  "14.25": {
+    "name": "Prompts",
+    "buttons": {
+      "Back": "back",
+      "A piece I will never give away": "14.35",
+      "The outfit that gives me confidence": "14.35",
+      "Ask me about": "14.35",
+      "My style in three words": "14.35",
+      "I am looking for": "14.35",
+      "Save changes": "back"
+    }
+  },
+  "14.26": {
+    "name": "Followers",
+    "buttons": {
+      "Back": "back",
+      "P": "3.08",
+      "T": "3.11",
+      "J": "3.12",
+      "A": "3.10"
+    }
+  },
+  "14.27": {
+    "name": "Choose a cover",
+    "buttons": {
+      "Back": "back",
+      "Use one of my photos": "back",
+      "Save changes": "back"
+    }
+  },
+  "14.28": {
+    "name": "Edit listing",
+    "buttons": {
+      "Front": "18.28",
+      "Back": "18.29",
+      "Label": "18.30",
+      "Add": "18.17",
+      "Back (2)": "back",
+      "Save changes": "14.30"
+    }
+  },
+  "14.29": {
+    "name": "Change how it can be exchanged",
+    "buttons": {
+      "Price and lowest price": "14.39",
+      "Swap wishes": "14.40",
+      "Loan rules": "14.41",
+      "Back": "back",
+      "Save changes": "14.30"
+    }
+  },
+  "14.30": {
+    "name": "Open offers affected",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Confirm": "14.34"
+    }
+  },
+  "14.31": {
+    "name": "Listing reserved",
+    "buttons": {
+      "Back": "back",
+      "Send Daniel a message": "13.28",
+      "Suggest a change to Daniel": "6.12",
+      "Change the place or time": "13.29",
+      "Cancel this exchange": "6.13"
+    }
+  },
+  "14.32": {
+    "name": "Pause a listing",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Pause this listing": "14.14",
+      "Keep it visible": "close"
+    }
+  },
+  "14.33": {
+    "name": "Remove a listing",
+    "buttons": {
+      "Back": "back",
+      "Remove this listing": "14.15",
+      "Pause it instead": "14.32"
+    }
+  },
+  "14.34": {
+    "name": "Message: changes saved",
+    "buttons": {
+      "(the whole screen)": "close",
+      "Your changes are saved": "close"
+    }
+  },
+  "14.35": {
+    "name": "Answer a prompt",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Save": "close",
+      "Cancel": "close"
+    }
+  },
+  "14.36": {
+    "name": "Collection: events",
+    "buttons": {
+      "Back": "back",
+      "Action": "14.21",
+      "Borrow, $…": "10.01",
+      "$…": "3.01",
+      "$… (2)": "3.18",
+      "Add": "2.01"
+    }
+  },
+  "14.37": {
+    "name": "Collection: winter",
+    "buttons": {
+      "Back": "back",
+      "Action": "14.21",
+      "$…": "3.01",
+      "$… (2)": "3.18",
+      "Swap only": "3.22",
+      "Add": "2.01"
+    }
+  },
+  "14.38": {
+    "name": "My items, after removal",
+    "buttons": {
+      "Back": "14.01",
+      "Action": "4.01",
+      "Drafts": "14.10",
+      "Finished": "14.11",
+      "Brown loafers": "12.19",
+      "List an item": "4.01"
+    }
+  },
+  "14.39": {
+    "name": "Edit the sale",
+    "buttons": {
+      "Back": "back",
+      "Save changes": "14.34"
+    }
+  },
+  "14.40": {
+    "name": "Edit the swap",
+    "buttons": {
+      "Back": "back",
+      "Save changes": "14.34"
+    }
+  },
+  "14.41": {
+    "name": "Edit the loan",
+    "buttons": {
+      "Days when it is available": "11.01",
+      "Back": "back",
+      "Save changes": "14.34"
+    }
+  },
+  "15.01": {
+    "name": "Payments",
+    "buttons": {
+      "Not ready yet": "15.05",
+      "Ways to pay": "15.10",
+      "Earnings setup": "15.26",
+      "Card holds": "15.06",
+      "How earnings work": "15.27",
+      "Tax documents": "15.07",
+      "Apr 10": "8.09",
+      "Apr 10 (2)": "15.03",
+      "Apr 2": "15.04",
+      "Mar 28": "15.02",
+      "About our fees": "16.31",
+      "Back": "14.01",
+      "Withdraw": "15.24"
+    }
+  },
+  "15.02": {
+    "name": "Payment details",
+    "buttons": {
+      "Back": "back",
+      "View the exchange": "13.01",
+      "Send me a receipt": "18.08",
+      "Report a problem": "17.10"
+    }
+  },
+  "15.03": {
+    "name": "Payment details (swap)",
+    "buttons": {
+      "Back": "back",
+      "View the exchange": "13.01",
+      "Send me a receipt": "18.08",
+      "Report a problem": "17.23"
+    }
+  },
+  "15.04": {
+    "name": "Payment details (belt)",
+    "buttons": {
+      "Back": "back",
+      "View the exchange": "13.01",
+      "Send me a receipt": "18.08",
+      "Report a problem": "17.10"
+    }
+  },
+  "15.05": {
+    "name": "Payment details (blazer, waiting)",
+    "buttons": {
+      "Back": "back",
+      "View the exchange": "13.01",
+      "Send me a receipt": "18.08",
+      "Report a problem": "17.21"
+    }
+  },
+  "15.06": {
+    "name": "Card holds",
+    "buttons": {
+      "Back": "15.01",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "15.07": {
+    "name": "Tax documents",
+    "buttons": {
+      "Back": "15.01",
+      "Read about taxes": "16.47"
+    }
+  },
+  "15.08": {
+    "name": "Withdraw: review",
+    "buttons": {
+      "Back": "back",
+      "Withdraw $…": "15.09"
+    }
+  },
+  "15.09": {
+    "name": "Withdraw: on its way",
+    "buttons": {
+      "Back": "15.01",
+      "Done": "15.01"
+    }
+  },
+  "15.10": {
+    "name": "Ways to pay",
+    "buttons": {
+      "Back": "15.01",
+      "Apple Pay": "15.12",
+      "Card ending 4242": "15.12",
+      "Add a card": "15.11"
+    }
+  },
+  "15.11": {
+    "name": "Add a card",
+    "buttons": {
+      "Back": "back",
+      "Save card": "15.10"
+    }
+  },
+  "15.12": {
+    "name": "Card options",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Use as my first choice": "close",
+      "Replace this card": "15.11",
+      "Remove": "15.13"
+    }
+  },
+  "15.13": {
+    "name": "Remove a card",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Remove": "close",
+      "Keep it": "close"
+    }
+  },
+  "15.14": {
+    "name": "Earnings setup: start",
+    "buttons": {
+      "Back": "back",
+      "I study here from another country": "15.28",
+      "Begin": "15.42",
+      "Do it later": "15.20"
+    }
+  },
+  "15.15": {
+    "name": "Setup form: your details",
+    "buttons": {
+      "Back": "back",
+      "Continue": "15.45",
+      "Save and leave": "15.52"
+    }
+  },
+  "15.16": {
+    "name": "Earnings setup: being checked",
+    "buttons": {
+      "Back": "15.01",
+      "Go to Home": "15.55",
+      "How long the check takes": "15.57"
+    }
+  },
+  "15.17": {
+    "name": "Earnings setup: ready to earn",
+    "buttons": {
+      "Back": "15.01",
+      "Publish my listing": "4.10",
+      "Go to my payments": "15.01"
+    }
+  },
+  "15.18": {
+    "name": "Card not saved",
+    "buttons": {
+      "Back": "back",
+      "Try again": "15.11"
+    },
+    "opensBy": "state"
+  },
+  "15.19": {
+    "name": "Action needed: one more detail",
+    "buttons": {
+      "Back": "back",
+      "Correct it": "15.15",
+      "Get help": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.20": {
+    "name": "Earnings setup: not finished",
+    "buttons": {
+      "Back": "back",
+      "Continue the setup": "15.42"
+    }
+  },
+  "15.21": {
+    "name": "Payments, empty",
+    "buttons": {
+      "Back": "14.01",
+      "List an item": "4.01"
+    },
+    "opensBy": "state"
+  },
+  "15.22": {
+    "name": "Frequent seller details",
+    "buttons": {
+      "Back": "back",
+      "Continue": "15.45",
+      "Read more": "16.47"
+    },
+    "opensBy": "state"
+  },
+  "15.23": {
+    "name": "Confirm your name",
+    "buttons": {
+      "Back": "back",
+      "Send to Stripe": "15.16",
+      "Do it later": "15.01"
+    }
+  },
+  "15.24": {
+    "name": "Withdraw: amount",
+    "buttons": {
+      "Back": "back",
+      "Review": "15.08",
+      "Change my bank account": "15.26"
+    }
+  },
+  "15.25": {
+    "name": "Withdraw: completed",
+    "buttons": {
+      "Back": "back",
+      "Go to my payments": "15.01",
+      "Contact our team": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.26": {
+    "name": "Earnings setup: my details",
+    "buttons": {
+      "Back": "back",
+      "Bank account": "15.46",
+      "Legal name": "15.23",
+      "How earnings work": "15.27",
+      "Withdraw": "15.24",
+      "Go to my payments": "15.01"
+    }
+  },
+  "15.27": {
+    "name": "How earnings work",
+    "buttons": {
+      "Back": "back",
+      "I understand": "back",
+      "Read about our fees": "16.31"
+    }
+  },
+  "15.28": {
+    "name": "Studying from another country",
+    "buttons": {
+      "Back": "back",
+      "Continue": "15.42",
+      "Contact our team": "17.10"
+    }
+  },
+  "15.29": {
+    "name": "Action needed",
+    "buttons": {
+      "Back": "back",
+      "Continue": "15.15",
+      "Do it later": "15.01"
+    },
+    "opensBy": "state"
+  },
+  "15.30": {
+    "name": "Action needed: a photo of your ID",
+    "buttons": {
+      "Back": "back",
+      "Take the photo": "15.50",
+      "Get help": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.31": {
+    "name": "Earnings setup: paused",
+    "buttons": {
+      "Back": "back",
+      "Try again": "15.15",
+      "Contact our team": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.32": {
+    "name": "Withdrawal returned",
+    "buttons": {
+      "Back": "back",
+      "Update my bank account": "15.46",
+      "Get help": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.33": {
+    "name": "Payment under review",
+    "buttons": {
+      "Back": "back",
+      "Explain my view": "17.33",
+      "Go to my payments": "15.01"
+    },
+    "opensBy": "state"
+  },
+  "15.34": {
+    "name": "Reminder: money is waiting",
+    "buttons": {
+      "Back": "back",
+      "Withdraw": "15.24",
+      "Remind me later": "15.01"
+    },
+    "opensBy": "state"
+  },
+  "15.35": {
+    "name": "Earnings not available",
+    "buttons": {
+      "Back": "back",
+      "Go to Home": "2.01",
+      "Contact our team": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.36": {
+    "name": "Refund after a withdrawal",
+    "buttons": {
+      "Back": "back",
+      "I understand": "15.01",
+      "I do not agree": "18.05"
+    },
+    "opensBy": "state"
+  },
+  "15.37": {
+    "name": "Refund started",
+    "buttons": {
+      "Back": "back",
+      "Go to my payments": "15.01",
+      "It did not arrive": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.38": {
+    "name": "Refund returned by the bank",
+    "buttons": {
+      "Back": "back",
+      "Contact our team": "17.10",
+      "Go to my payments": "15.01"
+    },
+    "opensBy": "state"
+  },
+  "15.39": {
+    "name": "A bank dispute",
+    "buttons": {
+      "Back": "back",
+      "Explain my view": "17.33",
+      "Go to my payments": "15.01"
+    },
+    "opensBy": "state"
+  },
+  "15.40": {
+    "name": "Payments could not load",
+    "buttons": {
+      "Back": "back",
+      "Try again": "15.01",
+      "Contact our team": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.41": {
+    "name": "Payments, loading",
+    "buttons": {
+      "(the whole screen)": "15.01",
+      "Back": "14.01"
+    },
+    "opensBy": "state"
+  },
+  "15.42": {
+    "name": "Sign in with Stripe",
+    "buttons": {
+      "Back": "back",
+      "Send my code": "15.43",
+      "Do it later": "15.20"
+    }
+  },
+  "15.43": {
+    "name": "Enter the code from Stripe",
+    "buttons": {
+      "Back": "back",
+      "Send a new code": "18.19",
+      "Use another phone number": "15.42",
+      "Continue": "15.15",
+      "Do it later": "15.20"
+    }
+  },
+  "15.44": {
+    "name": "Wrong code from Stripe",
+    "buttons": {
+      "Back": "back",
+      "Send a new code": "18.19",
+      "Use another phone number": "15.42",
+      "Try again": "15.43",
+      "Do it later": "15.20"
+    },
+    "opensBy": "state"
+  },
+  "15.45": {
+    "name": "Setup form: SSN or ITIN",
+    "buttons": {
+      "Back": "back",
+      "I do not have an SSN or ITIN": "15.28",
+      "Continue": "15.46",
+      "Save and leave": "15.52"
+    }
+  },
+  "15.46": {
+    "name": "Setup form: bank account",
+    "buttons": {
+      "Back": "back",
+      "Continue": "15.47",
+      "Save and leave": "15.52"
+    }
+  },
+  "15.47": {
+    "name": "Setup form: review",
+    "buttons": {
+      "Back": "back",
+      "Your details": "15.15",
+      "SSN or ITIN": "15.45",
+      "Bank account": "15.46",
+      "Terms of Stripe": "18.10",
+      "Agree and send": "15.16",
+      "Save and leave": "15.52"
+    }
+  },
+  "15.48": {
+    "name": "Setup form: number not accepted",
+    "buttons": {
+      "Back": "back",
+      "Check my name and date of birth": "15.15",
+      "Send again": "15.46",
+      "Get help": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.49": {
+    "name": "Setup form could not load",
+    "buttons": {
+      "Back": "back",
+      "Try again": "15.15",
+      "Do it later": "15.20"
+    },
+    "opensBy": "state"
+  },
+  "15.50": {
+    "name": "Photo of your ID",
+    "buttons": {
+      "Back": "back",
+      "Front": "18.18",
+      "Back (2)": "18.18",
+      "Send the photos": "15.16",
+      "Do it later": "15.20"
+    },
+    "opensBy": "state"
+  },
+  "15.51": {
+    "name": "Photo of your ID not accepted",
+    "buttons": {
+      "Back": "back",
+      "Take new photos": "15.50",
+      "Get help": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.52": {
+    "name": "Leave the setup",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Continue the setup": "close",
+      "Leave": "15.20"
+    }
+  },
+  "15.53": {
+    "name": "Being checked, longer than usual",
+    "buttons": {
+      "Back": "back",
+      "Go to Home": "2.01",
+      "How long the check takes": "15.57"
+    },
+    "opensBy": "state"
+  },
+  "15.54": {
+    "name": "Being checked, several days",
+    "buttons": {
+      "Back": "back",
+      "Go to Home": "2.01",
+      "Contact our team": "17.10"
+    },
+    "opensBy": "state"
+  },
+  "15.55": {
+    "name": "Home, you are ready to earn",
+    "buttons": {
+      "Saved": "2.07",
+      "Notifications": "2.10",
+      "Search clothes": "2.02",
+      "You are ready to earn": "15.17",
+      "Buy": "2.30",
+      "Swap": "2.28",
+      "Borrow": "2.27",
+      "Free": "2.29",
+      "$…": "3.01",
+      "$… (2)": "3.21",
+      "Free (2)": "12.01",
+      "$… (3)": "3.18",
+      "Borrow for one evening": "10.01",
+      "$… (4)": "3.19",
+      "$… (5)": "3.20",
+      "Swap only": "3.22",
+      "$… (6)": "10.01",
+      "Search": "2.02",
+      "List": "4.01",
+      "Exchanges": "13.01",
+      "Profile": "14.01"
+    }
+  },
+  "15.56": {
+    "name": "Setup form, no connection",
+    "buttons": {
+      "Back": "back",
+      "Try again": "15.15",
+      "Do it later": "15.20"
+    },
+    "opensBy": "state"
+  },
+  "15.57": {
+    "name": "How long the check takes",
+    "buttons": {
+      "Back": "back",
+      "I understand": "back"
+    }
+  },
+  "16.01": {
+    "name": "Settings",
+    "buttons": {
+      "Personal information": "16.02",
+      "Sizes and style": "14.05",
+      "Notifications": "16.06",
+      "Payments": "15.10",
+      "Privacy and safety": "16.10",
+      "Your data and your rights": "16.34",
+      "Location": "16.38",
+      "AI for new listings": "16.15",
+      "Blocked students": "16.16",
+      "Help": "17.01",
+      "Guide to BARTR": "17.39",
+      "Terms and policies": "16.23",
+      "Appearance and text size": "16.07",
+      "About BARTR": "16.08",
+      "Log out": "16.09",
+      "Delete Account": "16.19",
+      "Back": "14.01"
+    }
+  },
+  "16.02": {
+    "name": "Personal information",
+    "buttons": {
+      "Back": "16.01",
+      "Legal first name": "16.44",
+      "Legal last name": "16.44",
+      "School email": "16.04",
+      "Preferred name": "14.23",
+      "Username": "14.23",
+      "Student status": "16.03"
+    }
+  },
+  "16.03": {
+    "name": "Student check",
+    "buttons": {
+      "Back": "16.02"
+    }
+  },
+  "16.04": {
+    "name": "Change school email",
+    "buttons": {
+      "Back": "16.02",
+      "Send code": "16.05"
+    }
+  },
+  "16.05": {
+    "name": "Confirm new email",
+    "buttons": {
+      "Back": "16.04",
+      "Change email": "16.02",
+      "Send a new code": "18.08"
+    }
+  },
+  "16.06": {
+    "name": "Notifications, settings",
+    "buttons": {
+      "Back": "back"
+    }
+  },
+  "16.07": {
+    "name": "Appearance and text size",
+    "buttons": {
+      "Back": "16.01"
+    }
+  },
+  "16.08": {
+    "name": "About BARTR",
+    "buttons": {
+      "Back": "16.01",
+      "Our website": "18.10",
+      "Rate the app": "18.10",
+      "Open source licenses": "18.10"
+    }
+  },
+  "16.09": {
+    "name": "Settings, log out",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Log out": "0.01",
+      "Stay logged in": "close"
+    }
+  },
+  "16.10": {
+    "name": "Privacy and safety",
+    "buttons": {
+      "What others see": "16.11",
+      "Location": "16.38",
+      "AI for new listings": "16.15",
+      "Permissions on my phone": "16.12",
+      "Notifications": "16.06",
+      "Devices that are logged in": "16.13",
+      "Blocked students": "16.16",
+      "My reports": "17.19",
+      "Safety center": "17.12",
+      "Your data and your rights": "16.34",
+      "Privacy Policy": "16.25",
+      "Delete Account": "16.19",
+      "Back": "16.01"
+    }
+  },
+  "16.11": {
+    "name": "What others see",
+    "buttons": {
+      "Back": "back",
+      "Preview my profile": "14.02"
+    }
+  },
+  "16.12": {
+    "name": "Permissions on my phone",
+    "buttons": {
+      "Back": "16.10",
+      "Open phone settings": "18.10"
+    }
+  },
+  "16.13": {
+    "name": "Where I am logged in",
+    "buttons": {
+      "Back": "16.10",
+      "iPad": "16.14",
+      "Log out everywhere else": "16.14"
+    }
+  },
+  "16.14": {
+    "name": "Log out another device",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Log out": "close",
+      "Go back": "close"
+    }
+  },
+  "16.15": {
+    "name": "AI for new listings",
+    "buttons": {
+      "Back": "back",
+      "Read how we use AI": "16.32"
+    }
+  },
+  "16.16": {
+    "name": "Settings, blocked people",
+    "buttons": {
+      "Back": "back",
+      "Unblock": "back"
+    }
+  },
+  "16.17": {
+    "name": "Download my data",
+    "buttons": {
+      "Back": "back",
+      "Request my data": "16.18"
+    }
+  },
+  "16.18": {
+    "name": "Settings, data requested",
+    "buttons": {
+      "Back": "16.01",
+      "Back to settings": "16.01"
+    }
+  },
+  "16.19": {
+    "name": "Delete Account",
+    "buttons": {
+      "Withdraw my earnings": "15.24",
+      "Download my data": "16.17",
+      "Back": "back",
+      "Continue to delete": "16.42",
+      "Keep my account": "back"
+    }
+  },
+  "16.20": {
+    "name": "Delete account, confirm",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Send code": "16.43",
+      "Keep my account": "close"
+    }
+  },
+  "16.21": {
+    "name": "Delete account, deleted",
+    "buttons": {
+      "Back": "0.01",
+      "Close": "0.01"
+    }
+  },
+  "16.22": {
+    "name": "Delete account, open exchanges first",
+    "buttons": {
+      "Back": "16.01",
+      "Meet Priya on Monday at 2:00": "8.02",
+      "Black slip dress": "10.21",
+      "Go to my exchanges": "13.01"
+    },
+    "opensBy": "state"
+  },
+  "16.23": {
+    "name": "Terms and policies",
+    "buttons": {
+      "Terms of Service": "16.24",
+      "Privacy Policy": "16.25",
+      "Community Guidelines": "16.26",
+      "What you can list": "16.27",
+      "Buyer Protection": "16.28",
+      "Refunds and cancellation": "16.29",
+      "Borrowing and damage": "16.30",
+      "Fees and payments": "16.31",
+      "Frequent sellers and taxes": "16.47",
+      "Stolen and recalled goods": "16.45",
+      "How we use AI": "16.32",
+      "Location information": "16.46",
+      "Requests from authorities": "16.49",
+      "Private images": "16.50",
+      "Decisions and appeals": "16.48",
+      "Copyright": "16.33",
+      "Accessibility": "16.51",
+      "Back": "16.01"
+    }
+  },
+  "16.24": {
+    "name": "Terms of Service",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.25": {
+    "name": "Privacy Policy",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.26": {
+    "name": "Community Guidelines",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.27": {
+    "name": "What you can list",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.28": {
+    "name": "Buyer Protection",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.29": {
+    "name": "Refunds and cancellation",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.30": {
+    "name": "Borrowing and damage",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.31": {
+    "name": "Fees and payments",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.32": {
+    "name": "How we use AI",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.33": {
+    "name": "Copyright",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.34": {
+    "name": "Your data and your rights",
+    "buttons": {
+      "View what we keep": "16.35",
+      "Download a copy": "16.17",
+      "Correct my data": "16.36",
+      "Delete selected data": "16.37",
+      "Permissions and consents": "16.39",
+      "Location": "16.38",
+      "AI for new listings": "16.15",
+      "Delete Account": "16.19",
+      "Back": "back"
+    }
+  },
+  "16.35": {
+    "name": "What we keep",
+    "buttons": {
+      "Back": "back"
+    }
+  },
+  "16.36": {
+    "name": "Correct my data",
+    "buttons": {
+      "Add": "18.17",
+      "Back": "back",
+      "Send my request": "16.40"
+    }
+  },
+  "16.37": {
+    "name": "Delete selected data",
+    "buttons": {
+      "Back": "back",
+      "Delete the selected data": "16.41"
+    }
+  },
+  "16.38": {
+    "name": "Location",
+    "buttons": {
+      "Back": "back",
+      "Open phone settings": "18.10",
+      "Save changes": "back"
+    }
+  },
+  "16.39": {
+    "name": "Permissions and consents",
+    "buttons": {
+      "Back": "back",
+      "Terms of Service": "16.24",
+      "Community Guidelines": "16.26",
+      "Privacy Policy": "16.25"
+    }
+  },
+  "16.40": {
+    "name": "Request received",
+    "buttons": {
+      "Done": "back"
+    }
+  },
+  "16.41": {
+    "name": "Selected data deleted",
+    "buttons": {
+      "Done": "back"
+    }
+  },
+  "16.42": {
+    "name": "Delete Account: reason",
+    "buttons": {
+      "Back": "back",
+      "Delete Account": "16.20",
+      "Contact our team": "17.10"
+    }
+  },
+  "16.43": {
+    "name": "Delete Account: enter code",
+    "buttons": {
+      "Back": "back",
+      "Send a new code": "18.08",
+      "Delete my account": "16.21",
+      "Keep my account": "16.01"
+    }
+  },
+  "16.44": {
+    "name": "Change my full name",
+    "buttons": {
+      "Back": "back",
+      "Save changes": "back"
+    }
+  },
+  "16.45": {
+    "name": "Stolen and recalled goods",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.46": {
+    "name": "Location information",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.47": {
+    "name": "Frequent sellers and taxes",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.48": {
+    "name": "Decisions and appeals",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.49": {
+    "name": "Requests from authorities",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.50": {
+    "name": "Private images",
+    "buttons": {
+      "Start a request": "17.40",
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "16.51": {
+    "name": "Accessibility",
+    "buttons": {
+      "Back": "back",
+      "Action": "18.09"
+    }
+  },
+  "17.01": {
+    "name": "Help",
+    "buttons": {
+      "Back": "back",
+      "Search help": "17.44",
+      "When will I receive my payment?": "17.02",
+      "What if the item is not as described?": "17.05",
+      "How does a card hold work?": "17.06",
+      "Where can we meet?": "17.07",
+      "What are the fees?": "17.08",
+      "Guide to BARTR": "17.39",
+      "All help topics": "17.03",
+      "Contact our team": "17.10"
+    }
+  },
+  "17.02": {
+    "name": "Help, answer",
+    "buttons": {
+      "Back": "back",
+      "Yes": "back",
+      "No, contact our team": "17.10"
+    }
+  },
+  "17.03": {
+    "name": "Help topics",
+    "buttons": {
+      "Getting started": "17.04",
+      "Buying and swapping": "17.05",
+      "Borrowing and lending": "17.06",
+      "Meeting on campus": "17.07",
+      "Payments and fees": "17.08",
+      "Account and privacy": "17.09",
+      "Reports and safety": "17.12",
+      "Contact our team": "17.10",
+      "Buying and selling": "17.35",
+      "Swapping": "17.36",
+      "Borrowing and lending (2)": "17.37",
+      "Giving away": "17.38",
+      "Back": "back"
+    }
+  },
+  "17.04": {
+    "name": "Getting started",
+    "buttons": {
+      "Back": "back",
+      "Contact our team": "17.10"
+    }
+  },
+  "17.05": {
+    "name": "Buying and swapping",
+    "buttons": {
+      "Back": "back",
+      "Contact our team": "17.10"
+    }
+  },
+  "17.06": {
+    "name": "Borrowing and lending",
+    "buttons": {
+      "Back": "back",
+      "Contact our team": "17.10"
+    }
+  },
+  "17.07": {
+    "name": "Meeting on campus",
+    "buttons": {
+      "Back": "back",
+      "Contact our team": "17.10"
+    }
+  },
+  "17.08": {
+    "name": "Payments and fees",
+    "buttons": {
+      "Back": "back",
+      "Contact our team": "17.10"
+    }
+  },
+  "17.09": {
+    "name": "Account and privacy",
+    "buttons": {
+      "Back": "back",
+      "Contact our team": "17.10"
+    }
+  },
+  "17.10": {
+    "name": "Contact our team",
+    "buttons": {
+      "Back": "back",
+      "Add": "18.17",
+      "Send": "17.11"
+    }
+  },
+  "17.11": {
+    "name": "Message sent",
+    "buttons": {
+      "Done": "back"
+    }
+  },
+  "17.12": {
+    "name": "Safety center",
+    "buttons": {
+      "Back": "back",
+      "Report a person or an item": "17.13",
+      "Block a student": "17.15",
+      "Private image of me": "17.40"
+    }
+  },
+  "17.13": {
+    "name": "Report",
+    "buttons": {
+      "Add": "18.17",
+      "Back": "back",
+      "Send report": "17.14"
+    }
+  },
+  "17.14": {
+    "name": "Report, sent",
+    "buttons": {
+      "Back": "2.01",
+      "Go to Home": "2.01"
+    }
+  },
+  "17.15": {
+    "name": "Block",
+    "buttons": {
+      "Back": "back",
+      "Block this student": "2.01",
+      "Report this student instead": "17.13",
+      "Go back": "back"
+    }
+  },
+  "17.16": {
+    "name": "Problem with an exchange",
+    "buttons": {
+      "Photo 1": "18.32",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to our team": "17.17"
+    }
+  },
+  "17.17": {
+    "name": "Problem with an exchange, we are looking",
+    "buttons": {
+      "Back": "13.01",
+      "Add more photos": "17.16",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "17.18": {
+    "name": "Problem with an exchange, decided",
+    "buttons": {
+      "Back": "13.01",
+      "Plan the return": "7.01",
+      "I do not agree": "18.05"
+    }
+  },
+  "17.19": {
+    "name": "My reports",
+    "buttons": {
+      "Back": "16.10",
+      "P-318, camel wool coat": "17.17",
+      "R-1042, a message": "17.20"
+    }
+  },
+  "17.20": {
+    "name": "Report finished",
+    "buttons": {
+      "Back": "17.19",
+      "Thank you": "17.19",
+      "I still need help": "17.10"
+    }
+  },
+  "17.21": {
+    "name": "Problem with an exchange: Daniel",
+    "buttons": {
+      "Photo 1": "18.28",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to our team": "17.22"
+    }
+  },
+  "17.22": {
+    "name": "We are looking at it: Daniel",
+    "buttons": {
+      "Back": "13.01",
+      "Add more photos": "17.21",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "17.23": {
+    "name": "Problem with an exchange: Jordan",
+    "buttons": {
+      "Photo 1": "18.34",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to our team": "17.24"
+    }
+  },
+  "17.24": {
+    "name": "We are looking at it: Jordan",
+    "buttons": {
+      "Back": "13.01",
+      "Add more photos": "17.23",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "17.25": {
+    "name": "Problem with an exchange: Ana",
+    "buttons": {
+      "Photo 1": "18.33",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to our team": "17.26"
+    }
+  },
+  "17.26": {
+    "name": "We are looking at it: Ana",
+    "buttons": {
+      "Back": "13.01",
+      "Add more photos": "17.25",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "17.27": {
+    "name": "Problem with an exchange: Leila",
+    "buttons": {
+      "Photo 1": "18.28",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to our team": "17.28"
+    }
+  },
+  "17.28": {
+    "name": "We are looking at it: Leila",
+    "buttons": {
+      "Back": "13.01",
+      "Add more photos": "17.27",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "17.29": {
+    "name": "Problem with an exchange: Theo",
+    "buttons": {
+      "Photo 1": "18.35",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to our team": "17.30"
+    }
+  },
+  "17.30": {
+    "name": "We are looking at it: Theo",
+    "buttons": {
+      "Back": "13.01",
+      "Add more photos": "17.29",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "17.31": {
+    "name": "Problem with an exchange: Noor",
+    "buttons": {
+      "Photo 1": "18.36",
+      "Add": "18.17",
+      "Back": "back",
+      "Send to our team": "17.32"
+    }
+  },
+  "17.32": {
+    "name": "We are looking at it: Noor",
+    "buttons": {
+      "Back": "13.01",
+      "Add more photos": "17.31",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "17.33": {
+    "name": "Respond to a report",
+    "buttons": {
+      "Photo 1": "18.32",
+      "April 10": "18.32",
+      "Add": "18.17",
+      "Back": "back",
+      "Send my answer": "17.34",
+      "I agree with the report": "17.18"
+    }
+  },
+  "17.34": {
+    "name": "Both views received",
+    "buttons": {
+      "Back": "13.01",
+      "View the exchange record": "8.22",
+      "Go to my exchanges": "13.01"
+    }
+  },
+  "17.35": {
+    "name": "Buying and selling",
+    "buttons": {
+      "Back": "back"
+    }
+  },
+  "17.36": {
+    "name": "Swapping",
+    "buttons": {
+      "Back": "back"
+    }
+  },
+  "17.37": {
+    "name": "Borrowing and lending",
+    "buttons": {
+      "Back": "back"
+    }
+  },
+  "17.38": {
+    "name": "Giving away",
+    "buttons": {
+      "Back": "back"
+    }
+  },
+  "17.39": {
+    "name": "Guide to BARTR",
+    "buttons": {
+      "Start a listing": "4.01",
+      "Find an item": "2.01",
+      "Find a swap": "2.28",
+      "View an example": "10.01",
+      "Give an item away": "4.07",
+      "Back": "back"
+    }
+  },
+  "17.40": {
+    "name": "Private image request",
+    "buttons": {
+      "Back": "back",
+      "Send my request": "17.41"
+    }
+  },
+  "17.41": {
+    "name": "Private image request, received",
+    "buttons": {
+      "Back": "14.01",
+      "View my reports": "17.19",
+      "Done": "2.01"
+    }
+  },
+  "17.42": {
+    "name": "Report, guest",
+    "buttons": {
+      "Add": "18.17",
+      "Back": "back",
+      "Send report": "17.43"
+    }
+  },
+  "17.43": {
+    "name": "Report, guest, sent",
+    "buttons": {
+      "Back": "2.11",
+      "Go to Home": "2.11"
+    }
+  },
+  "17.44": {
+    "name": "Help, search results",
+    "buttons": {
+      "Back": "17.01",
+      "card hold": "17.45",
+      "How does a card hold work?": "17.06",
+      "Borrowing and damage": "16.30",
+      "Fees and payments": "16.31",
+      "Contact our team": "17.10"
+    }
+  },
+  "17.45": {
+    "name": "Help, no results",
+    "buttons": {
+      "Back": "back",
+      "umbrella": "17.44",
+      "View all help topics": "17.03",
+      "Contact our team": "17.10"
+    }
+  },
+  "18.01": {
+    "name": "No connection",
+    "buttons": {
+      "Try again": "2.01",
+      "View my saved exchanges": "13.01"
+    },
+    "opensBy": "state"
+  },
+  "18.02": {
+    "name": "Service problem",
+    "buttons": {
+      "Try again": "2.01",
+      "Get help": "17.01"
+    },
+    "opensBy": "state"
+  },
+  "18.03": {
+    "name": "Update needed",
+    "buttons": {
+      "Update BARTR": "2.01"
+    },
+    "opensBy": "state"
+  },
+  "18.04": {
+    "name": "Account paused",
+    "buttons": {
+      "Back": "13.01",
+      "Ask for a review": "18.05",
+      "View my open exchanges": "13.01"
+    },
+    "opensBy": "state"
+  },
+  "18.05": {
+    "name": "Ask for a review",
+    "buttons": {
+      "Back": "back",
+      "Add": "18.17",
+      "Send": "18.06"
+    }
+  },
+  "18.06": {
+    "name": "Review asked",
+    "buttons": {
+      "View my open exchanges": "13.01"
+    }
+  },
+  "18.07": {
+    "name": "Please wait",
+    "buttons": {
+      "Go back": "1.02",
+      "Get help": "17.01"
+    },
+    "opensBy": "state"
+  },
+  "18.08": {
+    "name": "Message: receipt sent",
+    "buttons": {
+      "(the whole screen)": "close",
+      "Sent to your school email": "close"
+    }
+  },
+  "18.09": {
+    "name": "Message: copied",
+    "buttons": {
+      "(the whole screen)": "close",
+      "Copied. You can now paste it": "close"
+    }
+  },
+  "18.10": {
+    "name": "Message: opens outside BARTR",
+    "buttons": {
+      "(the whole screen)": "close",
+      "This opens outside BARTR": "close"
+    }
+  },
+  "18.11": {
+    "name": "Message: added to calendar",
+    "buttons": {
+      "(the whole screen)": "close",
+      "Added to your calendar": "close"
+    }
+  },
+  "18.14": {
+    "name": "Message: they know you are late",
+    "buttons": {
+      "(the whole screen)": "close",
+      "The other student was informed": "close"
+    }
+  },
+  "18.15": {
+    "name": "Updated terms",
+    "buttons": {
+      "I agree": "2.01",
+      "Read the full Terms": "16.24",
+      "I do not agree": "16.19"
+    },
+    "opensBy": "state"
+  },
+  "18.16": {
+    "name": "Message: the light is on",
+    "buttons": {
+      "(the whole screen)": "close",
+      "The camera light is on": "close"
+    }
+  },
+  "18.17": {
+    "name": "Add a photo",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close",
+      "Take a photo": "18.18",
+      "Choose from my photos": "18.18"
+    }
+  },
+  "18.18": {
+    "name": "Message: photo added",
+    "buttons": {
+      "(the whole screen)": "close",
+      "Your photo was added": "close"
+    }
+  },
+  "18.19": {
+    "name": "Message: new code sent",
+    "buttons": {
+      "(the whole screen)": "close",
+      "Stripe sent a new code": "close"
+    }
+  },
+  "18.20": {
+    "name": "Message: Priya accepted",
+    "buttons": {
+      "Tap outside to close": "close",
+      "BARTR": "5.07"
+    }
+  },
+  "18.21": {
+    "name": "Message: Priya agreed to the plan",
+    "buttons": {
+      "Tap outside to close": "close",
+      "BARTR": "7.09"
+    }
+  },
+  "18.22": {
+    "name": "Message: swap accepted",
+    "buttons": {
+      "Tap outside to close": "close",
+      "BARTR": "9.06"
+    }
+  },
+  "18.23": {
+    "name": "Message: Priya agreed to the plan",
+    "buttons": {
+      "Tap outside to close": "close",
+      "BARTR": "9.13"
+    }
+  },
+  "18.24": {
+    "name": "Message: Ana accepted",
+    "buttons": {
+      "Tap outside to close": "close",
+      "BARTR": "10.07"
+    }
+  },
+  "18.25": {
+    "name": "Message: Ana agreed to the plan",
+    "buttons": {
+      "Tap outside to close": "close",
+      "BARTR": "10.14"
+    }
+  },
+  "18.26": {
+    "name": "Message: Theo chose you",
+    "buttons": {
+      "Tap outside to close": "close",
+      "BARTR": "12.05"
+    }
+  },
+  "18.27": {
+    "name": "Message: Theo agreed to the plan",
+    "buttons": {
+      "Tap outside to close": "close",
+      "BARTR": "12.12"
+    }
+  },
+  "18.28": {
+    "name": "A photo, large",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "18.29": {
+    "name": "A photo, large",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "18.30": {
+    "name": "A photo, large",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "18.31": {
+    "name": "A photo, large",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    },
+    "opensBy": "state"
+  },
+  "18.32": {
+    "name": "A photo, large",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "18.33": {
+    "name": "A photo, large",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "18.34": {
+    "name": "A photo, large",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "18.35": {
+    "name": "A photo, large",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  },
+  "18.36": {
+    "name": "A photo, large",
+    "buttons": {
+      "Tap outside to close": "close",
+      "Close": "close"
+    }
+  }
+}

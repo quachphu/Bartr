@@ -73,6 +73,46 @@ tester.run('no-skipped-test', rules['no-skipped-test'], {
   ],
 });
 
+tester.run('no-effect', rules['no-effect'], {
+  valid: [
+    inFeature('const [open, setOpen] = useState(false);'),
+    { code: 'useEffect(() => {});', filename: '/repo/apps/mobile/src/lib/app-state.ts' },
+  ],
+  invalid: [
+    { ...inFeature('useEffect(() => { load(); }, []);'), errors },
+    { ...inFeature('React.useLayoutEffect(() => {});'), errors },
+    bad('useEffect(() => {});', '/repo/apps/web/src/app/early-access/form.tsx'),
+  ],
+});
+
+tester.run('no-timer', rules['no-timer'], {
+  valid: [
+    inFeature('clearTimeout(a);'),
+    { code: 'setTimeout(a, 1);', filename: '/repo/src/lib/a.ts' },
+  ],
+  invalid: [
+    { ...inFeature('setTimeout(() => focus(), 100);'), errors },
+    { ...inFeature('window.setInterval(check, 1000);'), errors },
+    { ...inFeature('requestAnimationFrame(() => {});'), errors },
+  ],
+});
+
+tester.run('no-dead-button', rules['no-dead-button'], {
+  valid: [
+    inFeature('const a = <Button onPress={() => router.push("/join")} />;'),
+    inFeature('const a = <Button onPress={save} />;'),
+    'const a = <a href="/early-access">a</a>;',
+  ],
+  invalid: [
+    { ...inFeature('const a = <Button onPress={() => {}} />;'), errors },
+    { ...inFeature('const a = <Button onPress={undefined} />;'), errors },
+    { ...inFeature('const a = <Button onPress={() => console.log("todo")} />;'), errors },
+    { ...inFeature('const a = <Button onPress={() => alert("Coming soon")} />;'), errors },
+    bad('const a = <a href="#">a</a>;'),
+    bad('const a = <a href="">a</a>;'),
+  ],
+});
+
 tester.run('explain-disable', rules['explain-disable'], {
   valid: [
     '// eslint-disable-next-line no-undef -- the phone provides this name\nfoo;',
