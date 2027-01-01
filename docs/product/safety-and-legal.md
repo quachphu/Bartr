@@ -149,7 +149,7 @@ appears on the screen where it matters. For example, the late rule is shown next
 | Buyer Protection          | What is covered, until when, what is not                                | Checkout, handoff, get help  | First payment |
 | Refunds and Cancellation  | Who can cancel, when money returns                                      | Checkout, deal page          | First payment |
 | Borrowing and Damage      | Deposit, late, damaged and lost items                                   | Borrow request, return       | First borrow  |
-| Fees                      | Every fee with an example                                               | Item page, cash-out, website | First payment |
+| Fees                      | Every fee with an example                                               | Item page, withdraw, website | First payment |
 | Account and Data Deletion | How to delete, what stays and why                                       | Settings, public web page    | First user    |
 | Copyright and Takedown    | How to report copied photos. Name an agent at the U.S. Copyright Office | Report screen, website       | Launch        |
 | SMS Consent               | Not needed while we send no texts                                       | None                         | Only if added |

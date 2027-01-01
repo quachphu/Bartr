@@ -19,21 +19,46 @@ borrower can lose**.
 
 ## Our proposal
 
-| Rule                  | Proposal                                              | Why                                                         |
-| --------------------- | ----------------------------------------------------- | ----------------------------------------------------------- |
-| Length                | 1 to 7 days                                           | A normal card hold lasts about 7 days, and we can renew it  |
-| Pick up               | Within 5 days after the owner accepts                 | The hold for the price must not end first                   |
-| Item value            | Seen by both before the request. [DECIDE: limit $100] | A low limit keeps every loss small                          |
-| Deposit               | A hold on the card at the pickup, not a charge        | The borrower keeps the money, and the owner is safer        |
-| No hold               | No handoff                                            | The app shows both people before the item changes hands     |
-| Photos                | Both people, at the pickup and at the return          | Without photos no person can decide fairly                  |
-| More days             | The owner must agree in the app                       | The old date counts until then                              |
-| Late                  | [DECIDE: $2.00 a day], never above the deposit        | Must be close to the real harm, see below                   |
-| Treated as lost       | After 7 late days, and only after a person looked     | The same time as Pickle                                     |
-| Report damage         | Within 48 hours after the return                      | The same time as Pickle. A stain is often seen only at home |
-| Borrower answers      | 48 hours, before anything is taken                    | Fair to both                                                |
-| The most someone pays | The agreed value                                      | No surprise                                                 |
-| Item was paid for     | The borrower keeps it                                 | The owner does not get the item and the money               |
+| Rule                  | Proposal                                                                                                                            | Why                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Length                | **At most 72 hours**                                                                                                                | One standard card hold covers the loan, the inspection and a decision |
+| Pick up               | Within 5 days after the owner accepts                                                                                               | The hold for the price must not end first                             |
+| Item value            | Seen by both before the request. [DECIDE: limit $100]                                                                               | A low limit keeps every loss small                                    |
+| Deposit               | A hold that the borrower confirms in the app **at the pickup**                                                                      | It lasts longer than a hold our server places alone                   |
+| Who can lend          | A student with financial verification. [DECIDE: also allow free loans without any claim for damage, for students who cannot verify] | Damage can lead to a payment                                          |
+| Who gets the price    | The owner. BARTR's fee is its own line. [DECIDE]                                                                                    | Until now the whole fee went to BARTR                                 |
+| No hold               | No handoff                                                                                                                          | The app shows both people before the item changes hands               |
+| Photos                | Both people, at the pickup and at the return                                                                                        | Without photos no person can decide fairly                            |
+| More days             | The owner must agree in the app                                                                                                     | The old date counts until then                                        |
+| Late                  | [DECIDE: $2.00 a day], never above the deposit                                                                                      | Must be close to the real harm, see below                             |
+| Treated as lost       | After [DECIDE: 3] late days, and only after a person looked                                                                         | The decision must come before the hold ends                           |
+| Inspection            | 48 hours after the return                                                                                                           | The same time as Pickle. A stain is often seen only at home           |
+| Borrower answers      | 24 hours, before anything is taken                                                                                                  | 48 hours would use up the hold                                        |
+| The most someone pays | The agreed value                                                                                                                    | No surprise                                                           |
+| Item was paid for     | The borrower keeps it                                                                                                               | The owner does not get the item and the money                         |
+
+## The timeline of one loan
+
+Hours after the pickup. The hold lasts 168 hours (7 days) for Visa, Mastercard, American Express and Discover.
+
+| Hour    | What happens                                                                              |
+| ------- | ----------------------------------------------------------------------------------------- |
+| 0       | Photos, the borrower confirms the hold, both scan. The price is charged                   |
+| 48, 70  | Reminders to return                                                                       |
+| **72**  | Latest return. Photos, both scan. The inspection starts                                   |
+| **120** | The inspection ends. No report: the hold is released, and the owner's part is transferred |
+| 144     | A report at the last minute: the borrower had 24 hours to answer                          |
+| 156     | A person has decided. We take only that part                                              |
+| 168     | The hold ends. 12 hours were left                                                         |
+
+An earlier return starts the 48 hours earlier.
+
+**A late return does not fit.** One late day and a report at the last minute end at hour 180, after the hold. So:
+
+1. **24 hours before the hold ends**, if the loan is still open, we ask the borrower to confirm a new hold.
+2. No answer: our server tries a new hold on the saved card. It is shorter on Visa (4 days and 18 hours).
+3. Refused: a person decides before the old hold ends. Take the part that is clear, or release it.
+4. Never an automatic charge, and never two holds longer than needed.
 
 ## Protect the company
 

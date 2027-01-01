@@ -2,15 +2,15 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A seller gets a Stripe account inside the app, a buyer pays for a deal, and the seller receives the money.
+**Goal:** A student is verified before earning, a buyer pays for a deal, and the seller receives the money after the report time.
 
 **Architecture:** Supabase Edge Functions talk to Stripe. The database holds the truth and a job list. No Stripe call happens inside a transaction. This is Path A of Stripe's guide: an existing app.
 
 **Tech Stack:** Supabase Postgres and Edge Functions, `stripe` 23.4.0, `@stripe/stripe-react-native` 0.81.0, Expo.
 
-**Spec:** [payments.md](../../engineering/payments.md) and the locked configuration below.
+**Spec:** [seller-accounts.md](../../engineering/seller-accounts.md), [payments.md](../../engineering/payments.md), [borrowing-rules.md](../../engineering/borrowing-rules.md) and the locked configuration below.
 
-**Decision:** a seller sets up Stripe at the first cash-out. A buyer can pay before that. Reasons and risks are in the spec.
+**Decision (December 31, 2026):** financial verification comes **before** anything that can earn money. Express stays. This replaces "set up at the first cash-out".
 
 **Status:** waiting for a person's OK. Task 1 needs `app.users` from part 1 of the [build plan](../../engineering/build-plan.md). Tasks 5 to 8 need deals from part 5.
 
@@ -22,7 +22,10 @@
 - API version `2026-12-16.endive`, written in code. Webhook endpoints use the same version.
 - Test keys only (`sk_test_`, `rk_test_`). A Stripe account id never comes from the phone.
 - Amounts are whole cents from our own database. Every create call has an idempotency key from our own row id.
-- Ask only for what Stripe needs now. Never set `collectionOptions` to `eventually_due`, and never write Stripe's amounts ($1,500, $3,000) in code.
+- A student may earn only when `stripe_transfers` **and** `payouts` are `active` and no requirement waits for the student, also not an `eventually_due` one. Ask for all of it at once: `collectionOptions: { fields: 'eventually_due' }`.
+- Our code never writes an SSN, an ITIN or a birthday to Stripe. Only Stripe's form does. A test checks this.
+- Never write an amount at which Stripe asks for more in code or on a screen.
+- Only standard card holds. The deposit hold is confirmed by the borrower in the app, never placed by the server at the pickup.
 - A live key works only when `APP_ENV` is `production`. A test key never works there.
 - Every webhook checks its signature and stops when the secret is missing.
 
@@ -44,23 +47,23 @@ fails, stop and ask.
 
 ## Files
 
-| File                                                        | Job                                                             |
-| ----------------------------------------------------------- | --------------------------------------------------------------- |
-| `supabase/functions/_shared/stripe.ts`                      | One Stripe client, fixed API version                            |
-| `supabase/functions/_shared/student.ts`                     | Who is calling, from the signed session                         |
-| `supabase/functions/connect-session/{handler,index}.ts`     | Creates the seller account once, returns a client secret        |
-| `supabase/functions/stripe-thin-webhook/{handler,index}.ts` | Receives account events                                         |
-| `supabase/functions/worker/{handler,index}.ts`              | Takes jobs: hold, capture, cancel, transfer, refund, renew hold |
-| `supabase/migrations/*_payout_accounts.sql`                 | `app.payout_accounts`                                           |
-| `supabase/migrations/*_jobs.sql`                            | `app.jobs`, claim and finish functions                          |
-| `supabase/migrations/*_ledger.sql`                          | Double-entry ledger, including a tax account                    |
-| `supabase/migrations/*_payments.sql`                        | `app.payments`                                                  |
-| `apps/mobile/src/features/money/`                           | Balance, set up payouts, cash-out (F5)                          |
-| `apps/mobile/src/features/checkout/`                        | Payment sheet (D1) and payment problem (D7)                     |
+| File                                                        | Job                                                               |
+| ----------------------------------------------------------- | ----------------------------------------------------------------- |
+| `supabase/functions/_shared/stripe.ts`                      | One Stripe client, fixed API version                              |
+| `supabase/functions/_shared/student.ts`                     | Who is calling, from the signed session                           |
+| `supabase/functions/connect-session/{handler,index}.ts`     | Creates the seller account once, returns a client secret          |
+| `supabase/functions/stripe-thin-webhook/{handler,index}.ts` | Receives account events                                           |
+| `supabase/functions/worker/{handler,index}.ts`              | Takes jobs: capture, cancel, transfer, payout, refund, late loans |
+| `supabase/migrations/*_payout_accounts.sql`                 | `app.payout_accounts`                                             |
+| `supabase/migrations/*_jobs.sql`                            | `app.jobs`, claim and finish functions                            |
+| `supabase/migrations/*_ledger.sql`                          | Double-entry ledger, including a tax account                      |
+| `supabase/migrations/*_payments.sql`                        | `app.payments`                                                    |
+| `apps/mobile/src/features/money/`                           | Earnings, verification, withdraw (F5)                             |
+| `apps/mobile/src/features/checkout/`                        | Payment sheet (D1) and payment problem (D7)                       |
 
 ## Review Focus
 
-1. A student sells for months and never sets up payouts: nothing fails, reminders go out, and staff see the money before Stripe's 2-year limit. (Task 7)
+1. Stripe pauses a seller between the offer and the handoff: no handoff and no charge. After the handoff: the buyer keeps the item and the seller's part waits. (Tasks 2 and 7)
 2. A student taps "Begin" twice on slow Wi-Fi: one Stripe account, not two. (Task 1)
 3. Events arrive in the wrong order: an old "not ready" must not replace a newer "ready". (Task 2)
 4. The hold ends one minute before both scan: no handoff without money, and a clear message. (Task 6)
@@ -75,34 +78,39 @@ fails, stop and ask.
 
 **Interfaces — produces:**
 
-- Table `app.payout_accounts(user_id uuid primary key, stripe_account_id text unique, transfers_status text not null default 'none', needs_attention boolean not null default false, stripe_updated_at timestamptz)`
+- Table `app.payout_accounts(user_id uuid primary key, stripe_account_id text unique, dashboard text not null, state text not null default 'not_started', deadline timestamptz, stripe_updated_at timestamptz)`, where `state` is one of `not_started`, `not_finished`, `checking`, `verified`, `action_needed`, `paused`, `not_possible`
+- `app.can_earn(p_user_id uuid) returns boolean`, the only place that answers this question
 - `api.save_payout_account_v1(p_user_id uuid, p_stripe_account_id text) returns text`, service role only. It returns the account that is saved, also when another request was first.
 - `POST /functions/v1/connect-session` returns `{ clientSecret: string }`
 
 - [ ] Write database tests: the second save returns the first account; a student cannot run the function (`42501`); `security_problems()` is empty.
 - [ ] Write handler tests: no session gives 401; the created account equals the locked configuration exactly; the idempotency key is `payout-account:<user id>`; two calls create one account; an account id in the request body is ignored; a Stripe connection error gives 503 and no details.
-- [ ] See them fail. Build. The account session enables `account_onboarding` and `notification_banner`. Prefill email, legal name, BARTR's website, country `US` and entity type `individual`. The account is created at the first tap on **Begin** (F5a), never when a student joins.
+- [ ] See them fail. Build. The account session enables `account_onboarding` and `notification_banner`. Prefill email, legal name, BARTR's website, country `US` and entity type `individual`. The account is created at the first tap on **Begin** (F5a), never when a student joins. Save the dashboard type with the account.
 - [ ] Test `_shared/stripe.ts`: `sk_live_` with `APP_ENV=staging` stops the function, `sk_test_` with `APP_ENV=production` stops it too.
 - [ ] `npm run check`. Commit.
 
-### Task 2: Know when a seller is ready
+### Task 2: Know when a student may earn
 
 **Files:** Create `stripe-thin-webhook/`. Modify `_shared/stripe.ts`, `supabase/config.jsonc`. Test: `stripe-thin-webhook.test.ts`, `payout_accounts.test.sql`.
 
-**Interfaces — produces:** `api.update_payout_account_v1(p_stripe_account_id text, p_transfers_status text, p_needs_attention boolean, p_seen_at timestamptz) returns boolean`
+**Interfaces — produces:** `api.update_payout_account_v1(p_stripe_account_id text, p_state text, p_deadline timestamptz, p_seen_at timestamptz) returns boolean`, and `stateOf(account): State` in `_shared/stripe.ts`
 
 - [ ] Write tests for `v2.core.account.updated`, `v2.core.account[requirements].updated` and `v2.core.account[configuration.recipient].capability_status_updated`: each asks Stripe for the account and saves its state; an older `p_seen_at` changes nothing; a wrong signature gives 400; a missing secret stops the function when it starts.
+- [ ] Write tests for `stateOf`: both capabilities `active` but a birthday still `eventually_due` is `not_finished`; `pending` is `checking`; a new entry with a later deadline is `action_needed`; `restricted` after it was verified is `paused`.
+- [ ] Write database tests: without `can_earn` a listing to sell or lend stays a draft, an offer that pays cash to this student cannot be accepted, and the handoff is refused. Buying, borrowing, a gift and a swap without cash work.
 - [ ] See them fail. Build with `parseEventNotificationAsync`. This endpoint has its own secret, `STRIPE_THIN_WEBHOOK_SECRET`.
 - [ ] `npm run check`. Commit.
 
-### Task 3: Set up payouts in the app
+### Task 3: Verification in the app
 
 **Files:** Create `apps/mobile/src/features/money/{payout-setup,payout-banner,use-payout-status}.tsx`. Test: `apps/mobile/test/payout-setup.test.tsx`.
 
 - [ ] Test first on a phone build that `ConnectNotificationBanner` loads for a sandbox seller. If not, stop and ask.
-- [ ] Write tests: not started, not finished, being checked, more details (F5c), ID photo or not confirmed (F5d), ready, no connection. Closing the form without finishing never shows "ready".
+- [ ] Write tests: one screen for each state, and no connection. Closing the form without finishing never shows "verified". The draft is still there after each path.
+- [ ] Count where students stop: started, sign-in opened, sign-in done, finished. No personal details in these numbers.
+- [ ] Tax forms and the Express Dashboard open in the phone's browser, not inside an app window.
 - [ ] Build from the Figma frame F5 with our colors. After closing, ask our backend for the state.
-- [ ] A person finishes onboarding on the simulator with Stripe's test identity. The state becomes `active`. Commit.
+- [ ] A person finishes onboarding on the simulator with Stripe's test identity. The state becomes `verified`. Commit.
 
 ### Task 4: Jobs and ledger
 
@@ -120,26 +128,29 @@ fails, stop and ask.
 
 **Interfaces — produces:** `app.payments(id uuid, exchange_id uuid, kind text, payment_intent_id text unique, item_cents bigint, fee_cents bigint, tax_cents bigint, total_cents bigint, status text, capture_before timestamptz)`, where `kind` is `price` or `damage_hold`
 
+- [ ] The buyer confirms the payment in the app after the offer is accepted. The server never places this hold alone.
 - [ ] Write tests: the total is calculated in the database; the phone cannot send an amount; `transfer_group` is the exchange id; a retry after a lost answer finds the same payment.
 - [ ] Write tests for `payment_intent.succeeded` and `payment_intent.payment_failed`: the ledger gets one entry; a refused card shows Stripe's reason in our words with "Try another way to pay".
 - [ ] See them fail. Build. Run `npm run test:stripe`. Commit.
 
-### Task 6: Borrow with a hold that renews
+### Task 6: A loan of at most 72 hours
 
 **Files:** Modify `worker/`, `*_payments.sql`. Test: `worker.test.ts`, `tools/stripe/test-payments.mjs`.
 
-- [ ] Write tests: a new hold is placed 2 days before `capture_before`, then the old one is released; a refused renewal alerts both people and charges nothing; damage takes only the approved part; an ended hold blocks the handoff.
+- [ ] Write tests: a loan longer than 72 hours is refused by the database; the borrower confirms the hold in the app; less than the loan length + 84 hours until `capture_before` blocks the handoff; the inspection ends 48 hours after the return, and without a report the hold is released.
+- [ ] Write tests: damage takes only the approved part, once; 24 hours before `capture_before` an open loan asks the borrower for a new hold, then tries the saved card; a refused hold goes to a person and charges nothing.
 - [ ] See them fail. Build. Run `npm run test:stripe`. Commit.
 
-### Task 7: Cash-out
+### Task 7: Transfer and withdraw
 
 **Files:** Modify `worker/`, `stripe-webhook/`, `features/money/`. Test: `cash_out.test.sql`, `worker.test.ts`, `cash-out.test.tsx`.
 
-**Interfaces — produces:** `api.request_cash_out_v1(p_amount_cents bigint, p_key uuid) returns jsonb`
+**Interfaces — produces:** `api.request_withdrawal_v1(p_amount_cents bigint, p_key uuid) returns jsonb`
 
-- [ ] Write tests: a sale enters the balance when the seller has no Stripe account; the balance limit stops new offers and nothing else; a payment with an open report cannot be cashed out, the rest can.
+- [ ] Write tests: nothing is transferred before the report time ends; an open report stops only its own payment; a paused seller's part waits and is sent when the state is `verified` again.
+- [ ] Test first with a finished Express seller that our API may create a payout. We proved it only for the other account type. If not, use `ConnectPayouts` and ask.
 - [ ] Write a daily job and its test: reminders after 6 and 11 months, and a list for staff of money older than 18 months.
-- [ ] Write tests: every transfer uses `source_transaction` and stays inside the amount of that payment; refused unless the state is `active`; two taps move the money once; a refused transfer returns the money to the balance; `payout.failed` returns the amount and the fee, saves the reason, and shows F5e.
+- [ ] Write tests: every transfer uses `source_transaction` and stays inside the amount of that payment; two taps withdraw once; the payout schedule is `manual`; a fee, if the team decides on one, is taken back from the transfer before the payout; `payout.failed` returns the amount and the fee, saves the reason, and shows F5e.
 - [ ] See them fail. Build. Commit.
 
 ### Task 8: Refunds, disputes and the full run
