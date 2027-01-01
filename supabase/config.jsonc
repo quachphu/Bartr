@@ -135,15 +135,15 @@
     // The maximum file size allowed (e.g. "5MB", "500KB").
     "file_size_limit": "10MiB",
 
-    // Uncomment to configure local storage buckets
-    // "buckets": {
-    //   "images": {
-    //     "public": false,
-    //     "file_size_limit": "50MiB",
-    //     "allowed_mime_types": ["image/png", "image/jpeg"],
-    //     "objects_path": "./images"
-    //   }
-    // },
+    // BARTR: photos of items. Everyone may see an item, so the files are public, but only our server
+    // can add one, and nobody can list them. The hosted project gets it with: supabase seed buckets --linked
+    "buckets": {
+      "listing-photos": {
+        "public": true,
+        "file_size_limit": "5MB",
+        "allowed_mime_types": ["image/jpeg"],
+      },
+    },
 
     // Allow connections via S3 compatible clients
     "s3_protocol": {
@@ -455,6 +455,9 @@
   "functions": {
     // Stripe cannot sign in to BARTR. The function checks Stripe's signature instead.
     "stripe-webhook": { "verify_jwt": false },
+    // Only for students who are logged in. Each function also asks the sign-in service who it is.
+    "listing-photos": { "verify_jwt": true },
+    "listing-draft": { "verify_jwt": true },
   },
 
   "edge_runtime": {
