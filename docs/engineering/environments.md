@@ -20,7 +20,8 @@ hosted project would cost work and would soon be different from the others.
 
 ## When do we create production?
 
-Before the first real student, and long enough before to test a restore. Not now. An empty production
+Before the first real student, and long enough before to test a restore. The first real student is a tester in the
+[closed test](build-plan.md#before-the-first-student-from-outside-the-team), not a customer on launch day. Not now. An empty production
 project protects nobody, and the free plan pauses a project after one week without use.
 
 | Plan fact, checked December 2026                   | What it means for us                                               |
@@ -69,7 +70,8 @@ Then check: the security page of the project shows no warning, and `api.health_v
 | A      | `@`   | `216.198.79.1` and `64.29.17.1`       |
 | CNAME  | `www` | `4317d9fe871f1623.vercel-dns-017.com` |
 
-We use Vercel's free plan. Check that it allows a business website before BARTR earns money.
+We use Vercel's free plan. Its terms allow only personal, non-commercial use, and it may use our content to train AI unless we
+turn that off. So the company website needs the paid plan. The owner decides when.
 
 ## Not here yet
 
