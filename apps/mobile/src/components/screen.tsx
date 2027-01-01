@@ -1,0 +1,117 @@
+import { space } from '@bartr/design-tokens';
+import type { ReactNode } from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { useTheme } from '@/theme/use-theme';
+
+import { AppText } from './app-text';
+import { IconButton } from './icon-button';
+
+type ScreenProps = {
+  children: ReactNode;
+  title?: string;
+  onBack?: () => void;
+  onClose?: () => void;
+  /** The buttons. The main one comes last. */
+  footer?: ReactNode;
+  /** Something above the scrolling part, such as the logo on Home. */
+  header?: ReactNode;
+  /** A screen above the tab bar already has space at the bottom. */
+  aboveTabs?: boolean;
+};
+
+/** From this text size on, buttons at the bottom would cover the content. */
+const veryLargeText = 1.5;
+
+export function Screen(props: ScreenProps) {
+  const { children, title, onBack, onClose, footer, header, aboveTabs } = props;
+  const theme = useTheme();
+  const { fontScale } = useWindowDimensions();
+  const footerScrolls = fontScale >= veryLargeText;
+  const leave = onBack ?? onClose;
+
+  return (
+    <SafeAreaView
+      edges={aboveTabs ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']}
+      style={[styles.screen, { backgroundColor: theme.bgPrimary }]}
+    >
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.fill}
+      >
+        {leave && (
+          <View style={styles.bar}>
+            <IconButton
+              label={onBack ? 'Back' : 'Close'}
+              icon={onBack ? 'chevronLeft' : 'close'}
+              onPress={leave}
+            />
+            {title && (
+              <AppText kind="bodyStrong" maxFontSizeMultiplier={1.6} style={styles.title}>
+                {title}
+              </AppText>
+            )}
+            <View style={styles.balance} />
+          </View>
+        )}
+        {header}
+        <ScrollView
+          style={styles.fill}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+        >
+          {children}
+          {footer && footerScrolls && <View style={styles.actions}>{footer}</View>}
+        </ScrollView>
+        {footer && !footerScrolls && (
+          <View testID="screen-footer" style={[styles.actions, styles.footer]}>
+            {footer}
+          </View>
+        )}
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  fill: { flex: 1 },
+  bar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 56,
+    paddingVertical: space[4],
+    paddingHorizontal: space[8],
+  },
+  title: { flex: 1, textAlign: 'center' },
+  balance: { width: 48 },
+  content: {
+    flexGrow: 1,
+    gap: space[24],
+    paddingTop: space[8],
+    paddingHorizontal: space[20],
+    paddingBottom: space[32],
+    // On a tablet, lines stay easy to read.
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+  },
+  actions: { gap: space[8] },
+  footer: {
+    paddingTop: space[12],
+    paddingHorizontal: space[20],
+    paddingBottom: space[4],
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+  },
+});

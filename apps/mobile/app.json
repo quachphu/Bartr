@@ -23,7 +23,8 @@
         {
           "faceIDPermission": false
         }
-      ]
+      ],
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,
