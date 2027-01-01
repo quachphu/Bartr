@@ -62,7 +62,7 @@ insert into auth.users (id, email, email_confirmed_at) values
 
 -- What everybody may know before an account exists.
 select is(pg_temp.ask(null, 'api.start_v1()') -> 'switches',
-  '{"paid_deals": false, "borrowing": false, "new_sellers": false}', 'everything with money starts switched off');
+  '{"paid_deals": false, "borrowing": false, "new_sellers": false, "ai_drafts": false}', 'everything with money starts switched off');
 select is(pg_temp.ask(null, 'api.start_v1()') -> 'prices', 'null', 'no price is shown before a person sets it');
 select ok(pg_temp.ask(null, 'api.start_v1()') -> 'campuses'
   @> '[{"name": "Example State University", "email_endings": ["student.example.edu"], "is_open": true}]',
@@ -108,7 +108,7 @@ select is(pg_temp.join('a0000000-0000-4000-8000-000000000005'), '"not_a_school_e
 select is((select count(*) from app.students), 0::bigint, 'nothing was saved by the refused tries');
 
 select is(pg_temp.join('a0000000-0000-4000-8000-000000000001', '{"preferred_name": "  May  ", "news": true}'),
-  '{"state": "promises", "preferred_name": "May", "username": "maya.wears", "campus": "Example", "news": true}', 'a student joins');
+  '{"state": "promises", "preferred_name": "May", "username": "maya.wears", "campus": "Example", "news": true, "ai_allowed": null}', 'a student joins');
 select is(pg_temp.join('a0000000-0000-4000-8000-000000000001', '{"username": "other.name"}') ->> 'username', 'maya.wears', 'sending it twice changes nothing');
 select is((select count(*) from app.agreements where student_id = 'a0000000-0000-4000-8000-000000000001'), 3::bigint, 'each agreement is saved once');
 select is(pg_temp.join('a0000000-0000-4000-8000-000000000002', '{"username": "Maya.Wears"}'), '"username_taken"', 'two students cannot have the same username');

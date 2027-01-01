@@ -31,6 +31,7 @@
     "test:stripe": "node --env-file=supabase/functions/.env --test \"tools/stripe/test-*.mjs\""
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
     "@electric-sql/pglite": "0.6.4",
     "@electric-sql/pglite-pgtap": "0.1.4",
     "@electric-sql/pglite-plpgsql-check": "0.1.4",

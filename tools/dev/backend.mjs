@@ -4,8 +4,10 @@
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { text } from 'node:stream/consumers';
+import { buffer } from 'node:stream/consumers';
 
+import { handleListingDraft } from '../../supabase/functions/listing-draft/handler.ts';
+import { handleListingPhoto } from '../../supabase/functions/listing-photos/handler.ts';
 import { openDatabase } from '../../supabase/tests/local-database.mjs';
 
 const seed = new URL('../../supabase/seed.sql', import.meta.url);
@@ -20,11 +22,37 @@ const headers = {
 
 const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
 
-/** @param {{ port?: number, everything?: boolean, onCode?: (email: string, code: string) => void }} options */
-export async function startBackend({ port = 54321, everything = false, onCode = () => {} } = {}) {
+/** What our practice AI always answers. It costs nothing and sends nothing away. */
+const exampleAnswer = {
+  shows: 'one_item',
+  title: 'Navy wool blazer',
+  type: 'Coat',
+  color: 'Blue',
+  description: 'Single-breasted wool blazer with two buttons. Fully lined.',
+  size: 'L',
+  brand: null,
+  material: 'Wool',
+};
+
+/**
+ * @param {{
+ *   port?: number,
+ *   everything?: boolean,
+ *   onCode?: (email: string, code: string) => void,
+ *   askAi?: () => Promise<object>,
+ * }} options
+ */
+export async function startBackend({
+  port = 54321,
+  everything = false,
+  onCode = () => {},
+  askAi = async () => exampleAnswer,
+} = {}) {
   const db = await openDatabase();
   await db.exec(readFileSync(seed, 'utf8'));
-  if (everything) await db.exec('update app.feature_flags set is_on = true');
+  await db.exec(
+    `update app.feature_flags set is_on = true ${everything ? '' : "where name = 'ai_drafts'"}`,
+  );
 
   const secret = randomUUID();
   const codes = new Map();
@@ -91,6 +119,53 @@ export async function startBackend({ port = 54321, everything = false, onCode = 
     }
   }
 
+  /** Calls one function of the api schema like our own server functions do. */
+  async function ask(name, values = {}) {
+    const names = Object.keys(values);
+    const list = names.map((key, index) => `${key} => $${index + 1}`).join(', ');
+    return db.transaction(async (tx) => {
+      await tx.exec('set local role service_role');
+      const { rows } = await tx.query(
+        `select to_jsonb(api.${name}(${list})) as answer`,
+        Object.values(values),
+      );
+      return rows[0].answer;
+    });
+  }
+
+  const files = new Map();
+  const studentOf = async (request) =>
+    userOf({ headers: { authorization: request.headers.get('authorization') } })?.sub ?? null;
+  // The real server functions. Only the storage and the AI are replaced.
+  const serverFunctions = {
+    'listing-photos': (request) =>
+      handleListingPhoto(request, {
+        studentOf,
+        newPhoto: (student) => ask('new_photo_v1', { p_student: student }),
+        store: async (photo, bytes) => void files.set(photo, bytes),
+        photoStored: (photo) => ask('photo_stored_v1', { p_photo: photo }),
+        photosToDelete: () => ask('photos_to_delete_v1'),
+        removeFiles: async (photos) => photos.forEach((photo) => files.delete(photo)),
+        photosDeleted: (photos) => ask('photos_deleted_v1', { p_photos: photos }),
+        afterAnswer: () => {},
+      }),
+    'listing-draft': (request) =>
+      handleListingDraft(request, {
+        studentOf,
+        start: (student, key) => ask('start_ai_draft_v1', { p_student: student, p_key: key }),
+        askAi: async () => ({ answer: await askAi(), inputTokens: 0, outputTokens: 0 }),
+        finish: (student, key, outcome, draft, { inputTokens, outputTokens }) =>
+          ask('finish_ai_draft_v1', {
+            p_student: student,
+            p_key: key,
+            p_outcome: outcome,
+            p_draft: draft,
+            p_input_tokens: inputTokens,
+            p_output_tokens: outputTokens,
+          }),
+      }),
+  };
+
   const routes = {
     'POST /auth/v1/otp': async ({ email = '' }) => {
       const address = email.trim().toLowerCase();
@@ -138,7 +213,23 @@ export async function startBackend({ port = 54321, everything = false, onCode = 
   async function answer(request) {
     const { pathname } = new URL(request.url, 'http://localhost');
     if (request.method === 'OPTIONS') return { status: 204 };
-    const body = JSON.parse((await text(request)) || '{}');
+    const photo = /^\/storage\/v1\/object\/public\/listing-photos\/([\w-]+)\.jpg$/.exec(
+      pathname,
+    )?.[1];
+    if (photo) return files.has(photo) ? { status: 200, file: files.get(photo) } : { status: 404 };
+    const sent = await buffer(request);
+    const serverFunction = serverFunctions[/^\/functions\/v1\/([\w-]+)$/.exec(pathname)?.[1]];
+    if (serverFunction) {
+      const response = await serverFunction(
+        new Request(`http://localhost${pathname}`, {
+          method: request.method,
+          headers: { authorization: request.headers.authorization ?? '' },
+          ...(request.method === 'POST' && { body: sent }),
+        }),
+      );
+      return { status: response.status, body: await response.json() };
+    }
+    const body = JSON.parse(sent.toString() || '{}');
     const name = /^\/rest\/v1\/rpc\/(\w+)$/.exec(pathname)?.[1];
     if (name) return callFunction(name, body, userOf(request));
     const route = routes[`${request.method} ${pathname}`];
@@ -148,9 +239,9 @@ export async function startBackend({ port = 54321, everything = false, onCode = 
   const server = createServer((request, response) => {
     answer(request)
       .catch((error) => refused(500, 'practice_backend', String(error)))
-      .then(({ status, body }) => {
-        response.writeHead(status, headers);
-        response.end(body === undefined ? undefined : JSON.stringify(body));
+      .then(({ status, body, file }) => {
+        response.writeHead(status, { ...headers, ...(file && { 'content-type': 'image/jpeg' }) });
+        response.end(file ?? (body === undefined ? undefined : JSON.stringify(body)));
       });
   });
   // Only this computer can reach it.

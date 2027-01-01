@@ -58,7 +58,7 @@ create table app.items (
   gift_places uuid[],
   gift_note text check (length(gift_note) <= 200),
   ask_until timestamptz,
-  published_at timestamptz not null default now(),
+  published_at timestamptz not null default clock_timestamp(),
   changed_at timestamptz not null default now(),
   removed_why text check (removed_why in ('keep', 'outside', 'mistake', 'no_offers')),
   unique (owner_id, request_key),
