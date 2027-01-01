@@ -125,7 +125,7 @@ A rate limit is the most times one person can do something in a period.
 | Stolen or fake clothing   | Clear prohibited list, report reason, item hidden during review, record of who listed it                         | Design     |
 | Harassment in messages    | Block and report in every chat. Chat opens only about an item. A person reviews reports                          | Design     |
 | Unsafe meetups            | Public campus places only, daytime suggested, share the plan with a friend, cancel without penalty if unsafe     | Design     |
-| Borrowed item damaged     | Photos before and after, agreed value, deposit shown before the request, time limit to report                    | Design     |
+| Borrowed item damaged     | Photos before and after, agreed value, card hold shown before the request, time limit to report                  | Design     |
 | Late return               | Reminders before the date, clear late rule, then a review by our team                                            | Design     |
 | Wrong AI listing          | See risk 10. The buyer can report "not as described" at the handoff                                              | Design     |
 | Location hidden in photos | Phone removes it before upload, and the backend checks again                                                     | First user |
@@ -148,7 +148,7 @@ appears on the screen where it matters. For example, the late rule is shown next
 | Marketplace Policy        | What can be listed. No used underwear, fakes, stolen or recalled items  | Listing form, report screen  | First user    |
 | Buyer Protection          | What is covered, until when, what is not                                | Checkout, handoff, get help  | First payment |
 | Refunds and Cancellation  | Who can cancel, when money returns                                      | Checkout, deal page          | First payment |
-| Borrowing and Damage      | Deposit, late, damaged and lost items                                   | Borrow request, return       | First borrow  |
+| Borrowing and Damage      | Card hold, late, damaged and lost items                                 | Borrow request, return       | First borrow  |
 | Fees                      | Every fee with an example                                               | Item page, withdraw, website | First payment |
 | Account and Data Deletion | How to delete, what stays and why                                       | Settings, public web page    | First user    |
 | Copyright and Takedown    | How to report copied photos. Name an agent at the U.S. Copyright Office | Report screen, website       | Launch        |
@@ -165,7 +165,7 @@ appears on the screen where it matters. For example, the late rule is shown next
 
 1. Can BARTR hold and release money this way with Stripe, or does it need a licence?
 2. Is the 18+ rule fair and correct, together with the age signal?
-3. How do the deposit, late and damage rules have to be written, and does a paid borrow count as a rental?
+3. How do the card hold, late and damage rules have to be written, and does a paid borrow count as a rental?
 4. Does the Take It Down Act cover BARTR?
 5. Are the times we keep data correct?
 6. Does the full-price rule apply to every place a price appears, such as swaps with extra cash?

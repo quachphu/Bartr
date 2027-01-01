@@ -1,58 +1,70 @@
-# Student accounts and financial verification
+# Student accounts and earnings setup
 
 One student has **one BARTR account**. Three things in it are separate, and each can change alone.
 
-| Part                       | Question it answers             | Who decides                     | Needed for                     |
-| -------------------------- | ------------------------------- | ------------------------------- | ------------------------------ |
-| **Student verification**   | Is this a student, 18 or older? | BARTR, with the school email    | Everything except looking      |
-| **Payment setup**          | Can this student pay?           | Stripe, with a saved card       | Buying, borrowing, paying cash |
-| **Financial verification** | May this student receive money? | Stripe. We only read its answer | Anything that can earn money   |
+| Part                     | Question it answers                    | Who decides                     | Needed for                     |
+| ------------------------ | -------------------------------------- | ------------------------------- | ------------------------------ |
+| **Student verification** | Is this a student, 18 or older?        | BARTR, with the school email    | Everything except looking      |
+| **Payment setup**        | Can this student pay?                  | Stripe, with a saved card       | Buying, borrowing, paying cash |
+| **Earnings setup**       | Can Stripe pay this student right now? | Stripe. We only read its answer | Anything that can earn money   |
+
+**Earnings setup is not an identity check by BARTR.** "Ready to earn" means: Stripe can receive and pay out money for this
+account. It does not mean that Stripe confirmed who the person is. In the sandbox a seller could receive money while Stripe
+still showed the person as `unverified`. For Express sellers Stripe does not even show us the result. So no screen, message or
+document says "identity verified". The only badge for other students is **"Student"**, from the school email.
 
 ## What each student can do
 
-| Action                                   | Card | Financial verification                      |
-| ---------------------------------------- | ---- | ------------------------------------------- |
-| Look, save, make a listing **draft**     | No   | No                                          |
-| Buy                                      | Yes  | No                                          |
-| Borrow                                   | Yes  | No                                          |
-| Give away, ask for a gift                | No   | No                                          |
-| Swap without cash                        | No   | No                                          |
-| Swap, and **pay** the difference         | Yes  | No                                          |
-| Swap, and **receive** the difference     | No   | **Yes**, before the offer can be accepted   |
-| **Sell**                                 | No   | **Yes**, before the listing is public       |
-| **Lend**, free or paid                   | No   | **Yes**, because damage can lead to payment |
-| Get a **refund** for something they paid | No   | No. It goes back to the card. Not earnings  |
+| Action                                   | Card | Ready to earn                                 |
+| ---------------------------------------- | ---- | --------------------------------------------- |
+| Look, save, make a listing **draft**     | No   | No                                            |
+| Buy                                      | Yes  | No                                            |
+| Borrow                                   | Yes  | No                                            |
+| Give away, ask for a gift                | No   | No                                            |
+| Swap without cash                        | No   | No                                            |
+| Swap, and **pay** the difference         | Yes  | No                                            |
+| Swap, and **receive** the difference     | No   | **Yes**                                       |
+| **Sell**                                 | No   | **Yes**                                       |
+| **Lend**, also for $0                    | No   | **Yes**, because damage can lead to a payment |
+| Get a **refund** for something they paid | No   | No. It goes back to the card. Not earnings    |
 
-We check at three moments, always in the backend: when the listing becomes public, when an offer is accepted,
-and at the handoff. A draft is never lost when the check is not finished.
+## One rule for everyone
 
-## When is a student "verified"?
+There is one function in the backend, `app.earning_status(student)`. Every other part asks it. It has one definition of ready,
+and it is the **same for a new student and for a student who earned before**:
 
-`active` is **not enough**. In the sandbox a seller with only a name, a bank account and accepted terms became
-`active`, while Stripe still showed the person as `unverified`. So our rule has three parts, all read from
-Stripe:
+> **Ready to earn** = transfers are `active` **and** payouts are `active` **and** nothing waits for the student.
+> "Nothing" includes a requirement that is only `eventually_due`.
 
-1. `stripe_balance.stripe_transfers` is `active`, **and**
-2. `stripe_balance.payouts` is `active`, **and**
-3. `requirements.entries` has nothing open that the student must do. We also wait for entries that are only
-   `eventually_due`.
+So a new open requirement always ends "ready". What is still allowed depends only on the step, never on who the student is:
 
-For part 3 we ask for everything at the start (Stripe calls this up-front onboarding). The student does it
-once, and there is no surprise after the first sales.
+| Step                                                    | Needed                             | Why                                                          |
+| ------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------ |
+| **Start**: publish to sell or lend, accept a paid offer | Ready to earn                      | No new promise while something is open                       |
+| **Finish**: the handoff of a deal that was accepted     | Transfers and payouts are `active` | The buyer did nothing wrong, and the money can still be sent |
+| **Send**: the seller's part after the report time       | Transfers are `active`             | If not, the money waits. Nothing is lost                     |
+| **Withdraw**                                            | Payouts are `active`               | Stripe's own rule                                            |
 
-| State we show | From Stripe                                    | The student can                                                                                     |
-| ------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Not started   | No Stripe account                              | Everything without earnings                                                                         |
-| Not finished  | Entries wait for the student                   | The same. "Continue" opens the form again                                                           |
-| Being checked | `pending`, or Stripe works on it               | The same. Drafts publish after the answer, if they want                                             |
-| Verified      | The rule above                                 | Everything                                                                                          |
-| Action needed | A new entry has a deadline, but it still works | Everything, with a notice that says what and when                                                   |
-| Paused        | A capability is `restricted`                   | No new earnings. Before the handoff the deal stops and nobody is charged. After it, the money waits |
-| Not possible  | Stripe says no                                 | Everything without earnings. Contact us                                                             |
+- We ask Stripe again, live, before "start" and "finish". The saved answer is only for showing screens.
+- Stripe does not answer: the answer is **no**, with "Please try again in a moment".
+- Requirements that wait for **Stripe** and not for the student do not block, as long as both are `active`.
 
-**No dollar amount is written in code or shown to students.** Stripe's public page names amounts for some
-details, but our sandbox did not enforce them, and Stripe can change them or ask at any time. We say: "Stripe may ask for
-more details later."
+| State we show     | From Stripe                                         | Start  | Finish | What the student does                                                    |
+| ----------------- | --------------------------------------------------- | ------ | ------ | ------------------------------------------------------------------------ |
+| Not started       | No Stripe account                                   | No     | –      | Begin. Drafts are saved                                                  |
+| Not finished      | Something waits for the student, never ready before | No     | –      | Continue the form                                                        |
+| Being checked     | `pending`. Nothing waits for the student            | No     | –      | Wait. We send a message                                                  |
+| **Ready to earn** | The rule above                                      | Yes    | Yes    | Nothing                                                                  |
+| Action needed     | Was ready. Something new waits, both still `active` | **No** | Yes    | One button opens exactly this question. Listings are hidden, not deleted |
+| Paused            | Transfers or payouts are not `active`               | No     | No     | One button, or contact us. Before the handoff nobody is charged          |
+| Not available     | Stripe says no                                      | No     | No     | Everything without earnings still works                                  |
+
+We ask for everything at the start (Stripe calls this up-front onboarding). So "Action needed" should be rare. If the first
+live seller shows a far `eventually_due` question that the form cannot answer, this rule would stop everybody. Then
+we stop and change the rule on purpose. We do not add a quiet exception.
+
+**No dollar amount is written in code or shown to students.** Stripe's public page names amounts for some details, but our
+sandbox did not enforce them, and Stripe can ask at any time. We say: "Stripe may ask for more details later."
 
 ## Express or "none"?
 
@@ -87,7 +99,7 @@ has been set." Changing means a **new** Stripe account for each seller, and each
 that possible:
 
 - `app.payout_accounts` saves the type with each account, and a student can have an old and a new one.
-- The rest of the code asks "may this student earn?", never "is this Express?".
+- The rest of the code asks `app.earning_status`, never "is this Express?".
 - Money in the old account is paid out before it is closed.
 
 ## What stays inside BARTR with Express
@@ -115,27 +127,44 @@ needs a development build, not Expo Go.
   neither. Another Stripe page lets a person choose their nationality instead, but it is for companies that
   signed up directly with Stripe, not for sellers of a platform like ours.
 - So we do not promise anything. The screen says: "You need an SSN or an ITIN. Without one you can still buy,
-  borrow, swap and give away."
+  borrow, swap without cash and give away."
 - BARTR does not give advice about visas or taxes. The screen names the school's international office.
 
-## What we could not prove
+## What our tests prove
 
-Our Stripe account is **not activated**. Without that there are no live requirements to read, and the sandbox
-is softer than real life. Stripe says so, and we saw it: a hold that should last less than 5 days on Visa showed
+Scripts cannot finish the Express form. So some tests use a **stand-in**: the other account type (`none`), which a script can
+fill in. A stand-in result is a good sign for Express, not a proof.
+
+| We know                                                                                    | Tested with                    |
+| ------------------------------------------------------------------------------------------ | ------------------------------ |
+| A buyer can pay before the seller has any setup, and Stripe refuses to pay that seller     | Express, not finished          |
+| The first questions do not include a birthday or an SSN                                    | Express, not finished          |
+| Our server gets a secret to open the form and the banner                                   | Express, not finished          |
+| After the form was opened, our server cannot accept terms, write an SSN or change the type | Express, not finished          |
+| A seller can be `active` while a birthday and SSN are still open                           | Stand-in                       |
+| The seller's part can be taken back, and the buyer refunded                                | Stand-in                       |
+| After a withdrawal of $20, the buyer still gets the full $25, and the seller owes $20      | Stand-in                       |
+| A closed bank account returns the payout with a reason                                     | Stand-in                       |
+| **Not proven:** a finished Express seller, on any phone                                    | [Plan](express-device-test.md) |
+| **Not proven:** what Stripe asks in real life                                              | The account is not activated   |
+
+The sandbox is softer than real life. Stripe says so, and we saw it: a hold that should last less than 5 days on Visa showed
 7 days.
 
 Before the first real seller, a person does this:
 
-1. Activate the Stripe account with the company details and finish the Connect platform profile.
-2. Ask Stripe the questions below, in writing.
-3. One team member becomes the first live seller. Compare `requirements.entries` with this page.
+1. Finish the [phone test](express-device-test.md).
+2. Activate the Stripe account with the company details and finish the Connect platform profile.
+3. Ask Stripe the questions below, in writing.
+4. One team member becomes the first live seller. Compare `requirements.entries` with this page.
 
-**Questions for Stripe**
+## Questions for Stripe
 
 1. For `express`, `recipient`, United States, individual, separate charges and transfers: which details are
    required in live mode, and when?
 2. Can a student who lives in the US, and has no SSN and no ITIN, be paid? With which document?
-3. Do you approve a campus marketplace for used clothes with short loans and a hold as the deposit?
+3. Do you approve a campus marketplace for used clothes with loans of up to 72 hours? May we use a card hold, one new hold, and a
+   later charge of a saved card for damage or loss? Which business category is right?
 4. Which pages of the React Native package are supported for Express sellers? Is account management one of them?
 5. Can we use "funds segregation", so student money is separate from BARTR's money?
 

@@ -55,8 +55,8 @@ Nobody should find out after the work is done. We say the same short sentence in
 1. **In the tour:** "To earn money, you confirm your identity once with Stripe. You need an SSN or an ITIN, and a US
    bank account. Buying, borrowing, swapping without cash and giving away do not need it."
 2. **When the student chooses "Sell" or "Lend" (B5)**, before the price: "About a few minutes, one time."
-3. **On the draft:** "Saved. Ready to publish after your verification."
-4. **In Profile:** the state of the three parts: student, payment, earnings.
+3. **On the draft:** "Saved. You can publish it when your earnings setup is done."
+4. **In Profile:** the state of the three parts: student, payment, earnings. It says "Ready to earn", never "identity verified".
 
 We never show a dollar limit, and we never ask for these details in our own screens.
 
@@ -76,7 +76,7 @@ We never show a dollar limit, and we never ask for these details in our own scre
 | AI permission              | Before the first AI draft (B1)                    | The normal form                                                                      |
 | Notifications              | After the first offer (D5)                        | Deals tab shows a badge, important news by email                                     |
 | Card                       | Checkout (D1)                                     | They can still swap, or ask for free items                                           |
-| Financial verification     | Before the first thing that can earn money (F5a)  | The draft stays. Buying, borrowing, giving away and swapping without cash still work |
+| Earnings setup             | Before the first thing that can earn money (F5a)  | The draft stays. Buying, borrowing, giving away and swapping without cash still work |
 | Date of birth, SSN or ITIN | Only Stripe asks, inside F5a. BARTR never sees it | The same                                                                             |
 
 Each request first has one sentence from us with the reason. The phone's own question comes after it.
@@ -114,7 +114,7 @@ check**.
 4. **B4 Check details.** See the field rules below.
 5. **B5 Ways to exchange.** Sell, swap, borrow, give away. Give away turns the price off.
 6. **B6 Price and rules.** The student types the price. The screen shows what the buyer pays and what the
-   seller receives, together. Borrow adds the item's value, the deposit and the dates.
+   seller receives, together. Lending adds the rental price (also $0), the item's value up to $100 and the longest time, up to 72 hours.
 7. **B7 Preview.** Exactly what other students will see.
 8. **B8 Published.** Share, or list another. The second item skips B1.
 

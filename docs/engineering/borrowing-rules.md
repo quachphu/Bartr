@@ -1,83 +1,165 @@
 # Borrowing rules
 
-A proposal with reasons. The team decides, and a lawyer checks. The text for students is in the
-[policy draft](../policies/borrowing.md).
+The rules for the first version. The owner set them on December 31, 2026. A lawyer and Stripe must confirm them
+before a real loan. The text for students is in the [policy draft](../policies/borrowing.md).
+
+Borrowing is behind a **feature flag**. The other ways to exchange can start without it. See
+[build plan](build-plan.md#what-blocks-real-money).
+
+## The rules
+
+| Rule                  | Decision                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| Length                | At most **72 hours**. No extension                                                               |
+| Item value            | At most **$100**. Both students see it before the request                                        |
+| Rental price          | The lender sets it. $0 is allowed. The lender receives all of it, before a shown withdrawal cost |
+| Service fee           | One fixed BARTR fee on its own line. The amount is still being evaluated                         |
+| Late fee              | **None**                                                                                         |
+| Who can lend          | Only a student who is [ready to earn](seller-accounts.md). There is no other way for now         |
+| How many at once      | A new user can have **one** active loan as a borrower                                            |
+| Card hold             | The item's value, never more. The borrower confirms it in the app **at the pickup**              |
+| No hold               | No handoff                                                                                       |
+| Photos                | Both students, at the pickup and at the return                                                   |
+| Inspection            | **48 hours** after the return, only when the lender chooses "Inspect later"                      |
+| Borrower's answer     | **24 hours**, before anything is taken                                                           |
+| Our decision          | We **aim** for 12 hours. It is a target, not a promise                                           |
+| The most someone pays | The agreed value. Only an amount that a person decided                                           |
+| Guarantee             | **None.** BARTR is not insurance, and does not pay in place of a borrower                        |
+
+A **new user** has fewer than 3 completed exchanges. [DECIDE: the number]
+
+## The return: two clear choices
+
+After both scan the return code, the lender chooses:
+
+|                   | **Accept and complete**                        | **Inspect later**                                             |
+| ----------------- | ---------------------------------------------- | ------------------------------------------------------------- |
+| When to use it    | The item is fine                               | The lender wants to look at home                              |
+| Card hold         | Released now                                   | **Stays** until the inspection ends                           |
+| Damage report     | Not possible after this. The app says it first | Possible for 48 hours                                         |
+| Rental price      | Sent to the lender now                         | Sent when the inspection ends                                 |
+| The borrower sees | "Done. Your card hold is released."            | "Your card hold stays until Thursday, 3:00 PM at the latest." |
+
+- No choice means "Inspect later". It is safer for both, because nothing is lost.
+- The lender can press "Accept and complete" at any time during the 48 hours.
+- 48 hours without a report: the loan completes by itself and the hold is released.
+
+The app never releases the hold and still promises a normal damage report.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Borrowed: both scan, hold confirmed
+  Borrowed --> Completed: returned, accept and complete
+  Borrowed --> Inspecting: returned, inspect later
+  Inspecting --> Completed: accepted, or 48 hours without a report
+  Inspecting --> Reported: lender reports damage
+  Borrowed --> Overdue: return time passed
+  Overdue --> Completed: returned, accept and complete
+  Overdue --> Inspecting: returned, inspect later
+  Overdue --> Missing: 24 hours overdue
+  Missing --> Inspecting: item comes back
+  Reported --> Deciding: borrower answered, or 24 hours passed
+  Missing --> Deciding: borrower answered, or 24 hours passed
+  Deciding --> Completed: a person decided
+```
+
+## Time and the card hold
+
+`capture_before` is the exact time when Stripe ends this hold. We read it after **every** new hold and save it.
+No rule uses "7 days". If our servers stop, the hold simply ends and nobody is charged.
+
+**At the pickup.** The hold must cover the loan, 48 hours to inspect, 24 hours to answer, our 12 hour target and
+6 hours of safety. That is the **loan length + 90 hours**. For 72 hours it is 162 hours, and a normal online hold
+lasts 168. If `capture_before` is earlier, there is no handoff. The app offers a shorter loan or another card.
+
+**When a case is still open**, counted back from `capture_before`:
+
+| Time left | What happens                                                                                       |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| 36 hours  | We ask the borrower to confirm a new hold in the app                                               |
+| 24 hours  | No answer: our server tries the saved card once. The borrower agreed to this at the pickup         |
+| 12 hours  | No new hold: the case goes to the top of the staff list                                            |
+| 6 hours   | Last moment. Take **only** an amount that a person already decided. Otherwise **release the hold** |
+
+- A new hold works: we release the old one at once. Both are visible in the app for a short time.
+- A new hold is refused: the old hold stays until its own end. We tested this in the sandbox.
+- We try one new hold for each case, not more.
+- **The full value is never taken because the time is ending.** No job in our code can do it. A person's decision
+  with an amount is required.
+- A hold can be used once. After we take a part, the rest is released.
+
+## Late return
+
+There is no late fee and no extension. The return time does not move, also when both agree on a new meeting.
+
+| Hours after the return time | What happens                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------------ |
+| −24 and −2                  | Reminders                                                                                  |
+| 0                           | Overdue. Both get a message. The borrower cannot start another loan                        |
+| 0 to 24                     | The students meet and return it. The app shows the chat, places and the same return code   |
+| **24**                      | A **missing item** case opens by itself. Staff see it. The borrower has 24 hours to answer |
+| 48                          | We look at the photos, both scans and the messages. Our target is 12 hours                 |
+
+For a 72 hour loan the decision time starts at hour 120, and the hold ends at hour 168. So 48 hours are left. The old plan
+waited 3 days and left nothing.
+
+**A late item comes back.** The lender has the same two choices. If less than 90 hours of the hold are left, the
+borrower is standing there and confirms a new hold on the spot. If that does not work, the app tells the lender
+**until when the card hold covers a report**. The 48 hours to report stay the same.
+
+**The lender does not come to the return.** The borrower taps "I am here" and takes photos. The loan is not
+overdue, and no missing item case opens.
+
+## Missing item
+
+A person decides. No answer from the borrower is a sign, not a proof.
+
+| The evidence shows                           | Decision                                                                    |
+| -------------------------------------------- | --------------------------------------------------------------------------- |
+| The borrower says it is lost                 | Take the agreed value, or less if both agree on less                        |
+| No answer, and the pickup is proven          | A person may decide an amount up to the agreed value, and writes the reason |
+| The students do not agree, and it is unclear | Take nothing. Release the hold. Both accounts are reviewed                  |
+
+After the full value was taken, the item belongs to the borrower. If it comes back within 7 days and both agree, we
+refund the amount. [LAWYER]
+
+## When we cannot decide in time
+
+1. The hold ends or is released. Both students are told the same day.
+2. The case stays open. We do not say that the lender will be paid.
+3. A person decides later. We may then charge the saved card for **exactly** that amount, after a message that names the
+   amount, the reason and how to object. The borrower has 48 hours for this.
+4. The card refuses: one more try after 3 days. Then the amount is an open debt, and the borrower cannot borrow or buy.
+5. BARTR does not pay it, does not use another student's money, and does not use a collection company.
+
+Each student can ask for **one** more review within 3 days. An amount for damage is sent to the lender only after
+that time.
 
 ## What big companies do
 
 | Topic      | Pickle (clothes, US)                                             | By Rotation (clothes, UK and US)            | Fat Llama (all items)                  |
 | ---------- | ---------------------------------------------------------------- | ------------------------------------------- | -------------------------------------- |
 | Late       | Rental price ÷ 7 for each day, for up to 7 days                  | At most the daily price + 25% for each day  | A fee for each extra day               |
-| Extra days | Asked in the app. No late fee if the owner agrees                | Asked before the end                        | Not checked                            |
 | Damage     | Reported within 48 hours, with photos from before                | Reported in a fixed time, with photos       | A person handles the case              |
 | Lost       | Investigated after 7 late days. Then the replacement value       | Late fees never above the replacement value | Full replacement cost                  |
 | Value      | The resale value today, not the price when new. Proof above $500 | The checked replacement value               | Replacement or original, the lower one |
 | Pays owner | Yes, with its own protection program and limits                  | Case by case                                | Yes, with a guarantee                  |
 
-Three things are the same everywhere: **photos before**, **a short time to report**, and **a limit on what the
-borrower can lose**.
+They can wait longer because they have a protection program and their own money for it. We do not. So we
+keep loans short, values low, and say it clearly.
 
-## Our proposal
+## Before the first real loan
 
-| Rule                  | Proposal                                                                                                                            | Why                                                                   |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Length                | **At most 72 hours**                                                                                                                | One standard card hold covers the loan, the inspection and a decision |
-| Pick up               | Within 5 days after the owner accepts                                                                                               | The hold for the price must not end first                             |
-| Item value            | Seen by both before the request. [DECIDE: limit $100]                                                                               | A low limit keeps every loss small                                    |
-| Deposit               | A hold that the borrower confirms in the app **at the pickup**                                                                      | It lasts longer than a hold our server places alone                   |
-| Who can lend          | A student with financial verification. [DECIDE: also allow free loans without any claim for damage, for students who cannot verify] | Damage can lead to a payment                                          |
-| Who gets the price    | The owner. BARTR's fee is its own line. [DECIDE]                                                                                    | Until now the whole fee went to BARTR                                 |
-| No hold               | No handoff                                                                                                                          | The app shows both people before the item changes hands               |
-| Photos                | Both people, at the pickup and at the return                                                                                        | Without photos no person can decide fairly                            |
-| More days             | The owner must agree in the app                                                                                                     | The old date counts until then                                        |
-| Late                  | [DECIDE: $2.00 a day], never above the deposit                                                                                      | Must be close to the real harm, see below                             |
-| Treated as lost       | After [DECIDE: 3] late days, and only after a person looked                                                                         | The decision must come before the hold ends                           |
-| Inspection            | 48 hours after the return                                                                                                           | The same time as Pickle. A stain is often seen only at home           |
-| Borrower answers      | 24 hours, before anything is taken                                                                                                  | 48 hours would use up the hold                                        |
-| The most someone pays | The agreed value                                                                                                                    | No surprise                                                           |
-| Item was paid for     | The borrower keeps it                                                                                                               | The owner does not get the item and the money                         |
-
-## The timeline of one loan
-
-Hours after the pickup. The hold lasts 168 hours (7 days) for Visa, Mastercard, American Express and Discover.
-
-| Hour    | What happens                                                                              |
-| ------- | ----------------------------------------------------------------------------------------- |
-| 0       | Photos, the borrower confirms the hold, both scan. The price is charged                   |
-| 48, 70  | Reminders to return                                                                       |
-| **72**  | Latest return. Photos, both scan. The inspection starts                                   |
-| **120** | The inspection ends. No report: the hold is released, and the owner's part is transferred |
-| 144     | A report at the last minute: the borrower had 24 hours to answer                          |
-| 156     | A person has decided. We take only that part                                              |
-| 168     | The hold ends. 12 hours were left                                                         |
-
-An earlier return starts the 48 hours earlier.
-
-**A late return does not fit.** One late day and a report at the last minute end at hour 180, after the hold. So:
-
-1. **24 hours before the hold ends**, if the loan is still open, we ask the borrower to confirm a new hold.
-2. No answer: our server tries a new hold on the saved card. It is shorter on Visa (4 days and 18 hours).
-3. Refused: a person decides before the old hold ends. Take the part that is clear, or release it.
-4. Never an automatic charge, and never two holds longer than needed.
-
-## Protect the company
-
-- **We do not promise to pay the owner.** If a borrower's card refuses, we help and can close the account.
-  A promise to pay needs money in reserve and can count as insurance. The big companies have both.
-- So the fee is called a **borrowing fee**, not "protection".
-- We say it before the first loan: do not lend an item you cannot replace.
-- A person makes each decision about money. No automatic charge.
-- Both students accept the value, the late amount and the use of the saved card **before** the pickup. We
-  keep that record.
-
-## California
-
-A late amount in a consumer rental is only valid when it is a fair estimate of a harm that is hard to
-calculate ([Civil Code 1671(d)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1671.)).
-A high penalty can be void. A small daily amount with a limit is safer. [LAWYER]
+- **Stripe** confirms in writing that we may use a card hold, a new hold and a later charge for damage and loss. It
+  also names the right business category for clothing rental.
+- **A lawyer** checks the consent text, the value limit, and that there is no guarantee. Without a late fee, California's
+  rule on fixed penalties ([Civil Code 1671(d)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1671.))
+  matters less.
 
 ## Sources
 
+- [How long a hold lasts](https://docs.stripe.com/payments/place-a-hold-on-a-payment-method)
+- [Charges without the customer](https://docs.stripe.com/payments/cits-and-mits)
 - [Pickle: lending](https://help.shoponpickle.com/en/articles/7915522-pickle-owner-overview) and
   [late items](https://help.shoponpickle.com/en/articles/11519113-items-returned-late-owners)
 - [By Rotation: late fees](https://faq.byrotation.com/hc/en-gb/articles/10963750745501-How-do-late-fee-charges-work)

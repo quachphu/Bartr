@@ -14,14 +14,14 @@
 
 ## The fees
 
-| Action      | Buyer pays                              | Seller or owner receives |
-| ----------- | --------------------------------------- | ------------------------ |
-| Buy         | [DECIDE]                                | [DECIDE]                 |
-| Swap        | [DECIDE]                                | [DECIDE]                 |
-| Swap + cash | [DECIDE]                                | [DECIDE]                 |
-| Borrow      | [DECIDE], and a deposit that comes back | [DECIDE]                 |
-| Give away   | [DECIDE: free]                          | Nothing                  |
-| Withdraw    | Does not apply                          | [DECIDE]                 |
+| Action      | Buyer pays                                                 | Seller or owner receives                          |
+| ----------- | ---------------------------------------------------------- | ------------------------------------------------- |
+| Buy         | [DECIDE]                                                   | [DECIDE]                                          |
+| Swap        | [DECIDE]                                                   | [DECIDE]                                          |
+| Swap + cash | [DECIDE]                                                   | [DECIDE]                                          |
+| Borrow      | The rental price + a service fee [DECIDE], and a card hold | The full rental price                             |
+| Give away   | [DECIDE: free]                                             | Nothing                                           |
+| Withdraw    | Does not apply                                             | Earnings − withdrawal cost [DECIDE], shown before |
 
 Listing an item is free. [DECIDE]
 
@@ -30,9 +30,10 @@ Listing an item is free. [DECIDE]
 This example uses easy numbers, **not BARTR's real fees**. The seller wants $20 and the fee is $2. Every
 card shows **$22**. The buyer pays $22, and the seller receives $20.
 
-## Deposit
+## Card hold
 
-A deposit is not a fee. It is shown on its own line next to the borrow price, before the request.
+A card hold is not a fee and not a charge. It is shown on its own line next to the rental price, before the request.
+There are no late fees.
 [LAWYER: how to show it together with the full price]
 
 ## Taxes
