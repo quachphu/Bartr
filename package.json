@@ -42,5 +42,10 @@
   "allowScripts": {
     "@parcel/watcher": false,
     "fsevents": false
+  },
+  "overrides": {
+    "react-native-svg": {
+      "css-select": "^7.0.0"
+    }
   }
 }
