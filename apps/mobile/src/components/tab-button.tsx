@@ -8,6 +8,7 @@ import { Icon } from './icon';
 
 export const appTabs = [
   { name: 'home', label: 'Home', icon: 'home' },
+  { name: 'list', label: 'List', icon: 'camera' },
   { name: 'profile', label: 'Profile', icon: 'user' },
 ] as const satisfies readonly { name: string; label: string; icon: IconName }[];
 

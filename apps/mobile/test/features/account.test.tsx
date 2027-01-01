@@ -41,7 +41,7 @@ jest.mock('@/lib/backend', () => ({
 }));
 
 const start: backend.Start = {
-  switches: { paid_deals: false, borrowing: false, new_sellers: false },
+  switches: { paid_deals: false, borrowing: false, new_sellers: false, ai_drafts: false },
   prices: null,
   policies: { terms: '3', guidelines: '2', privacy: '5' },
   campuses: [{ name: 'First', is_open: true, email_endings: ['student.first.edu'] }],

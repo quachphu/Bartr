@@ -16,14 +16,15 @@ import { Screen } from '@/components/screen';
 import type { Member, Preferences } from '@/lib/backend';
 import { contactEmail, writeToUs } from '@/lib/contact';
 import { enter } from '@/lib/enter';
-import { useMe, usePreferences } from '@/lib/queries';
+import { deleteAllDrafts, useSavedDrafts } from '@/lib/draft-store';
+import { useMe, usePreferences, useStart } from '@/lib/queries';
 import { logOut } from '@/lib/sign-in';
 import { useTheme } from '@/theme/use-theme';
 
 type Answers = (preferences: Preferences) => ReactNode;
 
 /**
- * The first part of Figma 14.01 and 16.01. Items, reviews, payments and the other settings appear here
+ * The first part of Figma 14.01 and 16.01. Reviews, payments and the other settings appear here
  * when they are built.
  */
 export function ProfileScreen({ answers }: { answers: Answers }) {
@@ -65,6 +66,8 @@ function GuestProfile() {
 function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
   const theme = useTheme();
   const client = useQueryClient();
+  const hasDrafts = useSavedDrafts().length > 0;
+  const canUseAi = useStart().data?.switches.ai_drafts === true;
   const [asks, setAsks] = useState(false);
   const leave = useMutation({
     networkMode: 'always',
@@ -72,6 +75,7 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
       await logOut();
       // The next person on this phone must not see anything of this student.
       client.clear();
+      deleteAllDrafts();
       setAsks(false);
       enter('/welcome');
     },
@@ -93,9 +97,27 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
         </AppText>
       </View>
       {me.state === 'active' ? (
-        <Group title="My preferences">
-          <SavedAnswers answers={answers} />
-        </Group>
+        <>
+          <Group title="My items">
+            <LinkRow
+              icon="hanger"
+              title="My items"
+              detail="Your listings and your drafts"
+              onPress={() => router.push('/my-items')}
+            />
+            {canUseAi && (
+              <LinkRow
+                icon="needle"
+                title="AI for new listings"
+                detail={me.ai_allowed ? 'On' : 'Off'}
+                onPress={() => router.push('/settings/ai')}
+              />
+            )}
+          </Group>
+          <Group title="My preferences">
+            <SavedAnswers answers={answers} />
+          </Group>
+        </>
       ) : (
         <Button label="Finish my account" onPress={() => router.push('/join/promises')} />
       )}
@@ -104,7 +126,11 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
       <ConfirmDialog
         visible={asks}
         title="Would you like to log out?"
-        text="Your account stays as it is. You need a new code to come back."
+        text={
+          hasDrafts
+            ? 'Your account stays as it is. Your drafts on this phone will be deleted. You need a new code to come back.'
+            : 'Your account stays as it is. You need a new code to come back.'
+        }
         confirm="Log out"
         cancel="Stay logged in"
         loading={leave.isPending}

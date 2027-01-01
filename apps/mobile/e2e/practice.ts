@@ -1,16 +1,18 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { test as base, expect, type Page } from '@playwright/test';
+import { createClient } from '@supabase/supabase-js';
 
 import { backendAddress } from './addresses';
 
-type Backend = { url: string; codes: Map<string, string> };
+type Backend = { url: string; codes: Map<string, string>; close: () => Promise<void> };
 
-async function openBackend(everything: boolean) {
+async function openBackend(everything: boolean, aiAnswer?: object) {
   const { startBackend } = await import('../../../tools/dev/backend.mjs');
   const codes = new Map<string, string>();
   const backend = await startBackend({
     port: 0,
     everything,
+    ...(aiAnswer && { askAi: async () => aiAnswer }),
     onCode: (email, code) => void codes.set(email, code),
   });
   return { ...backend, codes };
@@ -18,10 +20,13 @@ async function openBackend(everything: boolean) {
 
 /** `student` is a page with an empty phone. Its codes come from the practice backend of this worker. */
 export const test = base.extend<
-  { everything: boolean; backend: Backend },
+  { everything: boolean; own: boolean; aiAnswer: object | undefined; backend: Backend },
   { backends: { free: Backend; all: Backend } }
 >({
   everything: [false, { option: true }],
+  /** An empty campus for one test, because published items are visible to everybody on a campus. */
+  own: [false, { option: true }],
+  aiAnswer: [undefined, { option: true }],
   backends: [
     // eslint-disable-next-line no-empty-pattern -- Playwright needs the braces, also when nothing is used
     async ({}, run) => {
@@ -31,12 +36,14 @@ export const test = base.extend<
     },
     { scope: 'worker' },
   ],
-  backend: async ({ page, backends, everything }, run) => {
-    const backend = everything ? backends.all : backends.free;
+  backend: async ({ page, backends, everything, own, aiAnswer }, run) => {
+    const shared = everything ? backends.all : backends.free;
+    const backend = own ? await openBackend(everything, aiAnswer) : shared;
     await page.route(`${backendAddress}/**`, (route) =>
       route.continue({ url: route.request().url().replace(backendAddress, backend.url) }),
     );
     await run(backend);
+    if (own) await backend.close();
   },
 });
 
@@ -48,6 +55,40 @@ export const newEmail = () => {
 };
 
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+
+export const heading = (page: Page, name: string | RegExp) =>
+  page.getByRole('heading', { name, exact: true });
+
+/** A student who joined before the test. journey.spec.ts walks through joining itself. */
+export async function becomeMember(page: Page, { url, codes }: Backend, name = 'Maya') {
+  const email = newEmail();
+  const student = createClient(url, 'practice-key', {
+    db: { schema: 'api' },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  await student.auth.signInWithOtp({ email });
+  const { data } = await student.auth.verifyOtp({
+    email,
+    token: codes.get(email)!,
+    type: 'email',
+  });
+  const policy = 'draft';
+  const details = { over_18: true, first_name: name, last_name: 'Example', news: false };
+  const username = `${name.toLowerCase()}.wears`;
+  const joined = await student.rpc('join_v1', {
+    p_details: { ...details, username, terms: policy, guidelines: policy, privacy: policy },
+  });
+  expect(joined.error).toBeNull();
+  await student.rpc('accept_promises_v1');
+
+  await page.goto('/welcome');
+  await page.evaluate(
+    (session) => localStorage.setItem('sb-127-auth-token', session),
+    JSON.stringify(data.session),
+  );
+  await page.goto('/home');
+  await expect(button(page, 'Add your first item')).toBeVisible();
+}
 
 let pictures = 0;
 /** `PICTURES=<folder> npm run test:app` keeps a picture of every screen, to look at them. */

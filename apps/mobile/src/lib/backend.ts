@@ -1,3 +1,5 @@
+import { FunctionsHttpError } from '@supabase/supabase-js';
+
 import { supabase } from './supabase';
 
 export type Campus = {
@@ -11,6 +13,7 @@ export type Start = {
     readonly paid_deals: boolean;
     readonly borrowing: boolean;
     readonly new_sellers: boolean;
+    readonly ai_drafts: boolean;
   };
   readonly prices: { readonly purchase?: PriceRule; readonly loan?: PriceRule } | null;
   readonly policies: {
@@ -26,6 +29,8 @@ export type Member = {
   readonly username: string;
   readonly campus: string;
   readonly news: boolean;
+  /** Null until the student answered. */
+  readonly ai_allowed: boolean | null;
 };
 export type Me = { readonly state: 'new' } | Member;
 export type JoinDetails = {
@@ -79,6 +84,83 @@ export type Preferences = Answers & {
   readonly choices: { readonly [kind in ChoiceKind]: readonly string[] };
 };
 
+export type Way = 'swap' | 'gift';
+export type PhotoPart = 'front' | 'back' | 'label' | 'damage' | 'more';
+export type ItemPhoto = { readonly id: string; readonly part: PhotoPart };
+export type ItemMeasurements = {
+  readonly width?: number;
+  readonly length?: number;
+  readonly sleeve?: number;
+};
+export type Swap = {
+  readonly kinds: readonly string[];
+  readonly sizes: readonly string[];
+  readonly wish: string;
+};
+export type Gift = {
+  readonly days: number;
+  readonly meet_days: readonly string[];
+  readonly places: readonly string[];
+  readonly note: string;
+};
+type ItemDetails = {
+  readonly title: string;
+  readonly type: string;
+  readonly size: string;
+  readonly size_is_estimate: boolean;
+  readonly measurements: ItemMeasurements;
+  readonly color: string;
+  readonly material: string | null;
+  readonly brand: string | null;
+  readonly description: string;
+  readonly condition: string;
+  readonly photos: readonly ItemPhoto[];
+};
+/** What the phone sends to publish. */
+export type NewItem = ItemDetails & {
+  readonly swap: Swap | null;
+  readonly gift: Gift | null;
+  readonly is_mine_and_genuine: boolean;
+};
+/** What everybody sees. A guest gets no owner, no days and no places. */
+export type Item = ItemDetails & {
+  readonly id: string;
+  readonly ways: readonly Way[];
+  readonly state: 'active' | 'paused';
+  readonly is_mine: boolean;
+  readonly published_at: string;
+  readonly owner: { readonly preferred_name: string; readonly username: string } | null;
+  readonly swap: Swap | null;
+  readonly gift: ({ readonly ask_until: string } & Partial<Gift>) | null;
+  readonly place_ids: readonly string[] | null;
+};
+export type OwnItem = Item;
+type ItemLine = {
+  readonly id: string;
+  readonly title: string;
+  readonly size: string;
+  readonly size_is_estimate: boolean;
+  readonly ways: readonly Way[];
+  readonly photo: string;
+};
+export type FeedItem = ItemLine;
+export type Feed = { readonly items: readonly FeedItem[]; readonly next: string | null };
+export type MyItem = ItemLine & {
+  readonly state: 'active' | 'paused';
+  readonly ask_until: string | null;
+  readonly published_at: string;
+};
+export type ItemChoices = {
+  readonly [
+    kind in 'types' | 'colors' | 'materials' | 'conditions' | 'swap_kinds' | 'swap_sizes'
+  ]: readonly string[];
+};
+export type AiDraft = {
+  readonly [field in 'title' | 'type' | 'color' | 'description' | 'size' | 'brand' | 'material']:
+    string | null;
+};
+export type RemoveReason = 'keep' | 'outside' | 'mistake' | 'no_offers';
+
 /** What went wrong, as one short word that the app can explain. Never technical text. */
 export class BackendError extends Error {
   constructor(readonly code: string) {
@@ -115,3 +197,38 @@ export const getCampusPlaces = () => call<CampusPlace[]>('campus_places_v1');
 export const getPreferences = () => call<Preferences>('preferences_v1');
 export const savePreferences = (changes: Partial<Answers>) =>
   call<Preferences>('save_preferences_v1', { p_changes: changes });
+
+export const allowAi = (allowed: boolean) => call<Me>('allow_ai_v1', { p_allowed: allowed });
+export const getItemChoices = () => call<ItemChoices>('item_choices_v1');
+export const getFeed = (way: Way | null, after: string | null) =>
+  call<Feed>('feed_v1', { p_way: way, p_after: after });
+export const getItem = (id: string) => call<Item>('item_v1', { p_item_id: id });
+export const getMyItems = () => call<MyItem[]>('my_items_v1');
+export const publishItem = (key: string, item: NewItem) =>
+  call<{ id: string }>('publish_item_v1', { p_key: key, p_item: item });
+export const changeItem = (id: string, item: NewItem) =>
+  call<{ id: string }>('change_item_v1', { p_item_id: id, p_item: item });
+export const pauseItem = (id: string, paused: boolean) =>
+  call('pause_item_v1', { p_item_id: id, p_paused: paused });
+export const removeItem = (id: string, why: RemoveReason) =>
+  call('remove_item_v1', { p_item_id: id, p_why: why });
+
+/** Our own server functions, for work with files and AI. They answer with the same short words. */
+async function callServer<Answer>(name: string, body: ArrayBuffer | object): Promise<Answer> {
+  const { data, error } = await supabase.functions.invoke<Answer>(name, { body });
+  if (error instanceof FunctionsHttpError) {
+    const response = error.context as Response;
+    const answer = (await response.json().catch(() => null)) as { error?: string } | null;
+    throw new BackendError(shortCode(response.status === 401 ? 401 : 400, answer?.error ?? ''));
+  }
+  // Without an answer of our server, the connection is the problem.
+  if (error || data === null) throw new BackendError('offline');
+  return data;
+}
+
+export const sendPhoto = (bytes: ArrayBuffer) =>
+  callServer<{ id: string }>('listing-photos', bytes);
+export const askForDraft = async (key: string, photos: { [part: string]: string }) =>
+  (await callServer<{ draft: AiDraft }>('listing-draft', { key, photos })).draft;
+export const photoUrl = (id: string) =>
+  supabase.storage.from('listing-photos').getPublicUrl(`${id}.jpg`).data.publicUrl;

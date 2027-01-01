@@ -19,6 +19,11 @@ export default defineConfig({
     defaultBrowserType: 'chromium',
     baseURL: `http://localhost:${String(appPort)}`,
     trace: 'retain-on-failure',
+    // Chrome shows a moving test picture instead of a real camera.
+    permissions: ['camera'],
+    launchOptions: {
+      args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
+    },
     ...(process.env.CI ? {} : { channel: 'chrome' }),
   },
   projects: [

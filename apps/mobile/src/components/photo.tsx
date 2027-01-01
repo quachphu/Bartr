@@ -16,7 +16,8 @@ export function Photo({ source, alt, width = '100%', shape = 4 / 5, corner = 'sm
   return (
     <Image
       source={source}
-      alt={alt}
+      // In a browser expo-image forgets `alt`, and knows only this name for it.
+      accessibilityLabel={alt ?? ''}
       aria-hidden={alt === undefined}
       contentFit="cover"
       transition={0}

@@ -5,17 +5,21 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
-import { EmptyState } from '@/components/empty-state';
 import { Icon } from '@/components/icon';
+import { LinkRow } from '@/components/list-row';
 import { Logo } from '@/components/logo';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import type { Me, Preferences } from '@/lib/backend';
-import { useMe, usePreferences } from '@/lib/queries';
+import { openDraft, useSavedDrafts } from '@/lib/draft-store';
+import { placeOf } from '@/lib/item-draft';
+import { useMe, useMyItems, usePreferences } from '@/lib/queries';
+
+import { NewItems } from './new-items';
 
 /**
- * Figma 2.11 (guest) and 2.18 (first visit). Listings, search and saved items are not built yet, so their
- * parts are not on the screen: a button that does nothing is worse than no button.
+ * Figma 2.11 (guest), 2.12 (new campus) and 2.18 (first visit). Search and saved items are not built yet,
+ * so their parts are not on the screen: a button that does nothing is worse than no button.
  */
 export function HomeScreen() {
   return (
@@ -50,27 +54,55 @@ function Home({ me }: { me: Me | null }) {
           <Button label="Finish my account" onPress={() => router.push('/join/promises')} />
         </Card>
       )}
+      {me?.state === 'active' && <OpenDraft />}
       {me?.state === 'active' && <GettingStarted />}
-      <EmptyState
-        icon="hanger"
-        title="BARTR is new at your campus"
-        text={
-          isGuest
-            ? 'The first items will appear here. Create an account to be one of the first members.'
-            : 'The first items will appear here. Thank you for being one of the first members.'
-        }
-      />
+      <NewItems isGuest={me?.state !== 'active'} />
     </Screen>
+  );
+}
+
+function OpenDraft() {
+  const [draft] = useSavedDrafts();
+  if (!draft) return null;
+  return (
+    <LinkRow
+      icon="edit"
+      title="Finish your listing"
+      detail={draft.title.trim() || 'Your photos are saved on this phone'}
+      onPress={() => {
+        openDraft(draft.key);
+        router.push(placeOf(draft));
+      }}
+    />
   );
 }
 
 const hasAnswers = ({ sizes, styles: liked, places, free_times }: Preferences) =>
   Object.keys(sizes).length + liked.length + places.length + free_times.length > 0;
 
-/** Only steps that a student can do today. */
+/** Only steps that a student can do today. The card leaves when all are done. */
 function GettingStarted() {
   const preferences = usePreferences().data;
-  if (!preferences || hasAnswers(preferences)) return null;
+  const items = useMyItems().data;
+  if (!preferences || !items) return null;
+  const steps = [
+    { title: 'Tour completed', done: true },
+    { title: 'School email verified', done: true },
+    {
+      title: 'Set your preferences',
+      done: hasAnswers(preferences),
+      icon: 'ruler',
+      open: () => router.push('/preferences'),
+    },
+    {
+      title: 'Add your first item',
+      done: items.length > 0,
+      icon: 'camera',
+      open: () => router.push('/list'),
+    },
+  ] as const;
+  const done = steps.filter((step) => step.done).length;
+  if (done === steps.length) return null;
   return (
     <Card tinted>
       <View style={styles.between}>
@@ -78,27 +110,36 @@ function GettingStarted() {
           Getting started
         </AppText>
         <AppText kind="bodySmStrong" color="textSecondary">
-          2 of 3
+          {`${String(done)} of ${String(steps.length)}`}
         </AppText>
       </View>
-      {['Tour completed', 'School email verified'].map((done) => (
-        <View key={done} accessible accessibilityLabel={`${done}, done`} style={styles.step}>
-          <Icon name="checkCircle" color="statusSuccessText" />
-          <AppText color="textSecondary">{done}</AppText>
-        </View>
-      ))}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Set your preferences"
-        onPress={() => router.push('/preferences')}
-        style={styles.step}
-      >
-        <Icon name="ruler" />
-        <AppText kind="bodyStrong" style={styles.fill}>
-          Set your preferences
-        </AppText>
-        <Icon name="chevronRight" size={20} />
-      </Pressable>
+      {steps.map((step) =>
+        step.done ? (
+          <View
+            key={step.title}
+            accessible
+            accessibilityLabel={`${step.title}, done`}
+            style={styles.step}
+          >
+            <Icon name="checkCircle" color="statusSuccessText" />
+            <AppText color="textSecondary">{step.title}</AppText>
+          </View>
+        ) : (
+          <Pressable
+            key={step.title}
+            accessibilityRole="button"
+            accessibilityLabel={step.title}
+            onPress={step.open}
+            style={styles.step}
+          >
+            <Icon name={step.icon} />
+            <AppText kind="bodyStrong" style={styles.fill}>
+              {step.title}
+            </AppText>
+            <Icon name="chevronRight" size={20} />
+          </Pressable>
+        ),
+      )}
     </Card>
   );
 }
