@@ -54,6 +54,12 @@ Each payout costs BARTR 0.25% + 25 cents, and $2 in each month a student receive
 costs about $2.33. So payouts are `manual` and the student chooses when. Our calculation shows that free withdrawals
 lose money on almost every small deal, because there is no wallet and all earnings must leave through a payout.
 
+**How the cost is taken:** Stripe has no fee on a payout for our kind of account. So the bank gets the amount without the cost, and we
+take the cost back from the seller's oldest transfer. If the bank returns the money, the cost goes back too. [Ask Stripe if this is allowed]
+
+**A new Stripe account does two things that we do not want:** it pays out by itself, and it may take money from the student's bank.
+Our worker switches both off before it sends any money.
+
 **Proposal:** the student pays a small withdrawal cost. The app shows it before the first listing and before each withdrawal,
 and says "Wait and withdraw several deals together to pay it once". [DECIDE: the amount] A lender always receives the full
 rental price first. Only the withdrawal has a cost.

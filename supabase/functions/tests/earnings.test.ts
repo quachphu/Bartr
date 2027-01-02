@@ -3,12 +3,20 @@ import { test } from 'node:test';
 
 import Stripe from 'stripe';
 
-import { factsOf, sellerDetails, stripeFor } from '../_shared/stripe.ts';
+import {
+  factsOf,
+  readSeller,
+  sellerDetails,
+  stripeFor,
+  type Bank,
+  type SellerAtStripe,
+} from '../_shared/stripe.ts';
 import { handleConnectSession } from '../connect-session/handler.ts';
 import { handleEarningsCheck } from '../earnings-check/handler.ts';
 import { handleAccountEvent } from '../stripe-thin-webhook/handler.ts';
 
 type Entry = { awaiting_action_from: 'user' | 'stripe'; description: string };
+const bank: Bank = { id: 'ba_1', name: 'Example Bank', last4: '6789' };
 const accountFrom = (
   transfers = 'active',
   payouts = 'active',
@@ -16,18 +24,24 @@ const accountFrom = (
   more: object = {},
 ) =>
   ({
-    id: 'acct_1',
-    closed: false,
-    configuration: {
-      recipient: {
-        capabilities: {
-          stripe_balance: { stripe_transfers: { status: transfers }, payouts: { status: payouts } },
+    bank,
+    account: {
+      id: 'acct_1',
+      closed: false,
+      configuration: {
+        recipient: {
+          capabilities: {
+            stripe_balance: {
+              stripe_transfers: { status: transfers },
+              payouts: { status: payouts },
+            },
+          },
         },
       },
+      requirements: { entries, summary: { minimum_deadline: { status: 'eventually_due' } } },
+      ...more,
     },
-    requirements: { entries, summary: { minimum_deadline: { status: 'eventually_due' } } },
-    ...more,
-  }) as unknown as Stripe.V2.Core.Account;
+  }) as unknown as SellerAtStripe;
 const student: Entry = { awaiting_action_from: 'user', description: 'external_account' };
 const stripeWorks: Entry = { awaiting_action_from: 'stripe', description: 'identity.individual' };
 const post = (body = '{}', headers: Record<string, string> = {}) =>
@@ -54,6 +68,7 @@ test('the facts of an account: who has something to do, and until when', () => {
     is_closed: false,
     asks: [],
     deadline: null,
+    bank: 'ba_1',
   });
   const open = factsOf(accountFrom('active', 'pending', [student, stripeWorks]));
   assert.deepEqual(
@@ -91,8 +106,8 @@ test('open questions become a few words of ours, each once', () => {
 });
 
 test('without an answer about transfers or questions, nobody is ready', () => {
-  const nothing = { id: 'acct_1', closed: false } as unknown as Stripe.V2.Core.Account;
-  assert.deepEqual(factsOf(nothing), {
+  const account = { id: 'acct_1', closed: false } as unknown as Stripe.V2.Core.Account;
+  assert.deepEqual(factsOf({ account, bank: null }), {
     transfers: 'restricted',
     payouts: 'restricted',
     waits_for_student: true,
@@ -100,6 +115,7 @@ test('without an answer about transfers or questions, nobody is ready', () => {
     is_closed: false,
     asks: [],
     deadline: null,
+    bank: null,
   });
 });
 
@@ -188,7 +204,10 @@ function check(changes: Partial<Parameters<typeof handleEarningsCheck>[1]> = {})
       studentOf: async () => 'student-1',
       accountOf: async () => 'acct_1',
       readAccount: async () => accountFrom(),
-      saveFacts: async (account, { transfers }) => (saved.push([account, transfers]), 'ready'),
+      saveFacts: async (account, facts) => (
+        saved.push([account, facts.transfers, facts.bank]),
+        'ready'
+      ),
       ...changes,
     });
   return { saved, handle };
@@ -196,8 +215,11 @@ function check(changes: Partial<Parameters<typeof handleEarningsCheck>[1]> = {})
 
 test('the app asks for the state, and we ask Stripe, not our memory', async () => {
   const { saved, handle } = check();
-  assert.deepEqual(await answerOf(await handle()), [200, { state: 'ready' }]);
-  assert.deepEqual(saved, [['acct_1', 'active']]);
+  assert.deepEqual(await answerOf(await handle()), [
+    200,
+    { state: 'ready', bank: { name: 'Example Bank', last4: '6789' } },
+  ]);
+  assert.deepEqual(saved, [['acct_1', 'active', 'ba_1']]);
 });
 
 test('no account is "not started", and no answer from Stripe is never "ready"', async () => {
@@ -206,6 +228,24 @@ test('no account is "not started", and no answer from Stripe is never "ready"', 
   const silent = check({ readAccount: () => Promise.reject(new Error('no answer')) });
   assert.deepEqual(await answerOf(await silent.handle()), [503, { error: 'stripe_away' }]);
   assert.deepEqual(silent.saved, []);
+});
+
+test('the bank account is always part of the answer: the one that Stripe uses first', async () => {
+  const read = (data: object[]) =>
+    readSeller(
+      {
+        v2: { core: { accounts: { retrieve: async () => ({ id: 'acct_1' }) } } },
+        accounts: { listExternalAccounts: async () => ({ data }) },
+      } as unknown as Stripe,
+      'acct_1',
+    );
+  const old = { id: 'ba_1', object: 'bank_account', bank_name: 'Old', last4: '1111' };
+  const used = { ...old, id: 'ba_2', bank_name: 'New', last4: '2222', default_for_currency: true };
+  const card = { id: 'card_1', object: 'card', brand: 'Visa', last4: '3333' };
+  assert.deepEqual((await read([old, used])).bank, { id: 'ba_2', name: 'New', last4: '2222' });
+  assert.deepEqual((await read([old])).bank, { id: 'ba_1', name: 'Old', last4: '1111' });
+  assert.deepEqual((await read([card])).bank, { id: 'card_1', name: 'Visa', last4: '3333' });
+  assert.equal((await read([])).bank, null);
 });
 
 const stripe = new Stripe('sk_test_example');

@@ -1,12 +1,10 @@
-import type Stripe from 'stripe';
-
 import { refuse, wordOf } from '../_shared/answers.ts';
-import { factsOf, type SellerFacts } from '../_shared/stripe.ts';
+import { factsOf, type SellerAtStripe, type SellerFacts } from '../_shared/stripe.ts';
 
 type Dependencies = {
   studentOf: (request: Request) => Promise<string | null>;
   accountOf: (student: string) => Promise<string | null>;
-  readAccount: (account: string) => Promise<Stripe.V2.Core.Account>;
+  readAccount: (account: string) => Promise<SellerAtStripe>;
   /** Returns the state. `seenAt` is the moment before we asked, so an old answer never wins. */
   saveFacts: (account: string, facts: SellerFacts, seenAt: Date) => Promise<string | null>;
 };
@@ -23,8 +21,10 @@ export async function handleEarningsCheck(
     const account = await accountOf(student);
     if (!account) return Response.json({ state: 'not_started' });
     const seenAt = new Date();
-    const facts = factsOf(await readAccount(account));
-    return Response.json({ state: await saveFacts(account, facts, seenAt) });
+    const seller = await readAccount(account);
+    const state = await saveFacts(account, factsOf(seller), seenAt);
+    const bank = seller.bank && { name: seller.bank.name, last4: seller.bank.last4 };
+    return Response.json({ state, bank });
   } catch (problem) {
     const word = wordOf(problem);
     return word ? refuse(400, word) : refuse(503, 'stripe_away');

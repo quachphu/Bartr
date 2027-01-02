@@ -42,6 +42,11 @@ export const sellerDetails = ({ email, first_name, last_name }: SellerPerson) =>
     },
   }) satisfies Stripe.V2.Core.AccountCreateParams;
 
+/** Only for the student who owns it, and only to show it. We save the id, never the name or the digits. */
+export type Bank = { id: string; name: string; last4: string };
+/** Always both: a new bank account must never be overlooked. */
+export type SellerAtStripe = { account: Stripe.V2.Core.Account; bank: Bank | null };
+
 export type SellerFacts = {
   transfers: string;
   payouts: string;
@@ -51,6 +56,8 @@ export type SellerFacts = {
   /** Which kinds of questions are open. The app names them in our words. */
   asks: string[];
   deadline: string | null;
+  /** The id of the bank account at Stripe. */
+  bank: string | null;
 };
 
 const kinds = [
@@ -67,7 +74,7 @@ const kindOf = (question: string) =>
   kinds.find(([, words]) => words.test(question))?.[0] ?? 'other';
 
 /** Only facts. The database decides what they mean. A missing answer counts as "not yet". */
-export function factsOf(account: Stripe.V2.Core.Account): SellerFacts {
+export function factsOf({ account, bank }: SellerAtStripe): SellerFacts {
   const balance = account.configuration?.recipient?.capabilities?.stripe_balance;
   const entries = account.requirements?.entries;
   const waitsFor = (who: 'user' | 'stripe') =>
@@ -81,11 +88,20 @@ export function factsOf(account: Stripe.V2.Core.Account): SellerFacts {
     is_closed: account.closed ?? false,
     asks: [...new Set(open?.map(({ description }) => kindOf(description)))].sort(),
     deadline: account.requirements?.summary?.minimum_deadline?.time ?? null,
+    bank: bank?.id ?? null,
   };
 }
 
-export const readSeller = (stripe: Stripe, id: string) =>
-  stripe.v2.core.accounts.retrieve(id, { include: ['configuration.recipient', 'requirements'] });
+export async function readSeller(stripe: Stripe, id: string): Promise<SellerAtStripe> {
+  const [account, { data }] = await Promise.all([
+    stripe.v2.core.accounts.retrieve(id, { include: ['configuration.recipient', 'requirements'] }),
+    stripe.accounts.listExternalAccounts(id, { limit: 10 }),
+  ]);
+  const used = data.find((one) => one.default_for_currency) ?? data[0];
+  const name = used && (used.object === 'card' ? used.brand : used.bank_name);
+  const bank = used ? { id: used.id, name: name ?? 'Bank', last4: used.last4 } : null;
+  return { account, bank };
+}
 
 /** What our database knows about a payment. */
 export type Payment = {
@@ -101,6 +117,9 @@ export type PaymentFacts = {
   captured_cents: number;
   capture_before: string | null;
   cost_cents: number | null;
+  charge: string | null;
+  /** When the card money arrives in our balance. */
+  available_on: string | null;
 };
 
 /** Only facts, like `factsOf` for a seller. No card, no name and no email. */
@@ -114,6 +133,8 @@ export function paymentFactsOf(intent: Stripe.PaymentIntent): PaymentFacts {
     captured_cents: intent.amount_received,
     capture_before: until ? new Date(until * 1000).toISOString() : null,
     cost_cents: moved?.fee ?? null,
+    charge: charge?.id ?? null,
+    available_on: moved ? new Date(moved.available_on * 1000).toISOString() : null,
   };
 }
 
@@ -148,3 +169,78 @@ export const releasePayment = (stripe: Stripe, intent: string) =>
   stripe.paymentIntents
     .cancel(intent, withCharge, { idempotencyKey: `release:${intent}` })
     .catch(() => readPayment(stripe, intent));
+
+/** True for a clear "no": Stripe understood the question and made nothing. Silence is never a "no". */
+export const isRefusal = (problem: unknown): problem is Stripe.errors.StripeError =>
+  problem instanceof Stripe.errors.StripeInvalidRequestError ||
+  problem instanceof Stripe.errors.StripePermissionError;
+
+/**
+ * Our rules for the balance of a seller: the student decides when to withdraw, and Stripe never takes money from
+ * the student's bank by itself. A new account begins with the opposite, so we set it before money is sent.
+ */
+export const keepOurRules = (stripe: Stripe, account: string) =>
+  stripe.balanceSettings.update(
+    { payments: { debit_negative_balances: false, payouts: { schedule: { interval: 'manual' } } } },
+    { stripeAccount: account },
+  );
+
+export type Transfer = {
+  id: string;
+  state: string;
+  cents: number;
+  account: string;
+  charge: string | null;
+  exchange_id: string | null;
+  refusals: number;
+};
+/** With `source_transaction` it waits for the money of this sale, so it never uses the money of somebody else. */
+export const sendTransfer = (stripe: Stripe, one: Transfer) =>
+  stripe.transfers.create(
+    {
+      amount: one.cents,
+      currency: 'usd',
+      destination: one.account,
+      metadata: { transfer: one.id },
+      ...(one.charge && { source_transaction: one.charge }),
+      ...(one.exchange_id && { transfer_group: one.exchange_id }),
+    },
+    { idempotencyKey: `transfer:${one.id}:${String(one.refusals)}` },
+  );
+
+export type Withdrawal = {
+  id: string;
+  state: string;
+  stripe_id: string | null;
+  bank_cents: number;
+  account: string;
+  refusals: number;
+  costs: { id: string; transfer: string; cents: number; stripe_id: string | null }[];
+};
+export const sendPayout = (stripe: Stripe, one: Withdrawal) =>
+  stripe.payouts.create(
+    {
+      amount: one.bank_cents,
+      currency: 'usd',
+      statement_descriptor: 'BARTR',
+      metadata: { withdrawal: one.id },
+    },
+    {
+      stripeAccount: one.account,
+      idempotencyKey: `withdrawal:${one.id}:${String(one.refusals)}`,
+    },
+  );
+/** The cost of a withdrawal: a part of an older transfer comes back to our balance. */
+export const takeCost = (stripe: Stripe, withdrawal: string, cost: Withdrawal['costs'][number]) =>
+  stripe.transfers.createReversal(
+    cost.transfer,
+    { amount: cost.cents, metadata: { cost: cost.id, withdrawal } },
+    { idempotencyKey: `cost:${cost.id}` },
+  );
+
+export const payoutFactsOf = (payout: Stripe.Payout) => ({
+  stripe_id: payout.id,
+  status: payout.status,
+  arrives_on: new Date(payout.arrival_date * 1000).toISOString(),
+  why: payout.failure_code ?? null,
+});

@@ -33,12 +33,19 @@
     "the seller answered: everybody sees it again"
   ],
   "19": ["Stripe stopped the seller: an open deal ends, and nothing is charged"],
-  "20": "Withdrawals are the next part.",
+  "20": [
+    "Stripe paused the seller: the money waits with us",
+    "ready again: it is sent, and planned only once"
+  ],
   "21": ["something new is open, paused, or refused: each has its own way forward"],
-  "22": "Withdrawals are the next part.",
-  "23": "A person checks the account. Ending all sessions is a step in the Supabase Dashboard.",
-  "24": "Withdrawals are the next part.",
-  "25": ["or with money inside", "who has nothing inside can leave"],
+  "22": ["a new bank account waits, so a thief gets nothing", "and the student is told"],
+  "23": ["not while our team checks the account"],
+  "24": "A withdrawal never asks for the school email. Logging in without this email comes with the staff tool.",
+  "25": [
+    "or with money inside",
+    "who has nothing inside can leave",
+    "nobody leaves while money is on its way"
+  ],
   "26": [
     "a refused card: nothing is held, and another card works for the same payment",
     "a refused card changes nothing"
@@ -58,8 +65,8 @@
     "Stripe could not take the money",
     "the exchange is not done: the seller keeps the item"
   ],
-  "32": "Withdrawals are the next part.",
-  "33": "Withdrawals are the next part.",
+  "32": ["sent, but the card money is not here yet", "the seller sees the day"],
+  "33": ["a clear \"no\" gives the next try a new key. Silence never does"],
   "34": [
     "the buyer agrees to the total that is true now",
     "the phone cannot choose the amount",
@@ -72,11 +79,19 @@
   "37": "Loans come last, behind the switch `borrowing`.",
   "38": "Loans come last, behind the switch `borrowing`.",
   "39": "Loans come last, behind the switch `borrowing`.",
-  "40": "Withdrawals are the next part.",
-  "41": "Withdrawals are the next part.",
-  "42": "Withdrawals are the next part.",
-  "43": ["a closed bank account makes the payout fail, with a reason we can show"],
-  "44": "Withdrawals are the next part.",
+  "40": "The app says that the first withdrawal can take longer. Stripe must still tell us how long.",
+  "41": ["never an amount that the cost eats", "never below zero"],
+  "42": ["the same tap twice is one withdrawal", "one at a time"],
+  "43": [
+    "a closed bank account makes the payout fail, with a reason we can show",
+    "the same bank account is not tried again",
+    "told twice"
+  ],
+  "44": [
+    "after 6 months one reminder",
+    "after 11 months another one",
+    "after 18 months a person must act, because Stripe keeps money for at most 2 years"
+  ],
   "45": ["the buyer gets everything, also the fee"],
   "46": [
     "refund after a withdrawal: the buyer receives $25, the seller owes $20, Stripe keeps its fee",
@@ -118,5 +133,20 @@
   "66": ["a late \"held\" does not bring it back"],
   "67": ["nobody plans a meetup before the payment is confirmed"],
   "68": ["the door without money cannot finish a sale"],
-  "69": "A debit card can show a hold like a payment. The app says it before the buyer confirms. Only the bank decides how it looks."
+  "69": "A debit card can show a hold like a payment. The app says it before the buyer confirms. Only the bank decides how it looks.",
+  "70": [
+    "our server may set our rules for a real Express account, and no money means a clear \"no\"",
+    "without the rules for the account, no money is sent"
+  ],
+  "71": ["stopped between the bank and the cost: the next time does only the rest"],
+  "72": ["the student agrees to the cost that is true now"],
+  "73": [
+    "some days later, the bank can still send it back",
+    "the cost is sent back, from our own money"
+  ],
+  "74": [
+    "an open report stops the payment",
+    "the other payments of this seller are not affected",
+    "\"I do not feel safe\" stays a secret, also here"
+  ]
 }

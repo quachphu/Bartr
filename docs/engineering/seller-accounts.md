@@ -183,6 +183,7 @@ Before the first real seller, a person does this:
    later charge of a saved card for damage or loss? Which business category is right?
 4. Which pages of the React Native package are supported for Express sellers? Is account management one of them?
 5. Can we use "funds segregation", so student money is separate from BARTR's money?
+6. A withdrawal has a small cost. May we take it by reversing a part of an older transfer of the same seller?
 
 ## Sources
 

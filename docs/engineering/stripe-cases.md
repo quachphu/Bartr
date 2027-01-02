@@ -95,18 +95,23 @@ We do not let a student sell while the check is running. The buyer would pay for
 
 ## More cases from building it
 
-| #   | What happens                                             | The student sees                                           | BARTR does                                                                      |
-| --- | -------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 60  | The phone is closed while the buyer confirms             | "Your payment is confirmed", or the same payment again     | Asks Stripe when the page opens, and each hour. Never makes a second payment    |
-| 61  | The seller cancels in the moment in which the buyer pays | "This exchange has ended". Nothing was charged             | Ends the payment that was just made                                             |
-| 62  | The buyer does not confirm in time                       | Both read that the time is over. The item is free again    | Ends the exchange after 24 hours **[PROPOSAL]**, also when nobody opens the app |
-| 63  | Somebody cancels while the money is taken                | "We are checking your payment"                             | Waits for Stripe's answer. This moment is short                                 |
-| 64  | One student blocks the other, or feels unsafe            | The exchange has ended. Nothing was charged                | Ends the hold. Never says who did it                                            |
-| 65  | Stripe took another amount than agreed                   | "We are checking your payment"                             | Books nothing. A person looks                                                   |
-| 66  | Stripe says "held" after the exchange was cancelled      | Nothing was charged                                        | Ends the hold again                                                             |
-| 67  | The buyer wants to meet first and pay later              | "Please confirm the payment first"                         | No plan without a hold, so nobody comes for nothing                             |
-| 68  | An old version of the app finishes a sale                | "Please update the app"                                    | Refuses. A sale is done only when the money was taken                           |
-| 69  | The hold looks like a payment in the bank's app          | Before confirming: "Your bank can show the amount at once" | Nothing. The bank decides how it looks                                          |
+| #   | What happens                                                                       | The student sees                                           | BARTR does                                                                      |
+| --- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 60  | The phone is closed while the buyer confirms                                       | "Your payment is confirmed", or the same payment again     | Asks Stripe when the page opens, and each hour. Never makes a second payment    |
+| 61  | The seller cancels in the moment in which the buyer pays                           | "This exchange has ended". Nothing was charged             | Ends the payment that was just made                                             |
+| 62  | The buyer does not confirm in time                                                 | Both read that the time is over. The item is free again    | Ends the exchange after 24 hours **[PROPOSAL]**, also when nobody opens the app |
+| 63  | Somebody cancels while the money is taken                                          | "We are checking your payment"                             | Waits for Stripe's answer. This moment is short                                 |
+| 64  | One student blocks the other, or feels unsafe                                      | The exchange has ended. Nothing was charged                | Ends the hold. Never says who did it                                            |
+| 65  | Stripe took another amount than agreed                                             | "We are checking your payment"                             | Books nothing. A person looks                                                   |
+| 66  | Stripe says "held" after the exchange was cancelled                                | Nothing was charged                                        | Ends the hold again                                                             |
+| 67  | The buyer wants to meet first and pay later                                        | "Please confirm the payment first"                         | No plan without a hold, so nobody comes for nothing                             |
+| 68  | An old version of the app finishes a sale                                          | "Please update the app"                                    | Refuses. A sale is done only when the money was taken                           |
+| 69  | The hold looks like a payment in the bank's app                                    | Before confirming: "Your bank can show the amount at once" | Nothing. The bank decides how it looks                                          |
+| 70  | A new Stripe account pays out by itself and may take money from the student's bank | Nothing                                                    | Sets both to our rules before any money is sent. Without that, no transfer      |
+| 71  | Our server stops after the payout and before it took the cost                      | "On its way"                                               | Continues at the same step. Never a second payout                               |
+| 72  | The withdrawal cost changed while the page was open                                | The new cost, before anything is sent                      | Withdraws only with the cost that the student saw                               |
+| 73  | The bank returns the money some days after "paid"                                  | 15.32. The amount and the cost are back                    | Asks Stripe each day for 10 more days                                           |
+| 74  | Somebody reports a problem in the report time                                      | 15.33 "Under review"                                       | Only this payment waits. Nobody learns that a student did not feel safe         |
 
 ## Loans
 

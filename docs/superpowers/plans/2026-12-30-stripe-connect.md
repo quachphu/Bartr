@@ -169,13 +169,14 @@ fails, stop and ask.
 
 **Files:** Modify `worker/`, `stripe-webhook/`, `features/money/`. Test: `cash_out.test.sql`, `worker.test.ts`, `cash-out.test.tsx`.
 
-**Interfaces — produces:** `api.request_withdrawal_v1(p_amount_cents bigint, p_key uuid) returns jsonb`
+**Interfaces — produces:** `api.request_withdrawal_v1(p_key uuid, p_cents bigint, p_cost_cents bigint) returns jsonb`
 
-- [ ] Write tests: nothing is transferred before the report time ends; an open report stops only its own payment; a paused seller's part waits and is sent when transfers are `active` again.
+- [x] Write tests: nothing is transferred before the report time ends; an open report stops only its own payment; a paused seller's part waits and is sent when transfers are `active` again.
 - [ ] Test first with a finished Express seller that our API may create a payout. We proved it only for the other account type. If not, use `ConnectPayouts` and ask.
-- [ ] Write a daily job and its test: reminders after 6 and 11 months, and a list for staff of money older than 18 months.
-- [ ] Write tests: every transfer uses `source_transaction` and stays inside the amount of that payment; two taps withdraw once; the payout schedule is `manual`; the withdrawal cost is shown first and taken from the earnings, never from the rental price line; `payout.failed` returns the amount and the fee, saves the reason, and shows F5e.
-- [ ] See them fail. Build. Commit.
+      Found in the sandbox: an unfinished Express seller gets "no money", not "not allowed". Line 10 of the phone test is the last proof.
+- [x] Write a daily job and its test: reminders after 6 and 11 months, and a list for staff of money older than 18 months.
+- [x] Write tests: every transfer uses `source_transaction` and stays inside the amount of that payment; two taps withdraw once; the payout schedule is `manual`; the withdrawal cost is shown first and taken from the earnings, never from the rental price line; `payout.failed` returns the amount and the fee, saves the reason, and shows F5e.
+- [x] See them fail. Build. Commit. (The screens are their own pull request)
 
 ### Task 8: Refunds, disputes and the full run
 

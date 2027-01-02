@@ -184,11 +184,43 @@ const words: Record<string, Words> = {
   },
   earnings_old: {
     title: 'We could not ask Stripe',
-    text: 'We ask Stripe each time before you sell. Please try again in a moment.',
+    text: 'We ask Stripe each time before you sell or withdraw. Please try again in a moment.',
   },
   payments_closed: {
     title: 'Payments are not open at the moment',
     text: 'Nothing was changed or charged. You can still swap and give items away.',
+  },
+  withdrawals_paused: {
+    title: 'You cannot withdraw at the moment',
+    text: 'Stripe needs something from you first. Your earnings are safe. Please open your earnings setup.',
+  },
+  withdrawals_closed: {
+    title: 'Withdrawals are not open yet',
+    text: 'Your earnings are safe. Please try again later.',
+  },
+  withdrawal_open: {
+    title: 'One withdrawal is on its way',
+    text: 'You can ask for the next one when it has reached your bank.',
+  },
+  cost_changed: {
+    title: 'The withdrawal cost has changed',
+    text: 'You see the new cost now. Nothing was sent.',
+  },
+  amount_too_small: {
+    title: 'This amount is too small',
+    text: 'Please choose an amount that is higher than the withdrawal cost.',
+  },
+  not_enough_ready: {
+    title: 'This is more than what is ready',
+    text: 'Please choose a smaller amount. Nothing was sent.',
+  },
+  bank_new: {
+    title: 'Your bank account is new',
+    text: 'For your safety, we wait some days after a change. Nobody else can then take your earnings.',
+  },
+  bank_refused: {
+    title: 'Your bank returned the last withdrawal',
+    text: 'Please add your bank account again at Stripe. Your earnings are safe.',
   },
   payments_paused: {
     title: 'New payments are paused for a moment',

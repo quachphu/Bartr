@@ -2,11 +2,19 @@ import type Stripe from 'stripe';
 
 import {
   factsOf,
+  isRefusal,
+  keepOurRules,
   paymentFactsOf,
+  payoutFactsOf,
   readPayment,
   readSeller,
   releasePayment,
+  sendPayout,
+  sendTransfer,
+  takeCost,
   takePayment,
+  type Transfer,
+  type Withdrawal,
 } from '../_shared/stripe.ts';
 import type { Job } from './handler.ts';
 
@@ -27,7 +35,67 @@ export function tasks(stripe: Stripe, ask: Ask) {
       });
       if (state && over && !over.includes(state)) throw new Error('not_finished');
     };
+  /** A clear "no" made nothing, so the next try gets a new key. After silence, the same key finds what was made. */
+  const refused = async (what: 'transfer' | 'withdrawal', id: string) => {
+    await ask('stripe_refused_v1', { p_what: what, p_id: id });
+    throw new Error('stripe_refused');
+  };
+  const saveWithdrawal = (id: string, facts: object, seenAt: Date) =>
+    ask('update_withdrawal_v1', { p_withdrawal: id, p_facts: facts, p_seen_at: seenAt });
+  /** True when the bank gets the money. */
+  const payBank = async (one: Withdrawal): Promise<boolean> => {
+    const seenAt = new Date();
+    try {
+      const payout = await sendPayout(stripe, one);
+      await saveWithdrawal(one.id, payoutFactsOf(payout), seenAt);
+      return true;
+    } catch (problem) {
+      if (!isRefusal(problem)) throw problem;
+      // The card money can arrive some hours later than Stripe said.
+      if (problem.code === 'balance_insufficient') return refused('withdrawal', one.id);
+      const facts = {
+        stripe_id: null,
+        status: 'refused',
+        arrives_on: null,
+        why: problem.code ?? 'unknown',
+      };
+      await saveWithdrawal(one.id, facts, seenAt);
+      return false;
+    }
+  };
   return {
+    send_money: async ({ transfer = '' }: Job['payload']) => {
+      const one = await ask<Transfer | null>('transfer_to_send_v1', { p_transfer: transfer });
+      if (one?.state !== 'waiting') return;
+      await keepOurRules(stripe, one.account);
+      const made = await sendTransfer(stripe, one).catch((problem: unknown) => {
+        if (isRefusal(problem)) return refused('transfer', one.id);
+        throw problem;
+      });
+      await ask('transfer_sent_v1', { p_transfer: one.id, p_stripe_id: made.id });
+    },
+    send_withdrawal: async ({ withdrawal = '' }: Job['payload']) => {
+      const one = await ask<Withdrawal | null>('withdrawal_to_send_v1', {
+        p_withdrawal: withdrawal,
+      });
+      if (!one || one.state === 'returned') return;
+      if (!one.stripe_id && !(await payBank(one))) return;
+      for (const cost of one.costs) {
+        if (cost.stripe_id) continue;
+        const { id } = await takeCost(stripe, one.id, cost);
+        await ask('cost_taken_v1', { p_id: cost.id, p_stripe_id: id });
+      }
+    },
+    read_withdrawal: async ({ withdrawal = '' }: Job['payload']) => {
+      const { account, stripe_id } = await ask<{ account: string; stripe_id: string }>(
+        'withdrawal_at_stripe_v1',
+        { p_withdrawal: withdrawal },
+      );
+      const seenAt = new Date();
+      const payout = await stripe.payouts.retrieve(stripe_id, {}, { stripeAccount: account });
+      await saveWithdrawal(withdrawal, payoutFactsOf(payout), seenAt);
+    },
+    daily: () => ask('daily_v1', {}),
     read_seller: async ({ account = '' }: Job['payload']) => {
       const seenAt = new Date();
       const facts = factsOf(await readSeller(stripe, account));
