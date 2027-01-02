@@ -365,6 +365,7 @@ export type CancelReason =
 export type Student = {
   readonly username: string;
   readonly preferred_name: string;
+  readonly about: string;
   readonly joined_at: string;
   readonly is_me: boolean;
   readonly is_blocked: boolean;
@@ -384,6 +385,7 @@ export type Account = {
   readonly last_name: string;
   readonly preferred_name: string;
   readonly username: string;
+  readonly about: string;
   readonly email: string;
   readonly campus: string;
   readonly email_confirmed_at: string;
@@ -399,7 +401,7 @@ export type Account = {
   }[];
 };
 export type AccountChanges = Partial<
-  Pick<Account, 'first_name' | 'last_name' | 'preferred_name' | 'username' | 'news'>
+  Pick<Account, 'first_name' | 'last_name' | 'preferred_name' | 'username' | 'news' | 'about'>
 >;
 export type Forgettable = 'saved_searches' | 'sizes' | 'style' | 'times';
 export type ReportReason = 'stolen' | 'pay_outside' | 'disrespectful' | 'not_allowed';

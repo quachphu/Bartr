@@ -1,7 +1,8 @@
 import { color } from '@bartr/design-tokens';
-import { useColorScheme } from 'react-native';
 
-/** Colors for the phone's current light or dark setting. */
+import { useIsDark } from '@/lib/look';
+
+/** Colors for light or dark. */
 export function useTheme() {
-  return color[useColorScheme() === 'dark' ? 'dark' : 'light'];
+  return color[useIsDark() ? 'dark' : 'light'];
 }

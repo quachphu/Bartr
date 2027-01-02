@@ -9,12 +9,12 @@ import {
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { Screen } from '@/components/screen';
 import { AccountDraftProvider } from '@/features/account/account-draft';
+import { useIsDark, useLook } from '@/lib/look';
 import { createQueryClient } from '@/lib/queries';
 import { useAppFonts } from '@/theme/fonts';
 import { useTheme } from '@/theme/use-theme';
@@ -26,7 +26,9 @@ export default function RootLayout() {
   const [client] = useState(createQueryClient);
   const ready = useAppFonts();
   const theme = useTheme();
-  const base = useColorScheme() === 'dark' ? DarkTheme : DefaultTheme;
+  const isDark = useIsDark();
+  const { stillScreens } = useLook();
+  const base = isDark ? DarkTheme : DefaultTheme;
   const navigation = {
     ...base,
     colors: { ...base.colors, background: theme.bgPrimary, card: theme.bgPrimary },
@@ -39,8 +41,10 @@ export default function RootLayout() {
       <QueryClientProvider client={client}>
         <AccountDraftProvider>
           <ThemeProvider value={navigation}>
-            <StatusBar style="auto" />
-            <Stack screenOptions={{ headerShown: false }} />
+            <StatusBar style={isDark ? 'light' : 'dark'} />
+            <Stack
+              screenOptions={{ headerShown: false, animation: stillScreens ? 'none' : 'default' }}
+            />
           </ThemeProvider>
         </AccountDraftProvider>
       </QueryClientProvider>

@@ -1,42 +1,27 @@
 import { radius, space } from '@bartr/design-tokens';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Banner } from '@/components/banner';
 import { Button } from '@/components/button';
-import { ConfirmDialog } from '@/components/confirm-dialog';
 import { EmptyState } from '@/components/empty-state';
 import { LinkRow } from '@/components/list-row';
-import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { TeamRow } from '@/components/team-row';
-import type { Member, Preferences } from '@/lib/backend';
-import { enter } from '@/lib/enter';
-import { forgetPhone } from '@/lib/forget-phone';
-import { useSavedDrafts } from '@/lib/draft-store';
-import { useMe, usePreferences, useStart } from '@/lib/queries';
+import type { Member } from '@/lib/backend';
+import { useMe } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 
-type Answers = (preferences: Preferences) => ReactNode;
-
 /**
- * The first part of Figma 14.01 and 16.01. Reviews, payments and the other settings appear here
- * when they are built.
+ * The first part of Figma 14.01. Payments appear here when they are built.
  */
-export function ProfileScreen({ answers }: { answers: Answers }) {
+export function ProfileScreen() {
   return (
     <QueryGate query={useMe()} back={false}>
-      {(me) =>
-        me === null || me.state === 'new' ? (
-          <GuestProfile />
-        ) : (
-          <MemberProfile me={me} answers={answers} />
-        )
-      }
+      {(me) => (me === null || me.state === 'new' ? <GuestProfile /> : <MemberProfile me={me} />)}
     </QueryGate>
   );
 }
@@ -63,20 +48,8 @@ function GuestProfile() {
   );
 }
 
-function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
+function MemberProfile({ me }: { me: Member }) {
   const theme = useTheme();
-  const client = useQueryClient();
-  const hasDrafts = useSavedDrafts().length > 0;
-  const canUseAi = useStart().data?.switches.ai_drafts === true;
-  const [asks, setAsks] = useState(false);
-  const leave = useMutation({
-    networkMode: 'always',
-    mutationFn: async () => {
-      await forgetPhone(client);
-      setAsks(false);
-      enter('/welcome');
-    },
-  });
 
   return (
     <Screen aboveTabs>
@@ -122,34 +95,18 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
               detail="Items and searches that you saved"
               onPress={() => router.push('/saved')}
             />
-            {canUseAi && (
-              <LinkRow
-                icon="needle"
-                title="AI for new listings"
-                detail={me.ai_allowed ? 'On' : 'Off'}
-                onPress={() => router.push('/settings/ai')}
-              />
-            )}
-          </Group>
-          <Group title="My preferences">
-            <SavedAnswers answers={answers} />
           </Group>
           <Group title="My account">
+            <LinkRow
+              icon="edit"
+              title="Edit profile"
+              detail="Name, a few words, sizes, style and places"
+              onPress={() => router.push('/settings/edit-profile')}
+            />
             <LinkRow
               icon="search"
               title="View my profile as others see it"
               onPress={() => router.push(`/students/${me.username}`)}
-            />
-            <LinkRow
-              icon="user"
-              title="Personal information"
-              onPress={() => router.push('/settings/personal')}
-            />
-            <LinkRow
-              icon="lock"
-              title="Privacy and safety"
-              detail="Your data, blocked students and reports"
-              onPress={() => router.push('/settings/privacy')}
             />
           </Group>
         </>
@@ -157,58 +114,21 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
         <Button label="Finish my account" onPress={() => router.push('/join/promises')} />
       )}
       <HelpRows />
-      <LinkRow danger icon="logout" title="Log out" onPress={() => setAsks(true)} />
-      <ConfirmDialog
-        visible={asks}
-        title="Would you like to log out?"
-        text={
-          hasDrafts
-            ? 'Your account stays as it is. Your drafts on this phone will be deleted. You need a new code to come back.'
-            : 'Your account stays as it is. You need a new code to come back.'
-        }
-        confirm="Log out"
-        cancel="Stay logged in"
-        loading={leave.isPending}
-        onConfirm={() => leave.mutate()}
-        onCancel={() => setAsks(false)}
-      />
     </Screen>
-  );
-}
-
-/** A failed load here must not hide the rest of the profile, such as Log out. */
-function SavedAnswers({ answers }: { answers: Answers }) {
-  const preferences = usePreferences();
-  if (preferences.data) return answers(preferences.data);
-  if (!preferences.error) return <AppText color="textSecondary">Loading your answers</AppText>;
-  return (
-    <View style={styles.problem}>
-      <ProblemBanner problem={preferences.error} />
-      <Button small look="secondary" label="Try again" onPress={() => void preferences.refetch()} />
-    </View>
   );
 }
 
 function HelpRows() {
   return (
-    <Group title="Help and documents">
+    <Group title="Help and settings">
       <LinkRow icon="help" title="Help" onPress={() => router.push('/help')} />
       <LinkRow icon="shield" title="Safety center" onPress={() => router.push('/help/safety')} />
       <TeamRow />
       <LinkRow
-        icon="info"
-        title="Terms of Service"
-        onPress={() => router.push('/policies/terms')}
-      />
-      <LinkRow
-        icon="user"
-        title="Community Guidelines"
-        onPress={() => router.push('/policies/guidelines')}
-      />
-      <LinkRow
-        icon="lock"
-        title="Privacy Policy"
-        onPress={() => router.push('/policies/privacy')}
+        icon="settings"
+        title="Settings"
+        detail="Privacy, appearance, policies and your account"
+        onPress={() => router.push('/settings')}
       />
     </Group>
   );
@@ -236,5 +156,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   centered: { alignItems: 'center' },
-  problem: { gap: space[12], paddingVertical: space[12] },
 });
