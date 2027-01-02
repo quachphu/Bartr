@@ -11,12 +11,12 @@ import { LinkRow } from '@/components/list-row';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { TeamRow } from '@/components/team-row';
-import type { Member } from '@/lib/backend';
-import { useMe } from '@/lib/queries';
+import type { EarningsSetup, Member } from '@/lib/backend';
+import { useEarnings, useMe, useStart } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 
 /**
- * The first part of Figma 14.01. Payments appear here when they are built.
+ * The first part of Figma 14.01.
  */
 export function ProfileScreen() {
   return (
@@ -96,6 +96,7 @@ function MemberProfile({ me }: { me: Member }) {
               onPress={() => router.push('/saved')}
             />
           </Group>
+          <Payments />
           <Group title="My account">
             <LinkRow
               icon="edit"
@@ -115,6 +116,33 @@ function MemberProfile({ me }: { me: Member }) {
       )}
       <HelpRows />
     </Screen>
+  );
+}
+
+const earningsWords: Record<EarningsSetup['state'], string> = {
+  not_started: 'Needed before you sell or lend',
+  not_finished: 'Not finished',
+  checking: 'Stripe is checking your details',
+  ready: 'Ready to earn',
+  action_needed: 'Action needed',
+  paused: 'Paused',
+  not_available: 'Not available for you yet',
+};
+
+/** Only while selling is switched on, so the first version shows nothing that does not work. */
+function Payments() {
+  const isOpen = useStart().data?.switches.new_sellers === true;
+  const state = useEarnings(isOpen).data?.state;
+  if (!isOpen) return null;
+  return (
+    <Group title="Payments">
+      <LinkRow
+        icon="card"
+        title="Earnings setup"
+        detail={state && earningsWords[state]}
+        onPress={() => router.push('/earnings')}
+      />
+    </Group>
   );
 }
 

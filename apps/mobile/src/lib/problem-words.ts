@@ -170,6 +170,14 @@ const words: Record<string, Words> = {
     title: 'We are reviewing this listing',
     text: 'You cannot change it until our team has looked at it.',
   },
+  stripe_away: {
+    title: 'Stripe does not answer at the moment',
+    text: 'Nothing was changed. Please try again in a moment.',
+  },
+  earnings_closed: {
+    title: 'Selling is not open yet',
+    text: 'You can still swap and give items away.',
+  },
   account_paused: {
     title: 'Your account is paused',
     text: 'You can finish what is open, but not start something new. Your profile tells you why.',

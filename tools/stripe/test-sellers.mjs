@@ -5,42 +5,28 @@ import { randomUUID } from 'node:crypto';
 import { describe, test } from 'node:test';
 import { setTimeout as wait } from 'node:timers/promises';
 
-import Stripe from 'stripe';
+import {
+  factsOf,
+  readSeller,
+  sellerDetails,
+  stripeFor,
+} from '../../supabase/functions/_shared/stripe.ts';
 
 const key = process.env.STRIPE_SECRET_KEY ?? '';
 if (!/^[sr]k_test_/.test(key)) {
   throw new Error('This needs a Stripe TEST key in supabase/functions/.env. Never use a live key.');
 }
-const stripe = new Stripe(key, { apiVersion: '2026-12-16.endive' });
+const stripe = stripeFor(key, 'local');
 const once = () => ({ idempotencyKey: randomUUID() });
 const include = ['configuration.recipient', 'requirements'];
 
 // The real app uses "express". Only a person can finish that type, in Stripe's own form. Tests that need a finished
 // seller use a STAND-IN with "none", which a script may fill in. They are a good sign for Express, not a proof.
 // The proof is docs/engineering/express-device-test.md.
-const createSeller = (dashboard) =>
-  stripe.v2.core.accounts.create({
-    contact_email: 'seller@example.com',
-    display_name: 'Test Student',
-    dashboard,
-    defaults: {
-      currency: 'usd',
-      responsibilities: { fees_collector: 'application', losses_collector: 'application' },
-      profile: {
-        business_url: 'https://accessible.stripe.com',
-        product_description: 'Sells used clothes to other students',
-      },
-    },
-    identity: {
-      country: 'US',
-      entity_type: 'individual',
-      individual: { given_name: 'Test', surname: 'Student', email: 'seller@example.com' },
-    },
-    configuration: {
-      recipient: { capabilities: { stripe_balance: { stripe_transfers: { requested: true } } } },
-    },
-    include,
-  });
+// The setup is the one that our server function sends.
+const person = { email: 'seller@example.com', first_name: 'Test', last_name: 'Student' };
+const createSeller = (dashboard, options) =>
+  stripe.v2.core.accounts.create({ ...sellerDetails(person), dashboard, include }, options);
 
 const transfersStatus = (seller) =>
   seller.configuration.recipient.capabilities.stripe_balance.stripe_transfers.status;
@@ -113,6 +99,20 @@ const bankAccount = (accountNumber) => ({
 });
 
 describe('Express seller who has not finished the form', { concurrency: true }, () => {
+  test('two taps on "Begin" make one account, and our server reads "not finished"', async () => {
+    const same = { idempotencyKey: `payout-account:${randomUUID()}` };
+
+    const first = await createSeller('express', same);
+    const second = await createSeller('express', same);
+
+    assert.equal(first.id, second.id);
+    const facts = factsOf(await readSeller(stripe, first.id));
+    assert.equal(facts.waits_for_student, true);
+    assert.equal(facts.is_closed, false);
+    assert.notEqual(facts.transfers, 'active');
+    assert.notEqual(facts.payouts, 'active');
+  });
+
   test('a buyer can pay, the money waits, and Stripe refuses to pay this seller', async () => {
     const [payment, seller] = await Promise.all([buy(), createSeller('express')]);
 
