@@ -10,14 +10,10 @@ import { Screen } from '@/components/screen';
 import { TextField } from '@/components/text-field';
 import { getUsernameIdeas, getUsernameState } from '@/lib/backend';
 import { goBack } from '@/lib/go-back';
+import { problemWords } from '@/lib/problem-words';
 import { useSettled } from '@/lib/use-clock';
 
 import { useAccountDraft } from './account-draft';
-
-const problems = {
-  taken: 'This username is not available. Please choose another one.',
-  invalid: 'Please use 3 to 20 small letters, numbers, points or underscores.',
-};
 
 /** Figma 1.05. */
 export function UsernameScreen() {
@@ -41,7 +37,8 @@ export function UsernameScreen() {
     networkMode: 'always',
   });
   const state = check.data ?? (settled === username ? live.data : undefined);
-  const problem = state === 'taken' || state === 'invalid' ? problems[state] : undefined;
+  const problem =
+    state === 'taken' || state === 'invalid' ? problemWords(`username_${state}`).text : undefined;
 
   const write = (text: string) => {
     check.reset();

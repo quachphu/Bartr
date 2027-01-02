@@ -12,6 +12,7 @@ import { CodeField, codeLength } from '@/components/code-field';
 import { EmptyState } from '@/components/empty-state';
 import { Heading } from '@/components/heading';
 import { Icon } from '@/components/icon';
+import { NewCode } from '@/components/new-code';
 import { ProblemBanner } from '@/components/problem-banner';
 import { Screen } from '@/components/screen';
 import { codeOf, type Me } from '@/lib/backend';
@@ -19,11 +20,9 @@ import { enter } from '@/lib/enter';
 import { goBack } from '@/lib/go-back';
 import { meQuery } from '@/lib/queries';
 import { checkCode, codeLifeMs, sendCode } from '@/lib/sign-in';
-import { useSecondsUntil } from '@/lib/use-clock';
 
 import { useAccountDraft } from './account-draft';
 
-const waitBeforeNewCodeMs = 60_000;
 const mostTries = 5;
 
 /** Figma 1.03, 1.35 and 1.36. */
@@ -158,7 +157,7 @@ function CodeForm({ purpose }: { purpose: 'join' | 'login' }) {
         {!needsNewCode && (
           <NewCode
             key={draft.sentAt}
-            from={draft.sentAt + waitBeforeNewCodeMs}
+            sentAt={draft.sentAt}
             loading={again.isPending}
             onPress={() => void sendAgain()}
           />
@@ -169,22 +168,6 @@ function CodeForm({ purpose }: { purpose: 'join' | 'login' }) {
         <CheckboxRow label="Stay logged in on this phone" checked={stay} onChange={setStay} />
       )}
     </Screen>
-  );
-}
-
-type NewCodeProps = { from: number; loading: boolean; onPress: () => void };
-
-function NewCode({ from, loading, onPress }: NewCodeProps) {
-  const seconds = useSecondsUntil(from);
-  if (seconds === 0) {
-    return (
-      <Button small look="quiet" label="Send a new code" loading={loading} onPress={onPress} />
-    );
-  }
-  return (
-    <AppText kind="bodySm" color="textSecondary" style={styles.wait}>
-      {`New code in ${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, '0')}`}
-    </AppText>
   );
 }
 
@@ -207,5 +190,4 @@ const styles = StyleSheet.create({
   wrong: { flexDirection: 'row', gap: space[8] },
   fill: { flex: 1 },
   help: { gap: space[4] },
-  wait: { paddingVertical: space[12] },
 });

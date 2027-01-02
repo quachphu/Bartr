@@ -24,7 +24,7 @@ Every button of every screen is in `tools/design/figma-map.json`, and a test fol
 | Buy and sell             | An item                       | 5.01 to 6.18   | The total is shown first. The seller is ready to earn.                                            | Part 5, switch `paid_deals`                                         |
 | Earn and withdraw        | Profile, Payments             | 15.01 to 15.57 | Stripe decides who can earn. Costs are shown before the withdrawal                                | Part 4                                                              |
 | Borrow and lend          | An item                       | 10.01 to 11.34 | At most 72 hours, one loan for a new student.                                                     | Part 6, switch `borrowing`                                          |
-| Change or delete my data | Settings                      | 16.01 to 16.51 | A copy, a correction and the deletion work without writing to us                                  | Part 8                                                              |
+| Change or delete my data | Settings                      | 16.01 to 16.51 | A copy, a correction and the deletion work without writing to us                                  | Built. One open point: removing saved items                         |
 | Join early access        | Website                       | Website 05     | Google loads only after a tap                                                                     | Built                                                               |
 
 ## How to keep it true

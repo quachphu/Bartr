@@ -39,6 +39,12 @@ export async function logOut(): Promise<void> {
   await supabase.auth.signOut({ scope: 'local' });
 }
 
+/** Ends the session on every phone. It needs internet, because the other phones are not here. */
+export async function logOutEverywhere(): Promise<void> {
+  const { error } = await supabase.auth.signOut({ scope: 'global' });
+  if (error) throw asBackendError(error);
+}
+
 export async function isLoggedIn(): Promise<boolean> {
   const { data } = await supabase.auth.getSession();
   return data.session !== null;

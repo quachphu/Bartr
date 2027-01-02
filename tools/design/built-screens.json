@@ -137,7 +137,20 @@
     "help/[answer]": ["17.02"],
     "help/safety": ["17.12"],
     "help/contact": ["17.10", "16.36", "18.05"],
-    "settings/paused": ["18.04"]
+    "settings/paused": ["18.04"],
+    "settings/personal": ["16.02"],
+    "settings/full-name": ["16.44"],
+    "settings/shown-name": ["16.02"],
+    "settings/privacy": ["16.10"],
+    "settings/data": ["16.34"],
+    "settings/kept": ["16.35"],
+    "settings/consents": ["16.39"],
+    "settings/download": ["16.17"],
+    "settings/forget": ["16.37", "16.41"],
+    "settings/delete": ["16.19", "16.22"],
+    "settings/delete-why": ["16.42", "16.20"],
+    "settings/delete-code": ["16.43"],
+    "goodbye": ["16.21"]
   },
   "renamed": {
     "N": "Noor",
@@ -621,6 +634,23 @@
     },
     "17.02": {
       "No, contact our team": "The row \"Contact our team\" below the answer"
+    },
+    "16.10": {
+      "Devices that are logged in": "The row \"Log out on all devices\". The app does not see a list of devices",
+      "Location": "The app never asks for the location",
+      "Permissions on my phone": "The app asks at the moment it needs the camera. The phone has its own settings page"
+    },
+    "16.17": {
+      "Request my data": "The button \"Download my data\". The file is ready at once"
+    },
+    "16.19": {
+      "Withdraw my earnings": "Money is switched off"
+    },
+    "16.22": {
+      "Meet Priya on Monday at 2:00": "An example exchange. The button opens the list"
+    },
+    "16.34": {
+      "Location": "The app never asks for the location"
     }
   }
 }

@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { buffer } from 'node:stream/consumers';
 
+import { handleDeleteAccount } from '../../supabase/functions/delete-account/handler.ts';
 import { handleExchangePhoto } from '../../supabase/functions/exchange-photos/handler.ts';
 import { handleListingDraft } from '../../supabase/functions/listing-draft/handler.ts';
 import { handleListingPhoto } from '../../supabase/functions/listing-photos/handler.ts';
@@ -166,6 +167,21 @@ export async function startBackend({
             p_input_tokens: inputTokens,
             p_output_tokens: outputTokens,
           }),
+      }),
+    'delete-account': (request) =>
+      handleDeleteAccount(request, {
+        whoIs: async () => {
+          const user = userOf({ headers: { authorization: request.headers.get('authorization') } });
+          return user ? { id: user.sub, email: user.email } : null;
+        },
+        isRightCode: async (email, code) => {
+          const waiting = codes.get(email);
+          if (waiting?.code !== code || waiting.until < Date.now()) return false;
+          return codes.delete(email);
+        },
+        leave: (student, why) => ask('leave_v1', { p_student: student, p_why: why }),
+        deleteUser: async (student) =>
+          void (await db.query('delete from auth.users where id = $1', [student])),
       }),
     'exchange-photos': (request) =>
       handleExchangePhoto(request, {
