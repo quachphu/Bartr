@@ -86,6 +86,13 @@ export async function newMember({ url, codes }: Backend, name: string) {
 }
 type Student = Awaited<ReturnType<typeof newMember>>['student'];
 
+/** What another student does on another phone. */
+export async function call<Answer = object>(student: Student, name: string, values: object) {
+  const { data, error } = await student.rpc(name, values);
+  expect(error, name).toBeNull();
+  return data as Answer;
+}
+
 /** Puts an item on the campus without the screens. listing.spec.ts walks through them. */
 export async function share(
   student: Student,

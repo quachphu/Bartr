@@ -1,6 +1,6 @@
 import { radius, space } from '@bartr/design-tokens';
 import { useState } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { Platform, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { textStyles } from '@/theme/fonts';
 import { useTheme } from '@/theme/use-theme';
@@ -14,6 +14,8 @@ type TextFieldProps = Omit<TextInputProps, 'style' | 'onFocus' | 'onBlur'> & {
   help?: string;
   /** What is wrong and how to fix it. It replaces the help text. */
   problem?: string;
+  /** The words in the field say the same, such as in a chat. Screen readers still hear the label. */
+  hideLabel?: boolean;
   /** A sign in front of the typed words that belongs to all answers, such as @. */
   before?: string;
   /** AI filled it in. The edge is stitched until the student opens the field. */
@@ -22,14 +24,14 @@ type TextFieldProps = Omit<TextInputProps, 'style' | 'onFocus' | 'onBlur'> & {
 };
 
 export function TextField(props: TextFieldProps) {
-  const { label, help, problem, before, toCheck = false, onOpen, ...input } = props;
+  const { label, help, problem, before, toCheck = false, hideLabel, onOpen, ...input } = props;
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
   const edge = problem ? 'statusErrorText' : focused ? 'borderFocus' : 'borderDefault';
 
   return (
     <View style={styles.field}>
-      <AppText kind="label">{label}</AppText>
+      {!hideLabel && <AppText kind="label">{label}</AppText>}
       <View
         style={[
           styles.box,
@@ -39,7 +41,7 @@ export function TextField(props: TextFieldProps) {
             borderWidth: problem || focused ? 2 : 1,
           },
           toCheck && { borderColor: theme.borderStitch, borderStyle: 'dashed', borderWidth: 1.5 },
-          input.multiline && styles.tall,
+          input.multiline && !hideLabel && styles.tall,
         ]}
       >
         {before && (
@@ -52,6 +54,8 @@ export function TextField(props: TextFieldProps) {
           accessibilityHint={toCheck ? 'Filled in by AI. Please check this.' : help}
           placeholderTextColor={theme.textSecondary}
           selectionColor={theme.borderFocus}
+          // A phone starts with one line and grows. A browser has to be told.
+          rows={hideLabel && Platform.OS === 'web' ? 1 : undefined}
           {...input}
           onFocus={() => {
             setFocused(true);
@@ -59,7 +63,12 @@ export function TextField(props: TextFieldProps) {
           }}
           onBlur={() => setFocused(false)}
           // No line height: on iOS it moves the typed words away from the middle.
-          style={[textStyles.body, styles.input, { color: theme.textPrimary }]}
+          style={[
+            textStyles.body,
+            styles.input,
+            hideLabel && styles.low,
+            { color: theme.textPrimary },
+          ]}
         />
         {toCheck && (
           <View style={input.multiline && styles.topMark}>
@@ -86,6 +95,7 @@ export function TextField(props: TextFieldProps) {
 }
 
 const styles = StyleSheet.create({
+  low: { maxHeight: 140 },
   topMark: { paddingTop: space[12] },
   tall: { minHeight: 112, alignItems: 'flex-start' },
   field: { gap: space[8] },

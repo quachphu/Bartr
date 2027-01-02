@@ -1,6 +1,7 @@
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
+import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
 import { HelpRow } from '@/components/help-row';
 import { ProblemBanner } from '@/components/problem-banner';
@@ -112,6 +113,7 @@ export function EndedExchange({ exchange }: { exchange: Exchange }) {
           </AppText>
         </>
       )}
+      {!isUnsafe && <ExchangeMessage exchange={exchange} />}
       {!isUnsafe && <HelpRow subject={`Exchange ${String(number)}`} />}
     </Screen>
   );

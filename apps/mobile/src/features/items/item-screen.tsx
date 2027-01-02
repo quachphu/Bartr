@@ -8,6 +8,7 @@ import { EmptyState } from '@/components/empty-state';
 import { IconButton } from '@/components/icon-button';
 import { ItemView } from '@/components/item-view';
 import { LinkRow } from '@/components/list-row';
+import { MessageRow } from '@/components/message-row';
 import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
 import { SaveButton } from '@/components/save-button';
@@ -82,6 +83,9 @@ function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
           detail={`@${owner.username}`}
           onPress={() => router.push(`/students/${owner.username}`)}
         />
+      )}
+      {owner && !item.is_mine && item.state !== 'exchanged' && (
+        <MessageRow item={item.id} other={owner} />
       )}
       {isGuest && (
         <>

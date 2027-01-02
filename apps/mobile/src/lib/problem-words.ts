@@ -142,6 +142,28 @@ const words: Record<string, Words> = {
     text: 'The code opens after you have checked what you receive.',
   },
   reason_invalid: { title: 'Please choose a reason', text: 'Nothing was changed.' },
+  message_empty: { title: 'Your message is empty', text: 'Please write a few words.' },
+  words_refused: {
+    title: 'Please choose other words',
+    text: 'One word is not allowed on BARTR. Your text is still here, so you can change it.',
+  },
+  chat_closed: {
+    title: 'This chat is closed',
+    text: 'You cannot write to this student at the moment.',
+  },
+  too_many_messages: {
+    title: 'This is enough for today',
+    text: 'You sent many messages in one day. Please continue tomorrow.',
+  },
+  too_many_chats: {
+    title: 'This is enough for today',
+    text: 'You started many chats in one day. Please continue tomorrow.',
+  },
+  review_closed: {
+    title: 'The time for a review is over',
+    text: 'A review is possible for 7 days after an exchange.',
+  },
+  review_invalid: { title: 'Please choose the stars first', text: 'Nothing was sent.' },
   too_many_searches: {
     title: 'You have 20 saved searches',
     text: 'Please remove one of them before you save a new one.',

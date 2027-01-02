@@ -78,7 +78,7 @@
     "students/[username]": ["3.08", "3.15", "3.25"],
     "students/block": ["17.15"],
     "settings/blocked": ["16.16"],
-    "(tabs)/exchanges": ["13.01", "13.06"],
+    "(tabs)/exchanges": ["13.01", "13.06", "13.02"],
     "offers/swap": ["9.02", "9.25"],
     "offers/review": ["9.01", "9.03"],
     "offers/gift": ["12.02"],
@@ -125,7 +125,9 @@
     "exchanges/enter-code": ["8.25"],
     "exchanges/record": ["8.22", "9.36"],
     "exchanges/cancel": ["9.34", "12.30"],
-    "exchanges/difference": ["8.14"]
+    "exchanges/difference": ["8.14"],
+    "chats/[id]": ["13.03", "13.04", "13.07", "13.08", "13.32", "13.41"],
+    "exchanges/rate": ["8.10", "8.11"]
   },
   "renamed": {
     "N": "Noor",
@@ -185,10 +187,10 @@
       "New": "Looks, collections and their numbers are not a part of the first version",
       "Looks": "Looks, collections and their numbers are not a part of the first version",
       "Found here": "Looks, collections and their numbers are not a part of the first version",
-      "4.8": "Reviews are not built yet (part 7 of the build plan)",
-      "Impact": "Numbers in the profile come with the reviews (part 7 of the build plan)",
-      "Exchanged": "Numbers in the profile come with the reviews (part 7 of the build plan)",
-      "Exchanged (2)": "Numbers in the profile come with the reviews (part 7 of the build plan)"
+      "4.8": "The numbers are words on the page of the student, such as \"1 exchange, 5.0 stars from 1 review\"",
+      "Impact": "The numbers are words on the page of the student, such as \"1 exchange, 5.0 stars from 1 review\"",
+      "Exchanged": "The numbers are words on the page of the student, such as \"1 exchange, 5.0 stars from 1 review\"",
+      "Exchanged (2)": "The numbers are words on the page of the student, such as \"1 exchange, 5.0 stars from 1 review\""
     },
     "16.01": {
       "AI for new listings": "This setting is not built yet",
@@ -253,8 +255,8 @@
     },
     "3.22": {
       "Action": "Report and share need the safety center, which is not built yet",
-      "Message Daniel": "Messages are not built yet (part 7 of the build plan)",
-      "D": "The whole row with the name opens the profile"
+      "D": "The whole row with the name opens the profile",
+      "Message Daniel": "The app puts the name into the button"
     },
     "3.36": {
       "Action": "Report and share need the safety center, which is not built yet",
@@ -322,7 +324,7 @@
     },
     "2.05": {
       "Lowest price": "Money is switched off",
-      "Best reviews": "Reviews are not built yet (part 8 of the build plan)"
+      "Best reviews": "Nearly nobody has reviews at the start, so this order would hide new students"
     },
     "2.06": {
       "$…": "An example item or folder",
@@ -356,14 +358,14 @@
       "$…": "An example item or folder",
       "$… (2)": "An example item or folder",
       "Action": "The button \"Options for Priya\" with the name of the student",
-      "4.9": "Reviews are not built yet (part 8 of the build plan)",
+      "4.9": "The numbers are words on the page of the student, such as \"1 exchange, 5.0 stars from 1 review\"",
       "Follow": "Following a student is not a part of the first version",
-      "Message": "Messages are not built yet (part 7 of the build plan)"
+      "Message": "A chat is always about an item, so it starts on the page of the item"
     },
     "3.15": {
       "Action": "The button \"Options for Noor\" with the name of the student",
       "Follow": "Following a student is not a part of the first version",
-      "Message": "Messages are not built yet (part 7 of the build plan)"
+      "Message": "A chat is always about an item, so it starts on the page of the item"
     },
     "3.25": {
       "Share this profile": "A profile has no public page yet",
@@ -382,12 +384,11 @@
       "Canvas tote": "An example item or folder"
     },
     "14.31": {
-      "Send Daniel a message": "Messages are not built yet (part 7 of the build plan)",
       "Suggest a change to Daniel": "Money is switched off, so there is no price to change",
-      "Change the place or time": "The row \"Change place or time\", with the words of 8.02"
+      "Change the place or time": "The row \"Change place or time\", with the words of 8.02",
+      "Send Daniel a message": "The button \"View your exchange\" on the same screen leads to the chat"
     },
     "13.01": {
-      "Messages": "Messages are not built yet (part 7 of the build plan)",
       "Swap offer from Jordan": "An example row. The app builds the words",
       "Meet Priya on Monday at 2:00": "An example row. The app builds the words",
       "3 students asked for your loafers": "An example row. The app builds the words",
@@ -419,48 +420,48 @@
       "Change offer": "Money is switched off, so there is no cash to change. The student declines, and the other one may offer again"
     },
     "9.26": {
-      "Message Jordan": "Messages are not built yet (part 7 of the build plan)"
+      "Message Jordan": "The app puts the name into the button"
     },
     "8.02": {
       "P": "The whole row with the name opens the profile",
-      "Message Priya": "Messages are not built yet (part 7 of the build plan)",
       "Action": "The row \"Get help\" on the same screen does this",
-      "I am on my way": "The same page changes to the day of the meetup by itself, one hour before"
+      "I am on my way": "The same page changes to the day of the meetup by itself, one hour before",
+      "Message Priya": "The app puts the name into the button"
     },
     "8.03": {
       "P": "The whole row with the name opens the profile",
-      "Message Priya": "Messages are not built yet (part 7 of the build plan)",
-      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup"
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup",
+      "Message Priya": "The app puts the name into the button"
     },
     "9.14": {
       "P": "The whole row with the name opens the profile",
-      "Message Priya": "Messages are not built yet (part 7 of the build plan)",
-      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup"
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup",
+      "Message Priya": "The app puts the name into the button"
     },
     "9.22": {
       "J": "The whole row with the name opens the profile",
-      "Message Jordan": "Messages are not built yet (part 7 of the build plan)",
-      "Action": "The row \"Get help\" on the same screen does this"
+      "Action": "The row \"Get help\" on the same screen does this",
+      "Message Jordan": "The app puts the name into the button"
     },
     "9.06": {
-      "Message Priya": "Messages are not built yet (part 7 of the build plan)",
-      "Change or cancel this swap": "Two rows: \"Change place or time\" and \"Cancel this exchange\""
+      "Change or cancel this swap": "Two rows: \"Change place or time\" and \"Cancel this exchange\"",
+      "Message Priya": "The app puts the name into the button"
     },
     "12.21": {
-      "Message Noor": "Messages are not built yet (part 7 of the build plan)",
-      "View the plan from Noor": "The app puts the name into the button"
+      "View the plan from Noor": "The app puts the name into the button",
+      "Message Noor": "The app puts the name into the button"
     },
     "12.24": {
-      "Message Noor": "Messages are not built yet (part 7 of the build plan)",
-      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup"
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup",
+      "Message Noor": "The app puts the name into the button"
     },
     "8.12": {
-      "Send a message": "Messages are not built yet (part 7 of the build plan)",
-      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup"
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup",
+      "Send a message": "The row \"Message Priya\", with the name"
     },
     "8.23": {
-      "Send a kind reply": "Messages are not built yet (part 7 of the build plan)",
-      "Look for a similar item": "The button \"Look for another item\""
+      "Look for a similar item": "The button \"Look for another item\"",
+      "Send a kind reply": "The row \"Message Priya\", with the name"
     },
     "8.05": {
       "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup",
@@ -476,13 +477,13 @@
       "I cannot find Noor": "The app puts the name into the button"
     },
     "9.18": {
-      "Review Priya": "Reviews are not built yet (part 7 of the build plan)"
+      "Review Priya": "The app puts the name into the button"
     },
     "12.17": {
-      "Thank Theo with a review": "Reviews are not built yet (part 7 of the build plan)"
+      "Thank Theo with a review": "The button \"Review Theo\", with the name"
     },
     "12.27": {
-      "Review Noor": "Reviews are not built yet (part 7 of the build plan)"
+      "Review Noor": "The app puts the name into the button"
     },
     "9.35": {
       "Make my blazer visible again": "The button \"Make my item visible again\""
@@ -562,6 +563,31 @@
       "Photo 1": "The photos of both items are taken before the check",
       "Cancel and receive a refund of $…": "Money is switched off. The button is \"End the exchange\"",
       "Agree on a lower price": "Money is switched off"
+    },
+    "13.04": {
+      "Block Priya": "The app puts the name into the button",
+      "Report a message": "Reports are not built yet (part 8 of the build plan)"
+    },
+    "13.02": {
+      "P": "The whole row opens the chat",
+      "A": "The whole row opens the chat",
+      "T": "The whole row opens the chat"
+    },
+    "13.03": {
+      "Action": "The button \"Options for Priya\" with the name of the student"
+    },
+    "13.07": {
+      "Action": "The button \"Options for Priya\" with the name of the student",
+      "Icon button": "The button \"Send\""
+    },
+    "13.08": {
+      "Action": "The button \"Options for Priya\" with the name of the student"
+    },
+    "13.32": {
+      "Action": "The button \"Options for Priya\" with the name of the student"
+    },
+    "13.41": {
+      "Action": "The button \"Options for Priya\" with the name of the student"
     }
   }
 }

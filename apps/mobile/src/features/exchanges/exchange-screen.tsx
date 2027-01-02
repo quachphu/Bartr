@@ -5,6 +5,7 @@ import { Banner } from '@/components/banner';
 import { Button } from '@/components/button';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { ExchangeGate } from '@/components/exchange-gate';
+import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
 import { HelpRow } from '@/components/help-row';
 import { ItemSummary, TwoItems } from '@/components/item-sides';
@@ -121,6 +122,7 @@ function AgreedExchange({ exchange }: { exchange: Exchange }) {
         ]}
       />
       <PersonRow person={other} />
+      <ExchangeMessage exchange={exchange} />
       <Options exchange={exchange} isGiftForMe={kind === 'gift' && !is_owner} />
       <HelpRow subject={`Exchange ${String(number)}`} />
     </Screen>

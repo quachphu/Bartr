@@ -186,7 +186,7 @@ language sql as $$ select pg_temp.ask(student, format('api.item_v1(%L)', (select
 select is(pg_temp.see(null, 'hoodie') ->> 'condition', 'Like new', 'a guest reads the condition');
 select is(pg_temp.see(null, 'hoodie') -> 'owner', 'null', 'a guest does not see who owns it');
 select is(pg_temp.see(null, 'hoodie') -> 'gift' ?| array['meet_days', 'places', 'note'], false, 'a guest does not see days or places');
-select is(pg_temp.see(pg_temp.maya(), 'hoodie') -> 'owner', '{"preferred_name": "Noor", "username": "noor.wears", "exchanges": 0}', 'a student sees the preferred name, never the full name');
+select is(pg_temp.see(pg_temp.maya(), 'hoodie') -> 'owner', '{"preferred_name": "Noor", "username": "noor.wears", "exchanges": 0, "rating": null}', 'a student sees the preferred name, never the full name');
 select is(pg_temp.see(pg_temp.maya(), 'hoodie') #> '{gift,places}', '["Library"]', 'and the places');
 select is(pg_temp.see(pg_temp.far(), 'hoodie'), '"not_found"', 'another campus cannot open it with a link');
 select is(pg_temp.see(pg_temp.maya(), 'blazer') -> 'is_mine', 'true', 'the owner is told that it is the own item');

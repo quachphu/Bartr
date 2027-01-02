@@ -9,10 +9,10 @@ import { AppText } from './app-text';
 import { Icon } from './icon';
 
 /** "Student, 9 exchanges". A new student is welcome, so it never says "0 exchanges". */
-export const personWords = ({ exchanges }: Person) =>
+export const personWords = ({ exchanges, rating }: Person) =>
   exchanges === 0
     ? 'Student, new on BARTR'
-    : `Student, ${String(exchanges)} ${exchanges === 1 ? 'exchange' : 'exchanges'}`;
+    : `Student, ${String(exchanges)} ${exchanges === 1 ? 'exchange' : 'exchanges'}${rating ? `, ${rating} stars` : ''}`;
 
 /** The other student. It opens the profile. */
 export function PersonRow({ person }: { person: Person }) {

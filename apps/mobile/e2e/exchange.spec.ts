@@ -4,6 +4,7 @@ import { photoFile } from './photo-file.mjs';
 import {
   becomeMember,
   button,
+  call,
   expect,
   expectGoodScreen,
   heading,
@@ -16,17 +17,6 @@ test.use({ own: true });
 test.setTimeout(90_000);
 
 type Student = Awaited<ReturnType<typeof newMember>>['student'];
-
-/** What the other student does on another phone. */
-async function call<Answer = object>(
-  student: Student,
-  name: string,
-  values: object,
-): Promise<Answer> {
-  const { data, error } = await student.rpc(name, values);
-  expect(error, name).toBeNull();
-  return data as Answer;
-}
 type Deal = { id: string; idea: { id: string } | null; plan: object | null };
 const dealOf = async (student: Student) =>
   (await call<{ exchanges: Deal[] }>(student, 'my_exchanges_v1', {})).exchanges[0]!;

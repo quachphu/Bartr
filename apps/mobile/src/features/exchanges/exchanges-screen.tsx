@@ -1,16 +1,19 @@
 import { radius, space } from '@bartr/design-tokens';
 import { router, type Href } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
+import { ChipGroup } from '@/components/chip-group';
 import { EmptyState } from '@/components/empty-state';
 import { Icon } from '@/components/icon';
 import { Photo } from '@/components/photo';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
-import { photoUrl } from '@/lib/backend';
+import { photoUrl, type ChatLine } from '@/lib/backend';
 import { dealGroups, type DealRow } from '@/lib/exchange-words';
-import { useMe, useMyExchanges } from '@/lib/queries';
+import { agoWords } from '@/lib/notice-words';
+import { useChats, useMe, useMyExchanges } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 
 const groups = [
@@ -19,10 +22,14 @@ const groups = [
   ['finished', 'Finished'],
 ] as const;
 
-/** Figma 13.01 and 13.06. */
+const views = ['Exchanges', 'Messages'] as const;
+
+/** Figma 13.01, 13.02 and 13.06. */
 export function ExchangesScreen() {
+  const [view, setView] = useState<(typeof views)[number]>('Exchanges');
   const isMember = useMe().data?.state === 'active';
   const exchanges = useMyExchanges(isMember);
+  const chats = useChats(isMember);
   if (!isMember) {
     return (
       <Screen aboveTabs>
@@ -37,6 +44,30 @@ export function ExchangesScreen() {
       </Screen>
     );
   }
+  const switcher = (
+    <>
+      <Title />
+      <ChipGroup
+        single
+        label="Show"
+        options={views}
+        selected={[view]}
+        onChange={([answer]) => setView(answer as typeof view)}
+      />
+    </>
+  );
+  if (view === 'Messages') {
+    return (
+      <QueryGate query={chats} back={false}>
+        {(data) => (
+          <Screen aboveTabs>
+            {switcher}
+            <Chats chats={data} />
+          </Screen>
+        )}
+      </QueryGate>
+    );
+  }
   return (
     <QueryGate query={exchanges} back={false}>
       {(data) => {
@@ -44,7 +75,7 @@ export function ExchangesScreen() {
         const isEmpty = groups.every(([group]) => rows[group].length === 0);
         return (
           <Screen aboveTabs>
-            <Title />
+            {switcher}
             {isEmpty && (
               <EmptyState
                 icon="exchange"
@@ -71,6 +102,62 @@ export function ExchangesScreen() {
         );
       }}
     </QueryGate>
+  );
+}
+
+function Chats({ chats }: { chats: readonly ChatLine[] }) {
+  const theme = useTheme();
+  if (chats.length === 0) {
+    return (
+      <EmptyState
+        icon="chat"
+        title="No messages yet"
+        text="You can write to a student from the page of an item."
+        action="Browse items"
+        onAction={() => router.navigate('/home')}
+      />
+    );
+  }
+  return (
+    <View>
+      {chats.map(({ id, other, item, last, unread }) => {
+        const text = `${last.is_mine ? 'You: ' : ''}${last.body}`;
+        return (
+          <Pressable
+            key={id}
+            accessibilityRole="button"
+            accessibilityLabel={`${unread > 0 ? 'New: ' : ''}${other.preferred_name}, ${item.title}, ${text}`}
+            onPress={() => router.push(`/chats/${id}`)}
+            style={({ pressed }) => [
+              styles.chat,
+              { borderColor: theme.borderSubtle },
+              pressed && { backgroundColor: theme.bgSecondary },
+            ]}
+          >
+            {item.photo && <Photo source={{ uri: photoUrl(item.photo) }} width={48} />}
+            <View style={styles.words}>
+              <AppText kind="bodyStrong">{other.preferred_name}</AppText>
+              <AppText kind="caption" color="textSecondary">
+                {item.title}
+              </AppText>
+              <AppText
+                kind={unread > 0 ? 'bodySmStrong' : 'bodySm'}
+                color={unread > 0 ? 'textPrimary' : 'textSecondary'}
+                numberOfLines={1}
+              >
+                {text}
+              </AppText>
+            </View>
+            <View style={styles.side}>
+              <AppText kind="caption" color="textSecondary">
+                {agoWords(last.sent_at)}
+              </AppText>
+              {unread > 0 && <View style={[styles.dot, { backgroundColor: theme.actionAccent }]} />}
+            </View>
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
@@ -119,4 +206,13 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
   },
   words: { flex: 1, gap: space[2] },
+  chat: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[12],
+    paddingVertical: space[12],
+    borderBottomWidth: 1,
+  },
+  side: { alignItems: 'flex-end', gap: space[8] },
+  dot: { width: 10, height: 10, borderRadius: radius.full },
 });

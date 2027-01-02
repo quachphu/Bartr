@@ -18,6 +18,7 @@ import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { Sheet } from '@/components/sheet';
+import { Stars } from '@/components/stars';
 import { blockStudent, codeOf, type Student } from '@/lib/backend';
 import { enter } from '@/lib/enter';
 import { goBack } from '@/lib/go-back';
@@ -42,6 +43,14 @@ export function StudentScreen({ username }: { username: string }) {
     );
   }
   return <QueryGate query={student}>{(data) => <Profile student={data} />}</QueryGate>;
+}
+
+/** "9 exchanges, 4.8 stars from 8 reviews" */
+function numberWords({ exchanges, rating, review_count: reviews }: Student): string {
+  if (exchanges === 0) return 'New on BARTR';
+  const count = `${String(exchanges)} ${exchanges === 1 ? 'exchange' : 'exchanges'}`;
+  if (rating === null) return count;
+  return `${count}, ${rating} stars from ${String(reviews)} ${reviews === 1 ? 'review' : 'reviews'}`;
 }
 
 function Profile({ student }: { student: Student }) {
@@ -78,6 +87,9 @@ function Profile({ student }: { student: Student }) {
           </AppText>
         </View>
       </View>
+      <AppText kind="bodySm" color="textSecondary">
+        {numberWords(student)}
+      </AppText>
       {tags.length > 0 && (
         <View style={styles.tags}>
           {tags.map((tag) => (
@@ -114,6 +126,23 @@ function Profile({ student }: { student: Student }) {
               <AppText kind="bodySm">There are no items at the moment.</AppText>
             </Card>
           )}
+        </View>
+      )}
+      {!is_blocked && student.reviews.length > 0 && (
+        <View style={styles.closet}>
+          <AppText kind="titleSm" heading>
+            Reviews
+          </AppText>
+          {student.reviews.map(({ id, name: writer, stars, tags: good, comment, written_at }) => (
+            <Card key={id}>
+              <Stars count={stars} />
+              {comment !== '' && <AppText>{comment}</AppText>}
+              {good.length > 0 && <AppText kind="bodySm">{good.join(', ')}</AppText>}
+              <AppText kind="caption" color="textSecondary">
+                {`${writer}, ${dayWords(written_at)}`}
+              </AppText>
+            </Card>
+          ))}
         </View>
       )}
       <Sheet visible={open} title="Options" onClose={() => setOpen(false)}>
