@@ -304,6 +304,39 @@ language sql stable security definer set search_path = '' as $$
   where item.owner_id = app.member() and item.state <> 'removed';
 $$;
 
+-- New: the full price.
+create or replace function api.chat_v1(p_chat_id uuid) returns jsonb
+language plpgsql volatile security definer set search_path = '' as $$
+declare
+  me uuid := app.member();
+  chat app.chats := app.my_chat(me, p_chat_id);
+begin
+  update app.chats set
+    owner_read_at = case when owner_id = me then clock_timestamp() else owner_read_at end,
+    asker_read_at = case when asker_id = me then clock_timestamp() else asker_read_at end
+  where id = chat.id
+    and last_at > coalesce(case when owner_id = me then owner_read_at else asker_read_at end, '-infinity');
+  return jsonb_build_object(
+    'id', chat.id, 'is_owner', chat.owner_id = me,
+    'other', app.person(case when chat.owner_id = me then chat.asker_id else chat.owner_id end),
+    'item', (select app.card(item) || jsonb_build_object('state', item.state, 'ways', app.ways_of(item), 'price', app.price_json(item.price_cents, app.fee_of(item.price_cents)))
+      from app.items item where item.id = chat.item_id),
+    'exchange_id', (
+      select exchange.id from app.exchanges exchange join app.offers offer on offer.id = exchange.offer_id
+      where offer.item_id = chat.item_id and offer.asker_id = chat.asker_id
+      order by exchange.created_at desc limit 1
+    ),
+    'can_write', app.can_write(chat),
+    'messages', (
+      select coalesce(jsonb_agg(app.message_json(message, me) order by message.sent_at), '[]')
+      from (
+        select * from app.messages where chat_id = chat.id order by sent_at desc limit 200
+      ) as message
+    )
+  );
+end;
+$$;
+
 -- New: a listing can have a price.
 create or replace function app.save_item(p_id uuid, p_key uuid, p_student uuid, p_item jsonb) returns void
 language plpgsql volatile set search_path = '' as $$

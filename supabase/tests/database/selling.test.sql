@@ -193,6 +193,10 @@ select is(pg_temp.coat(pg_temp.noor()), '"not_found"', 'Stripe asks the seller f
 select is(pg_temp.coat(pg_temp.maya()) ->> 'state', 'waiting', 'the seller still has it');
 select pg_temp.seller_is(pg_temp.maya());
 select is(pg_temp.coat(pg_temp.noor()) ->> 'state', 'active', 'the seller answered: everybody sees it again');
+select is(
+  pg_temp.ask(pg_temp.noor(), format('api.chat_v1(%L)',
+    pg_temp.ask(pg_temp.noor(), format('api.open_chat_v1(%L)', pg_temp.the('coat'))) ->> 'id')) #> '{item,price}',
+  pg_temp.coat(pg_temp.noor()) -> 'price', 'a chat shows the same full price as the page of the item');
 select pg_temp.ask(pg_temp.maya(), format('api.pause_item_v1(%L, true)', pg_temp.the('coat')));
 select pg_temp.seller_is(pg_temp.maya(), '{"waits_for_student": true}');
 select pg_temp.seller_is(pg_temp.maya());
