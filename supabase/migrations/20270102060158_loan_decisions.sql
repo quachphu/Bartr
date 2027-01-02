@@ -66,6 +66,8 @@ alter table app.cases add constraint cases_reason_fits_kind check (case kind
   when 'loan' then reason in ('stain', 'small_damage', 'serious_damage', 'missing', 'lost', 'stolen', 'broken')
   when 'loan' then reason in ('stain', 'small_damage', 'serious_damage', 'missing', 'lost', 'stolen', 'broken')
   when 'loan' then reason in ('stain', 'small_damage', 'serious_damage', 'missing', 'lost', 'stolen', 'broken')
+  when 'loan' then reason in ('stain', 'small_damage', 'serious_damage', 'missing', 'lost', 'stolen', 'broken')
+  when 'loan' then reason in ('stain', 'small_damage', 'serious_damage', 'missing', 'lost', 'stolen', 'broken')
 end);
 alter table app.cases add column asked_cents bigint check (asked_cents > 0);
 create unique index cases_one_claim on app.cases (exchange_id) where kind = 'loan' and reason <> 'broken' and closed_at is null;
@@ -140,9 +142,9 @@ language sql stable set search_path = '' as $$
   select case
     when exists (select 1 from app.payments where buyer_id = p_student and state = 'open') then 'amount_open'
     when bool_or(app.is_overdue(loan)) then 'return_first'
-    when count(*) >= app.most(case when (
+    when count(*) >= app.most('loans' || case when (
       select count(*) from app.exchanges where state = 'done' and p_student in (owner_id, asker_id)
-    ) >= app.most('known_after') then 'loans' else 'loans_new' end) then 'one_loan' end
+    ) >= app.most('known_after') then '' else '_new' end) then 'one_loan' end
   from app.loans loan join app.exchanges exchange on exchange.id = loan.exchange_id
   where loan.borrower_id = p_student and exchange.state = 'open';
 $$;

@@ -173,7 +173,7 @@ declare
 begin
   if p_first is null or p_last is null or p_first <= today or p_last < p_first or p_last - p_first >= p_item.lend_hours / 24
     or p_last > today + app.most('loan_days_ahead') then
-    raise exception 'days_invalid';
+    raise exception 'loan_days_invalid';
   end if;
   if exists (select 1 from app.blocked_days where item_id = p_item.id and is_on and day between p_first and p_last)
     or exists (select 1 from app.away(p_item.id) as other where p_first <= other.last_day and other.first_day <= p_last + 2) then
@@ -216,9 +216,9 @@ create function app.borrow_stop(p_student uuid) returns text
 language sql stable set search_path = '' as $$
   select case
     when bool_or(app.is_overdue(loan)) then 'return_first'
-    when count(*) >= app.most(case when (
+    when count(*) >= app.most('loans' || case when (
       select count(*) from app.exchanges where state = 'done' and p_student in (owner_id, asker_id)
-    ) >= app.most('known_after') then 'loans' else 'loans_new' end) then 'one_loan' end
+    ) >= app.most('known_after') then '' else '_new' end) then 'one_loan' end
   from app.loans loan join app.exchanges exchange on exchange.id = loan.exchange_id
   where loan.borrower_id = p_student and exchange.state = 'open';
 $$;
@@ -528,7 +528,7 @@ declare
 begin
   select * into item from app.items where id = p_item_id and owner_id = me and lend_cents is not null and state <> 'removed' for update;
   if item.id is null then raise exception 'not_found'; end if;
-  if p_hours is null or p_hours not in (24, 48, 72) or cardinality(p_days) > 100 then raise exception 'days_invalid'; end if;
+  if p_hours is null or p_hours not in (24, 48, 72) or cardinality(p_days) > 100 then raise exception 'loan_days_invalid'; end if;
   update app.items set lend_hours = p_hours, changed_at = now() where id = item.id;
   update app.blocked_days set is_on = false where item_id = item.id and is_on and day <> all (coalesce(p_days, '{}'));
   insert into app.blocked_days (item_id, day) select distinct item.id, day from unnest(p_days) as day where day is not null

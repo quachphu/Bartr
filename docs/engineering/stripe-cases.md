@@ -130,13 +130,27 @@ We do not let a student sell while the check is running. The buyer would pay for
 
 The times and every late or damaged case are in [borrowing rules](borrowing-rules.md).
 
-| #   | What happens                           | The student sees                      | BARTR does                                                                          |
-| --- | -------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------- |
-| 35  | The card hold is refused at the pickup | 10.44. The item stays with the lender | No hold, no loan. The rental price is not charged                                   |
-| 36  | The hold will end and a report is open | 10.48 a new hold                      | Never takes the full value only because the time ends                               |
-| 37  | The new hold is refused                | The lender sees that no money is held | A person decides before the end, or the hold is released                            |
-| 38  | Damage is found after the hold ended   | 10.51, and how to object              | Charges the saved card only if Stripe and a lawyer allowed it, and a person decided |
-| 39  | Stripe does not allow holds for damage | 10.54 "Borrowing is not available"    | The switch `borrowing` stays off. Selling, swapping and giving away work            |
+| #   | What happens                                                                       | The student sees                                                | BARTR does                                                                               |
+| --- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| 35  | The card hold is refused at the pickup                                             | 10.44. The item stays with the lender                           | No hold, no loan. The rental price is not charged                                        |
+| 36  | The hold will end and a report is open                                             | 10.48 a new hold                                                | Never takes the full value only because the time ends                                    |
+| 37  | The new hold is refused                                                            | The lender sees that no money is held                           | A person decides before the end, or the hold is released                                 |
+| 38  | Damage is found after the hold ended                                               | 10.51, and how to object                                        | Charges the saved card only if Stripe and a lawyer allowed it, and a person decided      |
+| 39  | Stripe does not allow holds for damage                                             | 10.54 "Borrowing is not available"                              | The switch `borrowing` stays off. Selling, swapping and giving away work                 |
+| 83  | The card allows the hold and refuses the rental price                              | The payment sheet opens again, only for this amount             | No handoff. Another card can pay the price. The hold stays                               |
+| 84  | The bank does not say when the hold ends, or it ends too early                     | "Please use another card"                                       | Releases it at once. No handoff without loan length + 90 hours                           |
+| 85  | The borrower cancels at the last moment, after both are held                       | Nothing was charged                                             | Ends both at Stripe                                                                      |
+| 86  | Nobody comes to the pickup                                                         | The loan has ended. Nothing was charged                         | Ends both the next day                                                                   |
+| 87  | One student blocks the other while the item is away                                | The loan goes on                                                | Never ends a running loan. A person helps with the return                                |
+| 88  | Both agree that a damage costs less                                                | Exactly this amount                                             | Takes this part of the hold once. The bank gives the rest back                           |
+| 89  | The bank ends the hold in the moment of the decision                               | When the card will be charged, and how to object                | Plans a charge after 48 hours, with a message first                                      |
+| 90  | The lost item is found after the full value was taken                              | The value goes back to the card                                 | A person lowers the decision. The lender's part is taken back                            |
+| 91  | The saved card refuses the decided amount two times                                | Borrower: an open amount, and how to pay it                     | Does not try again. Nobody else pays the lender. No buying or borrowing until it is paid |
+| 92  | The borrower pays the open amount in the moment in which our server tries the card | One payment                                                     | One PaymentIntent for all tries, so it can be paid only once                             |
+| 93  | The bank asks a question when our server uses the saved card                       | A new hold: confirm it in the app. An amount: pay it in the app | Counts as "no". Nobody is there to answer                                                |
+| 94  | The lender does not come to the return                                             | Not overdue                                                     | No missing item case. A person looks after 24 hours                                      |
+| 95  | The switch `borrowing` is closed while an item is away                             | The loan goes on                                                | Refuses only new loans                                                                   |
+| 96  | The account is deleted after a loan                                                | The account is gone                                             | Deletes the customer and the card at Stripe. Refused while something is open             |
 
 ## Withdrawals, refunds and disputes
 
@@ -184,6 +198,6 @@ The times and every late or damaged case are in [borrowing rules](borrowing-rule
 2. `earning_status` with its events, then the screens 15.14 to 15.57.
 3. Holds and charges (26 to 34). Then transfers and withdrawals (40 to 44).
 4. Refunds and disputes (45 to 49), the daily comparison and staff alerts (50 to 58).
-5. Loans (35 to 39), behind the switch, after Stripe's written answer.
+5. Loans (35 to 39, 83 to 96), behind the switch, after Stripe's written answer.
 
 Each case gets a test before its code. A case without a test is not done.

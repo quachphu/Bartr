@@ -58,6 +58,38 @@ from its own bank account:
 select app.refund_settled('the id of the refund');
 ```
 
+## Decide about a borrowed item
+
+Borrowing is switched off. This is for the sandbox until Stripe and a lawyer agreed.
+
+1. Look at `select * from app.needs_person();`. A loan is on the list with one of these words:
+
+| `what`               | What happened                                                       | How much time                                   |
+| -------------------- | ------------------------------------------------------------------- | ----------------------------------------------- |
+| `loan_decision`      | A report or a missing item, and the borrower answered or was silent | We aim for 12 hours                             |
+| `loan_decision_now`  | The card hold ends in less than 12 hours                            | Before `until`. After that the hold is released |
+| `loan_review`        | One of the students asked for a second look                         | A **second** person decides                     |
+| `loan_lender_absent` | The lender did not come to the return                               | Help them to find a new time                    |
+| `loan_blocked`       | One of them blocked the other while the item is away                | Arrange the return through "Contact our team"   |
+
+2. Compare the photos of the pickup and the return, both scans and the messages. No answer is a sign, not a proof.
+3. Decide an amount from 0 to the agreed value, in cents. Write the reason in simple words: both students read it.
+
+```sql
+select app.decide_loan(1042, 1200, 'The stain is in the return photo, but not in the pickup photo.');
+```
+
+The database takes exactly this part from the card hold, once. If the hold ended already, the borrower gets a message and the saved card is
+charged after 48 hours. To lower an amount later, use the same command with the smaller amount: the difference goes back to the card.
+
+**Never take money for a loan in Stripe's Dashboard.** Never decide the full value only because the time ends.
+
+| Answer              | Meaning                                                                    |
+| ------------------- | -------------------------------------------------------------------------- |
+| `nothing_to_decide` | No report, the 24 hours to answer are not over, or the amount is not lower |
+| `amount_invalid`    | Below zero, or more than the agreed value                                  |
+| `use_decide_loan`   | You used `app.decide` for a loan                                           |
+
 ## A bank asks about a payment
 
 1. Open the dispute in Stripe's Dashboard. Look at the last day to answer.

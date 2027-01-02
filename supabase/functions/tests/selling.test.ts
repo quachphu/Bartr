@@ -50,6 +50,7 @@ test('the facts of a payment: no card, no name, no email', () => {
       capture_before: '2027-01-15T08:00:00.000Z',
       cost_cents: 154,
       charge: 'ch_1',
+      card: null,
       available_on: '2027-01-17T00:00:00.000Z',
     },
   );
@@ -59,6 +60,7 @@ test('the facts of a payment: no card, no name, no email', () => {
     capture_before: null,
     cost_cents: null,
     charge: null,
+    card: null,
     available_on: null,
   });
 });
@@ -97,7 +99,9 @@ const pay = (body: unknown, more: object = {}, method = 'POST') =>
   handlePayment(post(body, method), {
     studentOf: noor,
     begin: async () => waiting,
+    payer: async () => 'cus_1',
     start: async () => intent('requires_payment_method'),
+    use: refusing('a sale never uses a card by itself'),
     saveIntent: async () => 'pi_1',
     read: async () => intent('requires_payment_method'),
     saveFacts: async () => 'held',
@@ -114,7 +118,7 @@ test('the phone gets a secret for this payment only', async () => {
     200,
     { state: 'waiting', clientSecret: 'pi_1_secret' },
   ]);
-  assert.deepEqual(begun, ['noor', exchange, 4280]);
+  assert.deepEqual(begun, ['noor', exchange, 4280, false]);
 });
 
 test('a payment that began is continued, and never made a second time', async () => {

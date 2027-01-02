@@ -248,10 +248,10 @@ select is(pg_temp.save_days(pg_temp.noor(), pg_temp.the('dress'), 3), '"not_foun
 select is(pg_temp.save_days(pg_temp.maya(), pg_temp.the('dress'), 3, 48) -> 'lend', jsonb_build_object('value_cents', 3000, 'hours', 48,
   'taken_days', jsonb_build_array(pg_temp.today() + 3), 'blocked_days', jsonb_build_array(pg_temp.today() + 3)), 'the lender blocks a day and sets the longest loan');
 select is(pg_temp.borrow(pg_temp.the('dress'), 2, 3), '"days_taken"', 'a blocked day cannot be requested');
-select is(pg_temp.borrow(pg_temp.the('dress'), 5, 7), '"days_invalid"', 'not longer than the lender allows');
-select is(pg_temp.borrow(pg_temp.the('dress'), 0, 1), '"days_invalid"', 'not today: the lender needs time to answer');
-select is(pg_temp.borrow(pg_temp.the('dress'), 7, 6), '"days_invalid"', 'the last day is not before the first one');
-select is(pg_temp.borrow(pg_temp.the('dress'), 90, 91), '"days_invalid"', 'not more than 60 days ahead');
+select is(pg_temp.borrow(pg_temp.the('dress'), 5, 7), '"loan_days_invalid"', 'not longer than the lender allows');
+select is(pg_temp.borrow(pg_temp.the('dress'), 0, 1), '"loan_days_invalid"', 'not today: the lender needs time to answer');
+select is(pg_temp.borrow(pg_temp.the('dress'), 7, 6), '"loan_days_invalid"', 'the last day is not before the first one');
+select is(pg_temp.borrow(pg_temp.the('dress'), 90, 91), '"loan_days_invalid"', 'not more than 60 days ahead');
 
 -- The request -----------------------------------------------------------------------------------------------------------
 select is(pg_temp.borrow(pg_temp.the('dress'), 5, 6, pg_temp.maya()), '"own_item"', 'nobody borrows the own item');

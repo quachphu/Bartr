@@ -1,6 +1,24 @@
 import { refuse, wordOf } from '../_shared/answers.ts';
 
-export type Job = { id: number; kind: string; try: number; payload: Record<string, string> };
+/** Only numbers of things. The work asks the database for everything else, because that can change. */
+type Names =
+  | 'account'
+  | 'back'
+  | 'card'
+  | 'customer'
+  | 'dispute'
+  | 'intent'
+  | 'payment'
+  | 'place'
+  | 'refund'
+  | 'transfer'
+  | 'withdrawal';
+export type Job = {
+  id: number;
+  kind: string;
+  try: number;
+  payload: Partial<Record<Names, string>> & { cents?: number };
+};
 
 type Dependencies = {
   /** Only our clock knows it. At least 32 letters. */

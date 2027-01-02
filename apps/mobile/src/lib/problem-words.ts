@@ -312,6 +312,74 @@ const words: Record<string, Words> = {
     text: 'A review is possible for 7 days after an exchange.',
   },
   review_invalid: { title: 'Please choose the stars first', text: 'Nothing was sent.' },
+  borrowing_closed: {
+    title: 'Borrowing is not available at the moment',
+    text: 'Selling, swapping and giving away continue. A loan that began ends as usual.',
+  },
+  not_to_borrow: {
+    title: 'This item is not for borrowing',
+    text: 'Please open the item again. The owner may have changed it.',
+  },
+  value_too_high: {
+    title: 'The value is too high for a loan',
+    text: 'An item to borrow can be worth $100.00 at most.',
+  },
+  loan_days_invalid: {
+    title: 'Please choose other days',
+    text: 'The days start tomorrow at the earliest and are not longer than the lender allows.',
+  },
+  days_taken: {
+    title: 'These days are not free any more',
+    text: 'Please choose other days in the calendar. Nothing was sent.',
+  },
+  return_first: {
+    title: 'Please return the other item first',
+    text: 'One borrowed item is overdue. After the return, you can borrow again.',
+  },
+  one_loan: {
+    title: 'One item at a time',
+    text: 'You can borrow the next item after you returned the first one.',
+  },
+  amount_open: {
+    title: 'One amount is still open',
+    text: 'Please pay it in your exchanges. After that, you can borrow and buy again.',
+  },
+  borrower_busy: {
+    title: 'This student cannot borrow at the moment',
+    text: 'The student has another loan. Nothing was accepted.',
+  },
+  loan_running: {
+    title: 'The item is with the borrower',
+    text: 'A loan that began ends with the return. Please plan the meetup for it.',
+  },
+  agree_first: {
+    title: 'Please read and agree first',
+    text: 'You need to agree to the card hold before the item can change hands.',
+  },
+  too_late: {
+    title: 'The time for this is over',
+    text: 'Nothing was changed. Our team can help you if you have a question.',
+  },
+  not_returned: {
+    title: 'The item is not back yet',
+    text: 'This is possible after both of you scanned the return.',
+  },
+  loan_complete: {
+    title: 'This loan is complete',
+    text: 'The card hold has ended, so a report is not possible any more.',
+  },
+  amount_invalid: {
+    title: 'This amount is not possible',
+    text: 'Please enter more than zero and not more than the value of the item.',
+  },
+  report_invalid: {
+    title: 'This report is not possible now',
+    text: 'Please open the exchange again. Nothing was sent.',
+  },
+  already_reported: {
+    title: 'A report is open already',
+    text: 'You can read it and answer in the exchange.',
+  },
   too_many_searches: {
     title: 'You have 20 saved searches',
     text: 'Please remove one of them before you save a new one.',
