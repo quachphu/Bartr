@@ -16,7 +16,7 @@ import { Timeline, type TimelineStep } from '@/components/timeline';
 import { answerCase, codeOf, type Case } from '@/lib/backend';
 import { aboutWords } from '@/lib/case-words';
 import { answerTime } from '@/lib/contact';
-import { momentWords, untilWords } from '@/lib/exchange-words';
+import { momentWords, untilTime, untilWords } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { useCase, useCaseAction } from '@/lib/queries';
 
@@ -116,7 +116,7 @@ function stepsOf(one: Case): TimelineStep[] {
   if (asks_other && (answered_at || isOpen)) {
     steps.push({
       title: answered_at ? (is_mine ? `${name} answered` : 'You answered') : `${name} can answer`,
-      text: momentWords(answered_at ?? one.answer_by).replace(/^/, answered_at ? '' : 'Until '),
+      text: answered_at ? momentWords(answered_at) : untilTime(one.answer_by),
       state: answered_at ? 'done' : 'now',
     });
   }

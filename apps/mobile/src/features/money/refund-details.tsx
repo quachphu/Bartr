@@ -47,8 +47,8 @@ function Started({ line }: { line: RefundLine }) {
       onBack={goBack}
       footer={
         <>
-          <Button look="quiet" label="It did not arrive" onPress={() => contact(number)} />
           <Button label="Go to my payments" onPress={payments} />
+          <Button look="quiet" label="It did not arrive" onPress={() => contact(number)} />
         </>
       }
     >
@@ -80,8 +80,8 @@ function SentBack({ line: { cents, number } }: { line: RefundLine }) {
       onBack={goBack}
       footer={
         <>
-          <Button look="quiet" label="Go to my payments" onPress={payments} />
           <Button label="Contact our team" onPress={() => contact(number)} />
+          <Button look="quiet" label="Go to my payments" onPress={payments} />
         </>
       }
     >
@@ -115,8 +115,8 @@ export function PartTaken({ line }: { line: BackLine }) {
       onBack={goBack}
       footer={
         <>
-          <Button look="quiet" label="I do not agree" onPress={() => contact(number)} />
           <Button label="I understand" onPress={payments} />
+          <Button look="quiet" label="I do not agree" onPress={() => contact(number)} />
         </>
       }
     >
@@ -193,8 +193,8 @@ export function BankReview({ line, dispute }: BankReviewProps) {
       onBack={goBack}
       footer={
         <>
-          <Button look="quiet" label="Go to my payments" onPress={payments} />
           <Button label="Explain my view" onPress={() => contact(number)} />
+          <Button look="quiet" label="Go to my payments" onPress={payments} />
         </>
       }
     >

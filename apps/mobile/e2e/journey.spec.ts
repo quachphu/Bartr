@@ -1,6 +1,15 @@
 import type { Page } from '@playwright/test';
 
-import { button, expect, expectGoodScreen, heading, newEmail, sheetButton, test } from './practice';
+import {
+  becomeMember,
+  button,
+  expect,
+  expectGoodScreen,
+  heading,
+  newEmail,
+  sheetButton,
+  test,
+} from './practice';
 
 async function agreeToAll(page: Page) {
   for (const document of ['Terms of Service', 'Community Guidelines', 'Privacy Policy']) {
@@ -269,5 +278,59 @@ test.describe('with payments and borrowing switched on', () => {
     await page.getByRole('radio', { name: '72 hours' }).click();
     await expect(page.getByText('For 72 hours, from Ana')).toBeVisible();
     await expectGoodScreen(page);
+  });
+});
+
+test.describe('the start of the app', () => {
+  test.use({ own: true });
+
+  test('an app that is too old asks for the update, also behind a link', async ({
+    page,
+    backend,
+  }) => {
+    await backend.team("update app.app_versions set oldest = '9.0.0'");
+    await page.goto('/help');
+    await expect(heading(page, 'Please update BARTR')).toBeVisible();
+    await expect(button(page, 'Update BARTR')).toBeVisible();
+    await expect(button(page, 'Back')).toBeHidden();
+    await expectGoodScreen(page);
+
+    await backend.team("update app.app_versions set oldest = '0.0.0'");
+    await page.reload();
+    await expect(heading(page, 'Please update BARTR')).toBeHidden();
+  });
+
+  test('a changed document is shown once, with what is different', async ({ page, backend }) => {
+    await becomeMember(page, backend);
+    await backend.team("update app.policy_versions set published_at = now() - interval '1 day'");
+    await backend.team(
+      `insert into app.policy_versions (document, version, valid_from, changes) values
+       ('terms', '2', '2027-05-15', '[{"title": "Loans", "text": "Loans last up to 72 hours"}]')`,
+    );
+    await page.goto('/');
+    await expect(heading(page, 'We updated our Terms')).toBeVisible();
+    await expect(page.getByText(/valid from May 15/)).toBeVisible();
+    await expect(page.getByText('Loans last up to 72 hours')).toBeVisible();
+    await expectGoodScreen(page);
+    await button(page, 'Read the full Terms').click();
+    await expect(heading(page, 'Terms of Service').first()).toBeVisible();
+    await button(page, 'Back').last().click();
+    // Saying no leads to the choice to leave, and back.
+    await button(page, 'I do not agree').click();
+    await expect(heading(page, 'Delete Account').first()).toBeVisible();
+    await button(page, 'Back').last().click();
+
+    // A newer text in this moment: the student reads again before the "yes" counts.
+    await backend.team(
+      `insert into app.policy_versions (document, version, changes) values
+       ('terms', '3', '[{"title": "Privacy", "text": "A clearer list of the data we keep"}]')`,
+    );
+    await button(page, 'I agree').click();
+    await expect(page.getByText('Our documents changed')).toBeVisible();
+    await expect(page.getByText('A clearer list of the data we keep')).toBeVisible();
+    await button(page, 'I agree').click();
+    await expect(page).toHaveURL(/\/home$/);
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/home$/);
   });
 });

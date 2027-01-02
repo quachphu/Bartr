@@ -1,5 +1,5 @@
 import type { Exchange, Loan } from './backend';
-import { inDaysWords, leftWords, mainItem, many, momentWords, untilTime } from './exchange-words';
+import { inDaysWords, inSentence, leftWords, mainItem, many, untilTime } from './exchange-words';
 import { showMoney } from './money';
 
 const hour = 3_600_000;
@@ -92,6 +92,6 @@ function runningLine(exchange: Exchange, loan: Loan, now: Date): Line {
     const text = overdueWords(loan.return_by, now);
     return is_owner ? calm(text) : needed({ title: `Please return “${title}”`, text });
   }
-  const until = momentWords(loan.return_by, now);
+  const until = inSentence(loan.return_by, now);
   return calm(is_owner ? `${name} returns it by ${until}` : `Return it by ${until}`);
 }

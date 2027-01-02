@@ -14,7 +14,8 @@ export async function writeToUs(subject: string): Promise<boolean> {
   }
 }
 
+export const websiteAddress = 'https://bartrinc.com';
 /** The start page of the website leads to the early access list. */
 export async function openWebsite(): Promise<void> {
-  await Linking.openURL('https://bartrinc.com');
+  await Linking.openURL(websiteAddress);
 }

@@ -71,6 +71,8 @@ test('a student searches, filters, saves an item and a search, and gets an alert
   await expect(button(page, 'Notifications')).toBeVisible();
 
   await button(page, 'Saved').click();
+  // Home shows the same coat, so wait for the page itself.
+  await expect(button(page, 'Saved searches')).toBeVisible();
   await expect(button(page, 'Camel wool coat, Swap only, Size S')).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Saved searches').click();

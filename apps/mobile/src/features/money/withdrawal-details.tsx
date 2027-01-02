@@ -48,8 +48,8 @@ function Sent({ line }: { line: WithdrawalLine }) {
       onBack={goBack}
       footer={
         <>
-          <Button look="quiet" label="Contact our team" onPress={contact} />
           <Button label="Go to my payments" onPress={payments} />
+          <Button look="quiet" label="Contact our team" onPress={contact} />
         </>
       }
     >

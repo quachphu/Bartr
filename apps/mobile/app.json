@@ -6,6 +6,11 @@
     "orientation": "portrait",
     "scheme": "bartr",
     "userInterfaceStyle": "automatic",
+    "ios": {
+      "entitlements": {
+        "com.apple.developer.declared-age-range": true
+      }
+    },
     "web": {
       "output": "single"
     },

@@ -163,10 +163,10 @@ export const ReminderScreen = () => (
           onBack={goBack}
           footer={
             <>
-              <Button look="quiet" label="Remind me later" onPress={payments} />
               {canWithdraw(money) && (
                 <Button label="Withdraw" onPress={() => router.push('/payments/withdraw')} />
               )}
+              <Button look="quiet" label="Remind me later" onPress={payments} />
             </>
           }
         >

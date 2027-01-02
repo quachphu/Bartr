@@ -50,6 +50,7 @@ Each one runs in Chrome at two phone sizes, in light and dark, with a practice b
 | Stop before the promises, come back, finish                                                                                                | Pass   |
 | Log out: the question, stay, then really log out                                                                                           | Pass   |
 | No connection when asking for a code, then the connection is back                                                                          | Pass   |
+| The app is too old: only the way to the store. A document changed: what is different, read it, agree or not                                | Pass   |
 | An address that does not exist                                                                                                             | Pass   |
 | List an item with AI: permission, three photos, check the draft, swap, preview, publish                                                    | Pass   |
 | List an item by hand: two photos, give away, publish, edit, change the way, pause, remove                                                  | Pass   |
