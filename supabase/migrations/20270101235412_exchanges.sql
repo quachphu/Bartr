@@ -17,6 +17,9 @@ comment on table app.limits is 'Limits against robots and large bills, and the t
 create function app.most(p_name text) returns int
 language sql stable set search_path = '' as $$ select most from app.limits where name = p_name $$;
 
+alter table app.campuses add column police_phone text check (police_phone ~ '^[+0-9 ()-]{3,20}$');
+comment on column app.campuses.police_phone is 'Shown when somebody does not feel safe. A person checks it. Empty hides the line.';
+
 -- Items that are promised or gone --------------------------------------------------------------------
 
 alter table app.items drop constraint items_state_check;
@@ -364,6 +367,8 @@ language sql stable set search_path = '' as $$
     'plan', app.plan_json(p_id, 'agreed', p_me), 'idea', app.plan_json(p_id, 'waiting', p_me),
     'changes_left', greatest(app.most('plan_changes') - exchange.plan_changes, 0),
     'may_leave_at', app.wait_until(p_id, p_me),
+    'campus', (select short_name from app.campuses where id = exchange.campus_id),
+    'police_phone', (select police_phone from app.campuses where id = exchange.campus_id),
     'me', (select app.exchange_person_json(person) from app.exchange_people person
       where person.exchange_id = p_id and person.student_id = p_me),
     'them', (select app.exchange_person_json(person) from app.exchange_people person

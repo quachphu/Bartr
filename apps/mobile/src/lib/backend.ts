@@ -126,9 +126,14 @@ export type NewItem = ItemDetails & {
 export type Item = ItemDetails & {
   readonly id: string;
   readonly ways: readonly Way[];
-  readonly state: 'active' | 'paused';
+  readonly state: ItemState;
   readonly is_mine: boolean;
   readonly saved: boolean;
+  /** My open offer or request for this item. */
+  readonly offer_id: string | null;
+  /** How many students wait for an answer. Zero on the item of somebody else. */
+  readonly offers: number;
+  readonly exchange_id: string | null;
   readonly published_at: string;
   readonly owner: { readonly preferred_name: string; readonly username: string } | null;
   readonly swap: Swap | null;
@@ -144,6 +149,8 @@ type ItemLine = {
   readonly ways: readonly Way[];
   readonly photo: string;
 };
+/** Reserved: promised to one student. Exchanged: it has a new owner. */
+export type ItemState = 'active' | 'paused' | 'reserved' | 'exchanged';
 export type FeedItem = ItemLine & { readonly saved: boolean };
 /** `count` is every item that fits. It stops at 101. */
 export type Feed = {
@@ -168,15 +175,148 @@ export type SavedSearch = {
   /** Since the student looked the last time. It stops at 10. */
   readonly new_items: number;
 };
+export type NoticeKind =
+  | 'search_match'
+  | 'swap_offer'
+  | 'gift_request'
+  | 'offer_accepted'
+  | 'offer_declined'
+  | 'not_chosen'
+  | 'item_gone'
+  | 'item_changed'
+  | 'plan_new'
+  | 'plan_agreed'
+  | 'late'
+  | 'arrived'
+  | 'missed'
+  | 'exchange_ended'
+  | 'exchange_done';
 export type Notice = {
   readonly id: string;
-  readonly kind: 'search_match';
-  readonly about: { readonly item_id?: string; readonly search_id?: string };
+  readonly kind: NoticeKind;
+  readonly about: {
+    readonly item_id?: string;
+    readonly offer_id?: string;
+    readonly exchange_id?: string;
+    readonly minutes?: number;
+  };
+  /** The preferred name of the other student. */
+  readonly name: string | null;
   readonly created_at: string;
   readonly is_new: boolean;
   readonly title: string | null;
   readonly photo: string | null;
 };
+export type Person = {
+  readonly preferred_name: string;
+  /** Empty after the account was deleted. */
+  readonly username: string | null;
+  /** How many exchanges this student finished. */
+  readonly exchanges: number;
+};
+/** An item in an offer or an exchange. */
+export type ItemCard = {
+  readonly id: string;
+  readonly title: string;
+  readonly size: string;
+  readonly size_is_estimate: boolean;
+  readonly condition: string;
+  readonly photo: string | null;
+};
+export type Offer = {
+  readonly id: string;
+  readonly kind: Way;
+  readonly state:
+    'waiting' | 'accepted' | 'declined' | 'withdrawn' | 'too_late' | 'not_chosen' | 'item_gone';
+  /** True for the student who asked. */
+  readonly is_mine: boolean;
+  readonly other: Person;
+  readonly item: ItemCard;
+  readonly gives: readonly ItemCard[];
+  readonly message: string;
+  readonly meet_days: readonly string[];
+  readonly created_at: string;
+  readonly answer_by: string | null;
+  readonly exchange_id: string | null;
+};
+export type Plan = {
+  readonly id: string;
+  readonly starts_at: string;
+  readonly note: string;
+  readonly is_mine: boolean;
+  readonly place: { readonly id: string; readonly name: string; readonly note: string };
+};
+type ExchangePerson = {
+  /** How the other student recognizes this one. */
+  readonly sign: string;
+  readonly arrived_at: string | null;
+  readonly late_minutes: number | null;
+  readonly missed: boolean;
+  readonly checked_at: string | null;
+  readonly photos_ok: boolean;
+  readonly photos_ok_at: string | null;
+};
+export type Exchange = {
+  readonly id: string;
+  readonly number: number;
+  readonly kind: Way;
+  readonly state: 'open' | 'done' | 'cancelled';
+  /** True for the student whose item was wanted first. */
+  readonly is_owner: boolean;
+  readonly other: Person;
+  readonly gives: readonly ItemCard[];
+  readonly receives: readonly ItemCard[];
+  readonly created_at: string;
+  readonly meet_before: string;
+  readonly ended_at: string | null;
+  readonly plan: Plan | null;
+  /** A suggestion that waits for the other student. */
+  readonly idea: Plan | null;
+  readonly changes_left: number;
+  /** Only after this student arrived. */
+  readonly may_leave_at: string | null;
+  /** The short name of the campus, for a search on a map. */
+  readonly campus: string;
+  readonly police_phone: string | null;
+  readonly me: ExchangePerson;
+  /** Empty after the other account was deleted. */
+  readonly them: ExchangePerson | null;
+  readonly end: {
+    readonly kind: 'cancelled' | 'not_as_described' | 'unsafe' | 'blocked' | 'too_late' | 'ended';
+    readonly by_me: boolean;
+    readonly message: string | null;
+  } | null;
+};
+export type MyExchanges = {
+  readonly offers: readonly Offer[];
+  readonly exchanges: readonly Exchange[];
+};
+export type PlanChoices = {
+  readonly places: readonly { readonly id: string; readonly name: string; readonly note: string }[];
+  readonly my_times: readonly string[];
+  readonly both_times: readonly string[];
+  readonly gift_days: readonly string[] | null;
+};
+export type ExchangePhoto = {
+  readonly id: string;
+  readonly item_id: string | null;
+  readonly is_mine: boolean;
+  readonly taken_at: string;
+  /** Works for a few minutes. */
+  readonly url: string;
+};
+export type CancelReason =
+  | 'keep'
+  | 'damaged'
+  | 'cannot_meet'
+  | 'not_needed'
+  | 'other_student'
+  | 'other'
+  | 'unsafe'
+  | 'wrong_size'
+  | 'hidden_damage'
+  | 'a_copy'
+  | 'not_the_item';
 /** What one student may know about another one. */
 export type Student = {
   readonly username: string;
@@ -193,7 +333,11 @@ export type BlockedStudent = {
   readonly blocked_at: string;
 };
 export type MyItem = ItemLine & {
-  readonly state: 'active' | 'paused';
+  readonly state: ItemState;
+  /** How many students wait for an answer. */
+  readonly offers: number;
+  readonly exchange_id: string | null;
+  readonly exchanged_at: string | null;
   readonly ask_until: string | null;
   readonly published_at: string;
 };
@@ -276,6 +420,46 @@ export const pauseItem = (id: string, paused: boolean) =>
 export const removeItem = (id: string, why: RemoveReason) =>
   call('remove_item_v1', { p_item_id: id, p_why: why });
 
+type Id = { readonly id: string };
+export const offerSwap = (key: string, item: string, give: readonly string[], message: string) =>
+  call<Id>('offer_swap_v1', { p_key: key, p_item_id: item, p_give: give, p_message: message });
+export const requestGift = (key: string, item: string, message: string, days: readonly string[]) =>
+  call<Id>('request_gift_v1', { p_key: key, p_item_id: item, p_message: message, p_days: days });
+export const getOffer = (id: string) => call<Offer>('offer_v1', { p_offer_id: id });
+export const withdrawOffer = (id: string) => call('withdraw_offer_v1', { p_offer_id: id });
+export const answerOffer = (id: string, accept: boolean) =>
+  call<{ exchange_id?: string }>('answer_offer_v1', { p_offer_id: id, p_accept: accept });
+export const getItemOffers = (item: string) => call<Offer[]>('item_offers_v1', { p_item_id: item });
+
+const onExchange = <Answer = Exchange>(name: string, id: string, more: object = {}) =>
+  call<Answer>(name, { p_exchange_id: id, ...more });
+export const getMyExchanges = () => call<MyExchanges>('my_exchanges_v1');
+export const getExchange = (id: string) => onExchange('exchange_v1', id);
+export const getPlanChoices = (id: string) => onExchange<PlanChoices>('plan_choices_v1', id);
+export const suggestPlan = (
+  id: string,
+  plan: { place: string; startsAt: string; sign: string; note: string },
+) =>
+  onExchange('suggest_plan_v1', id, {
+    p_place_id: plan.place,
+    p_starts_at: plan.startsAt,
+    p_sign: plan.sign,
+    p_note: plan.note,
+  });
+export const agreePlan = (plan: string) => call<Exchange>('agree_plan_v1', { p_plan_id: plan });
+export const sayLate = (id: string, minutes: number) =>
+  onExchange('late_v1', id, { p_minutes: minutes });
+export const arrive = (id: string) => onExchange('arrive_v1', id);
+export const sayMissed = (id: string) => onExchange('missed_v1', id);
+export const acceptItem = (id: string) => onExchange('check_v1', id);
+export const confirmPhotos = (id: string) => onExchange('confirm_photos_v1', id);
+export const showCode = (id: string) =>
+  onExchange<{ code: string; until: string }>('show_code_v1', id);
+export const sendCodeOfOther = (id: string, code: string) =>
+  onExchange<{ result: 'done' | 'wrong' | 'old' }>('use_code_v1', id, { p_code: code });
+export const cancelExchange = (id: string, reason: CancelReason, message = '') =>
+  onExchange('cancel_exchange_v1', id, { p_reason: reason, p_message: message });
+
 /** Our own server functions, for work with files and AI. They answer with the same short words. */
 async function callServer<Answer>(name: string, body: ArrayBuffer | object): Promise<Answer> {
   const { data, error } = await supabase.functions.invoke<Answer>(name, { body });
@@ -293,5 +477,9 @@ export const sendPhoto = (bytes: ArrayBuffer) =>
   callServer<{ id: string }>('listing-photos', bytes);
 export const askForDraft = async (key: string, photos: { [part: string]: string }) =>
   (await callServer<{ draft: AiDraft }>('listing-draft', { key, photos })).draft;
+export const sendExchangePhoto = (exchange: string, item: string, bytes: ArrayBuffer) =>
+  callServer<Id>(`exchange-photos?exchange=${exchange}&item=${item}`, bytes);
+export const getExchangePhotos = async (exchange: string) =>
+  (await callServer<{ photos: ExchangePhoto[] }>('exchange-photos', { exchange })).photos;
 export const photoUrl = (id: string) =>
   supabase.storage.from('listing-photos').getPublicUrl(`${id}.jpg`).data.publicUrl;

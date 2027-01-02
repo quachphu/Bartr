@@ -40,29 +40,32 @@ Repeat it after every part: `PICTURES=<folder> npm run test:app` walks all paths
 
 Each one runs in Chrome at two phone sizes, in light and dark, with a practice backend that uses the real database code.
 
-| Path                                                                                      | Result |
-| ----------------------------------------------------------------------------------------- | ------ |
-| First opening, tour, each step back and forward, wrong and right practice answer          | Pass   |
-| Look around as a guest, Home, Profile, help, each document, under 18, and back            | Pass   |
-| Age, school email, code, name, username, documents, promises, all preferences, Home       | Pass   |
-| Close the app and open it again: Home, without a second tour                              | Pass   |
-| Log in without an account, and create one with the same email                             | Pass   |
-| Stop before the promises, come back, finish                                               | Pass   |
-| Log out: the question, stay, then really log out                                          | Pass   |
-| No connection when asking for a code, then the connection is back                         | Pass   |
-| An address that does not exist                                                            | Pass   |
-| List an item with AI: permission, three photos, check the draft, swap, preview, publish   | Pass   |
-| List an item by hand: two photos, give away, publish, edit, change the way, pause, remove | Pass   |
-| No label: tips, measurements, or a size from another country                              | Pass   |
-| The camera is refused: photos from the library                                            | Pass   |
-| AI cannot find one item: the form by hand keeps the photos                                | Pass   |
-| The connection stops while publishing, then the same button works                         | Pass   |
-| A draft waits after the app is closed, can be deleted, and leaves the phone with a logout | Pass   |
-| A guest sees an item without its owner. A member sees the owner. A removed item says so   | Pass   |
-| Search, filter, sort, save an item and a search, and the alert for a new match            | Pass   |
-| Hide an item, open the page of a student, block, unblock                                  | Pass   |
-| A guest searches, finds nothing, and can create an account                                | Pass   |
-| With payments and borrowing on: all eight steps of the tour, with prices                  | Pass   |
+| Path                                                                                                                       | Result |
+| -------------------------------------------------------------------------------------------------------------------------- | ------ |
+| First opening, tour, each step back and forward, wrong and right practice answer                                           | Pass   |
+| Look around as a guest, Home, Profile, help, each document, under 18, and back                                             | Pass   |
+| Age, school email, code, name, username, documents, promises, all preferences, Home                                        | Pass   |
+| Close the app and open it again: Home, without a second tour                                                               | Pass   |
+| Log in without an account, and create one with the same email                                                              | Pass   |
+| Stop before the promises, come back, finish                                                                                | Pass   |
+| Log out: the question, stay, then really log out                                                                           | Pass   |
+| No connection when asking for a code, then the connection is back                                                          | Pass   |
+| An address that does not exist                                                                                             | Pass   |
+| List an item with AI: permission, three photos, check the draft, swap, preview, publish                                    | Pass   |
+| List an item by hand: two photos, give away, publish, edit, change the way, pause, remove                                  | Pass   |
+| No label: tips, measurements, or a size from another country                                                               | Pass   |
+| The camera is refused: photos from the library                                                                             | Pass   |
+| AI cannot find one item: the form by hand keeps the photos                                                                 | Pass   |
+| The connection stops while publishing, then the same button works                                                          | Pass   |
+| A draft waits after the app is closed, can be deleted, and leaves the phone with a logout                                  | Pass   |
+| A guest sees an item without its owner. A member sees the owner. A removed item says so                                    | Pass   |
+| Search, filter, sort, save an item and a search, and the alert for a new match                                             | Pass   |
+| Hide an item, open the page of a student, block, unblock                                                                   | Pass   |
+| A guest searches, finds nothing, and can create an account                                                                 | Pass   |
+| Swap: choose, offer, accepted, plan, a new time, late, arrive, photos of both, check, a wrong code, the right code, record | Pass   |
+| Give away: two requests, choose one, the listing is locked, agree to a plan, show the code, finished items                 | Pass   |
+| Decline an offer, cancel with a message, show the item again, leave because of safety                                      | Pass   |
+| With payments and borrowing on: all eight steps of the tour, with prices                                                   | Pass   |
 
 ## What the app does differently from Figma, on purpose
 
@@ -84,8 +87,15 @@ Each one runs in Chrome at two phone sizes, in light and dark, with a practice b
 | Ways to offer an item (4.07)                              | Only swap and give away                                                                                                              | Money and borrowing are switched off                                                   |
 | Size from another country (4.28)                          | The listing shows both sizes, for example "M / EU 48"                                                                                | The label on the item and the page must say the same                                   |
 | Size without a label (4.24)                               | "Not sure" is possible, when width and length are there                                                                              | Nobody has to guess a letter                                                           |
-| Page of another student's item (3.22)                     | No buttons to swap, request or write yet                                                                                             | Offers are part 5 and messages are part 7. **BARTR must not open before part 5**       |
 | Published (4.44, 4.50)                                    | "View my listing" instead of sharing                                                                                                 | An item has no public page yet                                                         |
+| Choose a day (7.03)                                       | A list of the possible days instead of a calendar                                                                                    | A meetup is within 7 days, so a month has mostly closed days                           |
+| Choose a time (7.04)                                      | "Only Priya is available" is never shown                                                                                             | The timetable of another student is private. Only times that suit both are marked      |
+| Campus map (7.01, 7.12, 8.03)                             | No drawn map. "Walking directions" opens the map app                                                                                 | A wrong drawing is worse than none. BARTR never asks for the location                  |
+| Offline at the scan (8.19)                                | The scan is not saved for later                                                                                                      | A code lives one minute. Saying that it is saved would not be true                     |
+| Did not arrive (8.13)                                     | The exchange stays open, so both can find another day                                                                                | A dead end would punish the student who waited                                         |
+| Leaving for safety (8.17)                                 | No promise that a member of the team writes today. The student can write to us                                                       | Nobody is on duty yet. **Decision:** who answers, and how fast                         |
+| Cancelling (9.34, 12.30)                                  | No count of late cancellations                                                                                                       | **Decision:** the rule does not exist yet                                              |
+| Messages in an exchange                                   | No "Message" button yet                                                                                                              | Messages are part 7                                                                    |
 
 The full list of buttons that wait for a later part, each with its reason, is in `tools/design/built-screens.json`.
 

@@ -10,23 +10,27 @@ export const appTabs = [
   { name: 'home', label: 'Home', icon: 'home' },
   { name: 'search', label: 'Search', icon: 'search' },
   { name: 'list', label: 'List', icon: 'camera' },
+  { name: 'exchanges', label: 'Exchanges', icon: 'exchange' },
   { name: 'profile', label: 'Profile', icon: 'user' },
 ] as const satisfies readonly { name: string; label: string; icon: IconName }[];
 
 type TabButtonProps = {
   label: string;
   icon: IconName;
+  /** Something waits for the student there. */
+  dot?: boolean;
   'aria-selected'?: boolean;
   onPress?: ((event: GestureResponderEvent) => void) | null;
 };
 
-export function TabButton({ label, icon, onPress, 'aria-selected': selected }: TabButtonProps) {
+export function TabButton(props: TabButtonProps) {
+  const { label, icon, dot = false, onPress, 'aria-selected': selected } = props;
   const theme = useTheme();
   const color = selected ? 'textPrimary' : 'textSecondary';
   return (
     <Pressable
       accessibilityRole="tab"
-      accessibilityLabel={label}
+      accessibilityLabel={dot ? `${label}, your answer is needed` : label}
       aria-selected={selected === true}
       onPress={onPress ?? undefined}
       style={styles.tab}
@@ -38,7 +42,10 @@ export function TabButton({ label, icon, onPress, 'aria-selected': selected }: T
           <Icon name={icon} size={20} color="textInverse" />
         </View>
       ) : (
-        <Icon name={icon} color={color} />
+        <View>
+          <Icon name={icon} color={color} />
+          {dot && <View style={[styles.dot, { backgroundColor: theme.actionAccent }]} />}
+        </View>
       )}
       <AppText kind="tab" color={color} maxFontSizeMultiplier={1.3}>
         {label}
@@ -56,6 +63,14 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  dot: {
+    position: 'absolute',
+    top: -2,
+    right: -4,
+    width: 10,
+    height: 10,
+    borderRadius: radius.full,
   },
   line: { width: 24, height: 2, borderRadius: radius.full },
 });

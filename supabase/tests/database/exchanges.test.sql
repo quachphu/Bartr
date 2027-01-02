@@ -75,7 +75,7 @@ language sql as $$ select pg_temp.ask(student, format('api.publish_item_v1(%L, %
 
 
 -- The database keeps one time for the whole test, so the clock moves by changing what was written.
-select plan(109);
+select plan(111);
 
 insert into app.campuses (id, name, short_name, is_open) values
   ('c0000000-0000-4000-8000-000000000001', 'Example State University', 'Example', true),
@@ -213,6 +213,9 @@ select is(
 select is(pg_temp.see(pg_temp.noor(), 'deal') #>> '{gives,0,title}', 'Camel coat', 'and the other one the other side');
 select is(pg_temp.see(pg_temp.new(), 'deal'), '"not_found"', 'nobody else sees it');
 select is(pg_temp.see(pg_temp.maya(), 'deal')::text ~ 'Secret|example.edu', false, 'no full name and no email');
+select is(pg_temp.see(pg_temp.maya(), 'deal') ->> 'police_phone', null, 'no phone number is invented');
+update app.campuses set police_phone = '+1 555 0100';
+select is(pg_temp.see(pg_temp.maya(), 'deal') ->> 'police_phone', '+1 555 0100', 'a person fills in the campus police');
 
 -- The plan.
 select is(pg_temp.do(pg_temp.maya(), 'arrive_v1', 'deal'), '"no_plan"', 'nobody arrives without a plan');

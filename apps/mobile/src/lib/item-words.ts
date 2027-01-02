@@ -54,6 +54,11 @@ const dayNames: Record<string, string> = {
   thu: 'Thursday',
   fri: 'Friday',
 };
+/** The days of a meetup. Campus places are open then. */
+export const weekDays = Object.entries(dayNames).map(([day, name]) => ({
+  day,
+  short: name.slice(0, 3),
+}));
 /** "Tuesday and Thursday", in the order of the week. */
 export function weekWords(days: readonly string[]): string {
   const names = Object.keys(dayNames).filter((day) => days.includes(day));

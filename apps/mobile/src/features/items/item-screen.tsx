@@ -68,7 +68,9 @@ function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
             <Button label="Create an account" onPress={() => router.push('/join/age')} />
             <Button look="secondary" label="Continue browsing" onPress={goBack} />
           </>
-        ) : undefined
+        ) : (
+          <AskButton item={item} />
+        )
       }
     >
       {swap && <SwapDetails swap={swap} />}
@@ -90,6 +92,29 @@ function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
         </>
       )}
     </ItemView>
+  );
+}
+
+/** What a member can do with the item, or the page of what was already started. */
+function AskButton({ item }: { item: Item }) {
+  const { id, offer_id: offer, exchange_id: exchange, swap } = item;
+  if (exchange) {
+    return (
+      <Button label="View your exchange" onPress={() => router.push(`/exchanges/${exchange}`)} />
+    );
+  }
+  if (offer) {
+    return (
+      <Button
+        label={swap ? 'View your offer' : 'View your request'}
+        onPress={() => router.push(`/offers/${offer}`)}
+      />
+    );
+  }
+  return swap ? (
+    <Button label="Swap for this item" onPress={() => router.push(`/offers/swap?item=${id}`)} />
+  ) : (
+    <Button label="Request this item" onPress={() => router.push(`/offers/gift?item=${id}`)} />
   );
 }
 

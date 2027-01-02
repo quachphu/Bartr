@@ -1,4 +1,5 @@
 import {
+  focusManager,
   QueryClient,
   useInfiniteQuery,
   useMutation,
@@ -7,6 +8,7 @@ import {
 } from '@tanstack/react-query';
 
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 
 import {
   allowAi,
@@ -14,12 +16,18 @@ import {
   BackendError,
   getCampusPlaces,
   getBlockedStudents,
+  getExchange,
+  getExchangePhotos,
   getFeed,
   getItem,
   getItemChoices,
   getMe,
+  getItemOffers,
+  getMyExchanges,
   getMyItems,
   getNotices,
+  getOffer,
+  getPlanChoices,
   getPreferences,
   getSavedItems,
   getSearches,
@@ -28,7 +36,9 @@ import {
   readNotices,
   saveItem,
   savePreferences,
+  showCode,
   type Answers,
+  type Exchange,
   type Filters,
   type Me,
   type PhotoPart,
@@ -38,6 +48,9 @@ import { addPhoto } from './draft-store';
 import type { ItemDraft } from './item-draft';
 import { publishDraft } from './publish-draft';
 import { isLoggedIn } from './sign-in';
+
+// Nothing is asked while the app is in the background, and everything old is asked again after that.
+AppState.addEventListener('change', (state) => focusManager.setFocused(state === 'active'));
 
 export const createQueryClient = () =>
   new QueryClient({
@@ -108,6 +121,73 @@ export const useStudent = (username: string) =>
   useQuery({ queryKey: ['items', 'student', username], queryFn: () => getStudent(username) });
 export const useBlockedStudents = () =>
   useQuery({ queryKey: ['items', 'blocked'], queryFn: getBlockedStudents });
+
+const exchangesKey = ['exchanges'] as const;
+const exchangeKey = (id: string) => [...exchangesKey, 'one', id];
+export const useMyExchanges = (on = true) =>
+  useQuery({
+    queryKey: [...exchangesKey, 'list'],
+    queryFn: getMyExchanges,
+    enabled: on,
+    refetchInterval: 60_000,
+  });
+export const useOffer = (id: string) =>
+  useQuery({ queryKey: [...exchangesKey, 'offer', id], queryFn: () => getOffer(id) });
+export const useItemOffers = (item: string) =>
+  useQuery({ queryKey: [...exchangesKey, 'item', item], queryFn: () => getItemOffers(item) });
+/** `live` is for two students who stand next to each other: one sees what the other one pressed. */
+export const useExchange = (id: string, live = false) =>
+  useQuery({
+    queryKey: exchangeKey(id),
+    queryFn: () => getExchange(id),
+    refetchInterval: live ? 3_000 : 30_000,
+  });
+export const usePlanChoices = (id: string) =>
+  useQuery({ queryKey: [...exchangesKey, 'choices', id], queryFn: () => getPlanChoices(id) });
+export const useExchangePhotos = (id: string) =>
+  useQuery({
+    queryKey: [...exchangesKey, 'photos', id],
+    queryFn: () => getExchangePhotos(id),
+    refetchInterval: 3_000,
+  });
+/** A new code before the old one ends. It is never kept after the screen is closed. */
+export const useCode = (id: string) =>
+  useQuery({
+    queryKey: [...exchangesKey, 'code', id],
+    queryFn: () => showCode(id),
+    refetchInterval: 55_000,
+    refetchOnMount: 'always',
+    staleTime: 0,
+    gcTime: 0,
+  });
+
+/** One step in an exchange. Its answer is the exchange as it is now. */
+export function useExchangeStep<Input = void>(step: (input: Input) => Promise<Exchange>) {
+  const client = useQueryClient();
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: step,
+    onSuccess: (exchange) => {
+      client.setQueryData(exchangeKey(exchange.id), exchange);
+      refreshExchanges(client);
+    },
+  });
+}
+/** An offer, an answer or anything else that changes more than one list. */
+export function useExchangeAction<Input, Answer>(action: (input: Input) => Promise<Answer>) {
+  const client = useQueryClient();
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: action,
+    onSuccess: () => refreshExchanges(client),
+    // Somebody was faster, so the lists on this phone are old.
+    onError: () => refreshExchanges(client),
+  });
+}
+function refreshExchanges(client: QueryClient): void {
+  void client.invalidateQueries({ queryKey: ['items'] });
+  void client.invalidateQueries({ queryKey: exchangesKey });
+}
 
 const noticesKey = ['notices'] as const;
 /** Alerts inside the app. It asks again each minute while the app is open. */

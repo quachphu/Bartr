@@ -55,7 +55,8 @@ export const newEmail = () => {
   return `student${String(process.pid)}x${String(count)}@student.csulb.edu`;
 };
 
-export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+export const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: true });
 
 export const heading = (page: Page, name: string | RegExp) =>
   page.getByRole('heading', { name, exact: true });
@@ -132,7 +133,10 @@ async function savePicture(page: Page) {
   if (!folder) return;
   pictures += 1;
   await page.waitForFunction(() =>
-    [...document.images].every(({ complete, naturalWidth }) => complete && naturalWidth > 0),
+    [...document.images]
+      // The pages below this one are hidden, and a browser does not load their pictures.
+      .filter((image) => image.getBoundingClientRect().width > 0)
+      .every(({ complete, naturalWidth }) => complete && naturalWidth > 0),
   );
   // Two frames of the browser, so the picture shows the finished screen.
   await page.evaluate(
