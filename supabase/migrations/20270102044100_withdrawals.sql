@@ -216,6 +216,23 @@ language sql stable set search_path = '' as $$
 $$;
 
 -- The amount leaves the earnings in this moment, so a second tap or a second phone finds nothing. The worker does the rest.
+-- Why a student cannot withdraw now. The app says it on the first page, and the request checks it again.
+create function app.withdrawal_stop(p_student uuid) returns text
+language sql stable set search_path = '' as $$
+  select case
+    when not status.can_withdraw then 'withdrawals_paused'
+    when student.paused_why is not null then 'account_paused'
+    when app.withdrawal_cost(0) is null then 'withdrawals_closed'
+    when exists (select 1 from app.withdrawals where owner_id = p_student and state in ('waiting', 'sent')) then 'withdrawal_open'
+    when seller.bank_refused = seller.bank_id then 'bank_refused'
+    when seller.bank_since > now() - make_interval(hours => app.most('bank_wait_hours')) then 'bank_new'
+  end
+  from app.students student
+  cross join lateral app.earning_status(student.id) as status
+  left join app.payout_accounts seller on seller.student_id = student.id
+  where student.id = p_student;
+$$;
+
 create function api.request_withdrawal_v1(p_key uuid, p_cents bigint, p_cost_cents bigint) returns jsonb
 language plpgsql volatile security definer set search_path = '' as $$
 declare
@@ -223,6 +240,7 @@ declare
   seller app.payout_accounts;
   one app.withdrawals;
   cost bigint := app.withdrawal_cost(p_cents);
+  stop text;
   left_cents bigint;
   part record;
 begin
@@ -231,14 +249,10 @@ begin
   if one.owner_id = me then return jsonb_build_object('id', one.id); end if;
   if one.id is not null then raise exception 'not_found'; end if;
 
-  if not (select can_withdraw from app.earning_status(me)) then raise exception 'withdrawals_paused'; end if;
-  if exists (select 1 from app.students where id = me and paused_why is not null) then raise exception 'account_paused'; end if;
+  stop := app.withdrawal_stop(me);
+  if stop is not null then raise exception '%', stop; end if;
   if seller.seen_at < now() - interval '10 minutes' then raise exception 'earnings_old'; end if;
-  if cost is null then raise exception 'withdrawals_closed'; end if;
   if cost is distinct from p_cost_cents then raise exception 'cost_changed'; end if;
-  if exists (select 1 from app.withdrawals where owner_id = me and state in ('waiting', 'sent')) then raise exception 'withdrawal_open'; end if;
-  if seller.bank_refused = seller.bank_id then raise exception 'bank_refused'; end if;
-  if seller.bank_since > now() - make_interval(hours => app.most('bank_wait_hours')) then raise exception 'bank_new'; end if;
   if p_cents is null or p_cents <= cost then raise exception 'amount_too_small'; end if;
   if p_cents > (select ready_cents from app.earnings_of(me)) then raise exception 'not_enough_ready'; end if;
 
@@ -452,6 +466,7 @@ language sql stable security definer set search_path = '' as $$
     'ready_cents', sums.ready_cents, 'soon_cents', sums.soon_cents,
     'holds_cents', (select coalesce(sum(total_cents), 0) from app.payments where buyer_id = me.id and state in ('held', 'taking')),
     'cost_cents', app.withdrawal_cost(sums.ready_cents), 'setup', (select state from app.earning_status(me.id)),
+    'stop', app.withdrawal_stop(me.id),
     'withdrawal_id', (select id from app.withdrawals where student_id = me.id and state in ('waiting', 'sent')),
     'lines', (
       select coalesce(jsonb_agg(line order by moment desc), '[]')

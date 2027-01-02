@@ -36,10 +36,21 @@ test('every error of the backend has plain words in the app', () => {
     for (const [text, name] of found) functions.set(name, text);
   }
   const errors = new Set(
-    [...functions.values()].flatMap((text) =>
-      [...text.matchAll(/raise exception '([a-z_]+)'/g)].map(([, word]) => word),
-    ),
+    [...functions].flatMap(([name, text]) => [
+      ...[...text.matchAll(/raise exception '([a-z_]+)'/g)].map(([, word]) => word),
+      // A function that ends in _stop answers with the word, and another one raises it.
+      ...(name.endsWith('_stop')
+        ? [...text.matchAll(/then '([a-z_]+)'/g)].map(([, word]) => word)
+        : []),
+    ]),
   );
+  for (const [name, text] of functions) {
+    const passed = [...text.matchAll(/raise exception '%', (\w+)/g)].map(([, word]) => word);
+    assert.ok(
+      passed.every((word) => word === 'stop'),
+      `${name}: an error from a variable comes only from a function that ends in _stop`,
+    );
+  }
   assert.ok(errors.size > 60, 'the search for errors does not work any more');
   const words = new Set(
     [...read('apps/mobile/src/lib/problem-words.ts').matchAll(/^ {2}(\w+): \{/gm)].map(

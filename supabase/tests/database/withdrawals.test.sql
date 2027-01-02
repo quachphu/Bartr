@@ -197,7 +197,7 @@ create function pg_temp.owed(kind text) returns bigint language sql as $$ select
 
 -- From the handoff to the seller ---------------------------------------------------------------------------
 
-select is(pg_temp.money() - 'lines', '{"ready_cents": 0, "soon_cents": 0, "holds_cents": 0, "cost_cents": 200, "setup": "ready", "withdrawal_id": null}', 'nothing was sold: everything is zero, and the cost is shown');
+select is(pg_temp.money() - 'lines', '{"ready_cents": 0, "soon_cents": 0, "holds_cents": 0, "cost_cents": 200, "setup": "ready", "stop": null, "withdrawal_id": null}', 'nothing was sold: everything is zero, and the cost is shown');
 insert into about values ('fresh', pg_temp.sold('pi_1', '23 hours'));
 select pg_temp.plan();
 select is((pg_temp.transfer(pg_temp.the('fresh'))).id, null, 'before the report time ends, nothing is sent');
@@ -262,6 +262,7 @@ select is(pg_temp.withdraw(3800, who => pg_temp.noor()), '"withdrawals_paused"',
 select is(pg_temp.ask(null, 'api.request_withdrawal_v1(gen_random_uuid(), 500, 200)'), '"42501"', 'not as a guest');
 select pg_temp.seller_is(pg_temp.maya(), '{"bank": "ba_1", "payouts": "pending"}');
 select is(pg_temp.withdraw(3800), '"withdrawals_paused"', 'not while Stripe stopped the payouts');
+select is(pg_temp.money() ->> 'stop', 'withdrawals_paused', 'and the app can say it before the first tap');
 select pg_temp.seller_is(pg_temp.maya(), '{"bank": "ba_1"}');
 update app.students set paused_why = 'We check something.' where id = pg_temp.maya();
 select is(pg_temp.withdraw(3800), '"account_paused"', 'not while our team checks the account');
@@ -270,6 +271,7 @@ update app.payout_accounts set seen_at = now() - interval '11 minutes';
 select is(pg_temp.withdraw(3800), '"earnings_old"', 'our server asks Stripe first');
 select pg_temp.seller_is(pg_temp.maya(), '{"bank": "ba_2"}');
 select is(pg_temp.withdraw(3800), '"bank_new"', 'a new bank account waits, so a thief gets nothing');
+select is(pg_temp.money() ->> 'stop', 'bank_new', 'the page of the payments knows it too');
 select is((pg_temp.alerts(pg_temp.maya()))[cardinality(pg_temp.alerts(pg_temp.maya()))], 'bank_changed', 'and the student is told');
 update app.payout_accounts set bank_since = now() - interval '73 hours';
 update app.price_rules set fixed_cents = 0, percent_hundredths = 0 where kind = 'withdrawal';
@@ -282,6 +284,7 @@ select is(pg_temp.sums(), '7600 3800', 'Stripe refused it at once: everything is
 insert into about values ('first', pg_temp.withdraw(5000, 'd0000000-0000-4000-8000-000000000001') ->> 'id');
 select is(pg_temp.withdraw(5000, 'd0000000-0000-4000-8000-000000000001') ->> 'id', pg_temp.the('first'), 'the same tap twice is one withdrawal');
 select is(pg_temp.withdraw(1000), '"withdrawal_open"', 'one at a time');
+select is(pg_temp.money() ->> 'stop', 'withdrawal_open', 'this is a reason too');
 select is(pg_temp.sums(), '2600 3800', 'the amount is gone from the earnings at once');
 select is(pg_temp.money() ->> 'withdrawal_id', pg_temp.the('first'), 'the app can show it');
 select is(pg_temp.jobs('send_withdrawal'), 2::bigint, 'the worker sends it');
