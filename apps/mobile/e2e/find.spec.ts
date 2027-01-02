@@ -111,7 +111,10 @@ test('a student hides an item, and blocks and unblocks another student', async (
   await expect(heading(page, 'BARTR is new at your campus')).toBeVisible();
 
   await page.getByRole('tab', { name: 'Profile' }).click();
-  await button(page, /^Privacy and safety/).click();
+  await button(page, /^Settings/).click();
+  await button(page, 'Privacy and safety').click();
+  // "Settings" has a row with the same name, so wait until it is gone.
+  await expect(heading(page, 'Settings')).toBeHidden();
   await button(page, 'Blocked students').click();
   await expect(page.getByText(/@priya.wears, blocked on/)).toBeVisible();
   await expectGoodScreen(page);
@@ -120,6 +123,7 @@ test('a student hides an item, and blocks and unblocks another student', async (
   await expectGoodScreen(page);
   await button(page, 'Back').click();
   await expect(heading(page, 'Privacy and safety')).toBeVisible();
+  await button(page, 'Back').click();
   await button(page, 'Back').click();
   await button(page, 'View my profile as others see it').click();
   await expect(page.getByText('There are no items at the moment.')).toBeVisible();

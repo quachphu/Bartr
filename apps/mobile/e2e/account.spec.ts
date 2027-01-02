@@ -18,8 +18,8 @@ test('a student corrects, copies and deletes their own data', async ({ page, bac
   await newMember(backend, 'Noor');
   await call(maya, 'save_preferences_v1', { p_changes: { sizes: { tops: ['M'] } } });
 
-  await page.goto('/profile');
-  await button(page, 'Personal information').click();
+  await page.goto('/settings');
+  await button(page, /^Personal information/).click();
   await expect(page.getByText('Maya Example')).toBeVisible();
   await expectGoodScreen(page);
   await button(page, /^Full name/).click();
@@ -39,7 +39,7 @@ test('a student corrects, copies and deletes their own data', async ({ page, bac
   await button(page, 'Save changes').click();
   await expect(button(page, 'Username, @maya.style')).toBeVisible();
 
-  await page.goto('/profile');
+  await page.goto('/settings');
   await button(page, /^Privacy and safety/).click();
   await expect(button(page, 'Delete Account')).toBeVisible();
   await expectGoodScreen(page);
@@ -155,4 +155,72 @@ test('a student logs out on all devices', async ({ page, backend }) => {
   await page.goto('/settings/privacy');
   await expect(page.getByText('This page belongs to your account')).toBeVisible();
   await expectGoodScreen(page);
+});
+
+test('a student writes a few words, and other students read them', async ({ page, backend }) => {
+  await becomeMember(page, backend, 'Lena');
+  await page.getByRole('tab', { name: 'Profile' }).click();
+  await expect(heading(page, 'Lena')).toBeVisible();
+  await expectGoodScreen(page);
+  await button(page, /^Edit profile/).click();
+  await expect(button(page, 'About you, Not added')).toBeVisible();
+  await expectGoodScreen(page);
+  await button(page, 'About you, Not added').click();
+  const about = page.getByRole('textbox', { name: 'About you, optional' });
+  await about.fill('Write to me at 562 555 0100');
+  await button(page, 'Save changes').click();
+  await expect(page.getByText('Please leave out contact details')).toBeVisible();
+  await expectGoodScreen(page);
+  await about.fill('Simple pieces that last.');
+  await button(page, 'Save changes').click();
+  await expect(button(page, 'About you, Simple pieces that last.')).toBeVisible();
+  await button(page, 'View my profile').click();
+  await expect(heading(page, 'Closet')).toBeVisible();
+  await expect(page.getByText('Simple pieces that last.', { exact: true }).last()).toBeVisible();
+  await expectGoodScreen(page);
+});
+
+test('the settings work for a guest too, and the look stays', async ({ page }) => {
+  await page.goto('/settings');
+  await expect(heading(page, 'Settings')).toBeVisible();
+  await expect(button(page, 'Log out')).toBeHidden();
+  await expectGoodScreen(page);
+
+  const background = () =>
+    page.evaluate(() => {
+      const title = [...document.querySelectorAll('h1, h2, [role=heading]')].at(-1)!;
+      for (let box = title.parentElement; box; box = box.parentElement) {
+        const color = getComputedStyle(box).backgroundColor;
+        if (color !== 'rgba(0, 0, 0, 0)') return color;
+      }
+      return '';
+    });
+  await button(page, 'Appearance and text size').click();
+  await page.getByRole('radio', { name: 'Light' }).click();
+  const light = await background();
+  await page.getByRole('radio', { name: 'Dark' }).click();
+  await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
+  expect(await background()).not.toBe(light);
+  await expectGoodScreen(page);
+  await page.getByRole('switch', { name: /^Less movement/ }).click();
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
+  await expect(page.getByRole('switch', { name: /^Less movement/ })).toBeChecked();
+  await page.getByRole('radio', { name: 'Same as my phone' }).click();
+
+  await page.goto('/settings');
+  for (const [name, title] of [
+    ['Permissions on my phone', 'Permissions'],
+    ['About BARTR', 'About BARTR'],
+    ['Terms and policies', 'Terms and policies'],
+  ] as const) {
+    await button(page, name).click();
+    await expect(heading(page, 'Settings')).toBeHidden();
+    await expect(heading(page, title).first()).toBeVisible();
+    await expectGoodScreen(page);
+    await button(page, 'Back').click();
+    await expect(heading(page, 'Settings')).toBeVisible();
+  }
+  await button(page, 'Guide to BARTR').click();
+  await expect(heading(page, 'Settings')).toBeHidden();
 });

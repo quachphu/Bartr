@@ -75,7 +75,7 @@ language sql as $$ select pg_temp.ask(student, format('api.publish_item_v1(%L, %
 
 
 -- The database keeps one time for the whole test, so the clock moves by changing what was written.
-select plan(33);
+select plan(39);
 
 insert into app.campuses (id, name, short_name, is_open) values
   ('c0000000-0000-4000-8000-000000000001', 'Example State University', 'Example', true),
@@ -161,6 +161,16 @@ select is(pg_temp.ask(pg_temp.maya(), 'api.my_account_v1()') #>> '{agreements,0,
 select is(pg_temp.change(pg_temp.maya(), '{"last_name": " Rivera "}') ->> 'last_name', 'Rivera', 'the name can be corrected');
 select is(pg_temp.change(pg_temp.maya(), '{"last_name": " "}'), '"last_name_missing"', 'but not be empty');
 select is(pg_temp.change(pg_temp.maya(), '{"username": "noor.wears"}'), '"username_taken"', 'a username belongs to one student');
+select is(pg_temp.change(pg_temp.maya(), '{"about": "  Simple pieces that last. "}') ->> 'about', 'Simple pieces that last.', 'a few words about me');
+select is(pg_temp.ask(pg_temp.noor(), 'api.student_v1(''maya.wears'')') ->> 'about', 'Simple pieces that last.', 'other students read them');
+select is((
+  select count(*)::int from unnest(array['Call 562 555 0100', 'me@example.org', 'see www.example.org', 'https://example.org/x', 'pay to @maya-pays']) as words
+  where pg_temp.change(pg_temp.maya(), jsonb_build_object('about', words)) = '"about_contact"'
+), 5, 'no phone number, address or link, so everybody stays in the app');
+select is(pg_temp.change(pg_temp.maya(), jsonb_build_object('about', repeat('a', 161))), '"about_too_long"', 'and not too many');
+insert into app.refused_words values ('badword');
+select is(pg_temp.change(pg_temp.maya(), '{"about": "I am a badword"}'), '"words_refused"', 'and no refused words');
+select is(pg_temp.change(pg_temp.maya(), '{"about": ""}') ->> 'about', '', 'empty again');
 select is(pg_temp.change(pg_temp.maya(), '{"username": "x"}'), '"username_invalid"', 'and follows the rules');
 select is(pg_temp.change(pg_temp.maya(), '{"username": "maya.style"}') ->> 'username', 'maya.style', 'a free one is possible');
 select is(pg_temp.change(pg_temp.maya(), '{"username": "maya.again"}'), '"username_too_soon"', 'but only once every 30 days');

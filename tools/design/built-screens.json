@@ -51,7 +51,7 @@
     "preferences/done": ["1.29"],
     "policies/[document]": ["16.24", "16.25", "16.26"],
     "(tabs)/home": ["2.01", "2.11", "2.12", "2.18"],
-    "(tabs)/profile": ["14.01", "16.01", "16.09"],
+    "(tabs)/profile": ["14.01"],
     "(tabs)/list": ["4.01"],
     "new-item/photos": ["4.02", "4.03", "4.12", "4.13", "4.21", "18.16"],
     "new-item/reading": ["4.04", "4.14", "4.15"],
@@ -150,7 +150,14 @@
     "settings/delete": ["16.19", "16.22"],
     "settings/delete-why": ["16.42", "16.20"],
     "settings/delete-code": ["16.43"],
-    "goodbye": ["16.21"]
+    "goodbye": ["16.21"],
+    "settings/index": ["16.01", "16.09"],
+    "settings/look": ["16.07"],
+    "settings/permissions": ["16.12"],
+    "settings/about": ["16.08"],
+    "settings/policies": ["16.23"],
+    "settings/about-me": ["14.23"],
+    "settings/edit-profile": ["14.03"]
   },
   "renamed": {
     "N": "Noor",
@@ -159,7 +166,9 @@
     "Back (2)": "Back",
     "Camera light": "Turn on the camera light",
     "Edit details, photos or price": "Edit details or photos",
-    "View more jackets": "View other items"
+    "View more jackets": "View other items",
+    "My sizes": "Sizes",
+    "Campus places": "Meetup places"
   },
   "leftOut": {
     "everywhere": {},
@@ -200,9 +209,8 @@
       "Interview": "An example item or folder",
       "Winter": "An example item or folder",
       "Payments": "Money is switched off",
-      "Edit profile": "This setting is not built yet",
       "Share profile": "A profile has no public page yet",
-      "Action": "A layer name of the settings button. Settings are not built yet",
+      "Action": "A layer name of the settings button. \"Settings\" is a row of the list",
       "9": "Looks, collections and their numbers are not a part of the first version",
       "24": "Looks, collections and their numbers are not a part of the first version",
       "31": "Looks, collections and their numbers are not a part of the first version",
@@ -215,18 +223,9 @@
       "Exchanged (2)": "The numbers are words on the page of the student, such as \"1 exchange, 5.0 stars from 1 review\""
     },
     "16.01": {
-      "AI for new listings": "This setting is not built yet",
-      "About BARTR": "This setting is not built yet",
-      "Appearance and text size": "This setting is not built yet",
-      "Location": "This setting is not built yet",
-      "Notifications": "This setting is not built yet",
-      "Personal information": "This setting is not built yet",
-      "Privacy and safety": "This setting is not built yet",
-      "Your data and your rights": "This setting is not built yet",
-      "Delete Account": "Not built yet. Apple and Google require it before the app is in the stores",
-      "Payments": "Money is switched off",
-      "Sizes and style": "Two rows in the profile: Sizes, Style",
-      "Terms and policies": "Three rows in the profile, one for each document"
+      "Location": "The app never asks for a location",
+      "Notifications": "No alerts are sent yet. They need the store accounts",
+      "Payments": "Money is switched off"
     },
     "1.28": {
       "Notifications": "Nothing is sent yet, so there is no choice to review",
@@ -651,6 +650,34 @@
     },
     "16.34": {
       "Location": "The app never asks for the location"
+    },
+    "16.08": {
+      "Rate the app": "The app is not in the stores yet",
+      "Open source licenses": "The list must be made from the packages of the store build"
+    },
+    "16.23": {
+      "Buyer Protection": "Money is switched off",
+      "Refunds and cancellation": "Money is switched off",
+      "Borrowing and damage": "Money is switched off",
+      "Fees and payments": "Money is switched off",
+      "Frequent sellers and taxes": "Money is switched off",
+      "What you can list": "The text is a draft in Figma. It follows after a lawyer has read it",
+      "Stolen and recalled goods": "The text is a draft in Figma. It follows after a lawyer has read it",
+      "How we use AI": "The text is a draft in Figma. It follows after a lawyer has read it",
+      "Requests from authorities": "The text is a draft in Figma. It follows after a lawyer has read it",
+      "Decisions and appeals": "The text is a draft in Figma. It follows after a lawyer has read it",
+      "Copyright": "The text is a draft in Figma. It follows after a lawyer has read it",
+      "Accessibility": "The text is a draft in Figma. It follows after a lawyer has read it",
+      "Location information": "The app never asks for a location",
+      "Private images": "The form explains it, and the full text is on the website"
+    },
+    "14.03": {
+      "Change photo": "Profile photos need photo storage and a person who checks them",
+      "Change cover": "Looks, collections and their numbers are not a part of the first version",
+      "Collections and looks": "Looks, collections and their numbers are not a part of the first version",
+      "Prompts": "\"About you\" does the same in the first version",
+      "Location permission": "The app never asks for a location",
+      "Full name and contact details": "In Settings, under \"Personal information\""
     }
   }
 }

@@ -87,6 +87,7 @@ function Profile({ student }: { student: Student }) {
           </AppText>
         </View>
       </View>
+      {student.about !== '' && <AppText>{student.about}</AppText>}
       <AppText kind="bodySm" color="textSecondary">
         {numberWords(student)}
       </AppText>

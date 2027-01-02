@@ -308,7 +308,7 @@ test('a draft can be deleted, and a logout leaves nothing on the phone', async (
   await page.goto('/home');
   await openForm(page);
   await page.getByLabel('Title', { exact: true }).fill('Blue shirt');
-  await page.goto('/profile');
+  await page.goto('/settings');
   await button(page, 'Log out').click();
   await expect(page.getByText(/Your drafts on this phone will be deleted/)).toBeVisible();
   await button(page, 'Log out').last().click();
@@ -338,12 +338,14 @@ test('another student sees the owner, and a removed item says so', async ({ page
 test('the AI setting can be changed at any time', async ({ page, backend }) => {
   await becomeMember(page, backend);
   await openTab(page, 'Profile');
+  await button(page, /^Settings/).click();
   await button(page, 'AI for new listings, Off').click();
   await page.getByRole('switch', { name: 'Use AI for new listings' }).click();
   await expect(page.getByRole('switch', { name: 'Use AI for new listings' })).toBeChecked();
   await expectGoodScreen(page);
   await button(page, 'Back').click();
   await expect(button(page, 'AI for new listings, On')).toBeVisible();
+  await button(page, 'Back').click();
   await openTab(page, 'List');
   await expect(heading(page, 'List an item')).toBeVisible();
   await expectGoodScreen(page);

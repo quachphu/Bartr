@@ -131,6 +131,7 @@ test('a new student joins, saves preferences and logs out', async ({ page, backe
   await expectGoodScreen(page);
 
   await page.getByRole('tab', { name: 'Profile' }).click();
+  await button(page, /^Settings/).click();
   await button(page, 'Log out').click();
   await expect(page.getByRole('dialog', { name: 'Would you like to log out?' })).toBeVisible();
   await expectGoodScreen(page);

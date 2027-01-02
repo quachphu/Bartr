@@ -187,6 +187,10 @@ const words: Record<string, Words> = {
     text: 'Please write to contact@bartrinc.com, or try again tomorrow.',
   },
   message_empty: { title: 'Your message is empty', text: 'Please write a few words.' },
+  about_contact: {
+    title: 'Please leave out contact details',
+    text: 'A phone number, an address or a link is not allowed here. You can arrange everything in the chat.',
+  },
   words_refused: {
     title: 'Please choose other words',
     text: 'One word is not allowed on BARTR. Your text is still here, so you can change it.',
