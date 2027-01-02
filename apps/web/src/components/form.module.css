@@ -1,0 +1,138 @@
+.form {
+  display: grid;
+  justify-items: stretch;
+  gap: var(--space-20);
+}
+
+.form > * {
+  min-width: 0;
+}
+
+.field,
+.choice {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.box {
+  position: relative;
+}
+
+.box input,
+.box textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}
+
+.box textarea {
+  resize: vertical;
+}
+
+.box ::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.box [aria-invalid] {
+  padding-right: var(--space-48);
+  border: 2px solid var(--color-status-error-text);
+}
+
+.box svg {
+  position: absolute;
+  top: var(--space-16);
+  right: var(--space-16);
+  color: var(--color-status-error-text);
+}
+
+.error {
+  color: var(--color-status-error-text);
+}
+
+.choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice legend {
+  margin-bottom: var(--space-8);
+  padding: 0;
+}
+
+.choice > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.choice label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  box-sizing: border-box;
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice label:has(:checked) {
+  border-color: var(--color-action-primary);
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+}
+
+.choice label:has(:focus-visible) {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--touch);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--color-action-primary);
+}
+
+.trap {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 900px) {
+  .form > button {
+    justify-self: start;
+  }
+}

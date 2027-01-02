@@ -1,15 +1,13 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import { Closing, closingButton, Columns, PageTitle, Section, WidePhoto } from '@/components/page';
-import { writeTo } from '@/lib/site-pages';
 import campus from '@/photos/campus.jpg';
 
 export const metadata: Metadata = {
   title: 'Campuses | BARTR',
   description: 'Where BARTR opens, and how we choose the next campus.',
 };
-
-const request = writeTo('Request a campus');
 
 /** Figma: 05 Website, "Campuses" (97:6628). */
 export default function Page() {
@@ -19,9 +17,9 @@ export default function Page() {
         title="One campus at a time"
         text="A clothing exchange works when enough people nearby take part. That is why we open each campus with care."
       >
-        <a href={request} className="button">
+        <Link href="/campuses/request" className="button">
           Request your campus
-        </a>
+        </Link>
       </PageTitle>
       <WidePhoto photo={campus} />
       <Section title="Where BARTR is">
@@ -55,9 +53,9 @@ export default function Page() {
         />
       </Section>
       <Closing title="Is your campus missing?" text="A request takes about one minute.">
-        <a href={request} className={closingButton}>
+        <Link href="/campuses/request" className={closingButton}>
           Request your campus
-        </a>
+        </Link>
       </Closing>
     </>
   );

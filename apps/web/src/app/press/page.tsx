@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import { Logo } from '@/components/logo';
 import { Closing, closingButton, PageTitle, Section } from '@/components/page';
-import { writeTo } from '@/lib/site-pages';
 
 import styles from './press.module.css';
 
@@ -10,8 +10,6 @@ export const metadata: Metadata = {
   title: 'Press | BARTR',
   description: 'Facts about BARTR, our logo and a direct contact.',
 };
-
-const contact = writeTo('Press');
 
 const facts = [
   [
@@ -29,9 +27,9 @@ export default function Page() {
   return (
     <>
       <PageTitle title="Press" text="Facts, our logo and a direct contact.">
-        <a href={contact} className="button">
+        <Link href="/contact/press" className="button">
           Contact the press team
-        </a>
+        </Link>
       </PageTitle>
       <Section tinted title="Facts">
         <dl className={styles.facts}>
@@ -50,14 +48,17 @@ export default function Page() {
         <div className={styles.logo}>
           <Logo />
         </div>
-        <a href={writeTo('Logo files')} className="text-label text-link">
+        <Link href="/contact/press" className="text-label text-link">
           Ask for the files
-        </a>
+        </Link>
       </Section>
-      <Closing title="Do you have a deadline?" text="Please write “Press” in the subject.">
-        <a href={contact} className={closingButton}>
+      <Closing
+        title="Do you have a deadline?"
+        text="Please tell us the day, and we will do our best to answer in time."
+      >
+        <Link href="/contact/press" className={closingButton}>
           Contact us
-        </a>
+        </Link>
       </Closing>
     </>
   );

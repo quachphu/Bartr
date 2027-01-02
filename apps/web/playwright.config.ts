@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = 3100;
+import { backendPort, helperPort, sitePort as port } from './e2e/ports.mjs';
 
 /** Opens the finished website in a real browser, on a computer size and a phone size. */
 export default defineConfig({
@@ -20,10 +20,21 @@ export default defineConfig({
     { name: 'phone', use: { ...devices['Pixel 7'] } },
     { name: 'dark', use: { ...devices['Desktop Chrome'], colorScheme: 'dark' } },
   ],
-  webServer: {
-    command: `npm run build && npm run start -- --port ${port}`,
-    url: `http://localhost:${port}`,
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: 'node e2e/practice-backend.mjs',
+      url: `http://127.0.0.1:${String(helperPort)}`,
+      reuseExistingServer: false,
+    },
+    {
+      command: `npm run build && npm run start -- --port ${String(port)}`,
+      url: `http://localhost:${String(port)}`,
+      reuseExistingServer: false,
+      timeout: 120_000,
+      env: {
+        NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${String(backendPort)}`,
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'practice-key',
+      },
+    },
+  ],
 });

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { contactEmail, helpTopics } from '@bartr/content';
+import Link from 'next/link';
+import { helpTopics } from '@bartr/content';
 
-import { Closing, closingButton, PageTitle, Section } from '@/components/page';
-import { writeTo } from '@/lib/site-pages';
+import { Closing, closingButton, LinkList, PageTitle, Section } from '@/components/page';
 
 import styles from './help.module.css';
 
@@ -35,13 +35,29 @@ export default function Page() {
           </div>
         </Section>
       ))}
+      <Section title="Without the app">
+        <LinkList
+          rows={[
+            {
+              href: '/delete-account',
+              title: 'Delete Account',
+              text: 'With a code that we send to your school email.',
+            },
+            {
+              href: '/remove-image',
+              title: 'Remove a private image',
+              text: 'If BARTR shows an intimate image of you without your consent.',
+            },
+          ]}
+        />
+      </Section>
       <Closing
         title="Do you need another answer?"
-        text={`Please write to ${contactEmail}. In an emergency, call 911 first.`}
+        text="Our team reads every message. In an emergency, call 911 first."
       >
-        <a href={writeTo('Question')} className={closingButton}>
+        <Link href="/contact" className={closingButton}>
           Contact us
-        </a>
+        </Link>
       </Closing>
     </>
   );

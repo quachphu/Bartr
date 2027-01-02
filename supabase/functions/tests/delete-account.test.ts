@@ -11,7 +11,10 @@ function setup(changes: Partial<Parameters<typeof handleDeleteAccount>[1]> = {})
   const handle = (request: Request) =>
     handleDeleteAccount(request, {
       whoIs: async () => ({ id: 'maya', email: 'maya@example.edu' }),
-      isRightCode: async (email, code) => (log.push(`code ${email} ${code}`), code === '123456'),
+      ownerOfCode: async (email, code) => (
+        log.push(`code ${email} ${code}`),
+        code === '123456' ? 'maya' : null
+      ),
       leave: async (student, why) => void log.push(`leave ${student} ${why.join(',')}`),
       deleteUser: async (student) => void log.push(`delete ${student}`),
       ...changes,
@@ -44,7 +47,26 @@ test('an open exchange stops it', async () => {
   assert.ok(!log.some((line) => line.startsWith('delete')));
 });
 
-test('a guest is refused, and a problem of the server stays secret', async () => {
+test('on the website, the email and its code are enough', async () => {
+  const { log, handle } = setup({ whoIs: async () => null });
+  const response = await handle(ask({ email: 'maya@example.edu', code: '123456' }));
+  assert.deepEqual(await response.json(), { deleted: true });
+  assert.deepEqual(log, ['code maya@example.edu 123456', 'leave maya ', 'delete maya']);
+});
+
+test('a student who is logged in cannot name another address', async () => {
+  const { log, handle } = setup();
+  await handle(ask({ email: 'noor@example.edu', code: '123456' }));
+  assert.equal(log[0], 'code maya@example.edu 123456');
+  const mixed = setup({ ownerOfCode: async () => 'noor' });
+  assert.deepEqual(await answerOf(await mixed.handle(ask({ code: '123456' }))), [
+    400,
+    'wrong_code',
+  ]);
+  assert.deepEqual(mixed.log, []);
+});
+
+test('a guest without an email is refused, and a problem of the server stays secret', async () => {
   const guest = setup({ whoIs: async () => null });
   assert.deepEqual(await answerOf(await guest.handle(ask({ code: '123456' }))), [
     401,

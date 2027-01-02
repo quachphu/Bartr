@@ -17,6 +17,7 @@ export const sitePages: readonly SitePage[] = [
   { href: '/about', label: 'About', group: 'Company', inMenu: true },
   { href: '/impact', label: 'Impact', group: 'Company' },
   { href: '/press', label: 'Press', group: 'Company', inMenu: true },
+  { href: '/contact', label: 'Contact', group: 'Company' },
   { href: '/how-it-works', label: 'How it works', group: 'Product', inMenu: true },
   { href: '/safety', label: 'Safety', group: 'Product', inMenu: true },
   { href: '/campuses', label: 'Campuses', group: 'Product' },
@@ -30,10 +31,6 @@ export const sitePages: readonly SitePage[] = [
 ];
 
 export const groups = ['Company', 'Product', 'Support', 'Legal'] as const;
-
-/** Opens the visitor's own mail app. Until our forms are built, this is the way to reach us. */
-export const writeTo = (subject: string) =>
-  `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`;
 
 const formAddress =
   'https://docs.google.com/forms/d/e/1FAIpQLSeUEVvklz-Ri15QLXLD4F422iUp2Him00BXyz097AChjyerxQ/viewform';

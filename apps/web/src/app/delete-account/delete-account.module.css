@@ -1,0 +1,21 @@
+.results {
+  margin: 0;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.results > div {
+  display: grid;
+  gap: var(--space-4) var(--space-32);
+  padding-block: var(--space-16);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.results dd {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .results > div {
+    grid-template-columns: 2fr 3fr;
+  }
+}
