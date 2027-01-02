@@ -1,0 +1,122 @@
+{
+  "1": [
+    "a student sets up earnings once, and only Stripe says \"ready\"",
+    "a seller finishes the earnings setup first"
+  ],
+  "2": [
+    "two taps on \"Begin\" make one account, and our server reads \"not finished\"",
+    "two taps at the same moment open the account that was saved first"
+  ],
+  "3": "The form of Stripe exists only on a real phone. A person does the phone test.",
+  "4": "The form of Stripe exists only on a real phone. A person does the phone test.",
+  "5": "The form of Stripe exists only on a real phone. A person does the phone test.",
+  "6": [
+    "our server gets a secret to open the form and the banner",
+    "a student sets up earnings once, and only Stripe says \"ready\""
+  ],
+  "7": [
+    "when Stripe does not answer, nothing is lost and nobody is \"ready\"",
+    "Stripe’s form asks for everything at once and gets a new secret each time"
+  ],
+  "8": ["a problem with the form becomes one of our words"],
+  "9": "The form of Stripe exists only on a real phone. A person does the phone test.",
+  "10": "The form of Stripe exists only on a real phone. A person does the phone test.",
+  "11": "Stripe must answer first if students without an SSN or ITIN can earn. Until then the app says what still works.",
+  "12": "The form of Stripe exists only on a real phone. A person does the phone test.",
+  "13": ["open questions become a few words of ours, each once"],
+  "14": "The form of Stripe exists only on a real phone. A person does the phone test.",
+  "15": "Stripe does not tell us that two accounts share a bank account. A person looks at it in the Dashboard.",
+  "16": ["only a student begins"],
+  "17": "Stripe asks the birthday. A person decides about the BARTR account.",
+  "18": [
+    "Stripe asks the seller for something: the listing waits",
+    "the seller answered: everybody sees it again"
+  ],
+  "19": ["Stripe stopped the seller: an open deal ends, and nothing is charged"],
+  "20": "Withdrawals are the next part.",
+  "21": ["something new is open, paused, or refused: each has its own way forward"],
+  "22": "Withdrawals are the next part.",
+  "23": "A person checks the account. Ending all sessions is a step in the Supabase Dashboard.",
+  "24": "Withdrawals are the next part.",
+  "25": ["or with money inside", "who has nothing inside can leave"],
+  "26": [
+    "a refused card: nothing is held, and another card works for the same payment",
+    "a refused card changes nothing"
+  ],
+  "27": ["the bank wants a confirmation, and the buyer closes it: not paid"],
+  "28": ["two phones at the same moment make one payment", "the buyer cannot pay twice"],
+  "29": [
+    "the last day to meet is before the end of the hold",
+    "the bank ends the hold before the handoff: no item changes hands, and the buyer can confirm again"
+  ],
+  "30": [
+    "they never met: the hold ends by itself",
+    "a cancelled exchange ends the hold, and a handoff without an answer is finished"
+  ],
+  "31": [
+    "without a clear answer of Stripe, nobody hands over the item",
+    "Stripe could not take the money",
+    "the exchange is not done: the seller keeps the item"
+  ],
+  "32": "Withdrawals are the next part.",
+  "33": "Withdrawals are the next part.",
+  "34": [
+    "the buyer agrees to the total that is true now",
+    "the phone cannot choose the amount",
+    "an offer keeps its price"
+  ],
+  "35": "Loans come last, behind the switch `borrowing`.",
+  "36": [
+    "a loan: a refused second hold leaves the first one, and only a decided part is taken, once"
+  ],
+  "37": "Loans come last, behind the switch `borrowing`.",
+  "38": "Loans come last, behind the switch `borrowing`.",
+  "39": "Loans come last, behind the switch `borrowing`.",
+  "40": "Withdrawals are the next part.",
+  "41": "Withdrawals are the next part.",
+  "42": "Withdrawals are the next part.",
+  "43": ["a closed bank account makes the payout fail, with a reason we can show"],
+  "44": "Withdrawals are the next part.",
+  "45": ["the buyer gets everything, also the fee"],
+  "46": [
+    "refund after a withdrawal: the buyer receives $25, the seller owes $20, Stripe keeps its fee",
+    "the seller owes the part"
+  ],
+  "47": "Refunds and disputes come after withdrawals.",
+  "48": ["a buyer can dispute a payment, and Stripe opens a case"],
+  "49": [
+    "a new seller has a limit",
+    "a new seller has a limit for 30 days",
+    "the switch also stops a \"yes\""
+  ],
+  "50": [
+    "without a clear answer of Stripe, nobody hands over the item",
+    "the worker does it when the phone stops here"
+  ],
+  "51": ["the same message again", "an old answer does not win", "the message comes again"],
+  "52": ["each hour on the first day of the check, later each day"],
+  "53": ["a wrong signature, no signature and other events change nothing"],
+  "54": ["the seller account has exactly the setup that we chose"],
+  "55": [
+    "a test key never works in production, and a live key never works anywhere else",
+    "the switch also stops a \"yes\""
+  ],
+  "56": ["the switch also stops a \"yes\""],
+  "57": ["while selling is off, no price is saved"],
+  "58": ["without a company reserve too", "below half is red", "and a refund still works"],
+  "59": "Stripe makes the forms. A tax adviser decides who needs one.",
+  "60": ["the buyer paid, and the phone was closed: opening the page again finds it"],
+  "61": ["the phone is told that it is too late", "and the payment that was just made is ended"],
+  "62": [
+    "the time to pay is over",
+    "the item is free again, also when nobody opens the app",
+    "the seller reads why"
+  ],
+  "63": ["nobody cancels in this moment", "a handoff that began is finished"],
+  "64": ["a block ends the hold too"],
+  "65": ["another amount is an alarm"],
+  "66": ["a late \"held\" does not bring it back"],
+  "67": ["nobody plans a meetup before the payment is confirmed"],
+  "68": ["the door without money cannot finish a sale"],
+  "69": "A debit card can show a hold like a payment. The app says it before the buyer confirms. Only the bank decides how it looks."
+}

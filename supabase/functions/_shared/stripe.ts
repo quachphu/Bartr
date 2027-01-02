@@ -86,3 +86,65 @@ export function factsOf(account: Stripe.V2.Core.Account): SellerFacts {
 
 export const readSeller = (stripe: Stripe, id: string) =>
   stripe.v2.core.accounts.retrieve(id, { include: ['configuration.recipient', 'requirements'] });
+
+/** What our database knows about a payment. */
+export type Payment = {
+  id: string;
+  state: string;
+  intent: string | null;
+  total_cents: number;
+  exchange_id: string;
+  email: string;
+};
+export type PaymentFacts = {
+  status: string;
+  captured_cents: number;
+  capture_before: string | null;
+  cost_cents: number | null;
+};
+
+/** Only facts, like `factsOf` for a seller. No card, no name and no email. */
+export function paymentFactsOf(intent: Stripe.PaymentIntent): PaymentFacts {
+  const charge = typeof intent.latest_charge === 'object' ? intent.latest_charge : null;
+  const moved =
+    charge && typeof charge.balance_transaction === 'object' ? charge.balance_transaction : null;
+  const until = charge?.payment_method_details?.card?.capture_before;
+  return {
+    status: intent.status,
+    captured_cents: intent.amount_received,
+    capture_before: until ? new Date(until * 1000).toISOString() : null,
+    cost_cents: moved?.fee ?? null,
+  };
+}
+
+const withCharge = { expand: ['latest_charge.balance_transaction'] };
+export const readPayment = (stripe: Stripe, intent: string) =>
+  stripe.paymentIntents.retrieve(intent, withCharge);
+
+/**
+ * A hold: the bank keeps the amount, and we take it only at the handoff. Only cards, with Apple Pay and Google
+ * Pay, because only they say how long a hold lasts. The buyer confirms it on the phone, never our server.
+ */
+export const startHold = (stripe: Stripe, { id, total_cents, exchange_id, email }: Payment) =>
+  stripe.paymentIntents.create(
+    {
+      amount: total_cents,
+      currency: 'usd',
+      capture_method: 'manual',
+      allowed_payment_method_types: ['card'],
+      transfer_group: exchange_id,
+      receipt_email: email,
+      metadata: { payment: id },
+    },
+    { idempotencyKey: `payment:${id}` },
+  );
+
+/** Both change the payment once, also when they are called again. After a refusal, we look at what is true. */
+export const takePayment = (stripe: Stripe, intent: string) =>
+  stripe.paymentIntents
+    .capture(intent, withCharge, { idempotencyKey: `take:${intent}` })
+    .catch(() => readPayment(stripe, intent));
+export const releasePayment = (stripe: Stripe, intent: string) =>
+  stripe.paymentIntents
+    .cancel(intent, withCharge, { idempotencyKey: `release:${intent}` })
+    .catch(() => readPayment(stripe, intent));

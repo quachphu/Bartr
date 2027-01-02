@@ -3,7 +3,7 @@
 What can happen with Stripe, what the student sees, and what BARTR does. The number is the screen in Figma. The rules
 behind it are in [student accounts](seller-accounts.md), [payments](payments.md) and [when money goes wrong](payment-recovery.md).
 
-Read on December 31, 2026. Cases 1 to 21 are built for the sandbox, except what needs money or a real phone. Times marked **[PROPOSAL]** need a decision by the team.
+Read on December 31, 2026. What is built and how we know it: [cases.json](../../tools/stripe/cases.json) names a test for each number, or says why there is none. An automatic check reads it. Times marked **[PROPOSAL]** need a decision by the team.
 
 **Five rules for every case**
 
@@ -92,6 +92,21 @@ We do not let a student sell while the check is running. The buyer would pay for
 | 32  | Sold, but the seller cannot withdraw yet           | 15.05 "Not ready yet", with the day                      | Card money arrives after 2 business days. See [payments](payments.md#when-the-seller-gets-money) |
 | 33  | The transfer fails, our balance is too small       | 15.33                                                    | Uses `source_transaction`. Stripe does **not** try again by itself, so our worker does           |
 | 34  | The price, the fee or the tax changed              | The new total before "Pay"                               | The backend decides the amount. The phone only shows it                                          |
+
+## More cases from building it
+
+| #   | What happens                                             | The student sees                                           | BARTR does                                                                      |
+| --- | -------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 60  | The phone is closed while the buyer confirms             | "Your payment is confirmed", or the same payment again     | Asks Stripe when the page opens, and each hour. Never makes a second payment    |
+| 61  | The seller cancels in the moment in which the buyer pays | "This exchange has ended". Nothing was charged             | Ends the payment that was just made                                             |
+| 62  | The buyer does not confirm in time                       | Both read that the time is over. The item is free again    | Ends the exchange after 24 hours **[PROPOSAL]**, also when nobody opens the app |
+| 63  | Somebody cancels while the money is taken                | "We are checking your payment"                             | Waits for Stripe's answer. This moment is short                                 |
+| 64  | One student blocks the other, or feels unsafe            | The exchange has ended. Nothing was charged                | Ends the hold. Never says who did it                                            |
+| 65  | Stripe took another amount than agreed                   | "We are checking your payment"                             | Books nothing. A person looks                                                   |
+| 66  | Stripe says "held" after the exchange was cancelled      | Nothing was charged                                        | Ends the hold again                                                             |
+| 67  | The buyer wants to meet first and pay later              | "Please confirm the payment first"                         | No plan without a hold, so nobody comes for nothing                             |
+| 68  | An old version of the app finishes a sale                | "Please update the app"                                    | Refuses. A sale is done only when the money was taken                           |
+| 69  | The hold looks like a payment in the bank's app          | Before confirming: "Your bank can show the amount at once" | Nothing. The bank decides how it looks                                          |
 
 ## Loans
 

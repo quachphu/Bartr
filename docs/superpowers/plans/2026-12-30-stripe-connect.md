@@ -107,7 +107,7 @@ fails, stop and ask.
 
 - [x] Write tests for `v2.core.account.updated`, `v2.core.account[requirements].updated` and `v2.core.account[configuration.recipient].capability_status_updated`: each asks Stripe for the account and saves its state; an older `p_seen_at` changes nothing; a wrong signature gives 400; a missing secret stops the function when it starts.
 - [x] Write tests for `stateOf`: both capabilities `active` but a birthday still `eventually_due` is `not_finished` for a new seller and `action_needed` for a seller who was ready before, and **both** have `can_start = false`; `pending` is `checking`; an entry that waits for Stripe does not block; `restricted` is `paused` with `can_finish = false`; no answer from Stripe refuses start and finish.
-- [ ] (With task 5, when an item can be sold) Write database tests: without `can_start` a listing to sell or lend stays a draft and an offer that pays this student cannot be accepted; without `can_finish` the handoff is refused; with `can_finish` only, an accepted deal ends normally and the listing is hidden, not deleted. Buying, borrowing, a gift and a swap without cash work.
+- [x] (With task 5, when an item can be sold) Write database tests: without `can_start` a listing to sell or lend stays a draft and an offer that pays this student cannot be accepted; without `can_finish` the handoff is refused; with `can_finish` only, an accepted deal ends normally and the listing is hidden, not deleted. Buying, borrowing, a gift and a swap without cash work.
 - [x] See them fail. Build with `parseEventNotificationAsync`. This endpoint has its own secret, `STRIPE_THIN_WEBHOOK_SECRET`.
 - [x] `npm run check`. Commit.
 
@@ -140,14 +140,19 @@ fails, stop and ask.
 
 ### Task 5: Hold and charge
 
+> **Built on the server, January 2027.** The states are `waiting, held, taking, charged, releasing, released, ended`. Three functions: `payment`
+> opens the payment sheet, `payment-check` asks Stripe when it closes, and `handoff` checks the code and takes the money before both phones say
+> "done". The worker finishes what a phone or a function did not. Kind `damage_hold` comes with task 6. Swap cash and price suggestions come
+> after the first sale works on real phones. The screens are the next pull request.
+
 **Files:** Create `*_payments.sql`, `apps/mobile/src/features/checkout/`. Modify `worker/`, `stripe-webhook/`. Test: `payments.test.sql`, `worker.test.ts`, `checkout.test.tsx`, `tools/stripe/test-payments.mjs`.
 
 **Interfaces — produces:** `app.payments(id uuid, exchange_id uuid, kind text, payment_intent_id text unique, item_cents bigint, fee_cents bigint, tax_cents bigint, total_cents bigint, status text, capture_before timestamptz)`, where `kind` is `price` or `damage_hold`
 
-- [ ] The buyer confirms the payment in the app after the offer is accepted. The server never places this hold alone.
-- [ ] Write tests: the total is calculated in the database; the phone cannot send an amount; `transfer_group` is the exchange id; a retry after a lost answer finds the same payment.
-- [ ] Write tests for `payment_intent.succeeded` and `payment_intent.payment_failed`: the ledger gets one entry; a refused card shows Stripe's reason in our words with "Try another way to pay".
-- [ ] See them fail. Build. Run `npm run test:stripe`. Commit.
+- [x] The buyer confirms the payment in the app after the offer is accepted. The server never places this hold alone.
+- [x] Write tests: the total is calculated in the database; the phone cannot send an amount; `transfer_group` is the exchange id; a retry after a lost answer finds the same payment.
+- [x] Write tests for `payment_intent.succeeded` and `payment_intent.payment_failed`: the ledger gets one entry; a refused card shows Stripe's reason in our words with "Try another way to pay".
+- [x] See them fail. Build. Run `npm run test:stripe`. Commit.
 
 ### Task 6: A loan of at most 72 hours
 

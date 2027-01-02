@@ -865,7 +865,7 @@ $$;
 
 -- Doors for our own server functions ----------------------------------------------------------------------------
 
--- What the buyer pays. The amount comes from here and never from the phone. After a hold that ended, it is a new payment.
+-- What the buyer pays, and the email for the receipt. The amount comes from here and never from the phone. After a hold that ended, it is a new payment.
 create function api.begin_payment_v1(p_student uuid, p_exchange uuid, p_total_cents bigint) returns jsonb
 language plpgsql volatile security definer set search_path = '' as $$
 declare
@@ -887,7 +887,8 @@ begin
       payment.tax_cents, payment.total_cents, payment.pay_until) returning * into payment;
   end if;
   return jsonb_build_object('id', payment.id, 'state', payment.state, 'intent', payment.intent,
-    'total_cents', payment.total_cents, 'exchange_id', exchange.id);
+    'total_cents', payment.total_cents, 'exchange_id', exchange.id,
+    'email', (select email from auth.users where id = p_student));
 end;
 $$;
 grant execute on function api.begin_payment_v1(uuid, uuid, bigint) to service_role;

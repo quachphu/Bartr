@@ -239,7 +239,7 @@ select is(pg_temp.ask(pg_temp.maya(), format($$api.suggest_plan_v1(%L, 'b0000000
 select is(pg_temp.begin(pg_temp.maya(), pg_temp.the('deal')), '"not_found"', 'only the buyer pays');
 select is(pg_temp.begin(pg_temp.priya(), pg_temp.the('deal')), '"not_found"', 'a stranger cannot');
 select is(pg_temp.begin(pg_temp.noor(), pg_temp.the('deal'), 1), '"price_changed"', 'the phone cannot choose the amount');
-select is(pg_temp.without(pg_temp.begin(pg_temp.noor(), pg_temp.the('deal')), 'id'), jsonb_build_object('state', 'waiting', 'intent', null, 'total_cents', 4280, 'exchange_id', pg_temp.the('deal')), 'the server gets the amount from the database');
+select is(pg_temp.without(pg_temp.begin(pg_temp.noor(), pg_temp.the('deal')), 'id'), jsonb_build_object('state', 'waiting', 'intent', null, 'total_cents', 4280, 'exchange_id', pg_temp.the('deal'), 'email', '2@example.edu'), 'the server gets the amount from the database');
 select is(pg_temp.begin(pg_temp.noor(), pg_temp.the('deal')) ->> 'id', (select id::text from app.payments), 'two phones, one payment');
 select is(pg_temp.server(format('api.save_payment_intent_v1(%L, %L)', (select id from app.payments), 'pi_1')), '"pi_1"', 'the number at Stripe is saved');
 select is(pg_temp.server(format('api.save_payment_intent_v1(%L, %L)', (select id from app.payments), 'pi_2')), '"pi_1"', 'the first one stays');
