@@ -1,4 +1,4 @@
-import { contactEmail } from '@bartr/content';
+import { contactEmail, websiteAddress } from '@bartr/content';
 import { Linking } from 'react-native';
 
 /** What we promise everywhere. Change it only together with the people who answer. */
@@ -16,5 +16,5 @@ export async function writeToUs(subject: string): Promise<boolean> {
 
 /** The start page of the website leads to the early access list. */
 export async function openWebsite(): Promise<void> {
-  await Linking.openURL('https://bartrinc.com');
+  await Linking.openURL(websiteAddress);
 }

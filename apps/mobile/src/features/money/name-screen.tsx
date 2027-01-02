@@ -41,7 +41,6 @@ function NameForm({ account }: { account: Account }) {
       footer={
         <>
           <ProblemBanner problem={save.error} />
-          <Button look="quiet" label="Do it later" onPress={() => router.dismissTo('/profile')} />
           <Button
             label="Continue"
             disabled={first.trim() === '' || last.trim() === ''}
@@ -52,6 +51,7 @@ function NameForm({ account }: { account: Account }) {
                 : save.mutate({ first_name: first, last_name: last }, { onSuccess: openForm })
             }
           />
+          <Button look="quiet" label="Do it later" onPress={() => router.dismissTo('/profile')} />
         </>
       }
     >

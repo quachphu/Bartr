@@ -221,6 +221,7 @@ test('the owner chooses who receives a free item and shows the code', async ({ p
   await expectGoodScreen(page);
   await button(page, 'Choose Noor').last().click();
   await expect(heading(page, 'You chose Noor')).toBeVisible();
+  await expect(button(page, 'View my listing')).toBeVisible();
   await expectGoodScreen(page);
   const { offers } = await call<{ offers: object[] }>(sam, 'my_exchanges_v1', {});
   expect(offers).toEqual([]);
@@ -322,4 +323,47 @@ test('saying no, cancelling and leaving are always possible', async ({ page, bac
   await expectGoodScreen(page);
   const { exchanges } = await call<{ exchanges: { end: object }[] }>(jordan, 'my_exchanges_v1', {});
   expect(exchanges[0]!.end).toEqual({ kind: 'ended', by_me: false, message: null });
+});
+
+test('the other student does not arrive, and the owner is not stuck', async ({ page, backend }) => {
+  const maya = await becomeMember(page, backend);
+  const shoes = await share(maya, {
+    title: 'Brown loafers',
+    photo: 'brown-loafers',
+    swap: null,
+    gift: { days: 3, meet_days: ['mon'], note: '', places: [] },
+  });
+  const { student: noor } = await newMember(backend, 'Noor');
+  await call(noor, 'request_gift_v1', {
+    p_key: crypto.randomUUID(),
+    p_item_id: shoes,
+    p_message: 'For my new job.',
+    p_days: ['mon'],
+  });
+  const { offers } = await call<{ offers: { id: string }[] }>(maya, 'my_exchanges_v1', {});
+  await call(maya, 'answer_offer_v1', { p_offer_id: offers[0]!.id, p_accept: true });
+  const id = await suggest(noor, 2);
+  await agree(maya);
+  await page.goto(`/exchanges/${id}`);
+  await button(page, 'I am here').click();
+  await expect(button(page, 'The other student did not arrive')).toBeDisabled();
+
+  // The waiting time passes, and Noor is not there.
+  await backend.team(
+    `update app.plans set starts_at = starts_at - interval '1 hour' where exchange_id = $1`,
+    [id],
+  );
+  await backend.team(
+    `update app.exchange_people set arrived_at = arrived_at - interval '1 hour' where exchange_id = $1`,
+    [id],
+  );
+  await page.reload();
+  await button(page, 'The other student did not arrive').click();
+  await expect(heading(page, 'We are sorry. You did nothing wrong.')).toBeVisible();
+  await expectGoodScreen(page);
+  await button(page, 'View my listing').click();
+  await expect(page.getByText('This item is reserved for one student')).toBeVisible();
+  await button(page, 'Back').last().click();
+  await button(page, 'Suggest another day').click();
+  await expect(heading(page, 'Where would you like to meet?')).toBeVisible();
 });

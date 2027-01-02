@@ -71,6 +71,8 @@ test('a student searches, filters, saves an item and a search, and gets an alert
   await expect(button(page, 'Notifications')).toBeVisible();
 
   await button(page, 'Saved').click();
+  // Home shows the same coat, so wait for the page itself.
+  await expect(button(page, 'Saved searches')).toBeVisible();
   await expect(button(page, 'Camel wool coat, Swap only, Size S')).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Saved searches').click();
@@ -94,6 +96,8 @@ test('a student hides an item, and blocks and unblocks another student', async (
   await button(page, 'Black slip dress, Swap only, Size M').click();
   await button(page, 'Options for Black slip dress').click();
   await expect(page.getByRole('dialog', { name: 'Options for this item' })).toBeVisible();
+  await expect(button(page, 'Copy the link')).toBeVisible();
+  await expect(button(page, 'Share in another app')).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Hide this item, You will not see it again').click();
   await expect(button(page, 'Camel wool coat, Swap only, Size M')).toBeVisible();

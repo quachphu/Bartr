@@ -1,0 +1,56 @@
+.page {
+  display: grid;
+  gap: var(--space-32);
+  padding: var(--space-32) var(--space-20) var(--space-64);
+}
+
+.page > * {
+  min-width: 0;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg-secondary);
+}
+
+.words {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-24);
+}
+
+.top {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.facts {
+  width: 100%;
+  margin: 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: baseline;
+  gap: var(--space-12);
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-64);
+    padding: var(--space-48) var(--page-side) var(--space-64);
+  }
+}

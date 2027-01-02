@@ -57,8 +57,8 @@ function Start() {
       onBack={goBack}
       footer={
         <>
-          <Button look="quiet" label="Do it later" onPress={goBack} />
           <Button label="Begin" onPress={() => router.push('/earnings/name')} />
+          <Button look="quiet" label="Do it later" onPress={goBack} />
         </>
       }
     >
@@ -184,8 +184,8 @@ function ActionNeeded({ setup: { asks, deadline } }: { setup: EarningsSetup }) {
       onBack={goBack}
       footer={
         <>
-          <Button look="quiet" label="Get help" onPress={contact} />
           <Button label={photoOnly ? 'Take the photo' : 'Continue'} onPress={openForm} />
+          <Button look="quiet" label="Get help" onPress={contact} />
         </>
       }
     >
@@ -217,8 +217,8 @@ function Paused() {
       onBack={goBack}
       footer={
         <>
-          <Button look="secondary" label="Contact our team" onPress={contact} />
           <Button label="Try again" onPress={openForm} />
+          <Button look="secondary" label="Contact our team" onPress={contact} />
         </>
       }
     >
@@ -253,8 +253,8 @@ function NotAvailable() {
       onBack={goBack}
       footer={
         <>
-          <Button look="secondary" label="Contact our team" onPress={contact} />
           <Button label="Go to Home" onPress={() => router.dismissTo('/home')} />
+          <Button look="secondary" label="Contact our team" onPress={contact} />
         </>
       }
     >

@@ -15,6 +15,7 @@ import { PriceDetails } from '@/components/price-details';
 import { QueryGate } from '@/components/query-gate';
 import { SaveButton } from '@/components/save-button';
 import { Screen } from '@/components/screen';
+import { ShareRows } from '@/components/share-rows';
 import { Sheet } from '@/components/sheet';
 import { GiftDetails, LoanDetails, SwapDetails } from '@/components/way-details';
 import { codeOf, hideItem, photoUrl, type Item } from '@/lib/backend';
@@ -177,6 +178,7 @@ function OtherButtons({ item, isGuest }: { item: Item; isGuest: boolean }) {
       />
       <Sheet visible={open} title="Options for this item" onClose={() => setOpen(false)}>
         <ProblemBanner problem={hide.error} />
+        <ShareRows id={item.id} title={item.title} />
         {!isGuest && (
           <LinkRow
             icon="block"

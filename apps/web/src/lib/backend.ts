@@ -1,5 +1,6 @@
 import 'server-only';
 
+import type { ItemFacts } from '@bartr/content';
 import { createClient } from '@supabase/supabase-js';
 
 /** Long enough for a slow evening, short enough that nobody thinks the page is broken. */
@@ -42,6 +43,26 @@ async function call<Answer>(name: string, values: Record<string, unknown>): Prom
   if (error) throw new BackendError(error.code === 'P0001' ? error.message : 'unknown');
   return data as Answer;
 }
+
+export type SharedItem = ItemFacts & {
+  readonly title: string;
+  readonly photos: readonly { readonly id: string }[];
+  readonly lend: { readonly hours: number } | null;
+};
+
+/** What a guest may see. `null` when it is gone, paused, or was never there. */
+export async function getItem(id: string): Promise<SharedItem | null> {
+  try {
+    return await call<SharedItem>('item_v1', { p_item_id: id });
+  } catch (problem) {
+    if (problem instanceof BackendError && problem.message === 'not_found') return null;
+    throw problem;
+  }
+}
+
+/** The photos of published items are public. */
+export const photoAddress = (id: string) =>
+  `${process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''}/storage/v1/object/public/listing-photos/${id}.jpg`;
 
 type Letter = { topic: string; email: string; words: string; details: Record<string, string> };
 

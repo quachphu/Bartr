@@ -49,8 +49,9 @@
     "preferences/visible": ["1.27"],
     "preferences/review": ["1.28"],
     "preferences/done": ["1.29"],
+    "policies/new": ["18.15"],
     "policies/[document]": ["16.24", "16.25", "16.26"],
-    "(tabs)/home": ["2.01", "2.11", "2.12", "2.18"],
+    "(tabs)/home": ["2.01", "2.11", "2.12", "2.18", "18.02", "18.03"],
     "(tabs)/profile": ["14.01"],
     "(tabs)/list": ["4.01"],
     "new-item/photos": ["4.02", "4.03", "4.12", "4.13", "4.21", "18.16"],
@@ -64,7 +65,7 @@
     "new-item/swap": ["4.29", "14.40"],
     "new-item/gift": ["4.31"],
     "new-item/preview": ["4.09", "4.16", "4.27", "4.34", "4.36", "4.35"],
-    "new-item/published": ["4.10", "4.44", "4.50", "4.47"],
+    "new-item/published": ["4.10", "4.44", "4.50", "4.47", "4.17"],
     "items/[id]": [
       "3.01",
       "3.03",
@@ -299,6 +300,9 @@
   },
   "leftOut": {
     "everywhere": {},
+    "18.15": {
+      "Read the full Terms": "The app puts the name of the document into the button"
+    },
     "2.11": {
       "Free": "An example item or folder",
       "Free (2)": "An example item or folder",
@@ -379,12 +383,8 @@
     "4.07": {
       "Offer it in more than one way": "The first version has one way for each item. Selling and lending need it first"
     },
-    "4.44": {
-      "Share this listing": "An item has no public page yet, so a link would open nothing"
-    },
-    "4.50": {
-      "Share this listing": "An item has no public page yet, so a link would open nothing"
-    },
+    "4.44": {},
+    "4.50": {},
     "3.07": {
       "$…": "The page does not know what the item was, so it has no similar items",
       "$… (2)": "The page does not know what the item was, so it has no similar items",
@@ -406,9 +406,9 @@
       "Cream sweater": "An example item"
     },
     "14.12": {
-      "Action": "An item has no public page yet, so a link would open nothing",
       "1 offer to buy": "Each offer has its own row, with the name of the student",
-      "1 request to borrow": "Each request has its own row, with the name of the student"
+      "1 request to borrow": "Each request has its own row, with the name of the student",
+      "Action": "A layer name of the share button. In the app it is called \"Share your listing\""
     },
     "16.15": {
       "Read how we use AI": "The document about AI is a draft. The screen links to the Privacy Policy"
@@ -423,14 +423,8 @@
       "Free (2)": "An example item or folder",
       "Borrow for one evening": "The chip \"Borrow\" shows the same items"
     },
-    "3.39": {
-      "Copy the link": "An item has no public page yet, so a link would open nothing",
-      "Share in another app": "An item has no public page yet, so a link would open nothing"
-    },
-    "3.40": {
-      "Copy the link": "An item has no public page yet, so a link would open nothing",
-      "Share in another app": "An item has no public page yet, so a link would open nothing"
-    },
+    "3.39": {},
+    "3.40": {},
     "2.02": {
       "wool": "An example search",
       "black dress": "An example search",
@@ -799,9 +793,7 @@
       "Legal name": "Changed in Settings, or in the form of Stripe",
       "Withdraw": "The page Payments has this button, where the amount is shown"
     },
-    "4.10": {
-      "Share this listing": "An item has no public page yet, so a link would open nothing"
-    },
+    "4.10": {},
     "3.01": {
       "Action": "Its button is \"Options for …\" with the name of the item",
       "1 of 3": "The photo itself opens the large photo",
@@ -921,9 +913,7 @@
     "15.41": {
       "(the whole screen)": "Loading is a state without a button"
     },
-    "4.47": {
-      "Share this listing": "An item has no public page yet, so a link would open nothing"
-    },
+    "4.47": {},
     "10.01": {
       "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
       "A": "The whole row with the name opens the profile"
@@ -1194,6 +1184,15 @@
     "11.15": {
       "Photo 1": "The page shows the photos of the pickup and of the return",
       "Send to Leila": "The app puts the name into the button"
+    },
+    "4.17": {
+      "Story": "The picture for a story (4.18) is not built yet",
+      "Messages": "The list of apps on the phone has it, and BARTR never learns which one is chosen",
+      "Email": "The list of apps on the phone has it, and BARTR never learns which one is chosen",
+      "Save the picture": "The picture for a story (4.18) is not built yet",
+      "Send in a BARTR message": "A chat always belongs to one item and its owner, so there is no list of people to send it to",
+      "Copy link": "Both pages use the same words: \"Copy the link\" and \"Share in another app\", as in 3.39",
+      "More": "Both pages use the same words: \"Copy the link\" and \"Share in another app\", as in 3.39"
     }
   }
 }

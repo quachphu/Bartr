@@ -13,6 +13,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { Screen } from '@/components/screen';
+import { UpdateGate } from '@/components/update-gate';
 import { AccountDraftProvider } from '@/features/account/account-draft';
 import { useIsDark, useLook } from '@/lib/look';
 import { createQueryClient } from '@/lib/queries';
@@ -42,9 +43,11 @@ export default function RootLayout() {
         <AccountDraftProvider>
           <ThemeProvider value={navigation}>
             <StatusBar style={isDark ? 'light' : 'dark'} />
-            <Stack
-              screenOptions={{ headerShown: false, animation: stillScreens ? 'none' : 'default' }}
-            />
+            <UpdateGate>
+              <Stack
+                screenOptions={{ headerShown: false, animation: stillScreens ? 'none' : 'default' }}
+              />
+            </UpdateGate>
           </ThemeProvider>
         </AccountDraftProvider>
       </QueryClientProvider>

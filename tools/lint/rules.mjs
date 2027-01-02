@@ -162,6 +162,57 @@ export const rules = {
     },
   ),
 
+  'main-button-first': rule(
+    'In Figma the main button is always first: primary or danger, then secondary, then quiet. Change the order.',
+    (context) => {
+      const places = { primary: 0, danger: 0, secondary: 1, quiet: 2 };
+      /** The buttons that one child can show. Undefined: it is something else. */
+      const buttons = (node) => {
+        if (node.type === 'JSXExpressionContainer') return buttons(node.expression);
+        if (node.type === 'LogicalExpression') return buttons(node.right);
+        if (node.type === 'ConditionalExpression') {
+          const both = [buttons(node.consequent), buttons(node.alternate)];
+          return both.every((part) => part === undefined) ? undefined : both.flat().filter(Boolean);
+        }
+        if (node.type === 'JSXElement' && node.openingElement.name.name === 'Button') return [node];
+      };
+      const looks = (button) => {
+        const look = button.openingElement.attributes.find(({ name }) => name?.name === 'look');
+        const value = look?.value?.expression ?? look?.value;
+        const all =
+          value?.type === 'ConditionalExpression' ? [value.consequent, value.alternate] : [value];
+        return all.map((one) => places[one?.value ?? 'primary'] ?? 0);
+      };
+      const check = ({ children }) => {
+        let last = 0;
+        for (const child of children) {
+          if (child.type === 'JSXText' && child.value.trim() === '') continue;
+          const found = buttons(child);
+          if (!found) last = 0;
+          const wrong = found?.find((button) => Math.max(...looks(button)) < last);
+          if (wrong) context.report({ node: wrong, messageId: 'found' });
+          if (found?.length) last = Math.max(last, ...found.flatMap(looks));
+        }
+      };
+      return { JSXElement: check, JSXFragment: check };
+    },
+  ),
+
+  'no-capital-inside': rule(
+    'momentWords starts with a capital letter ("Tomorrow at 6:00 PM"). Inside a sentence use inSentence.',
+    (context) => ({
+      TemplateLiteral({ expressions, quasis }) {
+        expressions.forEach((node, index) => {
+          const isMoment = node.type === 'CallExpression' && calledName(node) === 'momentWords';
+          const before = quasis[index].value.raw.trim();
+          if (isMoment && before !== '' && !before.endsWith('.')) {
+            context.report({ node, messageId: 'found' });
+          }
+        });
+      },
+    }),
+  ),
+
   'explain-disable': rule(
     'Fix the cause. If the rule is truly wrong here, name the rule and give the reason: eslint-disable-next-line rule-name -- reason',
     (context) => ({

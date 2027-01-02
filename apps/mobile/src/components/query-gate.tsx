@@ -1,4 +1,5 @@
 import type { UseQueryResult } from '@tanstack/react-query';
+import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
@@ -47,6 +48,12 @@ export function QueryGate<Data>({ query, children, title, back = true }: QueryGa
           text={text}
           action="Try again"
           onAction={() => void query.refetch()}
+          // Figma 18.02. Help is on the phone, so it opens also when our service does not answer.
+          more={
+            code === 'offline'
+              ? undefined
+              : { label: 'Get help', onPress: () => router.push('/help') }
+          }
         />
       )}
     </Screen>

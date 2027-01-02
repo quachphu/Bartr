@@ -8,8 +8,12 @@ import { backendPort, helperPort } from './ports.mjs';
 const codes = new Map();
 const backend = await startBackend({
   port: backendPort,
+  everything: true,
   onCode: (email, code) => void codes.set(email, code),
 });
+
+// Everybody who shares an item here may earn.
+backend.stripe.says('ready');
 
 createServer(async (request, response) => {
   const { pathname, searchParams } = new URL(request.url ?? '/', 'http://localhost');

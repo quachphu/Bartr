@@ -9,6 +9,7 @@ import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
 import { ItemSummary, TwoItems } from '@/components/item-sides';
 import { LinkRow } from '@/components/list-row';
+import { MyListingRow } from '@/components/my-listing-row';
 import { PersonRow } from '@/components/person-row';
 import { ProblemBanner } from '@/components/problem-banner';
 import { ProblemRow } from '@/components/problem-row';
@@ -159,6 +160,7 @@ function AgreedExchange({ exchange }: { exchange: Exchange }) {
       />
       <PersonRow person={other} />
       <ExchangeMessage exchange={exchange} />
+      <MyListingRow exchange={exchange} />
       <Options exchange={exchange} isGiftForMe={kind === 'gift' && !is_owner} />
       <ProblemRow exchange={id} />
     </Screen>

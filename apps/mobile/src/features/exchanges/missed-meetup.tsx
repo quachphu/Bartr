@@ -5,12 +5,13 @@ import { Button } from '@/components/button';
 import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
 import { LinkRow } from '@/components/list-row';
+import { MyListingRow } from '@/components/my-listing-row';
 import { ProblemRow } from '@/components/problem-row';
 import { Screen } from '@/components/screen';
 import type { Exchange } from '@/lib/backend';
 import { enter } from '@/lib/enter';
 
-/** Figma 6.16, 8.13, 12.33 and 12.35. */
+/** Figma 6.16, 8.13, 11.23, 12.33 and 12.35. */
 export function MissedMeetup({ exchange }: { exchange: Exchange }) {
   const { id, other, kind, is_owner } = exchange;
   const exchanges = () => enter('/exchanges');
@@ -30,6 +31,7 @@ export function MissedMeetup({ exchange }: { exchange: Exchange }) {
         detail={exchange.loan ? 'On the same day. After it, the loan ends' : undefined}
         onPress={() => router.push(`/exchanges/place?id=${id}`)}
       />
+      <MyListingRow exchange={exchange} />
       <LinkRow
         danger
         icon="close"
