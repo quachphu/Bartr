@@ -31,6 +31,7 @@ import { useExchangeStep } from '@/lib/queries';
 
 import { DoneExchange } from './done-exchange';
 import { EndedExchange } from './ended-exchange';
+import { LoanNow } from './loan-now';
 import { MeetupDay } from './meetup-day';
 import { MissedMeetup } from './missed-meetup';
 import { PaymentRunning, SalePayment } from './sale-payment';
@@ -45,10 +46,13 @@ export function ExchangeScreen({ id }: { id: string }) {
 }
 
 function ExchangeNow({ exchange }: { exchange: Exchange }) {
-  const { state, plan, idea, me, them, payment } = exchange;
-  if (state === 'done') return <DoneExchange exchange={exchange} />;
+  const { state, plan, idea, me, them, payment, loan } = exchange;
   if (state === 'cancelled') return <EndedExchange exchange={exchange} />;
-  if (payment?.state === 'taking') return <PaymentRunning exchange={exchange} payment={payment} />;
+  if (state === 'open' && payment?.state === 'taking') {
+    return <PaymentRunning exchange={exchange} payment={payment} />;
+  }
+  if (loan) return <LoanNow exchange={exchange} loan={loan} />;
+  if (state === 'done') return <DoneExchange exchange={exchange} />;
   if (payment && needsPayment(exchange))
     return <SalePayment exchange={exchange} payment={payment} />;
   if (plan && (isMeetupTime(plan.starts_at) || me.arrived_at)) {

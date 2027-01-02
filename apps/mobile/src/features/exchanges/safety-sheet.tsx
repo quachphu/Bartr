@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { Linking } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -12,13 +13,15 @@ type SafetySheetProps = { exchange: Exchange; plan: Plan; visible: boolean; onCl
 
 /** Figma 8.16. Leaving is always possible, needs no reason and is never held against anybody. */
 export function SafetySheet({ exchange, plan, visible, onClose }: SafetySheetProps) {
-  const { id, other, police_phone: police } = exchange;
+  const { id, other, police_phone: police, loan } = exchange;
+  // The item is still with the borrower, so the loan goes on. Our team helps with the return.
+  const isOut = loan !== null && loan.picked_up_at !== null;
   const leave = useExchangeStep(() => cancelExchange(id, 'unsafe'));
   return (
     <Sheet
       visible={visible}
       title="Your safety comes first"
-      text="You may leave now. It never counts against you."
+      text={`You may leave now. It never counts against you.${isOut ? ' Our team then helps with the return of the item.' : ''}`}
       onClose={onClose}
     >
       <LinkRow
@@ -42,12 +45,23 @@ export function SafetySheet({ exchange, plan, visible, onClose }: SafetySheetPro
         onPress={() => void tellFriend(plan, other.preferred_name)}
       />
       <ProblemBanner problem={leave.error} />
-      <Button
-        look="danger"
-        label="Leave and end the exchange"
-        loading={leave.isPending}
-        onPress={() => leave.mutate()}
-      />
+      {isOut ? (
+        <Button
+          look="danger"
+          label="Leave and tell our team"
+          onPress={() => {
+            onClose();
+            router.push(`/exchanges/problem?id=${id}&reason=unsafe`);
+          }}
+        />
+      ) : (
+        <Button
+          look="danger"
+          label="Leave and end the exchange"
+          loading={leave.isPending}
+          onPress={() => leave.mutate()}
+        />
+      )}
       <Button look="quiet" label="I feel safe" onPress={onClose} />
     </Sheet>
   );

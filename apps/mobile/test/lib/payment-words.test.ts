@@ -1,5 +1,5 @@
 import type { MoneyLine, SaleLine } from '@/lib/backend';
-import { amountWords, saleSteps, stateWords } from '@/lib/payment-words';
+import { amountWords, saleSteps, stateWords, forWords, titleOf } from '@/lib/payment-words';
 
 const line = (kind: MoneyLine['kind'], state: MoneyLine['state'], cents = 0) =>
   ({ kind, state, cents }) as MoneyLine;
@@ -60,4 +60,29 @@ test('the steps of a sale never say that money is there before it is', () => {
   const late = saleSteps(sold({ name: null, ready_at: null }), new Date(april(14, 14)).getTime());
   expect(late[0]?.title).toBe('The buyer confirmed the payment');
   expect(late.at(-1)?.text).toBe('When the card money arrives');
+});
+
+test('a loan says what each amount is for', () => {
+  const loan = (changes: Partial<SaleLine>) => sold({ title: 'Linen blazer', ...changes });
+  expect(titleOf(loan({ part: null }))).toBe('Linen blazer');
+  expect(titleOf(loan({ part: 'price' }))).toBe('Loan: Linen blazer');
+  expect(titleOf(loan({ part: 'hold', state: 'held' }))).toBe('Card hold: Linen blazer');
+  expect(titleOf(loan({ part: 'hold', state: 'paid' }))).toBe('Damage or loss: Linen blazer');
+  expect(titleOf(loan({ part: 'later' }))).toBe('Damage or loss: Linen blazer');
+  expect(forWords(loan({ part: null }))).toBe('Linen blazer, sold to Daniel');
+  expect(forWords(loan({ part: 'price' }))).toBe('Linen blazer, lent to Daniel');
+  expect(forWords(loan({ part: 'later', name: null }))).toBe('Linen blazer, lent to a student');
+});
+
+test('the lender waits only for the card money, and damage has its own steps', () => {
+  const now = { report_until: april(13), confirmed_at: april(13) };
+  expect(titles(sold({ part: 'price', ...now }), 13)).toEqual([
+    'Daniel confirmed the payment: done',
+    'You both confirmed the pickup: done',
+    'Ready to withdraw: now',
+  ]);
+  expect(titles(sold({ part: 'hold', ...now }), 20)).toEqual([
+    'An amount for damage or loss was charged: done',
+    'Ready to withdraw: now',
+  ]);
 });

@@ -9,9 +9,12 @@ import { buffer } from 'node:stream/consumers';
 import { handleApplication } from '../../supabase/functions/applications/handler.ts';
 import {
   factsOf,
+  makePayer,
   readPayment,
   startHold,
+  stripeFor,
   takePayment,
+  useCard,
 } from '../../supabase/functions/_shared/stripe.ts';
 import { handleConnectSession } from '../../supabase/functions/connect-session/handler.ts';
 import { handleEarningsCheck } from '../../supabase/functions/earnings-check/handler.ts';
@@ -125,7 +128,11 @@ function practiceStripe() {
  * So the card answers when the app asks our server how the payment is.
  */
 function practicePayments() {
-  /** @type {Map<string, {id: string, status: string, amount: number, amount_received: number, client_secret: string, latest_charge: object | null}>} */
+  // The errors of the same Stripe package that our server functions use. This made-up key calls nobody.
+  const { errors } = /** @type {typeof import('stripe').default} */ (
+    stripeFor('sk_test_practice', 'local').constructor
+  );
+  /** @type {Map<string, {id: string, status: string, amount: number, amount_received: number, capture_method: string, client_secret: string, payment_method: string | null, latest_charge: object | null}>} */
   const all = new Map();
   /** @type {'good' | 'refused' | 'away'} */
   let card = 'good';
@@ -147,33 +154,55 @@ function practicePayments() {
     return Object.assign(payment, typeof changes === 'function' ? changes(payment) : changes);
   };
   const holding = { card: { capture_before: Math.floor(Date.now() / 1000) + week } };
+  const paid = (id, amount) => ({
+    status: 'succeeded',
+    amount_received: amount,
+    latest_charge: {
+      id: `ch_${id}`,
+      balance_transaction: { fee: Math.round(amount * 0.029) + 30, available_on: inDays(2) },
+    },
+  });
+  /** A card said yes: a hold, or a charge when the amount is taken at once. */
+  const use = (id, method) =>
+    change(id, /^requires_payment_method$/, ({ amount, capture_method }) => ({
+      payment_method: method,
+      ...(capture_method === 'automatic'
+        ? paid(id, amount)
+        : {
+            status: 'requires_capture',
+            latest_charge: { payment_method_details: holding },
+          }),
+    }));
   const stripe = /** @type {import('stripe').default} */ (
     /** @type {unknown} */ ({
       paymentIntents: {
-        create: async ({ amount }, { idempotencyKey }) => {
+        create: async ({ amount, capture_method }, { idempotencyKey }) => {
           if (card === 'away') throw new Error('Stripe does not answer');
           const id = `pi_practice_${idempotencyKey.replace(/\W/g, '')}`;
           const begun = { status: 'requires_payment_method', amount, amount_received: 0 };
+          const empty = { payment_method: null, latest_charge: null };
           if (!all.has(id)) {
-            all.set(id, { id, ...begun, client_secret: `${id}_secret`, latest_charge: null });
+            all.set(id, { id, ...begun, capture_method, client_secret: `${id}_secret`, ...empty });
           }
           return all.get(id);
         },
         retrieve: async (id) => change(id, null, {}),
-        capture: async (id) =>
-          change(id, /^requires_capture$/, ({ amount }) => ({
-            status: 'succeeded',
-            amount_received: amount,
-            latest_charge: {
-              id: `ch_${id}`,
-              balance_transaction: {
-                fee: Math.round(amount * 0.029) + 30,
-                available_on: inDays(2),
-              },
-            },
-          })),
+        /** The saved card of a borrower, without the sheet. */
+        confirm: async (id, { payment_method }) => {
+          if (card === 'refused') {
+            throw new errors.StripeCardError({ type: 'card_error', code: 'card_declined' });
+          }
+          return use(id, payment_method);
+        },
+        capture: async (id, { amount_to_capture }) =>
+          change(id, /^requires_capture$/, ({ amount }) => paid(id, amount_to_capture ?? amount)),
         cancel: async (id) => change(id, /^requires_/, { status: 'canceled' }),
       },
+      customers: {
+        create: async (_details, { idempotencyKey }) => ({ id: named('cus', idempotencyKey) }),
+        del: async () => ({}),
+      },
+      paymentMethods: { detach: async () => ({}) },
       balanceSettings: { update: async () => ({}) },
       transfers: {
         create: async (_details, { idempotencyKey }) => ({ id: named('tr', idempotencyKey) }),
@@ -214,10 +243,7 @@ function practicePayments() {
     stripe,
     closeSheet(/** @type {string} */ id) {
       if (card !== 'good' || all.get(id)?.status !== 'requires_payment_method') return;
-      change(id, null, {
-        status: 'requires_capture',
-        latest_charge: { payment_method_details: holding },
-      });
+      use(id, `pm_practice_${id.replace(/\W/g, '')}`);
     },
     card: (/** @type {typeof card} */ what) => void (card = what),
     bank: (/** @type {typeof bank} */ what) => void (bank = what),
@@ -430,12 +456,20 @@ export async function startBackend({
     payment: (request) =>
       handlePayment(request, {
         studentOf,
-        begin: (student, exchange, total) =>
+        begin: (student, exchange, total, agreed) =>
           ask('begin_payment_v1', {
             p_student: student,
             p_exchange: exchange,
             p_total_cents: total,
+            p_agreed: agreed,
           }),
+        payer: async (student, email) =>
+          ask('save_payer_v1', {
+            p_student: student,
+            p_customer: await makePayer(payments.stripe, student, email),
+          }),
+        use: ({ id, card }, intent) =>
+          useCard(payments.stripe, intent, card ?? '', { alone: false, once: id }),
         start: (payment) => startHold(payments.stripe, payment),
         saveIntent: (payment, intent) =>
           ask('save_payment_intent_v1', { p_payment: payment, p_intent: intent }),

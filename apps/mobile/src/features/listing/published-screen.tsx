@@ -15,13 +15,17 @@ const words: Record<Way, { title: string; text: string }> = {
     title: 'Your listing is published',
     text: 'Thank you. Students on your campus can see it now.',
   },
+  borrow: {
+    title: 'Your listing is published',
+    text: 'Thank you. We will inform you about every request, and you decide who may borrow it.',
+  },
   gift: {
     title: 'Your gift is published',
     text: 'Thank you. Students on your campus can see it now, and you choose who receives it.',
   },
 };
 
-/** Figma 4.10, 4.44 and 4.50. */
+/** Figma 4.10, 4.44, 4.47 and 4.50. */
 export function PublishedScreen({ way, id }: { way: Way; id?: string }) {
   return (
     <Screen

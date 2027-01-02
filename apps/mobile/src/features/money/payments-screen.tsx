@@ -59,7 +59,9 @@ function Payments({ money }: { money: Money }) {
           <LinkRow
             icon="clock"
             title="Not ready yet"
-            detail={next.state === 'soon' ? 'About 2 business days after a sale' : stateWords(next)}
+            detail={
+              next.state === 'soon' ? 'About 2 business days after the meetup' : stateWords(next)
+            }
             value={showMoney(soon_cents)}
             onPress={() => router.push(`/payments/${next.id}`)}
           />
@@ -98,7 +100,7 @@ function Payments({ money }: { money: Money }) {
         <EmptyState
           icon="card"
           title="No payments yet"
-          text="When you sell an item, your payment appears here."
+          text="When you sell or lend an item, your payment appears here."
           {...(isSelling && {
             action: 'List an item',
             onAction: () => router.dismissTo('/list'),

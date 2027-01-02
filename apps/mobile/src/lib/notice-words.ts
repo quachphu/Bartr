@@ -202,6 +202,105 @@ export function noticeWords({ kind, about, title, name: from }: Notice): Words {
         text: 'You can withdraw them to your bank',
         place: '/payments/reminder',
       };
+    case 'loan_request':
+      return {
+        title: `${name} would like to borrow your item`,
+        text: `${item}. You have 48 hours to answer.`,
+        place: offer,
+      };
+    case 'loan_days':
+      return { title: `${name} suggests other days`, text: item, place: offer };
+    case 'loan_started':
+      return { title: 'The loan has started', text: item, place: exchange };
+    case 'return_soon':
+      return {
+        title: 'Please return the item soon',
+        text: `${item}. The return time cannot be extended.`,
+        place: exchange,
+      };
+    case 'loan_overdue':
+      return {
+        title: 'A borrowed item is overdue',
+        text: `${item}. Please meet as soon as possible.`,
+        place: exchange,
+      };
+    case 'item_returned':
+      return { title: 'The item has been returned', text: item, place: exchange };
+    case 'loan_inspect':
+      return {
+        title: `${name} chose “Inspect later”`,
+        text: `${item}. Your card hold stays active until then.`,
+        place: exchange,
+      };
+    case 'loan_done':
+      return {
+        title: 'Your loan is complete',
+        text: `${item}. The card hold ends now.`,
+        place: exchange,
+      };
+    case 'damage_reported':
+      return {
+        title: `${name} reported damage`,
+        text: `${item}. Please answer within 24 hours.`,
+        place: exchange,
+      };
+    case 'loan_broken':
+      return {
+        title: `${name} told you about damage`,
+        text: `${item}. You can look at it at the return.`,
+        place: '/cases',
+      };
+    case 'loan_lost':
+      return {
+        title: `${name} cannot return the item`,
+        text: `${item}. Please tell us your view.`,
+        place: exchange,
+      };
+    case 'loan_missing':
+      return {
+        title: 'We opened a missing item case',
+        text: `${item}. Please tell us what happened.`,
+        place: exchange,
+      };
+    case 'loan_decided':
+      return { title: 'There is a decision about your loan', text: item, place: exchange };
+    case 'review_asked':
+      return {
+        title: `${name} asked for one more review`,
+        text: `${item}. Another person looks at it.`,
+        place: exchange,
+      };
+    case 'new_hold':
+      return {
+        title: 'Please confirm a new card hold',
+        text: `${item}. It is not a charge.`,
+        place: `/exchanges/pay?id=${about.exchange_id ?? ''}`,
+      };
+    case 'hold_ended':
+      return {
+        title: 'The card hold has ended',
+        text: `${item}. The question stays open.`,
+        place: exchange,
+      };
+    case 'charge_planned':
+      return {
+        title: 'We plan to charge your card',
+        text: `${item}. You have 48 hours to object.`,
+        place: exchange,
+      };
+    case 'amount_open':
+      // Both students receive it, and the page knows who of them pays.
+      return {
+        title: 'One amount is still open',
+        text: `${item}. The card refused it two times.`,
+        place: exchange,
+      };
+    case 'amount_paid':
+      return {
+        title: 'The decided amount was paid',
+        text: item,
+        place: exchange,
+      };
     case 'exchange_done':
       return { title: 'Your exchange is complete', text: 'Both of you confirmed', place: exchange };
   }

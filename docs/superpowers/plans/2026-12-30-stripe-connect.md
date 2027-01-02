@@ -164,7 +164,7 @@ fails, stop and ask.
 - [x] Write tests with a changed clock: 36, 24, 12 and 6 hours before `capture_before`. A refused new hold keeps the old one. Without a saved decision the last step **releases**, also when the item is missing. Only the decided part is taken, once.
 - [x] Write tests: after the hold ended, a charge needs a decision, a message and 48 hours; a refused charge becomes a debt of the borrower, and nothing is paid to the lender from company or student money.
 - [x] See them fail. Build. Run `npm run test:stripe`. Commit. Files: `*_loans.sql`, `*_loan_decisions.sql`, `tools/stripe/test-loans.mjs`.
-- [ ] The screens 10.01 to 11.34.
+- [x] The screens 10.01 to 11.34, in `features/exchanges/loan-*.tsx`, `features/offers/` and `features/listing/`. Test: `apps/mobile/e2e/borrowing.spec.ts`.
 
 ### Task 7: Transfer and withdraw
 

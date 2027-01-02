@@ -14,7 +14,7 @@ import { Timeline } from '@/components/timeline';
 import type { SaleLine } from '@/lib/backend';
 import { goBack } from '@/lib/go-back';
 import { showMoney } from '@/lib/money';
-import { amountWords, saleSteps } from '@/lib/payment-words';
+import { amountWords, forWords, saleSteps } from '@/lib/payment-words';
 
 import { MoneyGate } from './money-gate';
 import { BankReview, PartTaken, RefundDetails } from './refund-details';
@@ -52,7 +52,7 @@ const Unknown = () => (
 );
 
 function Sold({ line }: { line: SaleLine }) {
-  const { cents, number, exchange_id, state, name } = line;
+  const { cents, number, exchange_id, state } = line;
   return (
     <Screen title={title} onBack={goBack}>
       <View>
@@ -61,7 +61,7 @@ function Sold({ line }: { line: SaleLine }) {
           {state === 'returned' ? showMoney(cents) : amountWords(cents)}
         </AppText>
         <AppText kind="bodySm" color="textSecondary">
-          {`${line.title}, sold to ${name ?? 'a student'}`}
+          {forWords(line)}
         </AppText>
       </View>
       <Timeline steps={saleSteps(line)} />

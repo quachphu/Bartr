@@ -103,6 +103,7 @@ test('not sure is an honest answer, and measurements become numbers', () => {
 test('a published item opens in the same form', () => {
   const item: OwnItem = {
     ...itemOf({ ...full, way: 'gift' }),
+    lend: null,
     id: 'item-1',
     ways: ['gift'],
     price: null,
@@ -156,4 +157,30 @@ test('a price is whole cents, and a wrong one is never guessed', () => {
   const item = itemOf({ ...full, way: 'sell', price: '25.50' });
   expect(item).toMatchObject({ sell: { cents: 2550 }, swap: null, gift: null });
   expect(itemOf({ ...full, way: 'gift', price: '25' }).sell).toBeNull();
+});
+
+test('a rental price may be zero, and the value of the item may not', () => {
+  const draft = { ...full, way: 'borrow' as const };
+  expect(missingWay(draft)).toEqual(['the value of the item', 'a rental price']);
+  const loan = { ...draft, value: '30', rental: '0' };
+  expect(missingWay(loan)).toEqual([]);
+  expect(itemOf(loan)).toMatchObject({
+    ...{ lend: { cents: 0, value_cents: 3000, hours: 72 } },
+    ...{ sell: null, swap: null, gift: null },
+  });
+  expect(missingWay({ ...loan, value: '0' })).toEqual(['the value of the item']);
+  expect(itemOf({ ...loan, way: 'swap' }).lend).toBeNull();
+});
+
+test('an item to lend opens again with its amounts and its blocked days', () => {
+  const item = {
+    ...itemOf({ ...full, way: 'borrow', value: '30', rental: '4' }),
+    ways: ['borrow'],
+    price: { item_cents: 400, fee_cents: 300, total_cents: 700 },
+    lend: { value_cents: 3000, hours: 48, taken_days: [], blocked_days: ['2027-04-20'] },
+  } as unknown as OwnItem;
+  expect(draftOf(item, 'k', 'a')).toMatchObject({
+    ...{ way: 'borrow', price: '', value: '30.00', rental: '4.00' },
+    ...{ hours: 48, blockedDays: ['2027-04-20'] },
+  });
 });

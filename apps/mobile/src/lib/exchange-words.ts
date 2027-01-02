@@ -1,4 +1,4 @@
-import type { Exchange, MyExchanges, Offer, Plan, PlanChoices } from './backend';
+import type { Exchange, Plan, PlanChoices } from './backend';
 import { dayWords } from './item-words';
 import { showMoney } from './money';
 
@@ -53,7 +53,12 @@ export const momentWords = (moment: string, now = new Date()) => {
 export const untilWords = (moment: string, now = new Date()) =>
   `before ${whenWords(moment, now).replace(/^on /, '')}`;
 
-const many = (count: number, word: string) => `${String(count)} ${word}${count === 1 ? '' : 's'}`;
+/** "Until tomorrow at 1:30 PM", at the start of a line. */
+export const untilTime = (moment: string, now = new Date()) =>
+  capital(untilWords(moment, now).replace(/^before /, 'until '));
+
+export const many = (count: number, word: string) =>
+  `${String(count)} ${word}${count === 1 ? '' : 's'}`;
 
 export function leftWords(moment: string, now = new Date()): string {
   const left = Math.max(0, new Date(moment).getTime() - now.getTime());
@@ -65,13 +70,14 @@ export function leftWords(moment: string, now = new Date()): string {
 const lastTimeOfDay = 18;
 const dayKeys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
-/** Every day from today to the last one. */
-export function dayChoices(meetBefore: string, now = new Date()) {
+/** Every day from today to the last one. The pickup of a loan begins with its first day. */
+export function dayChoices(meetBefore: string, now = new Date(), firstDay = '') {
   const last = new Date(meetBefore);
   const days: { day: string; weekday: string; label: string }[] = [];
-  for (let index = now.getHours() < lastTimeOfDay ? 0 : 1; index < 32; index += 1) {
+  for (let index = now.getHours() < lastTimeOfDay ? 0 : 1; index < 64; index += 1) {
     const date = addDays(now, index);
     if (date > last) break;
+    if (dayOf(date) < firstDay) continue;
     const name = index === 0 ? 'Today' : index === 1 ? 'Tomorrow' : undefined;
     days.push({
       day: dayOf(date),
@@ -149,110 +155,43 @@ export function codeOfPicture(text: string, exchange: string): string {
   return name === 'bartr' && owner === exchange && code ? code : 'other';
 }
 
-export type MeetStep = 'photos' | 'check' | 'code';
-/** The next page at the meetup. In a swap both items are photographed first. */
-export function meetStep({ kind, me, them, receives }: Exchange): MeetStep {
-  if (kind === 'swap' && !(me.photos_ok && them?.photos_ok)) return 'photos';
-  return receives.length > 0 && !me.checked_at ? 'check' : 'code';
+/** The bank holds the value of the item, and also the rental price with the service fee. */
+export const isHeld = ({ loan, payment }: Exchange) =>
+  loan?.hold?.state === 'held' && payment?.state === 'held';
+
+export type MeetStep = 'photos' | 'check' | 'pay' | 'code';
+/**
+ * The next page at the meetup. In a swap and a loan, the items are photographed first. `hasPhotos` is only for the
+ * return of a loan: the photos show how the item came back.
+ */
+export function meetStep(exchange: Exchange, hasPhotos = false): MeetStep {
+  const { kind, me, them, receives, loan } = exchange;
+  if (loan?.picked_up_at) return hasPhotos ? 'code' : 'photos';
+  if (kind !== 'gift' && kind !== 'sale' && !(me.photos_ok && them?.photos_ok)) return 'photos';
+  if (receives.length > 0 && !me.checked_at) return 'check';
+  return loan && receives.length > 0 && !isHeld(exchange) ? 'pay' : 'code';
 }
 
-export type DealRow = {
-  key: string;
-  title: string;
-  text: string;
-  photo: string | null;
-  place: string;
-};
-type Groups = { needsYou: DealRow[]; active: DealRow[]; finished: DealRow[] };
-
-const isToday = (moment: string, now: Date) => dayOf(new Date(moment)) === dayOf(now);
+export const isToday = (moment: string, now: Date) => dayOf(new Date(moment)) === dayOf(now);
 export const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 /** What the exchange is about: the item that this student receives, or else gives. */
 export const mainItem = ({ receives, gives }: Exchange) => receives[0] ?? gives[0];
 
-/** A sale whose buyer still has to confirm the payment. Everything else waits for it. */
-export const needsPayment = ({ state, payment }: Exchange) =>
-  state === 'open' && (payment?.state === 'waiting' || payment?.state === 'ended');
+/** A sale whose buyer still has to confirm the payment. Everything else waits for it. A loan is paid later, at the pickup. */
+export const needsPayment = ({ state, kind, payment }: Exchange) =>
+  state === 'open' &&
+  kind !== 'loan' &&
+  (payment?.state === 'waiting' || payment?.state === 'ended');
 
 /** What the item costs the one and brings the other, or "Free". */
-export const dealWords = ({ payment }: Exchange) =>
-  !payment
-    ? 'Free'
-    : payment.is_mine
-      ? `You pay ${showMoney(payment.total_cents)}`
-      : `You receive ${showMoney(payment.item_cents)}`;
-
-/** The three parts of the Exchanges tab. */
-export function dealGroups({ offers, exchanges }: MyExchanges, now = new Date()): Groups {
-  const groups: Groups = { needsYou: [], active: [], finished: [] };
-  const requests = new Map<string, Offer[]>();
-  for (const offer of offers) {
-    const { id, item, other, is_mine, kind, answer_by, price } = offer;
-    const row = { key: id, photo: item.photo, place: `/offers/${id}` };
-    if (is_mine) {
-      const text = `${other.preferred_name} is deciding`;
-      groups.active.push({ ...row, title: item.title, text });
-    } else if (price) {
-      const title = `${other.preferred_name} would like to buy “${item.title}”`;
-      groups.needsYou.push({ ...row, title, text: `You receive ${showMoney(price.item_cents)}` });
-    } else if (kind === 'swap') {
-      const title = `Swap offer from ${other.preferred_name}`;
-      const text = answer_by ? `${leftWords(answer_by, now)} to answer` : 'Your answer is needed';
-      groups.needsYou.push({ ...row, title, text });
-    } else {
-      requests.set(item.id, [...(requests.get(item.id) ?? []), offer]);
-    }
-  }
-  for (const [id, asked] of requests) {
-    const [{ item, other } = offers[0]!] = asked;
-    const who = asked.length === 1 ? other.preferred_name : `${String(asked.length)} students`;
-    groups.needsYou.push({
-      key: id,
-      title: `${who} asked for “${item.title}”`,
-      text: 'Please choose who receives it',
-      photo: item.photo,
-      place: `/my-items/offers?item=${id}`,
-    });
-  }
-  for (const exchange of exchanges) addExchange(groups, exchange, now);
-  return groups;
-}
-
-function addExchange(groups: Groups, exchange: Exchange, now: Date): void {
-  const { id, state, plan, idea, other, payment } = exchange;
-  const name = other.preferred_name;
-  const item = mainItem(exchange);
-  const row = { key: id, photo: item?.photo ?? null, place: `/exchanges/${id}` };
-  const title = item?.title ?? 'Exchange';
-  if (state !== 'open') {
-    groups.finished.push({ ...row, title, text: endWords(exchange) });
-  } else if (payment?.state === 'taking') {
-    groups.active.push({ ...row, title, text: 'The payment is being completed' });
-  } else if (needsPayment(exchange)) {
-    if (payment?.is_mine) {
-      groups.needsYou.push({ ...row, title: `Confirm your payment to ${name}`, text: title });
-    } else {
-      groups.active.push({ ...row, title, text: `${name} confirms the payment` });
-    }
-  } else if (idea && !idea.is_mine) {
-    groups.needsYou.push({
-      ...row,
-      title: `${name} suggests a meetup`,
-      text: capital(whenWords(idea.starts_at, now)),
-      place: `/exchanges/meetup?id=${id}`,
-    });
-  } else if (plan) {
-    const when = `Meet ${name} ${whenWords(plan.starts_at, now)}`;
-    if (isToday(plan.starts_at, now) || new Date(plan.starts_at) < now) {
-      groups.needsYou.push({ ...row, title: when, text: plan.place.name });
-    } else {
-      groups.active.push({ ...row, title, text: when });
-    }
-  } else if (idea) {
-    groups.active.push({ ...row, title, text: `Your plan is with ${name}` });
-  } else {
-    groups.needsYou.push({ ...row, title: `Plan the meetup with ${name}`, text: title });
-  }
+export function dealWords({ payment, loan, is_owner }: Exchange): string {
+  if (loan && !is_owner) return `You pay ${showMoney(loan.total_cents)} at the pickup`;
+  if (loan?.rental_cents === 0) return 'You ask for no rental price';
+  if (loan) return `You receive ${showMoney(loan.rental_cents)}`;
+  if (!payment) return 'Free';
+  return payment.is_mine
+    ? `You pay ${showMoney(payment.total_cents)}`
+    : `You receive ${showMoney(payment.item_cents)}`;
 }
 
 /** One line about an exchange that is over. */
@@ -260,17 +199,19 @@ export function endWords(exchange: Exchange): string {
   const { state, kind, is_owner, receives, ended_at, created_at } = exchange;
   const day = dayWords(ended_at ?? created_at);
   if (state === 'cancelled') return `Ended on ${day}`;
+  if (kind === 'loan') return is_owner ? `Lent until ${day}` : `Returned on ${day}`;
   if (kind === 'swap') return `Swapped on ${day}`;
   if (kind === 'sale') return is_owner ? `Sold on ${day}` : `Bought on ${day}`;
   return receives.length > 0 ? `Received on ${day}` : `Given away on ${day}`;
 }
 
+const meetupTitle = (name: string) => `BARTR meetup with ${name}`;
 const calendarTime = (moment: number) =>
   new Date(moment).toISOString().replace(/[-:]|\.\d{3}/g, '');
-const entryOf = (plan: Plan, name: string) => {
+const entryOf = (plan: Plan, title: string) => {
   const start = new Date(plan.starts_at).getTime();
   return {
-    title: `BARTR meetup with ${name}`,
+    title,
     place: plan.place.name,
     start: calendarTime(start),
     end: calendarTime(start + 15 * minute),
@@ -278,8 +219,8 @@ const entryOf = (plan: Plan, name: string) => {
 };
 
 /** A new entry in Google Calendar. The student saves it there. */
-export function calendarLink(plan: Plan, name: string): string {
-  const { title, place, start, end } = entryOf(plan, name);
+export function calendarLink(plan: Plan, name: string, title = meetupTitle(name)): string {
+  const { place, start, end } = entryOf(plan, title);
   const words = new URLSearchParams({
     action: 'TEMPLATE',
     text: title,
@@ -290,8 +231,8 @@ export function calendarLink(plan: Plan, name: string): string {
 }
 
 /** The same entry as a file, for the calendar of an iPhone. */
-export function calendarFile(plan: Plan, name: string): string {
-  const { title, place, start, end } = entryOf(plan, name);
+export function calendarFile(plan: Plan, name: string, title = meetupTitle(name)): string {
+  const { place, start, end } = entryOf(plan, title);
   const safe = (words: string) => words.replace(/[\\;,]/g, '\\$&').replace(/\s+/g, ' ');
   return [
     ...['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BARTR//Meetup//EN', 'BEGIN:VEVENT'],

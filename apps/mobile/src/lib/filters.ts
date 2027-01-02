@@ -30,9 +30,15 @@ const plural = (type: string) =>
 const wayTitles: Record<Way, string> = {
   sell: 'Items to buy',
   swap: 'Items to swap',
+  borrow: 'Items to borrow',
   gift: 'Free items',
 };
-const wayNames: Record<Way, string> = { sell: 'to buy', swap: 'swap', gift: 'free' };
+const wayNames: Record<Way, string> = {
+  sell: 'to buy',
+  swap: 'swap',
+  borrow: 'to borrow',
+  gift: 'free',
+};
 
 /** The name of a page that shows one thing. Several choices together are only "Items". */
 export function searchTitle(filters: Filters): string {

@@ -32,8 +32,50 @@ export function PriceRows({ price, receiver, pays = 'You pay' }: PriceRowsProps)
   );
 }
 
+type LoanRowsProps = { price: Price; value: number; lender: string; pays?: string };
+/** A loan has one more line: the card hold. It is not a part of the total. */
+export function LoanRows({
+  price,
+  value,
+  lender,
+  pays = 'Nothing is charged today',
+}: LoanRowsProps) {
+  return (
+    <View>
+      <PriceRow
+        label="Rental price"
+        note={`${lender} receives this`}
+        amount={showMoney(price.item_cents)}
+      />
+      <PriceRow
+        label="Service fee"
+        note="Payments, photo records and support"
+        amount={showMoney(price.fee_cents)}
+      />
+      <PriceRow
+        total
+        label="You pay at the pickup"
+        note={pays}
+        amount={showMoney(price.total_cents)}
+      />
+      <PriceRow
+        hold
+        label="Card hold"
+        note="The item value. Not a charge"
+        amount={showMoney(value)}
+      />
+    </View>
+  );
+}
+
+type PriceDetailsProps = {
+  price: Price;
+  seller: string;
+  /** Only to borrow: what the item is worth. */
+  value?: number;
+};
 /** Figma 3.03. */
-export function PriceDetails({ price, seller }: { price: Price; seller: string }) {
+export function PriceDetails({ price, seller, value }: PriceDetailsProps) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -47,7 +89,11 @@ export function PriceDetails({ price, seller }: { price: Price; seller: string }
         />
       </View>
       <Sheet visible={open} title="What the price includes" onClose={() => setOpen(false)}>
-        <PriceRows price={price} receiver={`${seller} receives`} />
+        {value === undefined ? (
+          <PriceRows price={price} receiver={`${seller} receives`} />
+        ) : (
+          <LoanRows price={price} value={value} lender={seller} />
+        )}
         <AppText kind="bodySm" color="textSecondary">
           If the exchange does not take place, you are not charged.
         </AppText>

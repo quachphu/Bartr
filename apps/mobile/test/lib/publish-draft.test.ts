@@ -24,11 +24,13 @@ jest.mock('@/lib/backend', () => ({
   sendPhoto: jest.fn(),
   publishItem: jest.fn(),
   changeItem: jest.fn(),
+  saveDays: jest.fn(),
   askStripe: jest.fn(),
 }));
 const sendPhoto = jest.mocked(backend.sendPhoto);
 const publishItem = jest.mocked(backend.publishItem);
 const askStripe = jest.mocked(backend.askStripe);
+const saveDays = jest.mocked(backend.saveDays);
 const saved = () => JSON.parse(mockFiles.get('drafts') ?? '[]') as { title: string }[];
 
 beforeEach(async () => {
@@ -101,4 +103,20 @@ test('a seller is asked at Stripe first, because an old answer is not enough', a
   await publishDraft();
   expect(steps).toEqual(['stripe', 'publish']);
   expect(publishItem.mock.lastCall?.[1].sell).toEqual({ cents: 2500 });
+});
+
+test('an item to lend asks Stripe first, and the blocked days follow the listing', async () => {
+  sendPhoto.mockResolvedValueOnce({ id: 'p1' }).mockResolvedValueOnce({ id: 'p2' });
+  publishItem.mockResolvedValue({ id: 'item-1' });
+  saveDays.mockRejectedValueOnce(new backend.BackendError('offline'));
+  changeDraft({ way: 'borrow', value: '30', rental: '4', hours: 48, blockedDays: ['2027-04-20'] });
+
+  // Nothing is lost when the second step fails: the draft is still here, and the key is the same.
+  await expect(publishDraft()).rejects.toMatchObject({ code: 'offline' });
+  expect(saved()).toHaveLength(1);
+  await expect(publishDraft()).resolves.toBe('item-1');
+  expect(askStripe).toHaveBeenCalled();
+  expect(publishItem.mock.calls[0]?.[0]).toBe(publishItem.mock.calls[1]?.[0]);
+  expect(saveDays).toHaveBeenLastCalledWith('item-1', ['2027-04-20'], 48);
+  expect(saved()).toEqual([]);
 });

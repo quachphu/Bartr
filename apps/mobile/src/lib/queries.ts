@@ -16,7 +16,9 @@ import {
   BackendError,
   changeAccount,
   getAccount,
+  getBorrowChoices,
   getCampusPlaces,
+  getLendChoices,
   getCase,
   getCasePhotos,
   getCases,
@@ -90,6 +92,8 @@ const preferencesKey = ['preferences'] as const;
 export const useStart = () => useQuery(startQuery);
 /** The words about buying and selling exist only while the switch is on. */
 export const useCanBuy = () => useStart().data?.switches.paid_deals === true;
+/** The same for borrowing and lending. A loan that began is still shown without it. */
+export const useCanBorrow = () => useStart().data?.switches.borrowing === true;
 export const useMe = () => useQuery(meQuery);
 export const usePreferences = () => useQuery({ queryKey: preferencesKey, queryFn: getPreferences });
 export const useCampusPlaces = () =>
@@ -282,6 +286,16 @@ export function useWithdraw(key: string) {
 /** The limits of a price grow after the first exchanges. */
 export const useSelling = () => useQuery({ queryKey: ['selling'], queryFn: getSelling });
 
+/** Which days the calendars show, and the limits of a loan. */
+export const useLendChoices = () =>
+  useQuery({ queryKey: ['items', 'lend-choices'], queryFn: getLendChoices });
+export const useBorrowChoices = () =>
+  useQuery({
+    queryKey: [...exchangesKey, 'borrow-choices'],
+    queryFn: getBorrowChoices,
+    staleTime: 0,
+  });
+
 /** Saved answers, items and searches change, so all of them are asked again. */
 export function useForget(forget: () => Promise<void>) {
   const client = useQueryClient();
@@ -311,7 +325,8 @@ export function useCaseAction<Input, Answer>(action: (input: Input) => Promise<A
     mutationFn: action,
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: casesKey });
-      void client.invalidateQueries({ queryKey: ['items'] });
+      // An answer about a loan can complete it.
+      refreshExchanges(client);
     },
   });
 }

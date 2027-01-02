@@ -16,6 +16,8 @@ import { goBack } from '@/lib/go-back';
 import { showMoney } from '@/lib/money';
 import { useExchangePhotos } from '@/lib/queries';
 
+import { LoanRecord } from './loan-record';
+
 const numberWords = ({ number }: Exchange) => `D-${String(number)}`;
 
 /** What happened, from what the database saved. */
@@ -24,7 +26,13 @@ function recordOf(exchange: Exchange): TimelineStep[] {
   const later = (...moments: (string | null | undefined)[]) =>
     moments.every(Boolean) ? [...(moments as string[])].sort().at(-1) : undefined;
   const steps: [string, string | null | undefined, string?][] = [
-    [{ sale: 'Offer accepted', swap: 'Terms agreed', gift: 'Student chosen' }[kind], created_at],
+    [
+      {
+        ...{ sale: 'Offer accepted', swap: 'Terms agreed' },
+        ...{ gift: 'Student chosen', loan: 'Request accepted' },
+      }[kind],
+      created_at,
+    ],
     ['Meetup agreed', plan?.starts_at, plan?.place.name],
     ['Both arrived', later(me.arrived_at, them?.arrived_at)],
     ['Photos by both students', later(me.photos_ok_at, them?.photos_ok_at)],
@@ -53,7 +61,13 @@ function recordOf(exchange: Exchange): TimelineStep[] {
 export function RecordScreen({ id }: { id: string }) {
   return (
     <ExchangeGate id={id} title="Exchange record">
-      {(exchange) => <Record exchange={exchange} />}
+      {(exchange) =>
+        exchange.loan ? (
+          <LoanRecord exchange={exchange} loan={exchange.loan} />
+        ) : (
+          <Record exchange={exchange} />
+        )
+      }
     </ExchangeGate>
   );
 }

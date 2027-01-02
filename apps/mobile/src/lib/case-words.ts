@@ -1,6 +1,6 @@
 import type { IconName } from '@bartr/design-tokens';
 
-import type { Case, ProblemReason, QuestionKind, ReportReason } from './backend';
+import type { Case, DamageKind, ProblemReason, QuestionKind, ReportReason } from './backend';
 
 type Reason<Value> = {
   readonly value: Value;
@@ -34,6 +34,29 @@ export const problemReasons = (name: string): readonly Reason<ProblemReason>[] =
   { value: 'other', title: 'Something else', icon: 'help' },
 ];
 
+/** What a lender can report after the return. */
+export const damageKinds: readonly Reason<DamageKind>[] = [
+  { value: 'stain', title: 'Stain or smell', text: 'Cleaning is enough', icon: 'info' },
+  { value: 'small_damage', title: 'Small damage', text: 'A repair can fix it', icon: 'tag' },
+  {
+    value: 'serious_damage',
+    title: 'Serious damage',
+    text: 'The item can no longer be worn',
+    icon: 'alert',
+  },
+];
+/** What a borrower can report while the item is with them. */
+export const lossKinds: readonly Reason<DamageKind>[] = [
+  { value: 'broken', title: 'The item is damaged', icon: 'alert' },
+  { value: 'lost', title: 'It is lost', icon: 'search' },
+  { value: 'stolen', title: 'It was stolen', icon: 'shield' },
+];
+const loanReasons: readonly { value: string; title: string }[] = [
+  ...damageKinds,
+  ...lossKinds,
+  { value: 'missing', title: 'Missing item' },
+];
+
 /** The topics of each form: what the student reads, and what the database keeps. */
 export const topics: Record<QuestionKind, Record<string, string>> = {
   help: {
@@ -62,6 +85,10 @@ export function aboutWords({ kind, reason, item, other }: Case): string {
     case 'problem': {
       const what = problemReasons(other?.preferred_name ?? 'The other student');
       const title = what.find(({ value }) => value === reason)?.title ?? 'A problem';
+      return item ? `${title}: ${item.title}` : title;
+    }
+    case 'loan': {
+      const title = loanReasons.find(({ value }) => value === reason)?.title ?? 'A loan';
       return item ? `${title}: ${item.title}` : title;
     }
     case 'image':

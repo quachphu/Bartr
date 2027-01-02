@@ -16,6 +16,7 @@ import { useCases } from '@/lib/queries';
 const icons: Record<Case['kind'], IconName> = {
   report: 'flag',
   problem: 'exchange',
+  loan: 'calendar',
   image: 'lock',
   help: 'help',
   data: 'user',

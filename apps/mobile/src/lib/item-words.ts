@@ -18,9 +18,19 @@ function longSize({ size, size_is_estimate }: Sized): string {
 }
 
 /** The whole price, or the words that stand in its place. */
-export const priceWords = ({ ways, price }: Pick<Item, 'ways' | 'price'>) =>
-  price ? showMoney(price.total_cents) : ways.includes('gift') ? 'Free' : 'Swap only';
-const wayNames: Record<Way, string> = { sell: 'For sale', swap: 'Swap', gift: 'Give away' };
+export function priceWords({ ways, price }: Pick<Item, 'ways' | 'price'>): string {
+  if (!price) return ways.includes('gift') ? 'Free' : 'Swap only';
+  const total = showMoney(price.total_cents);
+  return ways.includes('borrow') ? `${total} to borrow` : total;
+}
+export const loanPrice = (cents: number, hours: number) =>
+  `${showMoney(cents)} for up to ${String(hours)} hours`;
+const wayNames: Record<Way, string> = {
+  sell: 'For sale',
+  swap: 'Swap',
+  borrow: 'To borrow',
+  gift: 'Give away',
+};
 export const wayWords = (ways: readonly Way[]) => ways.map((way) => wayNames[way]).join(', ');
 
 export function measurementWords(measurements: ItemMeasurements): string {

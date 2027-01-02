@@ -1,3 +1,5 @@
+import { router } from 'expo-router';
+
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
@@ -12,8 +14,17 @@ import { pauseItem, type Exchange } from '@/lib/backend';
 import { enter } from '@/lib/enter';
 import { useExchangeAction, useMyItems } from '@/lib/queries';
 
-function wordsOf({ kind, other, is_owner, end, payment }: Exchange) {
+function wordsOf({ kind, other, is_owner, end, payment, loan }: Exchange) {
   const name = other.preferred_name;
+  if (loan && end?.kind === 'too_late') {
+    return {
+      title: 'This loan has ended',
+      text: `Nobody picked the item up on the first day. ${is_owner ? `${name} was` : 'You were'} not charged.`,
+    };
+  }
+  if (loan && end?.by_me && end.kind !== 'unsafe') {
+    return { title: 'The loan was cancelled', text: `${name} was informed politely.` };
+  }
   if (end?.kind === 'not_paid') {
     return {
       title: 'This exchange has ended',
@@ -67,7 +78,8 @@ function wordsOf({ kind, other, is_owner, end, payment }: Exchange) {
 
 /** Figma 5.29, 6.14, 8.17, 8.23, 9.35 and 12.31. */
 export function EndedExchange({ exchange }: { exchange: Exchange }) {
-  const { id, other, gives, end, payment } = exchange;
+  const { id, other, gives, end, payment, loan, is_owner } = exchange;
+  const [lent] = gives;
   const words = wordsOf(exchange);
   const isUnsafe = end?.by_me === true && end.kind === 'unsafe';
   const exchanges = () => enter('/exchanges');
@@ -92,16 +104,34 @@ export function EndedExchange({ exchange }: { exchange: Exchange }) {
               onPress={() => show.mutate(undefined)}
             />
           )}
+          {loan && is_owner && lent && (
+            <Button
+              look="secondary"
+              label="Manage my listing"
+              onPress={() => router.push(`/my-items/${lent.id}`)}
+            />
+          )}
           {isUnsafe ? (
             <Button look="quiet" label="Go to Home" onPress={() => enter('/home')} />
-          ) : (
+          ) : loan && is_owner ? null : (
             <Button look="quiet" label="Look for another item" onPress={() => enter('/search')} />
           )}
         </>
       }
     >
       <Heading done={end?.by_me && !isUnsafe ? 'check' : 'info'} {...words} />
-      {payment && (
+      {loan && (
+        <InfoRow
+          icon="lock"
+          title={is_owner ? `${other.preferred_name} pays nothing` : 'You pay nothing'}
+          text={
+            loan.hold
+              ? 'The bank releases every amount. This can take a few days.'
+              : 'Nothing was charged before the pickup.'
+          }
+        />
+      )}
+      {payment && !loan && (
         <InfoRow
           icon="lock"
           title={
