@@ -72,13 +72,25 @@
     "the phone cannot choose the amount",
     "an offer keeps its price"
   ],
-  "35": "Loans come last, behind the switch `borrowing`.",
-  "36": [
-    "a loan: a refused second hold leaves the first one, and only a decided part is taken, once"
+  "35": [
+    "the card refuses the hold: nothing is charged, and another card works",
+    "no hold, no handoff"
   ],
-  "37": "Loans come last, behind the switch `borrowing`.",
-  "38": "Loans come last, behind the switch `borrowing`.",
-  "39": "Loans come last, behind the switch `borrowing`.",
+  "36": [
+    "36 hours left: we ask for one new hold",
+    "6 hours left, and nobody decided: the hold is released, never taken",
+    "the hold is ending: a new one with the saved card, and the old one ends"
+  ],
+  "37": [
+    "24 hours left: our server tries the saved card, once",
+    "12 hours left: it goes to the top of the list of our team"
+  ],
+  "38": [
+    "so exactly this amount is planned for the saved card",
+    "in 48 hours, and the borrower is told when",
+    "also an old job cannot charge too early"
+  ],
+  "39": ["the switch is off: nobody can lend"],
   "40": "The app says that the first withdrawal can take longer. Stripe must still tell us how long.",
   "41": ["never an amount that the cost eats", "never below zero"],
   "42": ["the same tap twice is one withdrawal", "one at a time"],
@@ -180,5 +192,47 @@
   "82": [
     "money that moves while we compare is no difference",
     "once can be a payment that moves at this moment"
+  ],
+  "83": [
+    "the card allows the hold and refuses the price: another card pays the price",
+    "the card refuses the price: the sheet opens, so the borrower can choose another card"
+  ],
+  "84": [
+    "a bank that does not say when the hold ends is not enough either",
+    "the short hold is released at once"
+  ],
+  "85": ["the borrower says no at the last moment", "and nothing is charged"],
+  "86": [
+    "a loan that nobody picked up ends after the first day",
+    "the hold and the price are both released"
+  ],
+  "87": ["also blocking does not end a loan: the item must come back"],
+  "88": [
+    "so exactly this part of the hold is taken",
+    "a damage that both agree on: exactly this part, and the bank gives the rest back"
+  ],
+  "89": [
+    "the bank ended the hold in this moment",
+    "the agreed amount is planned for later, with a message first"
+  ],
+  "90": [
+    "the item was found again: our team can always lower its decision",
+    "and the value goes back to the card"
+  ],
+  "91": [
+    "after two times we do not try again",
+    "the lender gets nothing from BARTR or from another student",
+    "with an open amount nobody can borrow"
+  ],
+  "92": [
+    "the student paid in the app at the same moment: we look at what is true",
+    "the saved card refuses a later charge two times: an open amount, paid with another card"
+  ],
+  "93": ["the bank asks a question, and nobody is there to answer: a refusal too"],
+  "94": ["no missing item case when the lender did not come", "but a person looks at it"],
+  "95": ["the switch is off: an open loan still goes on, and the return needs photos"],
+  "96": [
+    "nobody can delete the account with a borrowed item",
+    "a card and a customer are forgotten, also when Stripe already did it"
   ]
 }

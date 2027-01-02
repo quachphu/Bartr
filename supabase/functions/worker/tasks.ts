@@ -4,8 +4,13 @@ import {
   balanceOf,
   disputeFactsOf,
   factsOf,
+  forgetCard,
+  forgetPayer,
+  isCardNo,
   isRefusal,
+  isUnconfirmed,
   keepOurRules,
+  type Payment,
   paymentFactsOf,
   payoutFactsOf,
   readPayment,
@@ -16,11 +21,13 @@ import {
   sendPayout,
   sendRefund,
   sendTransfer,
+  startHold,
   takeBack,
   takeCost,
   takePayment,
   type Transfer,
   type TransferBack,
+  useCard,
   type Withdrawal,
 } from '../_shared/stripe.ts';
 import type { Job } from './handler.ts';
@@ -29,17 +36,61 @@ type Ask = <Answer>(name: string, values: Record<string, unknown>) => Promise<An
 
 /** Each task can run again at any time: it does the work once, or sees that it is done. */
 export function tasks(stripe: Stripe, ask: Ask) {
+  const savePayment = (intent: Stripe.PaymentIntent, seenAt: Date) =>
+    ask<string | null>('update_payment_v1', {
+      p_intent: intent.id,
+      p_facts: paymentFactsOf(intent),
+      p_seen_at: seenAt,
+    });
+  /**
+   * Uses the saved card of a borrower without the borrower: for one new hold, or for an amount that was decided and
+   * announced 48 hours before. The database says at this moment if it is allowed. There is always one payment at
+   * Stripe for it, so two tries, or a student who pays in the app, never pay twice.
+   */
+  const tryCard = async ({ payment = '' }: Job['payload']) => {
+    const one = await ask<(Payment & { refusals: number }) | null>('card_to_try_v1', {
+      p_payment: payment,
+    });
+    if (!one) return;
+    const refusal = () =>
+      ask('card_refused_v1', { p_payment: one.id, p_refusals: one.refusals }).then(() => undefined);
+    if (!one.card) return refusal();
+    let { intent } = one;
+    if (!intent) {
+      intent = (await startHold(stripe, one)).id;
+      const saved = await ask<string>('save_payment_intent_v1', {
+        p_payment: one.id,
+        p_intent: intent,
+      });
+      if (saved === 'exchange_ended') return;
+      intent = saved;
+    }
+    let seenAt = new Date();
+    try {
+      const once = `${one.id}:${String(one.refusals)}`;
+      const used = await useCard(stripe, intent, one.card, { alone: true, once });
+      if (isUnconfirmed(used)) return refusal();
+      await savePayment(used, seenAt);
+    } catch (problem) {
+      if (isCardNo(problem)) return refusal();
+      if (!isRefusal(problem)) throw problem;
+      if (problem.param === 'payment_method') return refusal();
+      // The student confirmed it in the app in this moment. Anything else is a mistake of ours, never of the card.
+      seenAt = new Date();
+      const now = await readPayment(stripe, intent);
+      if (isUnconfirmed(now)) throw problem;
+      await savePayment(now, seenAt);
+    }
+  };
   /** Changes or reads the payment at Stripe, then saves what is true. `over`: with these states the job is done. */
   const settle =
-    (act: (stripe: Stripe, intent: string) => Promise<Stripe.PaymentIntent>, over?: string[]) =>
-    async ({ intent = '' }: Job['payload']) => {
+    (
+      act: (stripe: Stripe, intent: string, cents?: number) => Promise<Stripe.PaymentIntent>,
+      over?: string[],
+    ) =>
+    async ({ intent = '', cents }: Job['payload']) => {
       const seenAt = new Date();
-      const facts = paymentFactsOf(await act(stripe, intent));
-      const state = await ask<string | null>('update_payment_v1', {
-        p_intent: intent,
-        p_facts: facts,
-        p_seen_at: seenAt,
-      });
+      const state = await savePayment(await act(stripe, intent, cents), seenAt);
       if (state && over && !over.includes(state)) throw new Error('not_finished');
     };
   /** A clear "no" made nothing, so the next try gets a new key. After silence, the same key finds what was made. */
@@ -153,6 +204,17 @@ export function tasks(stripe: Stripe, ask: Ask) {
     },
     read_payment: settle(readPayment),
     take_payment: settle(takePayment, ['charged', 'ended']),
+    take_part: async (payload: Job['payload']) => {
+      // Without this, a lost amount would mean "take everything".
+      if (!Number.isSafeInteger(payload.cents) || Number(payload.cents) <= 0) {
+        throw new Error('amount_missing');
+      }
+      await settle(takePayment, ['charged', 'ended'])(payload);
+    },
+    try_hold: tryCard,
+    charge_later: tryCard,
+    forget_card: ({ card = '' }: Job['payload']) => forgetCard(stripe, card),
+    forget_payer: ({ customer = '' }: Job['payload']) => forgetPayer(stripe, customer),
     release_payment: settle(releasePayment, ['released', 'ended']),
   };
 }

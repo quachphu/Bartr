@@ -22,6 +22,7 @@ const reasons = {
   ],
   'only a person of our team can get it, in the SQL editor': [
     ...['nothing_to_refund', 'refund_too_large', 'refund_just_made', 'dispute_open'],
+    ...['nothing_to_decide', 'use_decide_loan'],
   ],
   'only our own server can get it': [
     ...['ledger_is_final', 'entry_invalid', 'entry_not_zero', 'entry_changed', 'not_enough_money'],

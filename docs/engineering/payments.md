@@ -126,6 +126,19 @@ Visa hold that our server places alone lasts only 4 days and 18 hours. `capture_
 The same is true for a **sale**. The buyer confirms the payment in the app after the seller accepts, and the
 meeting is within 5 days. If our server placed that hold alone, a Visa hold would end before day 5.
 
+One confirmation at the pickup does two things. First the hold for the value, which also saves the card. Then our server charges nothing
+yet, but holds the rental price and the service fee with the same card. Both must be held before the phones can scan. The price is
+taken at the scan, like in a sale. If the bank refuses the second one, the payment sheet opens again for this amount only.
+
+Tested in Stripe's sandbox with `tools/stripe/test-loans.mjs`:
+
+| What                                            | What Stripe does                                                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| A part of the hold                              | Possible once. The rest is released at once                                                             |
+| A new hold with the saved card, without student | Works, but only without `setup_future_usage`. The bank may ask a question: then it counts as "no"       |
+| A charge after the hold ended                   | Works off session. Two tries and the payment in the app use **one** PaymentIntent, so nobody pays twice |
+| The card is not at Stripe any more              | Counts as "no"                                                                                          |
+
 All times and the cases late, damaged and missing are in [borrowing rules](borrowing-rules.md).
 
 ## Build order

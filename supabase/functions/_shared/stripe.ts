@@ -111,6 +111,11 @@ export type Payment = {
   total_cents: number;
   exchange_id: string;
   email: string;
+  /** Only for a loan. `hold`: the value of the item. `later`: a decided amount after the hold ended. */
+  kind?: 'price' | 'hold' | 'later';
+  /** The borrower at Stripe, and the saved card. Both are only numbers. */
+  customer?: string | null;
+  card?: string | null;
 };
 export type PaymentFacts = {
   status: string;
@@ -118,6 +123,8 @@ export type PaymentFacts = {
   capture_before: string | null;
   cost_cents: number | null;
   charge: string | null;
+  /** The number of the card at Stripe, for a loan. */
+  card: string | null;
   /** When the card money arrives in our balance. */
   available_on: string | null;
 };
@@ -128,12 +135,14 @@ export function paymentFactsOf(intent: Stripe.PaymentIntent): PaymentFacts {
   const moved =
     charge && typeof charge.balance_transaction === 'object' ? charge.balance_transaction : null;
   const until = charge?.payment_method_details?.card?.capture_before;
+  const card = intent.payment_method;
   return {
     status: intent.status,
     captured_cents: intent.amount_received,
     capture_before: until ? new Date(until * 1000).toISOString() : null,
     cost_cents: moved?.fee ?? null,
     charge: charge?.id ?? null,
+    card: typeof card === 'string' ? card : (card?.id ?? null),
     available_on: moved ? new Date(moved.available_on * 1000).toISOString() : null,
   };
 }
@@ -145,25 +154,74 @@ export const readPayment = (stripe: Stripe, intent: string) =>
 /**
  * A hold: the bank keeps the amount, and we take it only at the handoff. Only cards, with Apple Pay and Google
  * Pay, because only they say how long a hold lasts. The buyer confirms it on the phone, never our server.
+ * In a loan, the hold also saves the card. The borrower read this and agreed before.
  */
-export const startHold = (stripe: Stripe, { id, total_cents, exchange_id, email }: Payment) =>
+export const startHold = (
+  stripe: Stripe,
+  { id, total_cents, exchange_id, email, kind, customer }: Payment,
+) =>
   stripe.paymentIntents.create(
     {
       amount: total_cents,
       currency: 'usd',
-      capture_method: 'manual',
+      capture_method: kind === 'later' ? 'automatic' : 'manual',
       allowed_payment_method_types: ['card'],
       transfer_group: exchange_id,
       receipt_email: email,
       metadata: { payment: id },
+      ...(customer && { customer }),
+      ...(kind === 'hold' && { setup_future_usage: 'off_session' }),
     },
     { idempotencyKey: `payment:${id}` },
   );
 
+/** A borrower needs a number at Stripe, because only a card with an owner can be used again. */
+export const makePayer = async (stripe: Stripe, student: string, email: string) =>
+  (await stripe.customers.create({ email }, { idempotencyKey: `payer:${student}` })).id;
+
+/**
+ * Uses the card that the borrower chose for the hold. `alone`: the student is not there, so the bank must decide
+ * without a question. `once` makes a second call find the first one.
+ */
+export const useCard = (
+  stripe: Stripe,
+  intent: string,
+  card: string,
+  { alone, once }: { alone: boolean; once: string },
+) =>
+  stripe.paymentIntents.confirm(
+    intent,
+    {
+      payment_method: card,
+      // The card is saved already. Stripe refuses to save one while nobody can answer.
+      ...(alone && { off_session: true, setup_future_usage: '' as const }),
+      ...withCharge,
+    },
+    { idempotencyKey: `use:${once}` },
+  );
+/** Nobody confirmed it yet, or the bank has a question. */
+export const isUnconfirmed = ({ status }: Stripe.PaymentIntent) =>
+  /^requires_(payment_method|confirmation|action)$/.test(status);
+/** The bank said no. This is an answer, not a failure of ours. */
+export const isCardNo = (problem: unknown) => problem instanceof Stripe.errors.StripeCardError;
+
+const gone = (problem: unknown) => {
+  if (problem instanceof Stripe.errors.StripeInvalidRequestError) return;
+  throw problem;
+};
+export const forgetCard = (stripe: Stripe, card: string) =>
+  stripe.paymentMethods.detach(card).catch(gone);
+export const forgetPayer = (stripe: Stripe, customer: string) =>
+  stripe.customers.del(customer).catch(gone);
+
 /** Both change the payment once, also when they are called again. After a refusal, we look at what is true. */
-export const takePayment = (stripe: Stripe, intent: string) =>
+export const takePayment = (stripe: Stripe, intent: string, cents?: number) =>
   stripe.paymentIntents
-    .capture(intent, withCharge, { idempotencyKey: `take:${intent}` })
+    .capture(
+      intent,
+      { ...(cents && { amount_to_capture: cents }), ...withCharge },
+      { idempotencyKey: `take:${intent}` },
+    )
     .catch(() => readPayment(stripe, intent));
 export const releasePayment = (stripe: Stripe, intent: string) =>
   stripe.paymentIntents

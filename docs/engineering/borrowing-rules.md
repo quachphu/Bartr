@@ -28,6 +28,18 @@ Borrowing is behind a **feature flag**. The other ways to exchange can start wit
 
 A **new user** has fewer than 3 completed exchanges. [DECIDE: the number]
 
+### How the database counts days
+
+Calendar and clock must give the same answer for both students, so the database decides:
+
+- The lender chooses 24, 48 or 72 hours. This is **1, 2 or 3 calendar days**, and the first and the last day count.
+- The pickup is on the first day. The item comes back until **6:00 PM** campus time on the last day **[PROPOSAL]**. So a loan is never
+  longer than 72 hours, and nobody meets at night.
+- The first day is tomorrow at the earliest, and at most 60 days ahead **[PROPOSAL]**.
+- After each loan, **2 days stay free** for the inspection. Otherwise the next borrower waits for an item with an open report **[PROPOSAL]**.
+- Another student can borrow the item on other days, also while it is lent.
+- The loan ends when nobody picks the item up on the first day. Nothing is charged.
+
 ## The return: two clear choices
 
 After both scan the return code, the lender chooses:
@@ -110,6 +122,10 @@ borrower is standing there and confirms a new hold on the spot. If that does not
 **The lender does not come to the return.** The borrower taps "I am here" and takes photos. The loan is not
 overdue, and no missing item case opens.
 
+- The photos and "I am here" before the return time count. The next meeting that both agree on gives a new time to be overdue, never a new
+  end of the card hold **[PROPOSAL]**.
+- After 24 hours without a new plan, a person of our team looks at it.
+
 ## Missing item
 
 A person decides. No answer from the borrower is a sign, not a proof.
@@ -128,9 +144,11 @@ refund the amount. [LAWYER]
 1. The hold ends or is released. Both students are told the same day.
 2. The case stays open. We do not say that the lender will be paid.
 3. A person decides later. We may then charge the saved card for **exactly** that amount, after a message that names the
-   amount, the reason and how to object. The borrower has 48 hours for this.
+   amount, the reason and how to object. The borrower has 48 hours for this. A question stops the charge until a second person answered.
 4. The card refuses: one more try after 3 days. Then the amount is an open debt, and the borrower cannot borrow or buy.
 5. BARTR does not pay it, does not use another student's money, and does not use a collection company.
+
+Our team can lower an amount at any time, for example when a lost item was found. The difference goes back to the card.
 
 Each student can ask for **one** more review within 3 days. An amount for damage is sent to the lender only after
 that time.
@@ -147,6 +165,13 @@ that time.
 
 They can wait longer because they have a protection program and their own money for it. We do not. So we
 keep loans short, values low, and say it clearly.
+
+## The saved card
+
+- Stripe keeps the card. We save only its number at Stripe, never digits or a name.
+- The borrower agrees to it in the same step as the card hold. Without this yes there is no hold, and no handoff.
+- We forget it as soon as the loan ends with nothing open. Deleting the account deletes the customer at Stripe too.
+- It is used for three things only: the rental price at the pickup, **one** new hold, and **one** decided amount with at most two tries.
 
 ## Before the first real loan
 

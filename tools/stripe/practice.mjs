@@ -6,12 +6,14 @@ import { setTimeout as wait } from 'node:timers/promises';
 
 import {
   factsOf,
+  makePayer,
   readPayment,
   readSeller,
   sellerDetails,
   startHold,
   stripeFor,
   takePayment,
+  useCard,
 } from '../../supabase/functions/_shared/stripe.ts';
 import { handleHandoff } from '../../supabase/functions/handoff/handler.ts';
 import { handlePaymentCheck } from '../../supabase/functions/payment-check/handler.ts';
@@ -81,10 +83,10 @@ export async function createStandInSeller(accountNumber) {
 export async function openOffice(account = 'acct_made_up') {
   const db = await openDatabase();
   await db.exec(`
-    insert into app.price_rules (kind, percent_hundredths, fixed_cents) values ('purchase', 1000, 100), ('withdrawal', 0, 200);
+    insert into app.price_rules (kind, percent_hundredths, fixed_cents) values ('purchase', 1000, 100), ('withdrawal', 0, 200), ('loan', 0, 300);
     insert into app.reserve_rule (floor_cents) values (1000);
     select app.post_entry('company_money', 'test', '[{"account": "stripe_balance", "cents": 50000}, {"account": "company_paid_in", "cents": -50000}]');
-    update app.feature_flags set is_on = true where name = 'paid_deals';
+    update app.feature_flags set is_on = true where name in ('paid_deals', 'borrowing');
     update app.limits set most = 1000000 where name like 'month_cents%';
     insert into app.campuses (id, name, short_name, is_open) values ('${campus}', 'Example State University', 'Example', true);
     insert into auth.users (id, email, email_confirmed_at) values
@@ -120,17 +122,32 @@ export async function openOffice(account = 'acct_made_up') {
     ask('update_payment_v1', { p_intent: intent, p_facts: facts, p_seen_at: seenAt });
   const post = (body) =>
     new Request('https://example.com', { method: 'POST', body: JSON.stringify(body) });
-  const pay = async (exchange) => {
-    const answer = await handlePayment(post({ exchange_id: exchange, total_cents: 4280 }), {
-      studentOf: async () => noor,
-      begin: (student, id, total) =>
-        ask('begin_payment_v1', { p_student: student, p_exchange: id, p_total_cents: total }),
-      start: (payment) => startHold(stripe, payment),
-      saveIntent: (payment, intent) =>
-        ask('save_payment_intent_v1', { p_payment: payment, p_intent: intent }),
-      read: (intent) => readPayment(stripe, intent),
-      saveFacts,
-    });
+  const pay = async (exchange, total = 4280) => {
+    const answer = await handlePayment(
+      post({ exchange_id: exchange, total_cents: total, agreed: true }),
+      {
+        studentOf: async () => noor,
+        begin: (student, id, cents, agreed) =>
+          ask('begin_payment_v1', {
+            p_student: student,
+            p_exchange: id,
+            p_total_cents: cents,
+            p_agreed: agreed,
+          }),
+        payer: async (student) =>
+          ask('save_payer_v1', {
+            p_student: student,
+            // A new database has the same students again, so Stripe must not find the borrower of an older run.
+            p_customer: await makePayer(stripe, `${student} ${randomUUID()}`, 'noor@example.edu'),
+          }),
+        use: ({ id, card }, intent) => useCard(stripe, intent, card, { alone: false, once: id }),
+        start: (payment) => startHold(stripe, payment),
+        saveIntent: (payment, intent) =>
+          ask('save_payment_intent_v1', { p_payment: payment, p_intent: intent }),
+        read: (intent) => readPayment(stripe, intent),
+        saveFacts,
+      },
+    );
     return answer.json();
   };
   const check = async (exchange) => {
@@ -186,6 +203,88 @@ export async function openOffice(account = 'acct_made_up') {
     const yes = { p_offer_id: offer.id, p_accept: true };
     return (await call('answer_offer_v1', yes, maya)).exchange_id;
   }
+  /** Noor borrows a new item for three days, and today is the day of the pickup. Both confirmed the photos. */
+  async function loan() {
+    const id = randomUUID();
+    await db.query(
+      `insert into app.items (id, owner_id, campus_id, request_key, title, type, size, color, condition, lend_cents, value_cents, lend_hours)
+     values ($1, $2, $3, $1, 'Black slip dress', 'Dress', 'S', 'Black', 'Good', 400, 3000, 72)`,
+      [id, maya, campus],
+    );
+    const { rows } = await db.query(
+      `select (app.today($1) + 2)::text as first, (app.today($1) + 4)::text as last`,
+      [campus],
+    );
+    const wish = {
+      p_key: id,
+      p_item_id: id,
+      p_first_day: rows[0].first,
+      p_last_day: rows[0].last,
+      p_total_cents: 700,
+      p_message: '',
+    };
+    const offer = await call('request_loan_v1', wish, noor);
+    const yes = { p_offer_id: offer.id, p_accept: true };
+    const { exchange_id: exchange } = await call('answer_offer_v1', yes, maya);
+    await pass(
+      exchange,
+      `(select pickup_from + interval '12 hours' - now() from app.loans where exchange_id = $1)`,
+    );
+    await photograph(exchange);
+    for (const student of [maya, noor])
+      await call('confirm_photos_v1', { p_exchange_id: exchange }, student);
+    return exchange;
+  }
+  /** Moves the loan into the past. `much` is an interval in SQL. The clock of Stripe never moves. */
+  const pass = async (exchange, much) => {
+    const { rows } = await db.query(`select (${much})::text as much, $1::uuid as exchange`, [
+      exchange,
+    ]);
+    const values = [exchange, rows[0].much];
+    await db.query(
+      `update app.loans set pickup_from = pickup_from - $2::interval, return_by = return_by - $2::interval, due_at = due_at - $2::interval,
+       picked_up_at = picked_up_at - $2::interval, returned_at = returned_at - $2::interval, inspect_until = inspect_until - $2::interval
+       where exchange_id = $1`,
+      values,
+    );
+    await db.query(
+      `update app.exchanges set meet_before = meet_before - $2::interval where id = $1`,
+      values,
+    );
+    await db.query(
+      `update app.payments set capture_before = capture_before - $2::interval, pay_until = pay_until - $2::interval where exchange_id = $1`,
+      values,
+    );
+    await db.query(
+      `update app.cases set created_at = created_at - $2::interval where exchange_id = $1`,
+      values,
+    );
+    await db.query(
+      `update app.loan_decisions set review_until = review_until - $2::interval where exchange_id = $1`,
+      values,
+    );
+  };
+  const photograph = async (exchange) => {
+    const { rows } = await db.query(`select item_id from app.loans where exchange_id = $1`, [
+      exchange,
+    ]);
+    const photo = await ask('new_exchange_photo_v1', {
+      p_student: noor,
+      p_exchange: exchange,
+      p_item: rows[0].item_id,
+    });
+    await ask('exchange_photo_stored_v1', { p_photo: photo });
+  };
+  const loanOf = async (exchange, student = noor) =>
+    (await call('exchange_v1', { p_exchange_id: exchange }, student)).loan;
+  /** Every payment of a loan, as our database knows it. */
+  const paymentsOf = async (exchange) =>
+    (
+      await db.query(
+        `select kind, state, total_cents::int as cents, intent from app.payments where exchange_id = $1 order by created_at`,
+        [exchange],
+      )
+    ).rows;
   const codeOf = async (exchange) => {
     await call('check_v1', { p_exchange_id: exchange }, noor);
     return (await call('show_code_v1', { p_exchange_id: exchange }, maya)).code;
@@ -204,7 +303,25 @@ export async function openOffice(account = 'acct_made_up') {
     );
     return rows[0].state;
   };
-  return { db, call, ask, pay, check, handOver, work, sale, codeOf, confirm, atStripe, stateOf };
+  return {
+    db,
+    call,
+    ask,
+    pay,
+    check,
+    handOver,
+    work,
+    sale,
+    loan,
+    pass,
+    photograph,
+    loanOf,
+    paymentsOf,
+    codeOf,
+    confirm,
+    atStripe,
+    stateOf,
+  };
 }
 
 /** A seller with a finished sale of $38.00. The report time is over, and the worker sent the money. */

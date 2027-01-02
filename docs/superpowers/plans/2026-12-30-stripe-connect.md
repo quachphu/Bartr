@@ -158,12 +158,13 @@ fails, stop and ask.
 
 **Files:** Modify `worker/`, `*_payments.sql`. Test: `worker.test.ts`, `tools/stripe/test-payments.mjs`.
 
-- [ ] Write tests: a loan longer than 72 hours, a value above $100, a second active loan of a new user and a change of the return time are refused by the database; less than the loan length + 90 hours until `capture_before` blocks the handoff.
-- [ ] Write tests: "accept and complete" releases the hold and refuses a later damage report; "inspect later" keeps the hold; no choice is "inspect later"; 48 hours without a report completes the loan.
-- [ ] Write tests: 24 hours overdue opens one missing item case; an item that comes back closes it; a late return with less than 90 hours asks for a new hold; "I am here" with photos stops the case.
-- [ ] Write tests with a changed clock: 36, 24, 12 and 6 hours before `capture_before`. A refused new hold keeps the old one. Without a saved decision the last step **releases**, also when the item is missing. Only the decided part is taken, once.
-- [ ] Write tests: after the hold ended, a charge needs a decision, a message and 48 hours; a refused charge becomes a debt of the borrower, and nothing is paid to the lender from company or student money.
-- [ ] See them fail. Build. Run `npm run test:stripe`. Commit.
+- [x] Write tests: a loan longer than 72 hours, a value above $100, a second active loan of a new user and a change of the return time are refused by the database; less than the loan length + 90 hours until `capture_before` blocks the handoff.
+- [x] Write tests: "accept and complete" releases the hold and refuses a later damage report; "inspect later" keeps the hold; no choice is "inspect later"; 48 hours without a report completes the loan.
+- [x] Write tests: 24 hours overdue opens one missing item case; an item that comes back closes it; a late return with less than 90 hours asks for a new hold; "I am here" with photos stops the case.
+- [x] Write tests with a changed clock: 36, 24, 12 and 6 hours before `capture_before`. A refused new hold keeps the old one. Without a saved decision the last step **releases**, also when the item is missing. Only the decided part is taken, once.
+- [x] Write tests: after the hold ended, a charge needs a decision, a message and 48 hours; a refused charge becomes a debt of the borrower, and nothing is paid to the lender from company or student money.
+- [x] See them fail. Build. Run `npm run test:stripe`. Commit. Files: `*_loans.sql`, `*_loan_decisions.sql`, `tools/stripe/test-loans.mjs`.
+- [ ] The screens 10.01 to 11.34.
 
 ### Task 7: Transfer and withdraw
 
