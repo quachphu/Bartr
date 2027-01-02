@@ -124,15 +124,19 @@ fails, stop and ask.
 
 ### Task 4: Jobs, ledger, flags and limits
 
+> **Built, January 2027.** One migration, `money_base`. `finish_job_v1` also takes the number of the try, so a worker that was too slow cannot
+> finish the work of the next one. `plan_work_v1` reads sellers again each hour or day. Student accounts are numbers without a foreign key, so the
+> books stay when a student leaves.
+
 **Files:** Create `*_jobs.sql`, `*_ledger.sql`, `worker/`. Test: `jobs.test.sql`, `ledger.test.sql`, `worker.test.ts`.
 
 **Interfaces — produces:** `app.add_job(p_kind text, p_dedupe text, p_payload jsonb)`, `api.claim_jobs_v1(p_limit int)`, `api.finish_job_v1(p_id bigint, p_error text)`, `app.post_entry(p_kind text, p_ref text, p_lines jsonb) returns boolean`
 
-- [ ] Write tests: the same job is added once; two workers never get the same job; a job from a stopped worker comes back; after 10 failures it waits for a person.
-- [ ] Write tests: an entry that does not add up to zero is refused; no line can be changed or deleted; the same `(kind, ref)` posts once; a student's payable money cannot go below zero, and a debt is its own account; a Stripe cost or a loss can only be booked against company accounts, never `student_payable`.
-- [ ] Write tests for `app.reserve_status()`: green, yellow and red; red refuses new paid deals and allows refunds and withdrawals; student money that is not covered stops all new payments.
-- [ ] Write tests: `borrowing` is off by default; a flag is read in the database, so an old app cannot go around it; limits come from `app.limits`, and the error says which limit.
-- [ ] See them fail. Build. `npm run check`. Commit.
+- [x] Write tests: the same job is added once; two workers never get the same job; a job from a stopped worker comes back; after 10 failures it waits for a person.
+- [x] Write tests: an entry that does not add up to zero is refused; no line can be changed or deleted; the same `(kind, ref)` posts once; a student's payable money cannot go below zero, and a debt is its own account; a Stripe cost or a loss can only be booked against company accounts, never `student_payable`.
+- [x] Write tests for `app.reserve_status()`: green, yellow and red; red refuses new paid deals and allows refunds and withdrawals; student money that is not covered stops all new payments.
+- [x] (Money limits of a deal come with task 5) Write tests: `borrowing` is off by default; a flag is read in the database, so an old app cannot go around it; limits come from `app.limits`, and the error says which limit.
+- [x] See them fail. Build. `npm run check`. Commit.
 
 ### Task 5: Hold and charge
 

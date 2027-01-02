@@ -477,6 +477,8 @@
     "exchange-photos": { "verify_jwt": true },
     "connect-session": { "verify_jwt": true },
     "earnings-check": { "verify_jwt": true },
+    // The clock of the database calls it, with a secret of its own.
+    "worker": { "verify_jwt": false },
     // The website calls these two for people without a login. The first one checks the code from the email,
     // the second one only takes an application and never shows one.
     "delete-account": { "verify_jwt": false },
