@@ -174,10 +174,12 @@ export async function startBackend({
           const user = userOf({ headers: { authorization: request.headers.get('authorization') } });
           return user ? { id: user.sub, email: user.email } : null;
         },
-        isRightCode: async (email, code) => {
+        ownerOfCode: async (email, code) => {
           const waiting = codes.get(email);
-          if (waiting?.code !== code || waiting.until < Date.now()) return false;
-          return codes.delete(email);
+          if (waiting?.code !== code || waiting.until < Date.now()) return null;
+          codes.delete(email);
+          const { rows } = await db.query('select id from auth.users where email = $1', [email]);
+          return rows[0]?.id ?? null;
         },
         leave: (student, why) => ask('leave_v1', { p_student: student, p_why: why }),
         deleteUser: async (student) =>
@@ -209,12 +211,13 @@ export async function startBackend({
   };
 
   const routes = {
-    'POST /auth/v1/otp': async ({ email = '' }) => {
+    'POST /auth/v1/otp': async ({ email = '', create_user: mayBeNew = true }) => {
       const address = email.trim().toLowerCase();
       const { rows: known } = await db.query('select id from auth.users where email = $1', [
         address,
       ]);
       if (known.length === 0) {
+        if (!mayBeNew) return refused(422, 'otp_disabled', 'Signups not allowed for otp');
         const { rows } = await db.query('select app.before_user_created($1) as answer', [
           { user: { email: address } },
         ]);
@@ -306,6 +309,8 @@ export async function startBackend({
     /** What a person of our team does in the SQL editor of the database. */
     team: async (/** @type {string} */ sql, /** @type {unknown[]} */ values = []) =>
       void (await db.query(sql, values)),
+    /** For tests: what our team sees in the database. */
+    rows: async (/** @type {string} */ sql) => (await db.query(sql)).rows,
     close: async () => {
       server.closeAllConnections();
       await new Promise((resolve) => server.close(resolve));

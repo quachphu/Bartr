@@ -4,7 +4,8 @@ import { expect, test, type Page } from '@playwright/test';
 const pages = [
   ...['/', '/about', '/impact', '/press', '/how-it-works', '/safety', '/campuses', '/early-access'],
   ...['/help', '/policies', '/policies/terms', '/policies/privacy', '/policies/guidelines'],
-  ...['/accessibility', '/this-page-does-not-exist'],
+  ...['/accessibility', '/this-page-does-not-exist', '/policies/private-images'],
+  ...['/contact', '/campuses/request', '/remove-image', '/delete-account'],
 ];
 
 async function internalLinks(page: Page): Promise<string[]> {

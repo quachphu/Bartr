@@ -95,7 +95,8 @@ Also by a person, after the migrations. Selling and lending stay off, because th
 
 1. Create the buckets from `supabase/config.jsonc`, 5 MB and only JPEG: `listing-photos` is public, `exchange-photos` is
    **private**.
-2. Deploy the functions `listing-photos`, `listing-draft`, `exchange-photos` and `delete-account`.
+2. Deploy the functions `listing-photos`, `listing-draft`, `exchange-photos` and `delete-account`. Deploy `delete-account` with
+   `--no-verify-jwt`: the website calls it for a student who is not logged in. The function checks the code itself.
 3. For AI only: make a key at the AI company, **set a monthly limit there first**, and save it as the secret
    `ANTHROPIC_API_KEY` of the functions. Never put it in the app or in Git.
 4. Test 100 real photos on staging. Then switch on `ai_drafts` in `app.feature_flags`. While it is off, the app never mentions AI.
@@ -120,6 +121,9 @@ Every report, question and request is in one table. A person opens the SQL edito
 | Pause a student, with a reason they read | `select app.pause_student('maya.wears', 'You did not arrive at two meetups.');` |
 | Open the account again                   | `select app.resume_student('maya.wears');`                                      |
 
+Messages from the website start with `C-`. Answer them **by email**, to the address in the column `contact`; `app.decide` only closes
+them. Requests for a new campus are in `app.campus_requests`. We promised one email to each address, and nothing else.
+
 Private images (`I-…`) come first. The law gives us 48 hours to remove them.
 
 ## The website
@@ -131,6 +135,10 @@ Private images (`I-…`) come first. The law gives us 48 hours to remove them.
 | ------ | ----- | ------------------------------------- |
 | A      | `@`   | `216.198.79.1` and `64.29.17.1`       |
 | CNAME  | `www` | `4317d9fe871f1623.vercel-dns-017.com` |
+
+The forms need two public values in the Vercel project, for staging and production each from its own database project:
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Without them, a form says that it was not sent and shows our
+email address. Limits are in `app.limits`: 200 messages a day together, 5 for one address, 500 campus requests a day.
 
 We use Vercel's free plan. Its terms allow only personal, non-commercial use, and it may use our content to train AI unless we
 turn that off. So the company website needs the paid plan. The owner decides when.

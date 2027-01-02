@@ -13,11 +13,13 @@ const idOf = (title: string) =>
 type PolicyPageProps = {
   title: string;
   short: readonly string[];
+  /** The one thing that a reader may want to do now. */
+  action?: { readonly href: string; readonly label: string };
   parts: readonly { readonly title: string; readonly text: string }[];
 };
 
 /** Figma: 05 Website, "Terms of Service" (102:14642). The same texts as in the app. */
-export function PolicyPage({ title, short, parts }: PolicyPageProps) {
+export function PolicyPage({ title, short, action, parts }: PolicyPageProps) {
   return (
     <>
       <PageTitle title={title} small="Effective date: to be set. This is a draft for review." />
@@ -49,6 +51,11 @@ export function PolicyPage({ title, short, parts }: PolicyPageProps) {
               ))}
             </ul>
           </div>
+          {action && (
+            <Link href={action.href} className="button">
+              {action.label}
+            </Link>
+          )}
           {parts.map((part) => (
             <section key={part.title} id={idOf(part.title)}>
               <h2 className="text-h3">{part.title}</h2>

@@ -1,0 +1,32 @@
+.group {
+  display: grid;
+  gap: var(--space-12);
+  margin-bottom: var(--space-20);
+}
+
+.group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.group a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-20);
+  padding-block: var(--space-16);
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.group a > span {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.group a:hover :global(.text-h3) {
+  text-decoration: underline;
+}

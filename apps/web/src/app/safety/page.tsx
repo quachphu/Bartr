@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import {
   Closing,
@@ -10,7 +11,6 @@ import {
   Section,
   WidePhoto,
 } from '@/components/page';
-import { writeTo } from '@/lib/site-pages';
 import handoff from '@/photos/handoff.jpg';
 import safetyScreen from '@/photos/screen-safety.png';
 
@@ -94,9 +94,9 @@ export default function Page() {
         />
       </Section>
       <Closing title="In an emergency, call 911 first" text="BARTR is not an emergency service.">
-        <a href={writeTo('Safety')} className={closingButton}>
+        <Link href="/contact/safety" className={closingButton}>
           Questions about safety
-        </a>
+        </Link>
       </Closing>
     </>
   );
