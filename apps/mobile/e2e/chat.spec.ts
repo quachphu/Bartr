@@ -43,9 +43,10 @@ test('two students write to each other, also after a lost connection', async ({
       p_body: body,
     });
   await say('Yes, it is. Would you like to see it?');
+  // The chat asks every 4 seconds, so a busy computer needs more than the usual 5.
   await expect(
     page.getByLabel('The other student: Yes, it is. Would you like to see it?'),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 12_000 });
   await expectGoodScreen(page);
 
   // Without internet the message waits on the screen and can be sent again. It arrives once.
