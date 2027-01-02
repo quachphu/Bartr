@@ -10,19 +10,21 @@ type SitePage = {
   readonly href: `/${string}`;
   readonly label: string;
   readonly group: 'Company' | 'Product' | 'Support' | 'Legal';
-  readonly inMenu?: true;
+  /** The place in the menu at the top. */
+  readonly menu?: number;
 };
 
 export const sitePages: readonly SitePage[] = [
-  { href: '/about', label: 'About', group: 'Company', inMenu: true },
+  { href: '/about', label: 'About', group: 'Company', menu: 1 },
   { href: '/impact', label: 'Impact', group: 'Company' },
-  { href: '/press', label: 'Press', group: 'Company', inMenu: true },
+  { href: '/careers', label: 'Careers', group: 'Company', menu: 4 },
+  { href: '/press', label: 'Press', group: 'Company', menu: 5 },
   { href: '/contact', label: 'Contact', group: 'Company' },
-  { href: '/how-it-works', label: 'How it works', group: 'Product', inMenu: true },
-  { href: '/safety', label: 'Safety', group: 'Product', inMenu: true },
+  { href: '/how-it-works', label: 'How it works', group: 'Product', menu: 2 },
+  { href: '/safety', label: 'Safety', group: 'Product', menu: 3 },
   { href: '/campuses', label: 'Campuses', group: 'Product' },
   { href: '/early-access', label: 'Early access', group: 'Product' },
-  { href: '/help', label: 'Help', group: 'Support', inMenu: true },
+  { href: '/help', label: 'Help', group: 'Support', menu: 6 },
   { href: '/policies/guidelines', label: 'Community Guidelines', group: 'Support' },
   { href: '/accessibility', label: 'Accessibility', group: 'Support' },
   { href: '/policies/terms', label: 'Terms of Service', group: 'Legal' },

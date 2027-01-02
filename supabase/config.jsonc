@@ -149,6 +149,15 @@
         "file_size_limit": "5MB",
         "allowed_mime_types": ["image/jpeg"],
       },
+      // Private: only the people who decide about an application open these files.
+      "resumes": {
+        "public": false,
+        "file_size_limit": "5MB",
+        "allowed_mime_types": [
+          "application/pdf",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ],
+      },
     },
 
     // Allow connections via S3 compatible clients
@@ -465,7 +474,10 @@
     "listing-photos": { "verify_jwt": true },
     "listing-draft": { "verify_jwt": true },
     "exchange-photos": { "verify_jwt": true },
-    "delete-account": { "verify_jwt": true },
+    // The website calls these two for people without a login. The first one checks the code from the email,
+    // the second one only takes an application and never shows one.
+    "delete-account": { "verify_jwt": false },
+    "applications": { "verify_jwt": false },
   },
 
   "edge_runtime": {

@@ -26,6 +26,17 @@ function connect() {
   });
 }
 
+/** A refusal of a server function is one short word, like a refusal of the database. */
+async function callFunction<Answer>(name: string, body: FormData | object): Promise<Answer> {
+  const { data, error } = await connect().functions.invoke(name, { body });
+  if (!error) return data as Answer;
+  const response: unknown = (error as { context?: unknown }).context;
+  const answer: unknown =
+    response instanceof Response ? await response.json().catch(() => null) : null;
+  const word = (answer as { error?: unknown } | null)?.error;
+  throw new BackendError(typeof word === 'string' ? word : 'unknown');
+}
+
 async function call<Answer>(name: string, values: Record<string, unknown>): Promise<Answer> {
   const { data, error } = await connect().rpc(name, values);
   if (error) throw new BackendError(error.code === 'P0001' ? error.message : 'unknown');
@@ -73,12 +84,45 @@ export async function sendCode(email: string): Promise<void> {
   throw new BackendError(error.status === 429 ? 'too_fast' : 'unknown');
 }
 
-export async function deleteAccount(email: string, code: string): Promise<void> {
-  const { error } = await connect().functions.invoke('delete-account', { body: { email, code } });
-  if (!error) return;
-  const response: unknown = (error as { context?: unknown }).context;
-  const body: unknown =
-    response instanceof Response ? await response.json().catch(() => null) : null;
-  const word = (body as { error?: unknown } | null)?.error;
-  throw new BackendError(typeof word === 'string' ? word : 'unknown');
+export const deleteAccount = (email: string, code: string) =>
+  callFunction<unknown>('delete-account', { email, code });
+
+type Application = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  link: string;
+  question: string;
+  answer: string;
+  place: string;
+  start: string;
+  isAdult: string;
+  mayWork: string;
+  mayContact: boolean;
+};
+
+export function applyForRole(key: string, role: string, given: Application, resume: File) {
+  const form = new FormData();
+  form.set('key', key);
+  form.set(
+    'application',
+    JSON.stringify({
+      role,
+      first_name: given.firstName,
+      last_name: given.lastName,
+      email: given.email,
+      phone: given.phone,
+      link: given.link,
+      question: given.question,
+      answer: given.answer,
+      place: given.place,
+      start_on: given.start,
+      is_adult: given.isAdult === 'Yes',
+      may_work_in_us: given.mayWork === 'Yes',
+      may_contact: given.mayContact,
+    }),
+  );
+  form.set('resume', resume);
+  return callFunction<{ number: string }>('applications', form);
 }
