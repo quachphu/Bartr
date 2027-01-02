@@ -75,7 +75,7 @@ language sql as $$ select pg_temp.ask(student, format('api.publish_item_v1(%L, %
 
 
 -- The database keeps one time for the whole test, so the clock moves by changing what was written.
-select plan(111);
+select plan(113);
 
 insert into app.campuses (id, name, short_name, is_open) values
   ('c0000000-0000-4000-8000-000000000001', 'Example State University', 'Example', true),
@@ -270,6 +270,9 @@ select is(jsonb_array_length(pg_temp.server(format('api.exchange_photos_v1(%L, %
 select is(pg_temp.server(format('api.exchange_photos_v1(%L, %L)', pg_temp.new(), pg_temp.id('deal'))), '"not_found"', 'nobody else does');
 select is(pg_temp.ask(pg_temp.maya(), format('api.exchange_photos_v1(%L, %L)', pg_temp.maya(), pg_temp.id('deal'))), '"42501"', 'a phone cannot ask as somebody else');
 
+-- Both are empty before the first code: what is saved, and what this request sends. That is not "the same".
+select is(pg_temp.do(pg_temp.noor(), 'use_code_v1', 'deal', ', null') ->> 'result', 'wrong', 'no code is never the right code');
+select is(pg_temp.see(pg_temp.noor(), 'deal') ->> 'state', 'open', 'and the swap is still open');
 create temporary table code as select pg_temp.do(pg_temp.maya(), 'show_code_v1', 'deal') ->> 'code' as six;
 select ok((select six ~ '^\d{6}$' from code), 'a code of six numbers');
 select is((select count(*)::int from app.exchange_people, code where code_hash like '%' || six || '%'), 0, 'the database does not keep the numbers');
