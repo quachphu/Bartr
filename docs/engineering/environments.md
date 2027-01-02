@@ -130,6 +130,13 @@ Also by a person, after the migrations. Selling and lending stay off, because th
    app shows only 911.
 8. Fill `app.refused_words` with words that must never be in a message or a review, in lower case. The list is not in Git.
 
+## Links to an item
+
+`bartrinc.com/items/...` works as soon as the website knows the address and the public key of the database. To open the app instead of the
+website, a person first decides the identity of the app (`ios.bundleIdentifier` and `android.package` in `app.json`). It can never change
+after the first version in the stores. Then the website needs two small files that Apple and Google read, with the team number
+of Apple and the fingerprint of the Android key. The path `/items/...` is already the same in the app and on the website.
+
 ## A new version of the app, or of a document
 
 The app asks for both each time it opens.

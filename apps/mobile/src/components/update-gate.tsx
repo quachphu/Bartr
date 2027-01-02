@@ -1,9 +1,9 @@
+import { websiteAddress } from '@bartr/content';
 import { useMutation } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Linking } from 'react-native';
 
 import { neededUpdate } from '@/lib/app-version';
-import { websiteAddress } from '@/lib/contact';
 import { useStart } from '@/lib/queries';
 
 import { Banner } from './banner';

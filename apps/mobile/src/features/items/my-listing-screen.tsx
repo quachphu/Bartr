@@ -10,12 +10,14 @@ import { ChipGroup } from '@/components/chip-group';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { EmptyState } from '@/components/empty-state';
 import { Heading } from '@/components/heading';
+import { IconButton } from '@/components/icon-button';
 import { LendDays } from '@/components/lend-days';
 import { LinkRow } from '@/components/list-row';
 import { Photo } from '@/components/photo';
 import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
+import { ShareSheet } from '@/components/share-sheet';
 import { Sheet } from '@/components/sheet';
 import {
   codeOf,
@@ -247,6 +249,7 @@ function ItemDays({ item, limits }: { item: Item; limits: LendChoices }) {
 function MyListing({ item }: { item: Item }) {
   const { id, photos } = item;
   const [asks, setAsks] = useState(false);
+  const [shares, setShares] = useState(false);
   const pause = useChangeItems((paused: boolean) => pauseItem(id, paused));
   const isPaused = item.state === 'paused';
   const change = (
@@ -256,7 +259,17 @@ function MyListing({ item }: { item: Item }) {
     router.push(place);
   };
   return (
-    <Screen title={title} onBack={goBack}>
+    <Screen
+      title={title}
+      onBack={goBack}
+      // A link to something that nobody can see would be a dead end.
+      actions={
+        item.state === 'active' && (
+          <IconButton label="Share your listing" icon="share" onPress={() => setShares(true)} />
+        )
+      }
+    >
+      <ShareSheet item={item} visible={shares} onClose={() => setShares(false)} />
       <View style={styles.top}>
         {photos[0] && <Photo source={{ uri: photoUrl(photos[0].id) }} width={96} />}
         <View style={styles.words}>

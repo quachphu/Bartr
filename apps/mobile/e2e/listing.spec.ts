@@ -73,8 +73,22 @@ test('with AI: photos, a checked draft, a swap, and a guest sees the item', asyn
   await expect(heading(page, 'Your listing is published')).toBeVisible();
   await expectGoodScreen(page);
 
-  await button(page, 'View my listing').click();
-  await expect(page.getByText('Navy wool blazer')).toBeVisible();
+  // The link opens our website, and it names nobody.
+  await button(page, 'Share this listing').click();
+  const sheet = page.getByRole('dialog', { name: 'Share your listing' });
+  await expect(sheet.getByText('Size M, Swap only')).toBeVisible();
+  await expect(sheet.getByText(/never shows your name/)).toBeVisible();
+  await expectGoodScreen(page);
+  await page.context().grantPermissions(['camera', 'clipboard-read', 'clipboard-write']);
+  await sheet.getByRole('button', { name: 'Copy the link' }).click();
+  await expect(sheet.getByRole('button', { name: 'The link is copied' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
+    /^https:\/\/bartrinc\.com\/items\/[0-9a-f-]{36}$/,
+  );
+  await sheet.getByRole('button', { name: 'Close' }).click();
+
+  await button(page, 'Go to Home').click();
+  await button(page, 'Navy wool blazer, Swap only, Size M').click();
   await expect(button(page, 'Change my listing')).toBeVisible();
   await button(page, 'Navy wool blazer, photo 1 of 3').click();
   await expect(page.getByRole('dialog', { name: 'Photo' })).toBeVisible();
@@ -83,7 +97,6 @@ test('with AI: photos, a checked draft, a swap, and a guest sees the item', asyn
   await expect(page.getByText('2 of 3').last()).toBeVisible();
   await button(page, 'Close').last().click();
   await button(page, 'Back').click();
-  await button(page, 'Go to Home').click();
   await expect(button(page, 'Navy wool blazer, Swap only, Size M')).toBeVisible();
   await expectGoodScreen(page);
 
@@ -139,6 +152,9 @@ test('by hand: a gift without a price, and the owner changes, pauses and removes
   await page.getByRole('button', { name: /^Green hoodie/ }).click();
   await expect(heading(page, 'Green hoodie')).toBeVisible();
   await expectGoodScreen(page);
+  await button(page, 'Share your listing').click();
+  await expect(page.getByRole('dialog', { name: 'Share your listing' })).toBeVisible();
+  await button(page, 'Close').last().click();
 
   await button(page, 'Edit details or photos').click();
   await expect(button(page, 'Save changes')).toBeDisabled();
@@ -284,7 +300,8 @@ test('a draft can be deleted, and a logout leaves nothing on the phone', async (
 test('another student sees the owner, and a removed item says so', async ({ page, backend }) => {
   await becomeMember(page, backend, 'Maya');
   await publishGift(page, 'Green hoodie');
-  await button(page, 'View my listing').click();
+  await button(page, 'Go to Home').click();
+  await button(page, 'Green hoodie, Free, Size M').click();
   await expect(button(page, 'Change my listing')).toBeVisible();
   const address = page.url();
 

@@ -1,10 +1,12 @@
-import { router } from 'expo-router';
+import { useState } from 'react';
 
 import { Button } from '@/components/button';
 import { Heading } from '@/components/heading';
 import { Screen } from '@/components/screen';
+import { ShareSheet } from '@/components/share-sheet';
 import type { Way } from '@/lib/backend';
 import { enter } from '@/lib/enter';
+import { useItem } from '@/lib/queries';
 
 const words: Record<Way, { title: string; text: string }> = {
   sell: {
@@ -32,13 +34,29 @@ export function PublishedScreen({ way, id }: { way: Way; id?: string }) {
       onClose={() => enter('/home')}
       footer={
         <>
-          {id && <Button label="View my listing" onPress={() => router.push(`/items/${id}`)} />}
-          <Button look="secondary" label="List another item" onPress={() => enter('/list')} />
+          <Button label="List another item" onPress={() => enter('/list')} />
+          {id && <ShareButton id={id} />}
           <Button look="quiet" label="Go to Home" onPress={() => enter('/home')} />
         </>
       }
     >
       <Heading done="check" {...words[way]} />
     </Screen>
+  );
+}
+
+function ShareButton({ id }: { id: string }) {
+  const item = useItem(id).data;
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button
+        look="secondary"
+        label="Share this listing"
+        loading={!item}
+        onPress={() => setOpen(true)}
+      />
+      {item && <ShareSheet item={item} visible={open} onClose={() => setOpen(false)} />}
+    </>
   );
 }
