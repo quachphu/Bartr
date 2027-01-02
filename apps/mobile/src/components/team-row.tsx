@@ -1,7 +1,8 @@
+import { contactEmail } from '@bartr/content';
 import { useMutation } from '@tanstack/react-query';
 import { router } from 'expo-router';
 
-import { contactEmail, writeToUs } from '@/lib/contact';
+import { writeToUs } from '@/lib/contact';
 import { useMe } from '@/lib/queries';
 
 import { Banner } from './banner';

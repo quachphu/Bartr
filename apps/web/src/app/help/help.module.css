@@ -1,0 +1,18 @@
+.answers {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.answers details {
+  display: grid;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.answers summary {
+  padding-block: var(--space-20);
+  cursor: pointer;
+}
+
+.answers p {
+  max-width: 44rem;
+  padding-bottom: var(--space-20);
+}

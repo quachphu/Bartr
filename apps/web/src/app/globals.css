@@ -55,6 +55,17 @@ p {
   background: var(--color-action-primary-pressed);
 }
 
+.button-outline {
+  border: 1px solid var(--color-border-strong);
+  background: none;
+  color: var(--color-text-primary);
+}
+
+.button-outline:hover,
+.button-outline:active {
+  background: var(--color-bg-secondary);
+}
+
 .button-small {
   min-height: var(--touch);
   padding-inline: var(--space-16);

@@ -1,28 +1,18 @@
 import Link from 'next/link';
 
 import { Logo } from '@/components/logo';
-import { sitePages } from '@/lib/site-pages';
+import { SiteMenu } from '@/components/site-menu';
 
 import styles from './site.module.css';
 
 export function SiteBar() {
-  const menu = sitePages.filter((page) => page.inMenu);
-
   return (
     <header className={styles.bar}>
-      <Link href="/early-access" className={styles.home}>
+      <Link href="/" className={styles.home}>
         <Logo />
       </Link>
-      {menu.length > 0 && (
-        <nav aria-label="Main">
-          {menu.map((page) => (
-            <Link key={page.href} href={page.href} className={`text-label ${styles.menuLink}`}>
-              {page.label}
-            </Link>
-          ))}
-        </nav>
-      )}
-      <Link href="/early-access" className="button button-small">
+      <SiteMenu />
+      <Link href="/early-access" className={`button button-small ${styles.barButton}`}>
         Join early access
       </Link>
     </header>

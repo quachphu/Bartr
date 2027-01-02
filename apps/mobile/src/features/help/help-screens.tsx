@@ -1,3 +1,4 @@
+import { answerOf, findAnswers } from '@bartr/content';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -14,8 +15,6 @@ import { TeamRow } from '@/components/team-row';
 import { TextField } from '@/components/text-field';
 import { answerTime } from '@/lib/contact';
 import { goBack } from '@/lib/go-back';
-
-import { answerOf, findAnswers } from './answers';
 
 /** Figma 17.01 and 17.03. */
 export function HelpScreen() {

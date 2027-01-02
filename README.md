@@ -40,6 +40,7 @@ them.
 | ------------------------ | ------------------------------------------------------------ |
 | `apps/mobile`            | The phone app (Expo, React Native). All student activity.    |
 | `apps/web`               | The website (Next.js). Company information only.             |
+| `packages/content`       | Help and policy texts shared by both                         |
 | `packages/design-tokens` | Colors, spacing and motion values shared by both, from Figma |
 | `supabase`               | The backend: database changes, functions and their tests     |
 | `tools`                  | Our own lint rules and safety checks                         |

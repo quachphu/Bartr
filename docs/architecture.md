@@ -62,19 +62,20 @@ never restored does not count.
 
 ## Where new code goes
 
-| You are adding             | Put it in                                 |
-| -------------------------- | ----------------------------------------- |
-| A screen address (route)   | `apps/mobile/src/app`                     |
-| A shared button or input   | `apps/mobile/src/components`              |
-| One feature, such as chat  | `apps/mobile/src/features/<feature-name>` |
-| Colors and theme code      | `apps/mobile/src/theme`                   |
-| A website page             | `apps/web/src/app`                        |
-| A design value             | `packages/design-tokens/src`              |
-| Code the phone needs once  | `apps/mobile/src/lib`                     |
-| A database change          | `supabase/migrations`                     |
-| A database test            | `supabase/tests/database`                 |
-| Code that calls Stripe, AI | `supabase/functions/<name>`               |
-| A rule that stops mistakes | `tools/lint` or `tools/guards`            |
+| You are adding             | Put it in                                   |
+| -------------------------- | ------------------------------------------- |
+| A screen address (route)   | `apps/mobile/src/app`                       |
+| A shared button or input   | `apps/mobile/src/components`                |
+| One feature, such as chat  | `apps/mobile/src/features/<feature-name>`   |
+| Colors and theme code      | `apps/mobile/src/theme`                     |
+| A website page             | `apps/web/src/app`                          |
+| A design value             | `packages/design-tokens/src`                |
+| A help or policy text      | `packages/content/src`, for app and website |
+| Code the phone needs once  | `apps/mobile/src/lib`                       |
+| A database change          | `supabase/migrations`                       |
+| A database test            | `supabase/tests/database`                   |
+| Code that calls Stripe, AI | `supabase/functions/<name>`                 |
+| A rule that stops mistakes | `tools/lint` or `tools/guards`              |
 
 Route files stay small: they read the address and show a component from `features`. A feature does not
 import from another feature. If two need the same thing, move it to `components`.

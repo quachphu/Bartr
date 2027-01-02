@@ -11,6 +11,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@bartr/content": "*",
     "@bartr/design-tokens": "*",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.121.0",

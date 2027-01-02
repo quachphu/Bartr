@@ -13,7 +13,16 @@ const files = globSync('**/*.{ts,tsx}', { cwd: app });
 const routeFiles = files
   .filter((file) => file.startsWith('app/') && !file.endsWith('_layout.tsx'))
   .map((file) => file.slice('app/'.length).replace(/\.tsx$/, ''));
-const code = files.map((file) => readFileSync(app + file, 'utf8')).join('\n');
+// The help and the policies, which the app shows too.
+const shared = new URL('../../packages/content/src/', import.meta.url).pathname;
+const sources = [
+  ...files.map((file) => ({ file, text: readFileSync(app + file, 'utf8') })),
+  ...globSync('*.ts', { cwd: shared }).map((file) => ({
+    file: `packages/content/src/${file}`,
+    text: readFileSync(shared + file, 'utf8'),
+  })),
+];
+const code = sources.map(({ text }) => text).join('\n');
 /** Only a whole piece of text counts, in quotes or between tags. A part of another word does not. */
 const inApp = (words) => new RegExp(`['"\`>]\\s*${RegExp.escape(words)}\\s*['"\`<]`).test(code);
 
@@ -73,8 +82,8 @@ const neverSay =
   /\b(wallet|balance|deposits?|late fees?|(?<!no )penalty|insurance|insured|guarantee[ds]?|cash out|payout|KYC|verified identity|identity confirmed|buyer protection)\b/i;
 
 test('the app never uses a word that promises too much', () => {
-  const found = files.flatMap((file) =>
-    readFileSync(app + file, 'utf8')
+  const found = sources.flatMap(({ file, text }) =>
+    text
       .replace(/\/\*[\s\S]*?\*\/|(?<!:)\/\/.*$/gm, '')
       .replace(/icon: '\w+'/g, '')
       .split('\n')
