@@ -49,8 +49,9 @@
     "preferences/visible": ["1.27"],
     "preferences/review": ["1.28"],
     "preferences/done": ["1.29"],
+    "policies/new": ["18.15"],
     "policies/[document]": ["16.24", "16.25", "16.26"],
-    "(tabs)/home": ["2.01", "2.11", "2.12", "2.18"],
+    "(tabs)/home": ["2.01", "2.11", "2.12", "2.18", "18.02", "18.03"],
     "(tabs)/profile": ["14.01"],
     "(tabs)/list": ["4.01"],
     "new-item/photos": ["4.02", "4.03", "4.12", "4.13", "4.21", "18.16"],
@@ -299,6 +300,9 @@
   },
   "leftOut": {
     "everywhere": {},
+    "18.15": {
+      "Read the full Terms": "The app puts the name of the document into the button"
+    },
     "2.11": {
       "Free": "An example item or folder",
       "Free (2)": "An example item or folder",

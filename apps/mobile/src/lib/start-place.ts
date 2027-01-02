@@ -11,7 +11,7 @@ import { isTourFinished } from './tour-memory';
 export async function findStartPlace(client: QueryClient): Promise<Href> {
   const me = await client.fetchQuery(meQuery).catch(() => 'problem' as const);
   if (me === 'problem') return '/home';
-  if (me?.state === 'active') return '/home';
+  if (me?.state === 'active') return me.new_policies.length > 0 ? '/policies/new' : '/home';
   if (me?.state === 'promises') return '/join/promises';
   return (await isTourFinished()) ? '/home' : '/welcome';
 }
