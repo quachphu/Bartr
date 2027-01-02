@@ -17,13 +17,15 @@ import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { Timeline } from '@/components/timeline';
-import { acceptSale, answerOffer, withdrawOffer, type Offer } from '@/lib/backend';
+import { acceptWithStripe, answerOffer, withdrawOffer, type Offer } from '@/lib/backend';
 import { enter, finishAt } from '@/lib/enter';
 import { capital, leftWords, momentWords, untilWords } from '@/lib/exchange-words';
 import { findPlace } from '@/lib/filters';
 import { goBack } from '@/lib/go-back';
 import { showMoney } from '@/lib/money';
 import { useExchangeAction, useOffer } from '@/lib/queries';
+
+import { OtherDays, ReceivedLoan, SentLoan } from './loan-offer';
 
 /** One offer or request, for the student who sent it and for the one who answers. */
 export function OfferScreen({ id }: { id: string }) {
@@ -35,9 +37,17 @@ export function OfferScreen({ id }: { id: string }) {
 }
 
 function OfferPage({ offer }: { offer: Offer }) {
-  const { state, is_mine, kind, item, exchange_id } = offer;
+  const { state, is_mine, kind, item, exchange_id, loan } = offer;
   if (exchange_id) return <Redirect href={`/exchanges/${exchange_id}`} />;
   if (state !== 'waiting') return <EndedOffer offer={offer} />;
+  if (loan) {
+    if (!is_mine) return <ReceivedLoan offer={offer} loan={loan} />;
+    return loan.idea ? (
+      <OtherDays offer={offer} loan={loan} />
+    ) : (
+      <SentLoan offer={offer} loan={loan} />
+    );
+  }
   if (is_mine) return <SentOffer offer={offer} />;
   if (kind === 'gift') return <Redirect href={`/my-items/offers?item=${item.id}`} />;
   return <ReceivedOffer offer={offer} />;
@@ -82,7 +92,7 @@ function SentOffer({ offer }: { offer: Offer }) {
   const [asks, setAsks] = useState(false);
   const takeBack = useExchangeAction(() => withdrawOffer(offer.id));
   const name = other.preferred_name;
-  const words = sentWords[kind];
+  const words = sentWords[kind === 'loan' ? 'sale' : kind];
   return (
     <Screen
       onClose={() => enter('/exchanges')}
@@ -155,7 +165,7 @@ function ReceivedOffer({ offer }: { offer: Offer }) {
   const { item, gives, other, message, answer_by, price } = offer;
   const [asks, setAsks] = useState(false);
   const accept = useExchangeAction(() =>
-    price ? acceptSale(offer.id) : answerOffer(offer.id, true),
+    price ? acceptWithStripe(offer.id) : answerOffer(offer.id, true),
   );
   const decline = useExchangeAction(() => answerOffer(offer.id, false));
   return (

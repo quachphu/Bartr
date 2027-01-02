@@ -43,7 +43,7 @@ export const HoldsScreen = () => (
             <EmptyState
               icon="shield"
               title="You have no card holds"
-              text="When you buy an item, your bank holds the amount until you both confirm."
+              text="A card hold appears here after you buy or borrow an item."
             />
           ) : (
             <>
@@ -56,7 +56,11 @@ export const HoldsScreen = () => (
                   <PriceRow
                     key={line.id}
                     label={titleOf(line)}
-                    note="Charged only when you both confirm"
+                    note={
+                      line.kind === 'bought' && line.part === 'hold'
+                        ? 'Charged only after damage or loss, never more than this'
+                        : 'Charged only when you both confirm'
+                    }
                     amount={showMoney(-line.cents)}
                   />
                 ))}

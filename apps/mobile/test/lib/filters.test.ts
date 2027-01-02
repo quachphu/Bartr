@@ -30,6 +30,7 @@ test.each([
   [{ ways: ['gift'] as const }, 'Free items'],
   [{ ways: ['swap'] as const }, 'Items to swap'],
   [{ ways: ['sell'] as const }, 'Items to buy'],
+  [{ ways: ['borrow'] as const }, 'Items to borrow'],
   [{ my_sizes: true }, 'In my sizes'],
   [{ types: ['Coat', 'Knit'] }, 'Items'],
 ])('the title of %j', (filters, title) => {

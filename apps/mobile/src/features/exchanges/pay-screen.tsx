@@ -10,6 +10,7 @@ import { ItemSummary } from '@/components/item-sides';
 import { PriceRows } from '@/components/price-details';
 import { ProblemBanner } from '@/components/problem-banner';
 import { Screen } from '@/components/screen';
+import { ToExchange } from '@/components/to-exchange';
 import { checkPayment, openPayment, type Exchange, type Payment } from '@/lib/backend';
 import { mainItem } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
@@ -18,14 +19,21 @@ import { showMoney } from '@/lib/money';
 import { openPaySheet } from '@/lib/pay-sheet';
 import { useExchangeAction } from '@/lib/queries';
 
+import { LoanPay } from './loan-pay';
+
 const title = 'Confirm the payment';
 
 /** Figma 5.02, 5.13 and 5.32. Stripe's own sheet opens above this page. */
 export function PayScreen({ id }: { id: string }) {
   return (
-    <ExchangeGate open id={id} title={title}>
+    <ExchangeGate id={id} title={title}>
       {(exchange) =>
-        exchange.payment?.is_mine ? (
+        // A loan can need a card at the pickup, in the middle and also after its end.
+        exchange.loan ? (
+          <LoanPay exchange={exchange} loan={exchange.loan} />
+        ) : exchange.state !== 'open' || exchange.payment?.state === 'taking' ? (
+          <ToExchange id={id} />
+        ) : exchange.payment?.is_mine ? (
           <Pay exchange={exchange} payment={exchange.payment} />
         ) : (
           <Screen title={title} onBack={goBack}>

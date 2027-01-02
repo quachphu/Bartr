@@ -1,13 +1,14 @@
 import type { Exchange, MyExchanges, Offer } from '@/lib/backend';
+import { dealGroups } from '@/lib/deal-rows';
 import {
   calendarLink,
   codeOfPicture,
   dayChoices,
-  dealGroups,
   leftWords,
   meetStep,
   parseTime,
   timeChoices,
+  untilTime,
   untilWords,
   whenWords,
 } from '@/lib/exchange-words';
@@ -51,6 +52,7 @@ const exchange: Exchange = {
     me: person,
     them: person,
     payment: null,
+    loan: null,
     end: null,
   },
 };
@@ -59,7 +61,7 @@ const plan = { id: 'x', starts_at: at('2027-04-10T14:00:00'), note: '', is_mine:
 const offer: Offer = {
   ...{ id: 'o', kind: 'swap', state: 'waiting', is_mine: false, other: exchange.other, item: card },
   ...{ gives: [card], message: '', meet_days: [], created_at: at('2027-04-10T09:00:00') },
-  ...{ answer_by: at('2027-04-11T17:00:00'), exchange_id: null, price: null },
+  ...{ answer_by: at('2027-04-11T17:00:00'), exchange_id: null, price: null, loan: null },
 };
 
 test('a moment in the words of a person', () => {
@@ -90,6 +92,16 @@ test('the days until the last one, without a day that is almost over', () => {
   expect(dayChoices(at('2027-04-13T10:00:00'), new Date('2027-04-10T19:00:00'))[0]?.label).toBe(
     'Tomorrow, April 11',
   );
+});
+
+test('the end of a time begins a line', () => {
+  expect(untilTime(at('2027-04-11T13:30:00'), now)).toBe('Until tomorrow at 1:30 PM');
+  expect(untilTime(at('2027-04-15T13:30:00'), now)).toBe('Until Thursday, April 15, at 1:30 PM');
+});
+
+test('the pickup of a loan shows no day before the first one', () => {
+  const days = dayChoices(at('2027-04-13T10:00:00'), now, '2027-04-12').map(({ day }) => day);
+  expect(days).toEqual(['2027-04-12', '2027-04-13']);
 });
 
 test('times that are still possible, and who is free', () => {

@@ -21,7 +21,8 @@ import { goBack } from '@/lib/go-back';
 import { useCase, useCaseAction } from '@/lib/queries';
 
 /** Figma 17.11, 17.17, 17.20, 17.33, 17.34, 16.40 and 18.06. */
-export function CaseScreen({ id }: { id: string }) {
+type CaseScreenProps = { id: string; start?: string };
+export function CaseScreen({ id, start = '' }: CaseScreenProps) {
   const one = useCase(id);
   if (one.error && codeOf(one.error) === 'not_found') {
     return (
@@ -38,7 +39,13 @@ export function CaseScreen({ id }: { id: string }) {
   }
   return (
     <QueryGate query={one}>
-      {(data) => (data.can_answer ? <Respond one={data} /> : <CasePage one={data} />)}
+      {(data) =>
+        data.can_answer ? (
+          <Respond one={data} start={starts[start] ?? ''} />
+        ) : (
+          <CasePage one={data} />
+        )
+      }
     </QueryGate>
   );
 }
@@ -53,6 +60,22 @@ function headingOf(one: Case): { title: string; text: string } {
       return answered_at
         ? { title: 'Thank you. We have heard both sides', text: answer }
         : { title: 'We are reviewing your report', text: `${reference} ${answer}` };
+    case 'loan':
+      if (one.reason === 'broken') {
+        return {
+          title: 'Thank you for telling us early',
+          text: 'The lender looks at the item at the return. Nothing is taken before a person has decided.',
+        };
+      }
+      return answered_at
+        ? {
+            title: 'Thank you. We have heard both sides',
+            text: 'A person in our team decides. We aim for 12 hours.',
+          }
+        : {
+            title: 'We are reviewing your report',
+            text: `${reference} Nothing is taken before a person has decided.`,
+          };
     case 'report':
       return { title: 'We are reviewing your report', text: `${reference} ${answer}` };
     case 'image':
@@ -71,6 +94,12 @@ function headingOf(one: Case): { title: string; text: string } {
       };
   }
 }
+
+/** The first words of an answer, from the button that opened it. */
+const starts: Record<string, string> = {
+  lost: 'The item is lost or damaged. ',
+  returned: 'I already returned the item. ',
+};
 
 /** What happened, from what the database saved. */
 function stepsOf(one: Case): TimelineStep[] {
@@ -93,7 +122,7 @@ function stepsOf(one: Case): TimelineStep[] {
   }
   steps.push({
     title: isOpen
-      ? kind === 'problem'
+      ? kind === 'problem' || kind === 'loan'
         ? 'A member of our team decides'
         : 'A member of our team reads it'
       : took_action
@@ -108,6 +137,7 @@ function stepsOf(one: Case): TimelineStep[] {
 function CasePage({ one }: { one: Case }) {
   const { id, number, kind, state, is_mine, words, answer, agrees, item, exchange_id } = one;
   const isOpen = state === 'open';
+  const isLoan = kind === 'loan';
   const isProblem = kind === 'problem' || kind === 'report';
   return (
     <Screen
@@ -118,8 +148,12 @@ function CasePage({ one }: { one: Case }) {
           exchange_id ? (
             <Button
               look="secondary"
-              label="View the exchange record"
-              onPress={() => router.push(`/exchanges/record?id=${exchange_id}`)}
+              label={isLoan ? 'View the loan' : 'View the exchange record'}
+              onPress={() =>
+                isLoan
+                  ? router.dismissTo(`/exchanges/${exchange_id}`)
+                  : router.push(`/exchanges/record?id=${exchange_id}`)
+              }
             />
           ) : (
             <Button label="Done" onPress={goBack} />
@@ -137,7 +171,7 @@ function CasePage({ one }: { one: Case }) {
       }
     >
       <Heading {...headingOf(one)} />
-      {kind === 'problem' && item && <ItemSummary item={item} />}
+      {(kind === 'problem' || isLoan) && item && <ItemSummary item={item} />}
       <Timeline steps={stepsOf(one)} />
       <Card tinted>
         <AppText kind="label">{aboutWords(one)}</AppText>
@@ -160,9 +194,9 @@ function CasePage({ one }: { one: Case }) {
 }
 
 /** Figma 17.33: nothing is decided before both students were heard. */
-function Respond({ one }: { one: Case }) {
+function Respond({ one, start }: { one: Case; start: string }) {
   const { id, number, words, item, answer_by } = one;
-  const [answer, setAnswer] = useState('');
+  const [answer, setAnswer] = useState(start);
   const send = useCaseAction((agrees: boolean) => answerCase(id, answer, agrees));
   return (
     <Screen

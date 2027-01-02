@@ -1,8 +1,6 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
-import { Banner } from '@/components/banner';
-import { Button } from '@/components/button';
 import { Heading } from '@/components/heading';
 import { PriceRow } from '@/components/price-row';
 import { QueryGate } from '@/components/query-gate';
@@ -11,9 +9,10 @@ import type { PriceRule, Selling } from '@/lib/backend';
 import { changeDraft, useDraft } from '@/lib/draft-store';
 import { centsOf, missingWay } from '@/lib/item-draft';
 import { feeOf, feeWords, showMoney } from '@/lib/money';
-import { useEarnings, useSelling, useStart } from '@/lib/queries';
+import { useSelling, useStart } from '@/lib/queries';
 
 import { FormScreen } from './form-screen';
+import { SetupNote } from './setup-note';
 
 const title = 'Sell';
 
@@ -33,7 +32,6 @@ export function SellScreen() {
 
 function SetPrice({ limits, rule }: { limits: Selling; rule?: PriceRule }) {
   const draft = useDraft();
-  const setup = useEarnings().data?.state;
   const { least_cents: least, most_cents: most } = limits;
   const cents = centsOf(draft.price);
   const problem =
@@ -55,20 +53,7 @@ function SetPrice({ limits, rule }: { limits: Selling; rule?: PriceRule }) {
       onNext={() => router.push('/new-item/preview')}
     >
       <Heading title="Set your price" text="You receive the full price that you set." />
-      {setup !== undefined && setup !== 'ready' && (
-        <>
-          <Banner
-            tone="info"
-            title="One short setup before your first sale"
-            text="Stripe checks who receives the money. What you wrote here is saved."
-          />
-          <Button
-            look="secondary"
-            label="Set up your earnings"
-            onPress={() => router.push('/earnings')}
-          />
-        </>
-      )}
+      <SetupNote before="your first sale" />
       <TextField
         label="Your price"
         before="$"

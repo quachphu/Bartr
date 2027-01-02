@@ -31,8 +31,15 @@ export function stateWords({ kind, state }: MoneyLine) {
 export function titleOf(line: MoneyLine) {
   if (line.kind === 'withdrawal') return 'Withdrawal to your bank';
   if (line.kind === 'refund') return `Refund: ${line.title}`;
-  return line.kind === 'back' ? `Back to the buyer: ${line.title}` : line.title;
+  if (line.kind === 'back') return `Back to the buyer: ${line.title}`;
+  if (!line.part) return line.title;
+  if (line.part === 'price') return `Loan: ${line.title}`;
+  return `${line.state === 'held' ? 'Card hold' : 'Damage or loss'}: ${line.title}`;
 }
+
+/** "Linen blazer, sold to Daniel". */
+export const forWords = ({ title, part, name }: SaleLine) =>
+  `${title}, ${part ? 'lent' : 'sold'} to ${name ?? 'a student'}`;
 
 export const shortDate = (moment: string) =>
   new Date(moment).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -58,19 +65,32 @@ export function saleSteps(line: SaleLine, now = Date.now()): Step[] {
       },
     ];
   }
-  const canReport = report_until !== null && new Date(report_until).getTime() > now;
+  const isLoan = line.part !== null && line.part !== undefined;
+  const canReport = !isLoan && report_until !== null && new Date(report_until).getTime() > now;
   const isAhead = ready_at !== null && new Date(ready_at).getTime() > now;
+  const before: Step[] =
+    line.part === 'hold' || line.part === 'later'
+      ? [
+          {
+            title: 'An amount for damage or loss was charged',
+            text: `From the card of ${line.name ?? 'the borrower'}`,
+            state: 'done',
+          },
+        ]
+      : [
+          {
+            title: `${line.name ?? (isLoan ? 'The borrower' : 'The buyer')} confirmed the payment`,
+            text: longDate(began_at),
+            state: 'done',
+          },
+          {
+            title: isLoan ? 'You both confirmed the pickup' : 'Both students confirmed',
+            text: momentWords(confirmed_at ?? began_at),
+            state: 'done',
+          },
+        ];
   return [
-    {
-      title: `${line.name ?? 'The buyer'} confirmed the payment`,
-      text: longDate(began_at),
-      state: 'done',
-    },
-    {
-      title: 'Both students confirmed',
-      text: momentWords(confirmed_at ?? began_at),
-      state: 'done',
-    },
+    ...before,
     ...(state !== 'ready' && canReport
       ? [
           {

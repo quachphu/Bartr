@@ -11,18 +11,19 @@ type MessageRowProps = {
   other: Pick<Person, 'preferred_name' | 'username'>;
   /** The owner of the item names the student. Everybody else writes to the owner. */
   isOwner?: boolean;
+  title?: string;
   detail?: string;
 };
 
 /** Opens the chat with this student about this item. */
-export function MessageRow({ item, other, isOwner = false, detail }: MessageRowProps) {
+export function MessageRow({ item, other, isOwner = false, title, detail }: MessageRowProps) {
   const open = useExchangeAction(() => openChat(item, isOwner ? other.username : null));
   if (other.username === null) return null;
   return (
     <>
       <LinkRow
         icon="chat"
-        title={`Message ${other.preferred_name}`}
+        title={title ?? `Message ${other.preferred_name}`}
         detail={detail}
         onPress={() =>
           open.mutate(undefined, { onSuccess: ({ id }) => router.push(`/chats/${id}`) })

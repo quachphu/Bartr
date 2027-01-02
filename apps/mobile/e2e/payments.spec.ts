@@ -50,7 +50,7 @@ test('a seller follows the money from the handoff to the bank', async ({ page, b
   await expect(heading(page, '$0.00')).toBeVisible();
   await expect(button(page, /^Withdraw/)).toBeHidden();
   await expectGoodScreen(page);
-  await button(page, 'Not ready yet, About 2 business days after a sale, $25.00').click();
+  await button(page, 'Not ready yet, About 2 business days after the meetup, $25.00').click();
   await expect(heading(page, '+$25.00')).toBeVisible();
   await expect(page.getByText('Navy wool blazer, sold to Sam')).toBeVisible();
   await expect(page.getByText('Time to report a problem')).toBeVisible();

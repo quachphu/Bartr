@@ -15,11 +15,13 @@ import { TeamRow } from '@/components/team-row';
 import { TextField } from '@/components/text-field';
 import { answerTime } from '@/lib/contact';
 import { goBack } from '@/lib/go-back';
+import { useStart } from '@/lib/queries';
 
 /** Figma 17.01 and 17.03. */
 export function HelpScreen() {
   const [search, setSearch] = useState('');
-  const found = findAnswers(search);
+  const switches = useStart().data?.switches;
+  const found = findAnswers(search, switches ?? { paid_deals: false, borrowing: false });
   return (
     <Screen title="Help" onBack={goBack}>
       <TextField

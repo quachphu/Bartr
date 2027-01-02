@@ -1,5 +1,4 @@
 import { space } from '@bartr/design-tokens';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -16,9 +15,11 @@ import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { confirmPhotos, type Exchange, type ExchangePhoto, type ItemCard } from '@/lib/backend';
-import { photographItem } from '@/lib/private-photo';
 import { goBack } from '@/lib/go-back';
 import { useExchangePhotos, useExchangeStep } from '@/lib/queries';
+
+import { LoanPhotos } from './loan-photos';
+import { TakePhoto } from './take-photo';
 
 const title = 'Protect both items';
 
@@ -29,7 +30,13 @@ export function ExchangePhotosScreen({ id }: { id: string }) {
     <ExchangeGate open live id={id} title={title}>
       {(exchange) => (
         <QueryGate query={photos} title={title}>
-          {(taken) => <Photos exchange={exchange} photos={taken} />}
+          {(taken) =>
+            exchange.loan ? (
+              <LoanPhotos exchange={exchange} loan={exchange.loan} photos={taken} />
+            ) : (
+              <Photos exchange={exchange} photos={taken} />
+            )
+          }
         </QueryGate>
       )}
     </ExchangeGate>
@@ -158,34 +165,6 @@ function Side({ item, caption, photos, state, children }: SideProps) {
       )}
       {children}
     </Card>
-  );
-}
-
-function TakePhoto({ exchange, item }: { exchange: string; item: ItemCard }) {
-  const client = useQueryClient();
-  const take = useMutation({
-    networkMode: 'always',
-    mutationFn: () => photographItem(exchange, item.id),
-    onSuccess: () => client.invalidateQueries({ queryKey: ['exchanges', 'photos', exchange] }),
-  });
-  return (
-    <>
-      {take.data === 'off' && (
-        <Banner
-          tone="warning"
-          title="BARTR has no access to the camera"
-          text="Please allow the camera in the settings of your phone."
-        />
-      )}
-      <ProblemBanner problem={take.error} />
-      <Button
-        small
-        look="secondary"
-        label={`Take a photo of “${item.title}”`}
-        loading={take.isPending}
-        onPress={() => take.mutate()}
-      />
-    </>
   );
 }
 

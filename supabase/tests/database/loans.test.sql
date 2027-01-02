@@ -253,6 +253,16 @@ select is(pg_temp.borrow(pg_temp.the('dress'), 0, 1), '"loan_days_invalid"', 'no
 select is(pg_temp.borrow(pg_temp.the('dress'), 7, 6), '"loan_days_invalid"', 'the last day is not before the first one');
 select is(pg_temp.borrow(pg_temp.the('dress'), 90, 91), '"loan_days_invalid"', 'not more than 60 days ahead');
 
+-- What the calendar of the phone may show ------------------------------------------------------------------------------
+select is(pg_temp.ask(pg_temp.noor(), 'api.borrow_choices_v1()'), jsonb_build_object('stop', null, 'exchange_id', null, 'item', null, 'return_by', null,
+  'first_day', pg_temp.today() + 1, 'last_day', pg_temp.today() + 60, 'return_hour', 18), 'the server says which days are possible');
+select is(pg_temp.ask(null, 'api.borrow_choices_v1()'), '"42501"', 'a guest has no choices');
+select is(pg_temp.ask(pg_temp.maya(), 'api.lend_choices_v1()'), jsonb_build_object('most_cents', app.most_cents(pg_temp.maya(), 'deal_cents'), 'most_value_cents', 10000,
+  'first_day', pg_temp.today(), 'last_day', pg_temp.today() + 60), 'a lender sees the limits before writing an amount');
+update app.feature_flags set is_on = false where name = 'borrowing';
+select is(pg_temp.ask(pg_temp.noor(), 'api.borrow_choices_v1()') ->> 'stop', 'borrowing_closed', 'the switch is off: the phone says it before a student chooses days');
+update app.feature_flags set is_on = true where name = 'borrowing';
+
 -- The request -----------------------------------------------------------------------------------------------------------
 select is(pg_temp.borrow(pg_temp.the('dress'), 5, 6, pg_temp.maya()), '"own_item"', 'nobody borrows the own item');
 select is(pg_temp.borrow(pg_temp.the('dress'), 5, 6, null), '"42501"', 'a guest cannot ask');
@@ -279,6 +289,9 @@ select is(pg_temp.ask(pg_temp.leila(), format('api.item_v1(%L)', pg_temp.the('dr
 select is(pg_temp.ask(pg_temp.leila(), format('api.item_v1(%L)', pg_temp.the('dress'))) ->> 'state', 'active', 'on other days the item can still be borrowed');
 select is(pg_temp.borrow(pg_temp.the('dress'), 7, 7, pg_temp.leila()), '"days_taken"', 'not two days before the next loan either');
 select is(pg_temp.borrow(pg_temp.the('free'), 7, 7, total => 300), '"one_loan"', 'a new user has one loan at a time');
+select is(pg_temp.ask(pg_temp.noor(), 'api.borrow_choices_v1()') - array['first_day', 'last_day', 'return_by', 'return_hour'], jsonb_build_object('stop', 'one_loan',
+  'exchange_id', pg_temp.the('moved'), 'item', (select app.card(item) from app.items item where id = pg_temp.the('dress')::uuid)),
+  'and sees why, with the way to the loan that is open');
 select is(pg_temp.ask(pg_temp.maya(), format('api.remove_item_v1(%L, null)', pg_temp.the('dress'))), '"item_reserved"', 'a promised item cannot be removed');
 
 -- The answer

@@ -11,7 +11,7 @@ import { Photo } from '@/components/photo';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { photoUrl, type ChatLine } from '@/lib/backend';
-import { dealGroups, type DealRow } from '@/lib/exchange-words';
+import { dealGroups, type DealRow } from '@/lib/deal-rows';
 import { agoWords } from '@/lib/notice-words';
 import { useChats, useMe, useMyExchanges } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';

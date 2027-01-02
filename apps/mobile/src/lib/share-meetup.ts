@@ -9,14 +9,14 @@ export const tellFriend = (plan: Plan, name: string) =>
   Share.share({ message: friendWords(plan, name) });
 
 /** On an iPhone the calendar of the phone, and Google Calendar everywhere else. */
-export async function addToCalendar(plan: Plan, name: string): Promise<void> {
+export async function addToCalendar(plan: Plan, name: string, title?: string): Promise<void> {
   if (Platform.OS !== 'ios') {
-    await Linking.openURL(calendarLink(plan, name));
+    await Linking.openURL(calendarLink(plan, name, title));
     return;
   }
   const file = new File(Paths.cache, 'meetup.ics');
   file.create({ overwrite: true });
-  file.writeSync(calendarFile(plan, name));
+  file.writeSync(calendarFile(plan, name, title));
   await Share.share({ url: file.uri });
 }
 

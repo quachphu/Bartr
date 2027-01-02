@@ -9,24 +9,26 @@ import { EmptyState } from '@/components/empty-state';
 import { ItemView } from '@/components/item-view';
 import { ProblemBanner } from '@/components/problem-banner';
 import { Screen } from '@/components/screen';
-import { GiftDetails, SwapDetails } from '@/components/way-details';
+import { GiftDetails, LoanDetails, SwapDetails } from '@/components/way-details';
 import { codeOf } from '@/lib/backend';
 import { changeDraft, photoSource, useDraft } from '@/lib/draft-store';
 import { enter } from '@/lib/enter';
 import { goBack } from '@/lib/go-back';
 import { itemOf, missingDetails, missingWay } from '@/lib/item-draft';
+import { loanPrice } from '@/lib/item-words';
 import { feeOf } from '@/lib/money';
 import { useCampusPlaces, useEarnings, usePublish, useStart } from '@/lib/queries';
 
 const dayMs = 86_400_000;
 
-/** Figma 4.34, 4.36 and 4.16. The same component shows the published item. */
+/** Figma 4.34, 4.35, 4.36 and 4.16. The same component shows the published item. */
 export function PreviewScreen() {
   const draft = useDraft();
   const { way } = draft;
-  const rule = useStart().data?.prices?.purchase;
-  const sells = way === 'sell';
-  const needsSetup = useEarnings(sells).data?.state !== 'ready' && sells;
+  const prices = useStart().data?.prices;
+  // Who sells or lends receives money, so Stripe must know this student.
+  const earns = way === 'sell' || way === 'borrow';
+  const needsSetup = useEarnings(earns).data?.state !== 'ready' && earns;
   const spots = useCampusPlaces().data ?? [];
   const publish = usePublish();
   const [missing, setMissing] = useState(false);
@@ -49,12 +51,12 @@ export function PreviewScreen() {
   }
 
   const item = itemOf(draft);
-  const fee = item.sell && rule ? feeOf(item.sell.cents, rule) : 0;
-  const price = item.sell && {
-    item_cents: item.sell.cents,
-    fee_cents: fee,
-    total_cents: item.sell.cents + fee,
-  };
+  const { lend } = item;
+  const cents = lend?.cents ?? item.sell?.cents;
+  const rule = lend ? prices?.loan : prices?.purchase;
+  const fee = rule && cents !== undefined ? feeOf(cents, rule) : 0;
+  const price =
+    cents === undefined ? null : { item_cents: cents, fee_cents: fee, total_cents: cents + fee };
   const send = () => {
     if (!draft.promise) return setMissing(true);
     return publish.mutate(undefined, {
@@ -86,6 +88,7 @@ export function PreviewScreen() {
   return (
     <ItemView
       item={{ ...item, ways: [way], price }}
+      headline={lend && price ? loanPrice(price.total_cents, lend.hours) : undefined}
       photos={draft.photos.map(photoSource)}
       onBack={goBack}
       note={
@@ -131,6 +134,7 @@ export function PreviewScreen() {
         </>
       }
     >
+      {lend && <LoanDetails loan={lend} />}
       {way === 'swap' && <SwapDetails swap={draft.swap} />}
       {way === 'gift' && (
         <GiftDetails

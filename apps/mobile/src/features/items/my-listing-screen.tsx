@@ -10,6 +10,7 @@ import { ChipGroup } from '@/components/chip-group';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { EmptyState } from '@/components/empty-state';
 import { Heading } from '@/components/heading';
+import { LendDays } from '@/components/lend-days';
 import { LinkRow } from '@/components/list-row';
 import { Photo } from '@/components/photo';
 import { ProblemBanner } from '@/components/problem-banner';
@@ -21,14 +22,16 @@ import {
   pauseItem,
   photoUrl,
   removeItem,
+  saveDays,
   type Item,
+  type LendChoices,
   type RemoveReason,
 } from '@/lib/backend';
 import { startChange } from '@/lib/draft-store';
 import { goBack } from '@/lib/go-back';
 import { dayWords, priceWords } from '@/lib/item-words';
 import { showMoney } from '@/lib/money';
-import { useChangeItems, useItem } from '@/lib/queries';
+import { useChangeItems, useItem, useLendChoices } from '@/lib/queries';
 
 const title = 'My listing';
 
@@ -63,6 +66,8 @@ export function MyListingScreen({ id }: { id: string }) {
       {(item) =>
         item.state === 'held' ? (
           <Held item={item} />
+        ) : item.exchange_id && item.lend ? (
+          <InLoan item={item} />
         ) : item.exchange_id ? (
           <Reserved item={item} />
         ) : (
@@ -148,12 +153,105 @@ function Reserved({ item }: { item: Item }) {
   );
 }
 
+/** Promised for some days. Other days stay open, and the lender can still block them. */
+function InLoan({ item }: { item: Item }) {
+  const { id, exchange_id: exchange, photos } = item;
+  return (
+    <Screen
+      title={title}
+      onBack={goBack}
+      footer={
+        <Button
+          label="View your exchange"
+          onPress={() => router.push(`/exchanges/${exchange ?? ''}`)}
+        />
+      }
+    >
+      <Banner
+        tone="info"
+        title="This item is in a loan"
+        text="The photos and the rules are locked until it is complete. Students can ask for other days."
+      />
+      {photos[0] && <Photo source={{ uri: photoUrl(photos[0].id) }} width={96} />}
+      <AppText kind="titleMd" heading>
+        {item.title}
+      </AppText>
+      {item.offers > 0 && <AskedRow item={item} />}
+      <DaysRow id={id} />
+    </Screen>
+  );
+}
+const DaysRow = ({ id }: { id: string }) => (
+  <LinkRow
+    icon="calendar"
+    title="Days when it is available"
+    onPress={() => router.push(`/my-items/days?id=${id}`)}
+  />
+);
+const AskedRow = ({ item }: { item: Item }) => (
+  <LinkRow
+    icon="exchange"
+    title={
+      item.offers === 1 ? '1 student asked for it' : `${String(item.offers)} students asked for it`
+    }
+    detail="Please give them an answer"
+    onPress={() => router.push(item.gift ? `/my-items/offers?item=${item.id}` : '/exchanges')}
+  />
+);
+
+/** Figma 11.01 and 11.17. */
+export function ItemDaysScreen({ id }: { id: string }) {
+  const choices = useLendChoices();
+  return (
+    <MyItemGate id={id}>
+      {(item) => (
+        <QueryGate query={choices} title="Available days">
+          {(limits) => <ItemDays item={item} limits={limits} />}
+        </QueryGate>
+      )}
+    </MyItemGate>
+  );
+}
+
+function ItemDays({ item, limits }: { item: Item; limits: LendChoices }) {
+  const { first_day: first, last_day: last } = limits;
+  const [days, setDays] = useState([...(item.lend?.blocked_days ?? [])]);
+  const [hours, setHours] = useState(item.lend?.hours ?? 72);
+  const save = useChangeItems(() => {
+    return saveDays(
+      item.id,
+      days.filter((day) => day >= first),
+      hours,
+    );
+  });
+  return (
+    <Screen
+      title="Available days"
+      onBack={goBack}
+      footer={
+        <>
+          <ProblemBanner problem={save.error} />
+          <Button
+            label="Save"
+            loading={save.isPending}
+            onPress={() => save.mutate(undefined, { onSuccess: goBack })}
+          />
+        </>
+      }
+    >
+      <LendDays {...{ first, last, days, hours }} onDays={setDays} onHours={setHours} />
+    </Screen>
+  );
+}
+
 function MyListing({ item }: { item: Item }) {
   const { id, photos } = item;
   const [asks, setAsks] = useState(false);
   const pause = useChangeItems((paused: boolean) => pauseItem(id, paused));
   const isPaused = item.state === 'paused';
-  const change = (place: '/new-item/details' | '/new-item/way' | '/new-item/sell') => {
+  const change = (
+    place: '/new-item/details' | '/new-item/way' | '/new-item/sell' | '/new-item/lend',
+  ) => {
     startChange(item);
     router.push(place);
   };
@@ -167,7 +265,7 @@ function MyListing({ item }: { item: Item }) {
           </AppText>
           {item.price ? (
             <>
-              <AppText>{`Buyer pays ${showMoney(item.price.total_cents)}`}</AppText>
+              <AppText>{`${item.lend ? 'The borrower' : 'Buyer'} pays ${showMoney(item.price.total_cents)}`}</AppText>
               <AppText>{`You receive ${showMoney(item.price.item_cents)}`}</AppText>
             </>
           ) : (
@@ -179,18 +277,7 @@ function MyListing({ item }: { item: Item }) {
         </View>
       </View>
       <ProblemBanner problem={pause.error} />
-      {item.offers > 0 && (
-        <LinkRow
-          icon="exchange"
-          title={
-            item.offers === 1
-              ? '1 student asked for it'
-              : `${String(item.offers)} students asked for it`
-          }
-          detail="Please give them an answer"
-          onPress={() => router.push(item.gift ? `/my-items/offers?item=${id}` : '/exchanges')}
-        />
-      )}
+      {item.offers > 0 && <AskedRow item={item} />}
       {item.state === 'waiting' && (
         <>
           <Banner
@@ -221,7 +308,17 @@ function MyListing({ item }: { item: Item }) {
           title="Edit details or photos"
           onPress={() => change('/new-item/details')}
         />
-        {item.price && (
+        {item.lend && (
+          <>
+            <LinkRow
+              icon="borrow"
+              title="Change the price and the rules"
+              onPress={() => change('/new-item/lend')}
+            />
+            <DaysRow id={id} />
+          </>
+        )}
+        {item.price && !item.lend && (
           <LinkRow icon="tag" title="Change the price" onPress={() => change('/new-item/sell')} />
         )}
         <LinkRow

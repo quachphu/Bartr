@@ -113,7 +113,7 @@ export function SalePayment({ exchange, payment }: Props) {
  * asks again every minute, and this page changes by itself. Figma has no frame for this moment yet.
  */
 export function PaymentRunning({ exchange, payment }: Props) {
-  const { id, other } = exchange;
+  const { id, other, loan } = exchange;
   const isBuyer = payment.is_mine;
   return (
     <Screen onClose={() => enter('/exchanges')}>
@@ -126,9 +126,11 @@ export function PaymentRunning({ exchange, payment }: Props) {
         tone="warning"
         title="Please stay together"
         text={
-          isBuyer
-            ? 'Please do not exchange the item yet. Wait until this page says that it is yours.'
-            : 'Please do not exchange the item yet. Wait until this page says that it has been sold.'
+          loan
+            ? 'Please do not hand over the item yet. Wait until this page says that the loan has started.'
+            : isBuyer
+              ? 'Please do not exchange the item yet. Wait until this page says that it is yours.'
+              : 'Please do not exchange the item yet. Wait until this page says that it has been sold.'
         }
       />
       <InfoRow

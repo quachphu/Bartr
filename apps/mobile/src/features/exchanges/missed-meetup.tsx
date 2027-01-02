@@ -18,7 +18,7 @@ export function MissedMeetup({ exchange }: { exchange: Exchange }) {
     <Screen onClose={exchanges} footer={<Button label="Go to my exchanges" onPress={exchanges} />}>
       <Heading
         title="We are sorry. You did nothing wrong."
-        text={`We recorded that ${other.preferred_name} did not arrive. Nothing was exchanged${exchange.payment ? ', and nobody was charged' : ''}.`}
+        text={`We recorded that ${other.preferred_name} did not arrive. Nothing was exchanged${exchange.payment || exchange.loan ? ', and nobody was charged' : ''}.`}
       />
       <AppText kind="titleSm" heading>
         What would you like to do?
@@ -26,13 +26,20 @@ export function MissedMeetup({ exchange }: { exchange: Exchange }) {
       <ExchangeMessage exchange={exchange} />
       <LinkRow
         icon="calendar"
-        title="Suggest another day"
+        title={exchange.loan ? 'Suggest a new time' : 'Suggest another day'}
+        detail={exchange.loan ? 'On the same day. After it, the loan ends' : undefined}
         onPress={() => router.push(`/exchanges/place?id=${id}`)}
       />
       <LinkRow
         danger
         icon="close"
-        title={kind === 'gift' && is_owner ? 'Choose another student' : 'End this exchange'}
+        title={
+          kind === 'gift' && is_owner
+            ? 'Choose another student'
+            : exchange.loan
+              ? 'Cancel this loan'
+              : 'End this exchange'
+        }
         onPress={() => router.push(`/exchanges/cancel?id=${id}`)}
       />
       <ProblemRow title="Please tell us more" exchange={id} />

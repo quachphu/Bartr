@@ -6,6 +6,9 @@ import { Closing, closingButton, LinkList, PageTitle, Section } from '@/componen
 
 import styles from './help.module.css';
 
+/** The website cannot see the switches, so it shows only what always works. */
+const open = helpTopics.filter(({ needs }) => !needs);
+
 export const metadata: Metadata = {
   title: 'Help | BARTR',
   description: 'Answers about swapping, meeting, safety and your account.',
@@ -19,7 +22,7 @@ export default function Page() {
         title="How can we help?"
         text="These answers are also in the app, where you can search them."
       />
-      {helpTopics.map(({ title, answers }, index) => (
+      {open.map(({ title, answers }, index) => (
         <Section key={title} title={title} tinted={index % 2 === 0}>
           <div className={styles.answers}>
             {Object.values(answers).map(({ question, text }) => (

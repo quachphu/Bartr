@@ -63,9 +63,20 @@
     "new-item/way": ["4.07"],
     "new-item/swap": ["4.29", "14.40"],
     "new-item/gift": ["4.31"],
-    "new-item/preview": ["4.09", "4.16", "4.27", "4.34", "4.36"],
-    "new-item/published": ["4.10", "4.44", "4.50"],
-    "items/[id]": ["3.01", "3.03", "3.06", "3.07", "3.22", "3.36", "3.39", "3.40", "12.01"],
+    "new-item/preview": ["4.09", "4.16", "4.27", "4.34", "4.36", "4.35"],
+    "new-item/published": ["4.10", "4.44", "4.50", "4.47"],
+    "items/[id]": [
+      "3.01",
+      "3.03",
+      "3.06",
+      "3.07",
+      "3.22",
+      "3.36",
+      "3.39",
+      "3.40",
+      "12.01",
+      "10.01"
+    ],
     "my-items/index": ["14.09", "14.10", "14.11"],
     "my-items/[id]": ["14.12", "14.14", "14.32", "14.31"],
     "my-items/remove": ["14.15", "14.33"],
@@ -95,7 +106,12 @@
       "9.21",
       "9.26",
       "12.03",
-      "12.28"
+      "12.28",
+      "10.05",
+      "10.26",
+      "10.30",
+      "11.03",
+      "11.14"
     ],
     "my-items/offers": ["12.19", "12.20"],
     "exchanges/[id]": [
@@ -134,21 +150,55 @@
       "12.29",
       "12.31",
       "12.33",
-      "12.35"
+      "12.35",
+      "10.07",
+      "10.15",
+      "10.16",
+      "10.17",
+      "10.20",
+      "10.21",
+      "10.24",
+      "10.27",
+      "10.28",
+      "10.32",
+      "10.36",
+      "10.37",
+      "10.46",
+      "10.47",
+      "10.49",
+      "10.50",
+      "10.51",
+      "10.53",
+      "11.04",
+      "11.07",
+      "11.08",
+      "11.11",
+      "11.12",
+      "11.13",
+      "11.16",
+      "11.19",
+      "11.20",
+      "11.22",
+      "11.23",
+      "11.30",
+      "11.31",
+      "11.32",
+      "11.33",
+      "11.34"
     ],
-    "exchanges/place": ["7.01"],
-    "exchanges/day": ["7.03"],
-    "exchanges/time": ["7.04", "7.05"],
-    "exchanges/review": ["7.06"],
-    "exchanges/meetup": ["7.07", "7.09", "7.14", "12.22"],
+    "exchanges/place": ["7.01", "10.08"],
+    "exchanges/day": ["7.03", "10.09"],
+    "exchanges/time": ["7.04", "7.05", "10.10"],
+    "exchanges/review": ["7.06", "10.11"],
+    "exchanges/meetup": ["7.07", "7.09", "7.14", "12.22", "10.12", "10.14", "11.05", "11.06"],
     "exchanges/change": ["7.13"],
-    "exchanges/photos": ["9.32", "9.33"],
+    "exchanges/photos": ["9.32", "9.33", "10.18", "10.23", "11.09"],
     "exchanges/inspect": ["8.06", "9.16", "12.15"],
-    "exchanges/code": ["6.08", "8.21", "9.28"],
-    "exchanges/scan": ["6.17", "8.07", "8.18", "8.19", "8.20"],
-    "exchanges/enter-code": ["6.18", "8.25"],
-    "exchanges/record": ["8.09", "8.22", "9.36"],
-    "exchanges/cancel": ["5.28", "6.13", "9.34", "12.30"],
+    "exchanges/code": ["6.08", "8.21", "9.28", "10.38", "10.40", "11.10", "11.26"],
+    "exchanges/scan": ["6.17", "8.07", "8.18", "8.19", "8.20", "10.19", "10.41", "11.24", "11.27"],
+    "exchanges/enter-code": ["6.18", "8.25", "10.39", "10.42", "11.25", "11.28"],
+    "exchanges/record": ["8.09", "8.22", "9.36", "10.35", "11.21"],
+    "exchanges/cancel": ["5.28", "6.13", "9.34", "12.30", "10.31", "11.18"],
     "exchanges/difference": ["8.14"],
     "chats/[id]": ["13.03", "13.04", "13.07", "13.08", "13.32", "13.41"],
     "exchanges/rate": ["8.10", "8.11"],
@@ -203,7 +253,7 @@
     "+native-intent": "It catches the link with which a bank opens the app again. It has no look.",
     "new-item/sell": ["4.08"],
     "offers/buy": ["5.01"],
-    "exchanges/pay": ["5.02", "5.13", "5.32"],
+    "exchanges/pay": ["5.02", "5.13", "5.32", "10.22", "10.44", "10.48", "10.52"],
     "payments/index": ["15.01", "15.21", "15.40", "15.41"],
     "payments/[id]": [
       "15.02",
@@ -223,7 +273,18 @@
     "payments/sent": ["15.09"],
     "payments/how": ["15.27"],
     "payments/tax": ["15.07"],
-    "payments/reminder": ["15.34"]
+    "payments/reminder": ["15.34"],
+    "offers/borrow": ["10.02", "10.25", "10.29", "10.45", "10.54"],
+    "offers/borrow-check": ["10.03", "10.04"],
+    "offers/borrow-rules": ["10.43"],
+    "offers/other-days": ["11.01"],
+    "new-item/lend": ["4.30"],
+    "new-item/days": ["4.40", "4.56"],
+    "new-item/before-you-lend": ["11.29"],
+    "my-items/days": ["11.01", "11.17"],
+    "exchanges/early": ["10.33"],
+    "exchanges/loss": ["10.34"],
+    "exchanges/damage": ["11.15"]
   },
   "renamed": {
     "N": "Noor",
@@ -239,7 +300,6 @@
   "leftOut": {
     "everywhere": {},
     "2.11": {
-      "Borrow": "Money is switched off",
       "Free": "An example item or folder",
       "Free (2)": "An example item or folder",
       "Swap only": "An example item or folder",
@@ -249,10 +309,9 @@
       "$… (4)": "An example item or folder",
       "$… (5)": "An example item or folder",
       "$… (6)": "An example item or folder",
-      "Borrow for one evening": "Money is switched off"
+      "Borrow for one evening": "The chip \"Borrow\" shows the same items"
     },
     "2.18": {
-      "Borrow": "Money is switched off",
       "Free": "An example item or folder",
       "Free (2)": "An example item or folder",
       "Swap only": "An example item or folder",
@@ -262,9 +321,9 @@
       "$… (4)": "An example item or folder",
       "$… (5)": "An example item or folder",
       "$… (6)": "An example item or folder",
-      "Borrow for one evening": "Money is switched off",
-      "Learn how payments work": "Money is switched off",
-      "See three short tips": "The tour and the guide to BARTR show the same three things"
+      "See three short tips": "The tour and the guide to BARTR show the same three things",
+      "Learn how payments work": "Help and the tour explain it",
+      "Borrow for one evening": "The chip \"Borrow\" shows the same items"
     },
     "14.01": {
       "$…": "An example item or folder",
@@ -287,8 +346,7 @@
     },
     "16.01": {
       "Location": "The app never asks for a location",
-      "Notifications": "No alerts are sent yet. They need the store accounts",
-      "Payments": "Money is switched off"
+      "Notifications": "No alerts are sent yet. They need the store accounts"
     },
     "1.28": {
       "Notifications": "Nothing is sent yet, so there is no choice to review",
@@ -306,9 +364,6 @@
     "16.26": {
       "Action": "A layer name of the share button. The documents are drafts, so they are not shared yet"
     },
-    "2.12": {
-      "Borrow": "Money is switched off"
-    },
     "18.16": {
       "(the whole screen)": "The message stays while the light is on. The light button turns it off"
     },
@@ -322,7 +377,6 @@
       "Back to the details": "The preview has \"Edit the details\""
     },
     "4.07": {
-      "Lend": "Money is switched off",
       "Offer it in more than one way": "The first version has one way for each item. Selling and lending need it first"
     },
     "4.44": {
@@ -352,10 +406,9 @@
       "Cream sweater": "An example item"
     },
     "14.12": {
-      "Days when it is available": "Money is switched off",
       "Action": "An item has no public page yet, so a link would open nothing",
-      "1 offer to buy": "Money is switched off. Swap offers and gift requests have their own row",
-      "1 request to borrow": "Money is switched off. Swap offers and gift requests have their own row"
+      "1 offer to buy": "Each offer has its own row, with the name of the student",
+      "1 request to borrow": "Each request has its own row, with the name of the student"
     },
     "16.15": {
       "Read how we use AI": "The document about AI is a draft. The screen links to the Privacy Policy"
@@ -367,9 +420,8 @@
       "$… (4)": "An example item or folder",
       "$… (5)": "An example item or folder",
       "$… (6)": "An example item or folder",
-      "Borrow": "Money is switched off",
       "Free (2)": "An example item or folder",
-      "Borrow for one evening": "Money is switched off"
+      "Borrow for one evening": "The chip \"Borrow\" shows the same items"
     },
     "3.39": {
       "Copy the link": "An item has no public page yet, so a link would open nothing",
@@ -403,8 +455,8 @@
       "Show 3 items": "The app counts the items itself"
     },
     "2.05": {
-      "Lowest price": "Money is switched off",
-      "Best reviews": "Nearly nobody has reviews at the start, so this order would hide new students"
+      "Best reviews": "Nearly nobody has reviews at the start, so this order would hide new students",
+      "Lowest price": "A sale price and a rental price cannot stand in one order"
     },
     "2.06": {
       "$…": "An example item or folder",
@@ -427,12 +479,12 @@
     },
     "2.10": {
       "Action": "Settings for alerts come with the first alerts outside of the app",
-      "A price changed": "Money is switched off",
       "Jordan would like to swap": "An example alert. The app builds the words with the name",
       "Meet Priya at 2:00": "An example alert. The app builds the words with the name",
       "Ana accepted your request": "An example alert. The app builds the words with the name",
       "Priya changed a listing": "An example alert. The app builds the words with the name",
-      "Please answer a report": "The alert says who reported a problem: \"Priya reported a problem\""
+      "Please answer a report": "The alert says who reported a problem: \"Priya reported a problem\"",
+      "A price changed": "Alerts for saved items are not built yet"
     },
     "3.08": {
       "$…": "An example item or folder",
@@ -460,9 +512,9 @@
       "Canvas tote": "An example item or folder"
     },
     "14.31": {
-      "Suggest a change to Daniel": "Money is switched off, so there is no price to change",
       "Change the place or time": "The row \"Change place or time\", with the words of 8.02",
-      "Send Daniel a message": "The button \"View your exchange\" on the same screen leads to the chat"
+      "Send Daniel a message": "The button \"View your exchange\" on the same screen leads to the chat",
+      "Suggest a change to Daniel": "The price of an accepted offer does not change. The students can cancel and begin again"
     },
     "13.01": {
       "Swap offer from Jordan": "An example row. The app builds the words",
@@ -470,14 +522,11 @@
       "3 students asked for your loafers": "An example row. The app builds the words",
       "Green hoodie": "An example row. The app builds the words",
       "White oxford shirt": "An example row. The app builds the words",
-      "Daniel would like to buy your blazer": "Money is switched off",
-      "Leila would like to borrow your blazer": "Money is switched off"
+      "Daniel would like to buy your blazer": "An example alert. The app builds the words with the name",
+      "Leila would like to borrow your blazer": "An example alert. The app builds the words with the name"
     },
     "9.02": {
       "Offer the blazer": "The button \"Offer this item\""
-    },
-    "9.03": {
-      "Apple Pay": "Money is switched off"
     },
     "12.02": {
       "Ask Theo": "The app puts the name of the owner into the button"
@@ -493,7 +542,7 @@
     },
     "9.19": {
       "J": "The whole row with the name opens the profile",
-      "Change offer": "Money is switched off, so there is no cash to change. The student declines, and the other one may offer again"
+      "Change offer": "A swap with cash is not a part of the first version"
     },
     "9.26": {
       "Message Jordan": "The app puts the name into the button"
@@ -637,8 +686,8 @@
     },
     "8.14": {
       "Photo 1": "The photos of both items are taken before the check",
-      "Cancel and receive a refund of $…": "Money is switched off. The button is \"End the exchange\"",
-      "Agree on a lower price": "Money is switched off"
+      "Cancel and receive a refund of $…": "Nothing was charged at this moment, so there is no refund. The button is \"End the exchange\"",
+      "Agree on a lower price": "The price of an accepted offer does not change. The students can cancel and begin again"
     },
     "13.04": {
       "Block Priya": "The app puts the name into the button"
@@ -679,8 +728,6 @@
       "R-1042, a message": "An example report"
     },
     "17.01": {
-      "When will I receive my payment?": "Money is switched off. The answer comes with the payments",
-      "How does a card hold work?": "Money is switched off. The answer comes with the payments",
       "What are the fees?": "\"Does it cost anything?\" until the payments are built",
       "All help topics": "All topics are on the first page of Help, because there are few"
     },
@@ -703,9 +750,6 @@
     "16.17": {
       "Request my data": "The button \"Download my data\". The file is ready at once"
     },
-    "16.19": {
-      "Withdraw my earnings": "Money is switched off"
-    },
     "16.22": {
       "Meet Priya on Monday at 2:00": "An example exchange. The button opens the list"
     },
@@ -717,11 +761,6 @@
       "Open source licenses": "The list must be made from the packages of the store build"
     },
     "16.23": {
-      "Buyer Protection": "Money is switched off",
-      "Refunds and cancellation": "Money is switched off",
-      "Borrowing and damage": "Money is switched off",
-      "Fees and payments": "Money is switched off",
-      "Frequent sellers and taxes": "Money is switched off",
       "What you can list": "The text is a draft in Figma. It follows after a lawyer has read it",
       "Stolen and recalled goods": "The text is a draft in Figma. It follows after a lawyer has read it",
       "How we use AI": "The text is a draft in Figma. It follows after a lawyer has read it",
@@ -730,7 +769,12 @@
       "Copyright": "The text is a draft in Figma. It follows after a lawyer has read it",
       "Accessibility": "The text is a draft in Figma. It follows after a lawyer has read it",
       "Location information": "The app never asks for a location",
-      "Private images": "The form explains it, and the full text is on the website"
+      "Private images": "The form explains it, and the full text is on the website",
+      "Buyer Protection": "The document is a draft that a lawyer must read first",
+      "Refunds and cancellation": "The document is a draft that a lawyer must read first",
+      "Borrowing and damage": "The document is a draft that a lawyer must read first",
+      "Fees and payments": "The document is a draft that a lawyer must read first",
+      "Frequent sellers and taxes": "The document is a draft that a lawyer must read first"
     },
     "14.03": {
       "Change photo": "Profile photos need photo storage and a person who checks them",
@@ -876,6 +920,280 @@
     },
     "15.41": {
       "(the whole screen)": "Loading is a state without a button"
+    },
+    "4.47": {
+      "Share this listing": "An item has no public page yet, so a link would open nothing"
+    },
+    "10.01": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "A": "The whole row with the name opens the profile"
+    },
+    "9.03": {
+      "Apple Pay": "A swap with cash is not a part of the first version"
+    },
+    "10.05": {
+      "(the whole screen)": "The prototype moves on by itself. In the app the other student answers"
+    },
+    "10.26": {
+      "Take April 26 to 28": "The app puts the days into the button"
+    },
+    "10.07": {
+      "Change or cancel this loan": "Two rows: \"Change place or time\" and \"Cancel this loan\"",
+      "Message Ana": "The app puts the name into the button"
+    },
+    "10.15": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "A": "The whole row with the name opens the profile",
+      "Message Ana": "The app puts the name into the button"
+    },
+    "10.16": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "I cannot find Ana": "The app puts the name into the button"
+    },
+    "10.17": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "I am on my way": "The same page changes to the day of the meetup by itself, one hour before",
+      "Cancel": "The row \"Cancel this loan\""
+    },
+    "10.20": {
+      "We will remind you on Saturday": "A sentence on the page, because there is nothing to choose"
+    },
+    "10.21": {
+      "Message Ana": "The app puts the name into the button",
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows"
+    },
+    "10.24": {
+      "If Ana chooses “Inspect later”": "The page changes by itself after the choice of the lender",
+      "See the answer from Ana": "The page changes by itself after the choice of the lender"
+    },
+    "10.27": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "Message Ana": "The app puts the name into the button"
+    },
+    "10.36": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "Send a message": "The row \"Message\" with the name of the student",
+      "Ana has arrived": "The button says \"The other student has arrived\"",
+      "Ana did not arrive": "The button says \"The other student did not arrive\""
+    },
+    "10.46": {
+      "What happens if Ana reports damage?": "The page answers this question itself, with the name of the lender",
+      "Message Ana": "The app puts the name into the button"
+    },
+    "10.47": {
+      "Review Ana": "The app puts the name into the button"
+    },
+    "10.49": {
+      "Message Ana": "The app puts the name into the button"
+    },
+    "11.04": {
+      "Change or cancel this loan": "Two rows: \"Change place or time\" and \"Cancel this loan\"",
+      "View the plan from Leila": "The app puts the name into the button",
+      "Message Leila": "The app puts the name into the button"
+    },
+    "11.07": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "Message Leila": "The app puts the name into the button"
+    },
+    "11.08": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "I cannot find Leila": "The app puts the name into the button"
+    },
+    "11.11": {
+      "Message Leila": "The app puts the name into the button",
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "Leila has arrived for the return": "The day of the return has the same pages as every meetup, with \"I am here\""
+    },
+    "11.13": {
+      "Review Leila": "The app puts the name into the button"
+    },
+    "11.20": {
+      "Leila has arrived": "The day of the return has the same pages as every meetup, with \"I am here\""
+    },
+    "11.22": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows",
+      "Send a message": "The row \"Message\" with the name of the student",
+      "Leila has arrived": "The day of the return has the same pages as every meetup, with \"I am here\"",
+      "Leila did not arrive": "The button says \"The other student did not arrive\""
+    },
+    "11.32": {
+      "Leila has arrived": "The day of the return has the same pages as every meetup, with \"I am here\""
+    },
+    "10.08": {
+      "Student union": "The places come from the database",
+      "Recreation center": "The places come from the database",
+      "Bookstore": "The places come from the database",
+      "Arts garden": "The places come from the database",
+      "Library entrance": "The places come from the database",
+      "Student union, first floor": "The places come from the database",
+      "Recreation center lobby": "The places come from the database",
+      "Campus bookstore": "The places come from the database",
+      "Action": "A layer name of the map button. The list shows the places"
+    },
+    "10.09": {
+      "13": "A list of the possible days. The pickup is on the first day of the loan",
+      "15": "A list of the possible days. The pickup is on the first day of the loan",
+      "19": "A list of the possible days. The pickup is on the first day of the loan",
+      "20": "A list of the possible days. The pickup is on the first day of the loan",
+      "21": "A list of the possible days. The pickup is on the first day of the loan",
+      "22": "A list of the possible days. The pickup is on the first day of the loan",
+      "23": "A list of the possible days. The pickup is on the first day of the loan",
+      "26": "A list of the possible days. The pickup is on the first day of the loan",
+      "27": "A list of the possible days. The pickup is on the first day of the loan",
+      "28": "A list of the possible days. The pickup is on the first day of the loan",
+      "29": "A list of the possible days. The pickup is on the first day of the loan",
+      "30": "A list of the possible days. The pickup is on the first day of the loan"
+    },
+    "10.10": {
+      "2:00 in the afternoon": "The button \"Continue\" after choosing a time"
+    },
+    "10.11": {
+      "Library entrance": "The button \"Change the place\"",
+      "2:00 in the afternoon": "The button \"Change the day or the time\"",
+      "Share the plan with a friend": "After sending the plan: \"Share with a friend\"",
+      "Send to Ana": "The app puts the name into the button"
+    },
+    "10.12": {
+      "(the whole screen)": "The prototype moves on by itself. In the app the other student answers"
+    },
+    "11.06": {
+      "I am on my way": "The same page changes to the day of the meetup by itself, one hour before"
+    },
+    "10.18": {
+      "Any mark": "Both take up to 6 photos with one button. The page says what to photograph"
+    },
+    "10.23": {
+      "Show my code to Ana": "The app puts the name into the button"
+    },
+    "11.09": {
+      "Any mark": "Both take up to 6 photos with one button. The page says what to photograph",
+      "Show my code to Leila": "The app puts the name into the button"
+    },
+    "10.38": {
+      "Ana has scanned the code": "The app sees the scan by itself and opens the next page"
+    },
+    "10.40": {
+      "Ana has scanned the code": "The app sees the scan by itself and opens the next page",
+      "Ana is not here": "The page before has \"The other student did not arrive\""
+    },
+    "11.10": {
+      "Leila has scanned the code": "The app sees the scan by itself and opens the next page"
+    },
+    "11.26": {
+      "Leila has scanned the code": "The app sees the scan by itself and opens the next page"
+    },
+    "10.35": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows"
+    },
+    "11.21": {
+      "Action": "A layer name of a button in the top bar. The page has the same choices as rows"
+    },
+    "16.19": {
+      "Withdraw my earnings": "The page says it in words when money is left, and opens the earnings"
+    },
+    "10.22": {
+      "Card ending 4242": "The sheet of Stripe shows the card. BARTR never sees its number",
+      "Pay $… and place the hold": "The app puts the amount into the button"
+    },
+    "10.02": {
+      "Icon button": "The arrows \"Previous month\" and \"Next month\""
+    },
+    "10.25": {
+      "Icon button": "The arrows \"Previous month\" and \"Next month\""
+    },
+    "10.29": {
+      "1": "The calendar makes a button for each day",
+      "2": "The calendar makes a button for each day",
+      "3": "The calendar makes a button for each day",
+      "4": "The calendar makes a button for each day",
+      "5": "The calendar makes a button for each day",
+      "7": "The calendar makes a button for each day",
+      "11": "The calendar makes a button for each day",
+      "13": "The calendar makes a button for each day",
+      "15": "The calendar makes a button for each day",
+      "17": "The calendar makes a button for each day",
+      "18": "The calendar makes a button for each day",
+      "19": "The calendar makes a button for each day",
+      "20": "The calendar makes a button for each day",
+      "21": "The calendar makes a button for each day",
+      "24": "The calendar makes a button for each day",
+      "26": "The calendar makes a button for each day",
+      "27": "The calendar makes a button for each day",
+      "28": "The calendar makes a button for each day",
+      "29": "The calendar makes a button for each day",
+      "30": "The calendar makes a button for each day",
+      "31": "The calendar makes a button for each day",
+      "Icon button": "The arrows \"Previous month\" and \"Next month\""
+    },
+    "10.04": {
+      "Card ending 4242": "The sheet of Stripe shows the card. BARTR never sees its number"
+    },
+    "10.43": {
+      "Read the full policy": "The borrowing policy is a draft that a lawyer must read first. The page has all rules"
+    },
+    "11.01": {
+      "Icon button": "The arrows \"Previous month\" and \"Next month\""
+    },
+    "4.40": {
+      "Icon button": "The arrows \"Previous month\" and \"Next month\""
+    },
+    "4.56": {
+      "1": "The calendar makes a button for each day",
+      "2": "The calendar makes a button for each day",
+      "3": "The calendar makes a button for each day",
+      "4": "The calendar makes a button for each day",
+      "5": "The calendar makes a button for each day",
+      "7": "The calendar makes a button for each day",
+      "11": "The calendar makes a button for each day",
+      "13": "The calendar makes a button for each day",
+      "15": "The calendar makes a button for each day",
+      "17": "The calendar makes a button for each day",
+      "18": "The calendar makes a button for each day",
+      "19": "The calendar makes a button for each day",
+      "20": "The calendar makes a button for each day",
+      "21": "The calendar makes a button for each day",
+      "24": "The calendar makes a button for each day",
+      "26": "The calendar makes a button for each day",
+      "27": "The calendar makes a button for each day",
+      "28": "The calendar makes a button for each day",
+      "29": "The calendar makes a button for each day",
+      "30": "The calendar makes a button for each day",
+      "31": "The calendar makes a button for each day",
+      "Icon button": "The arrows \"Previous month\" and \"Next month\""
+    },
+    "11.29": {
+      "Read the full policy": "The borrowing policy is a draft that a lawyer must read first. The page has all rules"
+    },
+    "11.17": {
+      "1": "The calendar makes a button for each day",
+      "2": "The calendar makes a button for each day",
+      "3": "The calendar makes a button for each day",
+      "4": "The calendar makes a button for each day",
+      "5": "The calendar makes a button for each day",
+      "7": "The calendar makes a button for each day",
+      "11": "The calendar makes a button for each day",
+      "13": "The calendar makes a button for each day",
+      "15": "The calendar makes a button for each day",
+      "17": "The calendar makes a button for each day",
+      "18": "The calendar makes a button for each day",
+      "19": "The calendar makes a button for each day",
+      "20": "The calendar makes a button for each day",
+      "21": "The calendar makes a button for each day",
+      "24": "The calendar makes a button for each day",
+      "26": "The calendar makes a button for each day",
+      "27": "The calendar makes a button for each day",
+      "28": "The calendar makes a button for each day",
+      "29": "The calendar makes a button for each day",
+      "30": "The calendar makes a button for each day",
+      "31": "The calendar makes a button for each day",
+      "Icon button": "The arrows \"Previous month\" and \"Next month\""
+    },
+    "10.34": {
+      "Send to Ana": "The app puts the name into the button"
+    },
+    "11.15": {
+      "Photo 1": "The page shows the photos of the pickup and of the return",
+      "Send to Leila": "The app puts the name into the button"
     }
   }
 }

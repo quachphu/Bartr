@@ -12,6 +12,7 @@ import { LinkRow } from '@/components/list-row';
 import { PlanRows } from '@/components/plan-rows';
 import { ProblemBanner } from '@/components/problem-banner';
 import { Screen } from '@/components/screen';
+import { ToExchange } from '@/components/to-exchange';
 import { agreePlan, type Exchange, type Plan } from '@/lib/backend';
 import { clockWords, dayAndMonth, momentWords, weekdayOf } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
@@ -29,7 +30,7 @@ export function MeetupScreen({ id }: { id: string }) {
           return <Page exchange={exchange} idea={idea} />;
         }
         if (plan) return <Confirmed exchange={exchange} plan={plan} />;
-        return <Redirect href={`/exchanges/${id}`} />;
+        return <ToExchange id={id} />;
       }}
     </ExchangeGate>
   );
@@ -208,18 +209,21 @@ function ChangePlan({ exchange }: { exchange: Exchange }) {
       title="Change the plan"
       onBack={goBack}
       footer={
-        <Button
-          look="quiet"
-          label="Cancel this exchange"
-          onPress={() => router.push(`/exchanges/cancel?id=${id}`)}
-        />
+        // While the item is with the borrower, a loan cannot be cancelled.
+        !exchange.loan?.picked_up_at && (
+          <Button
+            look="quiet"
+            label="Cancel this exchange"
+            onPress={() => router.push(`/exchanges/cancel?id=${id}`)}
+          />
+        )
       }
     >
       <Heading
         title={isOver ? 'This plan is final' : 'What would you like to change?'}
         text={
           isOver
-            ? 'You changed it twice already. Please meet as agreed, or cancel the exchange.'
+            ? `You changed it twice already. Please meet as agreed${exchange.loan?.picked_up_at ? '' : ', or cancel the exchange'}.`
             : `${other.preferred_name} must agree to the new plan.`
         }
       />

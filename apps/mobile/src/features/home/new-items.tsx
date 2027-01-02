@@ -10,19 +10,21 @@ import { EmptyState } from '@/components/empty-state';
 import { ItemGrid } from '@/components/item-grid';
 import { codeOf, type Filters } from '@/lib/backend';
 import { problemWords } from '@/lib/problem-words';
-import { useCanBuy, useFeed } from '@/lib/queries';
+import { useCanBorrow, useCanBuy, useFeed } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 
 const ways: Record<string, Filters> = {
   All: {},
   Buy: { ways: ['sell'] },
   Swap: { ways: ['swap'] },
+  Borrow: { ways: ['borrow'] },
   Free: { ways: ['gift'] },
 };
 
 const emptyWords: Record<string, { icon: IconName; title: string }> = {
   Buy: { icon: 'tag', title: 'No items to buy today' },
   Swap: { icon: 'swap', title: 'No items to swap today' },
+  Borrow: { icon: 'borrow', title: 'No items to borrow today' },
   Free: { icon: 'gift', title: 'No free items today' },
 };
 
@@ -31,6 +33,7 @@ export function NewItems({ isGuest }: { isGuest: boolean }) {
   const theme = useTheme();
   const [chosen, setChosen] = useState('All');
   const canBuy = useCanBuy();
+  const canBorrow = useCanBorrow();
   const feed = useFeed(ways[chosen] ?? {});
   const items = feed.data?.pages.flatMap((page) => page.items) ?? [];
   const words = problemWords(feed.error ? codeOf(feed.error) : 'unknown');
@@ -41,7 +44,9 @@ export function NewItems({ isGuest }: { isGuest: boolean }) {
       <ChipGroup
         single
         label="Show"
-        options={Object.keys(ways).filter((name) => name !== 'Buy' || canBuy)}
+        options={Object.keys(ways).filter(
+          (name) => (name !== 'Buy' || canBuy) && (name !== 'Borrow' || canBorrow),
+        )}
         selected={[chosen]}
         onChange={([answer = 'All']) => setChosen(answer)}
       />

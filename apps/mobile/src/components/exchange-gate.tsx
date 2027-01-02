@@ -1,5 +1,5 @@
-import { Redirect, router } from 'expo-router';
-import type { ReactNode } from 'react';
+import { router } from 'expo-router';
+import { useState, type ReactNode } from 'react';
 
 import { codeOf, type Exchange } from '@/lib/backend';
 import { goBack } from '@/lib/go-back';
@@ -8,6 +8,7 @@ import { useExchange } from '@/lib/queries';
 import { EmptyState } from './empty-state';
 import { QueryGate } from './query-gate';
 import { Screen } from './screen';
+import { ToExchange } from './to-exchange';
 
 type ExchangeGateProps = {
   id: string;
@@ -18,6 +19,16 @@ type ExchangeGateProps = {
   open?: boolean;
   children: (exchange: Exchange) => ReactNode;
 };
+
+/** A loan has two meetups. A page that was opened for the pickup must not become a page for the return. */
+function stageOf({ state, payment, loan }: Exchange) {
+  if (state !== 'open' || payment?.state === 'taking' || loan?.returned_at) return 'over';
+  return loan?.picked_up_at ? 'return' : 'first';
+}
+function WhileIn({ id, stage, children }: { id: string; stage: string; children: ReactNode }) {
+  const [first] = useState(stage);
+  return stage === first ? children : <ToExchange id={id} />;
+}
 
 /** Loads one exchange of this student. */
 export function ExchangeGate({ id, title, live, open, children }: ExchangeGateProps) {
@@ -35,13 +46,21 @@ export function ExchangeGate({ id, title, live, open, children }: ExchangeGatePr
       </Screen>
     );
   }
-  const isOver = exchange.data?.state !== 'open' || exchange.data.payment?.state === 'taking';
-  if (open && exchange.data && isOver) {
-    return <Redirect href={`/exchanges/${id}`} />;
+  const isOver = exchange.data && stageOf(exchange.data) === 'over';
+  if (open && isOver) {
+    return <ToExchange id={id} />;
   }
   return (
     <QueryGate query={exchange} title={title}>
-      {children}
+      {(data) =>
+        open ? (
+          <WhileIn key={id} id={id} stage={stageOf(data)}>
+            {children(data)}
+          </WhileIn>
+        ) : (
+          children(data)
+        )
+      }
     </QueryGate>
   );
 }

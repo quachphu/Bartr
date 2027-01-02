@@ -86,9 +86,9 @@ export type Preferences = Answers & {
   readonly choices: { readonly [kind in ChoiceKind]: readonly string[] };
 };
 
-export type Way = 'sell' | 'swap' | 'gift';
+export type Way = 'sell' | 'swap' | 'borrow' | 'gift';
 /** What an offer and its exchange are about. */
-export type DealKind = 'sale' | 'swap' | 'gift';
+export type DealKind = 'sale' | 'swap' | 'gift' | 'loan';
 /** The seller receives the item part. Only the backend adds the fee. */
 export type Price = {
   readonly item_cents: number;
@@ -123,6 +123,8 @@ export type Gift = {
   readonly places: readonly string[];
   readonly note: string;
 };
+/** What the lender asks for. The value is also the card hold, and the most that a borrower can pay. */
+export type Lend = { readonly cents: number; readonly value_cents: number; readonly hours: number };
 type ItemDetails = {
   readonly title: string;
   readonly type: string;
@@ -141,6 +143,7 @@ export type NewItem = ItemDetails & {
   readonly sell: { readonly cents: number } | null;
   readonly swap: Swap | null;
   readonly gift: Gift | null;
+  readonly lend: Lend | null;
   readonly is_mine_and_genuine: boolean;
 };
 /** What everybody sees. A guest gets no owner, no days and no places. */
@@ -161,6 +164,15 @@ export type Item = ItemDetails & {
   readonly swap: Swap | null;
   readonly gift: ({ readonly ask_until: string } & Partial<Gift>) | null;
   readonly place_ids: readonly string[] | null;
+  readonly lend: {
+    readonly value_cents: number;
+    /** The longest loan: 24, 48 or 72. */
+    readonly hours: number;
+    /** Days when nobody can borrow it. A guest does not see them. */
+    readonly taken_days?: readonly string[];
+    /** Only for the lender: the days that they blocked. */
+    readonly blocked_days?: readonly string[];
+  } | null;
 };
 export type OwnItem = Item;
 type ItemLine = {
@@ -170,6 +182,8 @@ type ItemLine = {
   readonly size_is_estimate: boolean;
   readonly ways: readonly Way[];
   readonly price: Price | null;
+  /** Only when it can be borrowed. */
+  readonly lend_hours: number | null;
   readonly photo: string;
 };
 /** Reserved: promised to one student. Exchanged: it has a new owner. */
@@ -236,7 +250,26 @@ export type NoticeKind =
   | 'refund_returned'
   | 'part_taken'
   | 'dispute_new'
-  | 'dispute_won';
+  | 'dispute_won'
+  | 'loan_request'
+  | 'loan_days'
+  | 'loan_started'
+  | 'return_soon'
+  | 'loan_overdue'
+  | 'item_returned'
+  | 'loan_inspect'
+  | 'loan_done'
+  | 'damage_reported'
+  | 'loan_broken'
+  | 'loan_lost'
+  | 'loan_missing'
+  | 'loan_decided'
+  | 'review_asked'
+  | 'new_hold'
+  | 'hold_ended'
+  | 'charge_planned'
+  | 'amount_open'
+  | 'amount_paid';
 export type Notice = {
   readonly id: string;
   readonly kind: NoticeKind;
@@ -276,11 +309,21 @@ export type ItemCard = {
   readonly condition: string;
   readonly photo: string | null;
 };
+type Days = { readonly first_day: string; readonly last_day: string };
+export type LoanRequest = Days & {
+  readonly value_cents: number;
+  /** Other days that the lender suggests. */
+  readonly idea: Days | null;
+  /** How often this student borrowed before, and how often the return was late. */
+  readonly borrowed: number;
+  readonly late: number;
+};
 export type Offer = {
   readonly id: string;
   readonly kind: DealKind;
-  /** Only when it is a sale. */
+  /** Only when it is a sale or a loan. */
   readonly price: Price | null;
+  readonly loan: LoanRequest | null;
   readonly state:
     'waiting' | 'accepted' | 'declined' | 'withdrawn' | 'too_late' | 'not_chosen' | 'item_gone';
   /** True for the student who asked. */
@@ -342,12 +385,58 @@ type ExchangePerson = {
   readonly photos_ok: boolean;
   readonly photos_ok_at: string | null;
 };
+export type Loan = Days & {
+  /** `reported`: damage. `missing`: lost, stolen or much too late. */
+  readonly state:
+    'planned' | 'borrowed' | 'returned' | 'reported' | 'missing' | 'complete' | 'cancelled';
+  readonly is_overdue: boolean;
+  readonly return_by: string;
+  readonly value_cents: number;
+  readonly rental_cents: number;
+  readonly fee_cents: number;
+  readonly total_cents: number;
+  readonly picked_up_at: string | null;
+  readonly returned_at: string | null;
+  readonly inspect_until: string | null;
+  /** The lender chose to look at the item at home. */
+  readonly inspects: boolean;
+  readonly lender_was_absent: boolean;
+  readonly hold: {
+    readonly state: Payment['state'];
+    readonly cents: number;
+    /** When the bank ends the hold. */
+    readonly until: string | null;
+    readonly asks_new: boolean;
+  } | null;
+  readonly case: Case | null;
+  readonly decision: {
+    readonly cents: number;
+    readonly words: string;
+    /** Both wanted the same amount, so nobody had to decide. */
+    readonly by_both: boolean;
+    readonly decided_at: string;
+    readonly review_until: string;
+    readonly asked: boolean;
+    readonly can_ask: boolean;
+    /** Somebody asked for a second look. */
+    readonly is_open: boolean;
+  } | null;
+  /** An amount that was decided after the card hold had ended. `open`: the card refused it twice. */
+  readonly charge: {
+    readonly state: 'waiting' | 'open' | 'charged';
+    readonly cents: number;
+    readonly at: string;
+    readonly refusals: number;
+  } | null;
+};
+export type DamageKind = 'stain' | 'small_damage' | 'serious_damage' | 'broken' | 'lost' | 'stolen';
 export type Exchange = {
   readonly id: string;
   readonly number: number;
   readonly kind: DealKind;
-  /** Only when it is a sale. */
+  /** In a loan: the rental price and the service fee, from the pickup on. */
   readonly payment: Payment | null;
+  readonly loan: Loan | null;
   readonly state: 'open' | 'done' | 'cancelled';
   /** True for the student whose item was wanted first. */
   readonly is_owner: boolean;
@@ -401,6 +490,8 @@ export type ExchangePhoto = {
   readonly item_id: string | null;
   readonly is_mine: boolean;
   readonly taken_at: string;
+  /** In a loan: taken when the item came back. */
+  readonly at_return?: boolean;
   /** Works for a few minutes. */
   readonly url: string;
 };
@@ -409,6 +500,7 @@ export type CancelReason =
   | 'damaged'
   | 'cannot_meet'
   | 'not_needed'
+  | 'found_other'
   | 'other_student'
   | 'other'
   | 'unsafe'
@@ -467,7 +559,7 @@ export type Case = {
   readonly id: string;
   /** Such as "P-1001". */
   readonly number: string;
-  readonly kind: 'report' | 'problem' | 'image' | QuestionKind;
+  readonly kind: 'report' | 'problem' | 'loan' | 'image' | QuestionKind;
   readonly reason: string;
   readonly words: string;
   readonly is_mine: boolean;
@@ -487,6 +579,8 @@ export type Case = {
   readonly closed_at: string | null;
   readonly took_action: boolean | null;
   readonly outcome: string | null;
+  /** What the lender asks for. Empty when our team should decide. */
+  readonly asked_cents: number | null;
 };
 export type Reported = { item_id: string } | { username: string } | { chat_id: string };
 export type ImageRequest = {
@@ -600,14 +694,57 @@ export const offerToBuy = (key: string, item: string, totalCents: number, messag
     p_total_cents: totalCents,
     p_message: message,
   });
+/** Why this student cannot borrow now, and the days that the calendar may show. */
+export type BorrowChoices = {
+  /** One of the words of problem-words.ts. */
+  readonly stop: string | null;
+  /** The loan that has to end first. */
+  readonly exchange_id: string | null;
+  readonly item: ItemCard | null;
+  readonly return_by: string | null;
+  readonly first_day: string;
+  readonly last_day: string;
+  /** The item comes back until this hour of the last day, with the clock of the campus. */
+  readonly return_hour: number;
+};
+export const getBorrowChoices = () => call<BorrowChoices>('borrow_choices_v1');
+export type LendChoices = {
+  readonly most_cents: number;
+  readonly most_value_cents: number;
+  readonly first_day: string;
+  readonly last_day: string;
+};
+export const getLendChoices = () => call<LendChoices>('lend_choices_v1');
+export const saveDays = (item: string, days: readonly string[], hours: number) =>
+  call<Item>('save_days_v1', { p_item_id: item, p_days: days, p_hours: hours });
+export const requestLoan = (
+  key: string,
+  item: string,
+  days: { readonly first: string; readonly last: string },
+  totalCents: number,
+  message: string,
+) =>
+  call<Id>('request_loan_v1', {
+    p_key: key,
+    p_item_id: item,
+    p_first_day: days.first,
+    p_last_day: days.last,
+    p_total_cents: totalCents,
+    p_message: message,
+  });
+export const suggestDays = (offer: string, firstDay: string) =>
+  call<Offer>('suggest_days_v1', { p_offer_id: offer, p_first_day: firstDay });
+/** The borrower takes the other days. Needs no new answer of the lender. */
+export const takeOtherDays = (offer: string) =>
+  call<{ exchange_id?: string }>('answer_days_v1', { p_offer_id: offer, p_take: true });
 export const requestGift = (key: string, item: string, message: string, days: readonly string[]) =>
   call<Id>('request_gift_v1', { p_key: key, p_item_id: item, p_message: message, p_days: days });
 export const getOffer = (id: string) => call<Offer>('offer_v1', { p_offer_id: id });
 export const withdrawOffer = (id: string) => call('withdraw_offer_v1', { p_offer_id: id });
 export const answerOffer = (id: string, accept: boolean) =>
   call<{ exchange_id?: string }>('answer_offer_v1', { p_offer_id: id, p_accept: accept });
-/** "Yes" to a buyer needs a new answer of Stripe about the seller. */
-export async function acceptSale(id: string) {
+/** "Yes" to a buyer or a borrower needs a new answer of Stripe about the owner. */
+export async function acceptWithStripe(id: string) {
   await askStripe();
   return answerOffer(id, true);
 }
@@ -641,6 +778,20 @@ export const sendCodeOfOther = (id: string, code: string) =>
   onExchange<{ result: 'done' | 'wrong' | 'old' }>('use_code_v1', id, { p_code: code });
 export const cancelExchange = (id: string, reason: CancelReason, message = '') =>
   onExchange('cancel_exchange_v1', id, { p_reason: reason, p_message: message });
+
+/** The lender looked at the item, or would like to look at it at home. */
+export const finishReturn = (id: string, accept: boolean) =>
+  onExchange('finish_return_v1', id, { p_accept: accept });
+export const reportDamage = (
+  key: string,
+  id: string,
+  kind: DamageKind,
+  cents: number | null,
+  words: string,
+) =>
+  onExchange('report_damage_v1', id, { p_key: key, p_kind: kind, p_cents: cents, p_words: words });
+export const askReview = (id: string, words: string) =>
+  onExchange('ask_review_v1', id, { p_words: words });
 
 export const sendReview = (id: string, { stars, tags, comment }: Review) =>
   onExchange('review_v1', id, { p_stars: stars, p_tags: tags, p_comment: comment });
@@ -734,20 +885,30 @@ export type Selling = {
 };
 export const getSelling = () => call<Selling>('selling_v1');
 
+type Begun = {
+  state: Payment['state'] | 'open';
+  clientSecret?: string;
+  /** Only in a loan: what the sheet is about. */
+  kind?: 'hold' | 'price' | 'later';
+};
 /** The secret opens Stripe's payment sheet. Without one, the payment is confirmed already. */
-export const openPayment = (exchange: string, totalCents: number) =>
-  callServer<{ state: Payment['state']; clientSecret?: string }>('payment', {
+export const openPayment = (exchange: string, totalCents: number, agreed = false) =>
+  callServer<Begun>('payment', {
     exchange_id: exchange,
     total_cents: totalCents,
+    ...(agreed && { agreed }),
   });
 export const checkPayment = (exchange: string) =>
-  callServer<{ state: Payment['state'] }>('payment-check', { exchange_id: exchange });
-/** The code of the other student, when an item is sold. The payment is taken before the answer is "done". */
+  callServer<{ state: Begun['state'] }>('payment-check', { exchange_id: exchange });
+/** The code of the other student, when an item is sold or lent. The payment is taken before the answer is "done". */
 export const handOver = (exchange: string, code: string) =>
-  callServer<{ result: 'done' | 'wrong' | 'old' | 'paying' | 'payment_ended' }>('handoff', {
-    exchange_id: exchange,
-    code,
-  });
+  callServer<{ result: 'done' | 'returned' | 'wrong' | 'old' | 'paying' | 'payment_ended' }>(
+    'handoff',
+    {
+      exchange_id: exchange,
+      code,
+    },
+  );
 
 /** Asks Stripe first. When Stripe does not answer, the app shows the last answer. */
 export async function getEarningsSetup(): Promise<EarningsSetup> {
@@ -761,9 +922,11 @@ type LineBase = {
   readonly cents: number;
   readonly began_at: string;
 };
-/** One sale: the part of the seller, or what the buyer pays. */
+/** One sale or loan: the part of the owner, or what the other student pays. */
 export type SaleLine = LineBase & {
   readonly kind: 'sold' | 'bought';
+  /** Only in a loan. `hold`: the value of the item. `later`: an amount for damage or loss. */
+  readonly part: 'price' | 'hold' | 'later' | null;
   /** dispute: a bank decides. returned: everything went back before the seller had it. */
   readonly state: 'soon' | 'review' | 'paused' | 'ready' | 'held' | 'paid' | 'dispute' | 'returned';
   readonly title: string;

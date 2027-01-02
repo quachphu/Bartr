@@ -7,6 +7,7 @@ import { Button } from '@/components/button';
 import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
 import { InfoRow } from '@/components/info-row';
+import { LinkCard } from '@/components/link-card';
 import { LinkRow } from '@/components/list-row';
 import { PersonRow } from '@/components/person-row';
 import { ProblemBanner } from '@/components/problem-banner';
@@ -28,8 +29,15 @@ type Open = 'late' | 'safety' | 'find' | undefined;
 
 /** The next page of each student, and the button that opens it. */
 export function nextAtMeetup(exchange: Exchange) {
-  const { id, kind, is_owner } = exchange;
+  const { id, kind, is_owner, loan } = exchange;
   const step = meetStep(exchange);
+  // In a loan, one page has the photos and the look at the item.
+  if (loan && (step === 'photos' || step === 'check')) {
+    return { label: 'Take photos together', place: `/exchanges/photos?id=${id}` as const };
+  }
+  if (step === 'pay') {
+    return { label: 'Continue to the card hold', place: `/exchanges/pay?id=${id}` as const };
+  }
   if (step === 'photos') {
     return { label: 'Check both items', place: `/exchanges/photos?id=${id}` as const };
   }
@@ -156,7 +164,7 @@ function OnTheWay({ exchange, plan, onOpen }: PageProps) {
 }
 
 function Waiting({ exchange, plan, onOpen }: PageProps) {
-  const { id, other, them, may_leave_at } = exchange;
+  const { id, other, them, may_leave_at, loan, is_owner } = exchange;
   const name = other.preferred_name;
   const left = useSecondsUntil(new Date(may_leave_at ?? plan.starts_at).getTime());
   const missed = useExchangeStep(() => sayMissed(id));
@@ -198,6 +206,14 @@ function Waiting({ exchange, plan, onOpen }: PageProps) {
         />
       )}
       {them?.sign && <InfoRow icon="user" title={them.sign} text={`How to recognize ${name}`} />}
+      {loan?.picked_up_at && !is_owner && (
+        <LinkCard
+          icon="camera"
+          title="Take a photo of the item now"
+          text={`It shows that you were here in time, if ${name} does not come.`}
+          onPress={() => router.push(nextAtMeetup(exchange).place)}
+        />
+      )}
       <ExchangeMessage exchange={exchange} />
       <LinkRow
         icon="pin"
@@ -210,7 +226,7 @@ function Waiting({ exchange, plan, onOpen }: PageProps) {
 }
 
 function BothHere({ exchange, plan, onOpen }: PageProps) {
-  const { other, me, them, kind } = exchange;
+  const { other, me, them, kind, loan } = exchange;
   const name = other.preferred_name;
   const next = nextAtMeetup(exchange);
   return (
@@ -234,7 +250,7 @@ function BothHere({ exchange, plan, onOpen }: PageProps) {
           { title: 'You arrived', text: clockWords(me.arrived_at ?? ''), state: 'done' },
           { title: `${name} arrived`, text: clockWords(them?.arrived_at ?? ''), state: 'done' },
           {
-            title: `Greet each other and check ${kind === 'swap' ? 'both items' : 'the item'}`,
+            title: `Greet each other and ${loan ? 'photograph' : 'check'} ${kind === 'swap' ? 'both items' : 'the item'}`,
             text: 'Please take your time',
             state: 'now',
           },

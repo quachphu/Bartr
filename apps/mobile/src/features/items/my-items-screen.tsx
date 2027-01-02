@@ -85,12 +85,15 @@ function Published({ items, isFinished }: PublishedProps) {
 
 function statusOf(item: MyItem, now: number): string {
   if (item.state === 'exchanged') {
+    // A borrower who paid the full value of a lost item may keep it.
+    if (item.ways.includes('borrow')) return 'Not available any more';
     const way = item.price ? 'Sold' : item.ways.includes('gift') ? 'Given away' : 'Swapped';
     return item.exchanged_at ? `${way} on ${dayWords(item.exchanged_at)}` : way;
   }
   if (item.state === 'held') return 'Our team is reviewing it';
   if (item.state === 'waiting') return 'Waits for your earnings setup';
   if (item.state === 'reserved') return 'Reserved for one student';
+  if (item.exchange_id && item.ways.includes('borrow')) return 'In a loan';
   if (item.offers > 0)
     return item.offers === 1 ? '1 student asked' : `${String(item.offers)} students asked`;
   if (item.state === 'paused') return 'Paused';
@@ -109,7 +112,12 @@ function PublishedRow({ item }: { item: MyItem }) {
       detail={`${sizeWords(item)}. ${wayWords(item.ways)}.`}
       status={statusOf(item, now)}
       onPress={() =>
-        router.push(item.exchange_id ? `/exchanges/${item.exchange_id}` : `/my-items/${item.id}`)
+        router.push(
+          // An item to lend stays on campus, so its page is still useful.
+          item.exchange_id && !item.ways.includes('borrow')
+            ? `/exchanges/${item.exchange_id}`
+            : `/my-items/${item.id}`,
+        )
       }
     />
   );

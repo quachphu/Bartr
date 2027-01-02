@@ -129,7 +129,7 @@ export function PartTaken({ line }: { line: BackLine }) {
         style={[styles.sums, { borderColor: theme.borderSubtle, backgroundColor: theme.bgSurface }]}
       >
         <PriceRow
-          label="Your part of the sale"
+          label="Your part"
           {...(open_cents > 0 && { note: 'You already withdrew it' })}
           amount={showMoney(part)}
         />

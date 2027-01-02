@@ -20,6 +20,7 @@ import { finishAt } from '@/lib/enter';
 import { clockWords, dayChoices, parseTime, timeChoices, untilWords } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { weekWords } from '@/lib/item-words';
+import { meetWindow } from '@/lib/loan-words';
 import { useExchangeStep, usePlanChoices } from '@/lib/queries';
 
 /** The answers so far. They travel in the address, so Back always shows the step before. */
@@ -110,8 +111,10 @@ export function DayScreen({ answers }: { answers: PlanAnswers }) {
 
 type DaysProps = { answers: PlanAnswers; exchange: Exchange; giftDays: readonly string[] | null };
 function Days({ answers, exchange, giftDays }: DaysProps) {
-  const [days] = useState(() => dayChoices(exchange.meet_before));
-  const [day, setDay] = useState(answers.day ?? '');
+  const [limits] = useState(() => meetWindow(exchange));
+  const [days] = useState(() => dayChoices(limits.before, undefined, limits.firstDay));
+  const [day, setDay] = useState(answers.day || (days.length === 1 ? (days[0]?.day ?? '') : ''));
+  const { loan } = exchange;
   return (
     <Screen
       title={titleOf(exchange)}
@@ -139,11 +142,15 @@ function Days({ answers, exchange, giftDays }: DaysProps) {
       ))}
       <Banner
         tone="info"
-        title={`Meet ${untilWords(exchange.meet_before)}`}
+        title={`Meet ${untilWords(limits.before)}`}
         text={
-          giftDays && giftDays.length > 0
-            ? `The owner can usually meet on ${weekWords(giftDays)}.`
-            : 'After that, the exchange ends and all items remain with their owners.'
+          loan?.picked_up_at
+            ? 'The return time of the loan does not change.'
+            : loan
+              ? 'The pickup is on the first day of the loan. Without it, the loan ends.'
+              : giftDays && giftDays.length > 0
+                ? `The owner can usually meet on ${weekWords(giftDays)}.`
+                : 'After that, the exchange ends and all items remain with their owners.'
         }
       />
     </Screen>
@@ -162,7 +169,8 @@ export function TimeScreen({ answers }: { answers: PlanAnswers }) {
 type TimesProps = { answers: PlanAnswers; exchange: Exchange; choices: PlanChoices };
 function Times({ answers, exchange, choices }: TimesProps) {
   const { day = '' } = answers;
-  const [times] = useState(() => timeChoices(day, choices, exchange.meet_before));
+  const [{ before }] = useState(() => meetWindow(exchange));
+  const [times] = useState(() => timeChoices(day, choices, before));
   const [at, setAt] = useState('');
   const [asks, setAsks] = useState(false);
   const [typed, setTyped] = useState('');
@@ -171,7 +179,7 @@ function Times({ answers, exchange, choices }: TimesProps) {
   const useTyped = () => {
     const moment = parseTime(typed, day);
     const isPossible =
-      moment !== null && new Date(moment) > new Date() && moment < exchange.meet_before;
+      moment !== null && new Date(moment) > new Date() && new Date(moment) <= new Date(before);
     setWrong(!isPossible);
     if (!isPossible) return;
     setAsks(false);

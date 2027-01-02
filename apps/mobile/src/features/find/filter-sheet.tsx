@@ -7,9 +7,9 @@ import { Sheet } from '@/components/sheet';
 import type { Filters, Way } from '@/lib/backend';
 import { countWords } from '@/lib/filters';
 import { sizeChips } from '@/lib/item-words';
-import { useCanBuy, useFeed } from '@/lib/queries';
+import { useCanBorrow, useCanBuy, useFeed } from '@/lib/queries';
 
-const ways: Record<string, Way> = { Buy: 'sell', Swap: 'swap', Free: 'gift' };
+const ways: Record<string, Way> = { Buy: 'sell', Swap: 'swap', Borrow: 'borrow', Free: 'gift' };
 const conditions = ['New with tag', 'Like new', 'Good', 'Worn'] as const;
 
 type FilterSheetProps = {
@@ -23,6 +23,7 @@ type FilterSheetProps = {
 export function FilterSheet({ filters, isMember, onChange, onClose }: FilterSheetProps) {
   const [draft, setDraft] = useState(filters);
   const canBuy = useCanBuy();
+  const canBorrow = useCanBorrow();
   const count = useFeed(draft).data?.pages[0]?.count;
   return (
     <Sheet visible title="Filters" onClose={onClose}>
@@ -42,7 +43,9 @@ export function FilterSheet({ filters, isMember, onChange, onClose }: FilterShee
       />
       <ChipGroup
         label="Ways to receive it"
-        options={Object.keys(ways).filter((name) => name !== 'Buy' || canBuy)}
+        options={Object.keys(ways).filter(
+          (name) => (name !== 'Buy' || canBuy) && (name !== 'Borrow' || canBorrow),
+        )}
         selected={Object.keys(ways).filter((name) => draft.ways?.includes(ways[name]!))}
         onChange={(names) => setDraft({ ...draft, ways: names.map((name) => ways[name]!) })}
       />

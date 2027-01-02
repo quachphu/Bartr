@@ -15,20 +15,22 @@ import type { Gift, Swap, Way } from '@/lib/backend';
 import { changeDraft, useDraft } from '@/lib/draft-store';
 import { goBack } from '@/lib/go-back';
 import { missingWay } from '@/lib/item-draft';
-import { useCampusPlaces, useCanBuy, useItemChoices } from '@/lib/queries';
+import { useCampusPlaces, useCanBorrow, useCanBuy, useItemChoices } from '@/lib/queries';
 
 import { FormScreen } from './form-screen';
 
 const forms = {
   sell: '/new-item/sell',
   swap: '/new-item/swap',
+  borrow: '/new-item/lend',
   gift: '/new-item/gift',
 } as const;
 
-/** Figma 4.07. Selling is there while its switch is on. Lending joins later. */
+/** Figma 4.07. Selling and lending are there while their switches are on. */
 export function WayScreen() {
   const { itemId } = useDraft();
   const canSell = useCanBuy();
+  const canLend = useCanBorrow();
   const open = (way: Way) => {
     changeDraft({ way });
     router.push(forms[way]);
@@ -54,6 +56,14 @@ export function WayScreen() {
         text="You receive another item for it"
         onPress={() => open('swap')}
       />
+      {canLend && (
+        <LinkCard
+          icon="borrow"
+          title="Lend"
+          text="You keep it and set the price. One short setup"
+          onPress={() => open('borrow')}
+        />
+      )}
       <LinkCard
         icon="gift"
         title="Give away"

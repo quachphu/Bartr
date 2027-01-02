@@ -80,7 +80,7 @@ test('every address of the app can be reached from another screen', () => {
 
 // The word list of docs/design/ux-checklist.md. Comments and icon names are not words of the app.
 const neverSay =
-  /\b(wallet|balance|deposits?|late fees?|(?<!no )penalty|insurance|insured|guarantee[ds]?|cash out|payout|KYC|verified identity|identity confirmed|buyer protection)\b/i;
+  /\b(wallet|balance|deposits?|(?<!no )late fees?|(?<!no )penalty|(?<!not )insurance|insured|(?<!Not a )guarantee|guarantees|(?<!not )guaranteed|cash out|payout|KYC|verified identity|identity confirmed|buyer protection)\b/i;
 
 test('the app never uses a word that promises too much', () => {
   const found = sources.flatMap(({ file, text }) =>

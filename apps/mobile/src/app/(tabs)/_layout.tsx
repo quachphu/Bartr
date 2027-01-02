@@ -1,5 +1,5 @@
 import { appTabs, TabButton } from '@/components/tab-button';
-import { dealGroups } from '@/lib/exchange-words';
+import { dealGroups } from '@/lib/deal-rows';
 import { useChats, useMe, useMyExchanges } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 import { Tabs } from 'expo-router';

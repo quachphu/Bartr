@@ -19,6 +19,8 @@ export default defineConfig({
     defaultBrowserType: 'chromium',
     baseURL: `http://localhost:${String(appPort)}`,
     trace: 'retain-on-failure',
+    // A button that is missing ends a test soon, and not after minutes.
+    actionTimeout: 10_000,
     // Chrome shows a moving test picture instead of a real camera.
     permissions: ['camera'],
     launchOptions: {

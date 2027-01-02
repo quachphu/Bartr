@@ -20,13 +20,15 @@ import { ProblemRow } from '@/components/problem-row';
 import { QrCode } from '@/components/qr-code';
 import { Screen } from '@/components/screen';
 import { codeOf, handOver, sendCodeOfOther, type Exchange } from '@/lib/backend';
-import { codeOfPicture, pictureOfCode } from '@/lib/exchange-words';
+import { codeOfPicture, isHeld, pictureOfCode, whenWords } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { showMoney } from '@/lib/money';
 import { useCode, useExchangeAction } from '@/lib/queries';
 import { useCameraAccess } from '@/lib/use-camera';
 import { useSecondsUntil } from '@/lib/use-clock';
 import { useTheme } from '@/theme/use-theme';
+
+import { nextAtMeetup } from './meetup-day';
 
 const showMine = 'Show my code';
 const scanOther = 'Scan a code';
@@ -48,19 +50,59 @@ function ShowOrScan({ id, now }: { id: string; now: typeof showMine | typeof sca
 }
 
 /** What the scan changes, before somebody scans. */
-function scanWords({ receives, payment, other }: Exchange): string {
+function scanWords({ receives, payment, other, loan, is_owner }: Exchange): string {
+  const name = other.preferred_name;
+  if (loan?.picked_up_at) {
+    return `After the scan, the item is back with ${is_owner ? 'you' : name}.`;
+  }
+  if (loan) return `After the scan, the loan begins. It ends ${whenWords(loan.return_by)}.`;
   const checked = receives.length > 0 ? 'You checked the item. ' : '';
   if (!payment) return `${checked}The scan is final.`;
   const cents = showMoney(payment.item_cents);
-  return `${checked}After the scan, ${payment.is_mine ? `your card is charged and ${other.preferred_name} receives` : 'you receive'} ${cents}.`;
+  return `${checked}After the scan, ${payment.is_mine ? `your card is charged and ${name} receives` : 'you receive'} ${cents}.`;
 }
 
 /** Figma 6.08, 8.21 and 9.28. */
 export function ShowCodeScreen({ id }: { id: string }) {
   return (
     <ExchangeGate open live id={id} title="Your code">
-      {(exchange) => <ShowCode exchange={exchange} />}
+      {(exchange) =>
+        exchange.loan && !exchange.loan.picked_up_at && !isHeld(exchange) ? (
+          <WaitForHold exchange={exchange} />
+        ) : (
+          <ShowCode exchange={exchange} />
+        )
+      }
     </ExchangeGate>
+  );
+}
+
+/** The lender keeps the item until the bank confirmed both amounts. This page then changes by itself. */
+function WaitForHold({ exchange }: { exchange: Exchange }) {
+  const { other, is_owner } = exchange;
+  const name = other.preferred_name;
+  return (
+    <Screen
+      title="Your code"
+      onBack={goBack}
+      footer={
+        <Button
+          label={is_owner ? 'Look at the photos' : 'Continue to the card hold'}
+          look={is_owner ? 'secondary' : 'primary'}
+          onPress={() => router.replace(nextAtMeetup(exchange).place)}
+        />
+      }
+    >
+      <Heading
+        done="clock"
+        title={is_owner ? `${name} confirms the card hold` : 'The card hold comes first'}
+        text={
+          is_owner
+            ? 'Your code appears here after the bank confirmed it. Please keep the item until then.'
+            : 'After that, you scan the code together.'
+        }
+      />
+    </Screen>
   );
 }
 
@@ -68,7 +110,20 @@ function ShowCode({ exchange }: { exchange: Exchange }) {
   const { id, other, them } = exchange;
   const code = useCode(id);
   const name = other.preferred_name;
-  const isReady = exchange.gives.length === 0 || them?.checked_at;
+  const isReady = exchange.gives.length === 0 || them?.checked_at || exchange.loan?.picked_up_at;
+  if (code.error && codeOf(code.error) === 'photos_first') {
+    return (
+      <Screen title="Your code" onBack={goBack}>
+        <EmptyState
+          icon="camera"
+          title="The photos come first"
+          text="They protect both of you if there is a question later."
+          action="Take photos together"
+          onAction={() => router.replace(`/exchanges/photos?id=${id}`)}
+        />
+      </Screen>
+    );
+  }
   if (code.error && codeOf(code.error) === 'check_first') {
     return (
       <Screen title="Your code" onBack={goBack}>
@@ -150,9 +205,9 @@ const wrongWords = (result: string, name: string) =>
         }
       : { title: 'This code is not right', text: `Please try again with the code of ${name}.` };
 
-function useSendCode({ id, payment }: Exchange) {
+function useSendCode({ id, payment, loan }: Exchange) {
   const send = useExchangeAction((code: string) =>
-    payment ? handOver(id, code) : sendCodeOfOther(id, code),
+    payment || loan ? handOver(id, code) : sendCodeOfOther(id, code),
   );
   const result = send.data?.result;
   // Everything else is for the page of the exchange: it is done, or Stripe is still working, or it refused.

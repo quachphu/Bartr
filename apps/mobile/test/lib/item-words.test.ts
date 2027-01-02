@@ -1,5 +1,6 @@
 import {
   detailRows,
+  loanPrice,
   priceWords,
   sizeNotSure,
   sizeWithLabel,
@@ -39,6 +40,13 @@ test('the page of an item names every detail and hides empty ones', () => {
     ['Condition', 'Good'],
     ['Color', 'Blue'],
   ]);
+});
+
+test('a loan always shows the whole price for the borrower, also when the lender asks for nothing', () => {
+  const price = { item_cents: 400, fee_cents: 300, total_cents: 700 };
+  expect(priceWords({ ways: ['borrow'], price })).toBe('$7.00 to borrow');
+  expect(priceWords({ ways: ['sell'], price })).toBe('$7.00');
+  expect(loanPrice(700, 72)).toBe('$7.00 for up to 72 hours');
 });
 
 test('a size that nobody knows points to the measurements', () => {
