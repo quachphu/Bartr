@@ -182,9 +182,9 @@ fails, stop and ask.
 
 **Files:** Modify `worker/`, `stripe-webhook/`, `tools/stripe/test-payments.mjs`. Create `docs/engineering/payments-runbook.md`.
 
-- [ ] Write tests for `charge.refunded` and `charge.dispute.created`: one ledger entry each; the reversal is asked first, and the buyer is refunded **also when it fails**; what is missing becomes a debt, and new earnings pay it first.
-- [ ] Write tests for `refund.failed` and a refund that stays `pending`: the money stays the buyer's, and staff get an alert.
-- [ ] Write a daily comparison between Stripe and the ledger. A planted difference of one cent is found.
+- [x] Write tests for `charge.refunded` and `charge.dispute.created`: one ledger entry each; the reversal is asked first, and the buyer is refunded **also when it fails**; what is missing becomes a debt, and new earnings pay it first.
+- [x] Write tests for `refund.failed` and a refund that stays `pending`: the money stays the buyer's, and staff get an alert.
+- [x] Write a daily comparison between Stripe and the ledger. A planted difference of one cent is found.
 - [ ] Run `stripe listen` with both endpoints. Finish Stripe's list: one seller `active`, one payment, one refund, one dispute with card `4000000000000259`, and the money in the right place.
-- [ ] Write the runbook: replay an event, find a payment, return money, and what a person must do before live mode, including **manual payouts for BARTR's own Stripe balance**.
+- [x] Write the runbook: replay an event, find a payment, return money, and what a person must do before live mode, including **manual payouts for BARTR's own Stripe balance**.
 - [ ] `/security-review`. Commit.

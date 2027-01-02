@@ -10,23 +10,31 @@ What BARTR does when a hold, a transfer, a refund or a payout fails. The normal 
 
 ## Each failure
 
-| What fails                                    | What Stripe does                                                                                       | What we do                                                                                            | What the student sees                                                                 |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| **A new hold** for a loan                     | Refuses. The old hold stays until its end                                                              | Follow the [time table](borrowing-rules.md#time-and-the-card-hold). Decide before the end, or release | Borrower: "Your bank did not accept the new hold. Nothing was charged."               |
-| **Taking the seller's part back**             | It can refuse when the seller's balance is too small                                                   | Refund the buyer anyway. Save a debt for the seller. Try again each day for 14 days                   | Seller: the amount, the reason, and how to object                                     |
-| **The seller already withdrew**               | The seller's Stripe balance goes below zero. Stripe keeps the same amount of **BARTR's** money blocked | The same as above. New earnings pay the debt first                                                    | "Your next earnings cover $20.00 from the refund of March 3."                         |
-| **BARTR's balance is too small for a refund** | The refund waits. After 45 days it fails                                                               | This must not happen: see the reserve. Staff get an alert and the company adds money the same day     | "Refund started." Never "Refund sent" before Stripe says so                           |
-| **The refund cannot reach the card**          | The money returns to BARTR, sometimes after 30 days                                                    | It stays the buyer's money. A person contacts the buyer for another way                               | "Your bank returned the refund. Please contact us so you receive it."                 |
-| **A buyer disputes at the bank**              | Takes the amount and a fee from BARTR at once                                                          | Send the scans, photos and messages. Take the seller's part back only when we accept or lose the case | Seller: "A payment is being checked by a bank. Your other earnings are not affected." |
-| **A payout to the bank**                      | The money returns to the seller's Stripe balance                                                       | Show the reason. Ask for another bank account                                                         | "Your bank returned the withdrawal. Your money is safe in your earnings."             |
-| **Stripe does not answer**                    | Unknown                                                                                                | Ask again with the same key, so nothing happens twice. No handoff until we know                       | "We are checking your payment. Please wait before you hand over the item."            |
+| What fails                                    | What Stripe does                                                                            | What we do                                                                                            | What the student sees                                                                 |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **A new hold** for a loan                     | Refuses. The old hold stays until its end                                                   | Follow the [time table](borrowing-rules.md#time-and-the-card-hold). Decide before the end, or release | Borrower: "Your bank did not accept the new hold. Nothing was charged."               |
+| **Taking the seller's part back**             | It can refuse when the seller's balance is too small                                        | Refund the buyer anyway. We ask only for what is ready. The rest is a debt, and we look each minute   | Seller: the amount, the reason, and how to object                                     |
+| **The seller already withdrew**               | If we took it back, the seller's balance would be below zero, and **BARTR's** money blocked | So we do not take it. We write it down as a debt. New earnings pay it first                           | "Your next earnings cover $20.00 from the refund of March 3."                         |
+| **BARTR's balance is too small for a refund** | The refund waits. After 45 days it fails                                                    | This must not happen: see the reserve. Staff get an alert and the company adds money the same day     | "Refund started." Never "Refund sent" before Stripe says so                           |
+| **The refund cannot reach the card**          | The money returns to BARTR, sometimes after 30 days                                         | It stays the buyer's money. A person contacts the buyer for another way                               | "Your bank returned the refund. Please contact us so you receive it."                 |
+| **A buyer disputes at the bank**              | Takes the amount and a fee from BARTR at once                                               | Send the scans, photos and messages. Take the seller's part back only when we accept or lose the case | Seller: "A payment is being checked by a bank. Your other earnings are not affected." |
+| **A payout to the bank**                      | The money returns to the seller's Stripe balance                                            | Show the reason. Ask for another bank account                                                         | "Your bank returned the withdrawal. Your money is safe in your earnings."             |
+| **Stripe does not answer**                    | Unknown                                                                                     | Ask again with the same key, so nothing happens twice. No handoff until we know                       | "We are checking your payment. Please wait before you hand over the item."            |
 
 ### The order for a refund
 
-1. A person, or a clear rule such as "the meeting did not happen", decides the amount.
-2. We ask Stripe to take the seller's part back. This takes a moment.
-3. We refund the buyer, **whatever the answer in step 2 was**.
-4. What the seller could not give back becomes a debt in the ledger.
+1. A person decides two amounts: the seller's part and our fee. The tax follows them. [DECIDE: when does our fee go back too?]
+2. We refund the buyer, **whatever the seller still has**.
+3. What is ready in the seller's balance is taken back at once, so nobody can withdraw it meanwhile.
+4. What the seller does not have any more becomes a debt in the ledger.
+
+How a person does it: [payments runbook](payments-runbook.md).
+
+### While a bank decides
+
+The bank takes the amount and a fee from BARTR at once. The seller loses nothing until the bank decided: only this payment waits.
+When we win, it is free again. When we lose, the seller gives back at most the price of the item. BARTR pays the fees.
+[DECIDE: does a seller who did nothing wrong pay for a lost dispute?]
 
 ### A seller's debt
 
@@ -53,6 +61,9 @@ losses. The amounts are in the private financial model.
 | **Green**  | At or above the smallest | Normal                                                                                     |
 | **Yellow** | Below it                 | Staff get an alert. The company adds money within 3 days                                   |
 | **Red**    | Below half               | New paid deals stop by themselves. Open deals finish. Refunds and withdrawals **continue** |
+
+**The daily comparison.** Once a day we ask Stripe how much is in our balance and in the balance of each active seller, and compare it with
+our ledger to the cent. A difference that is still there one hour later is shown to a person.
 
 **The daily check.** Stripe balance − money that belongs to students − sales tax = company money. It must be at least the
 reserve. If it is ever below zero, a student's money was used: all new payments stop, and the owner is called.

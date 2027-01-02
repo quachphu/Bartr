@@ -44,3 +44,18 @@ test('every named test exists', () => {
   );
   assert.deepEqual(gone, []);
 });
+
+test('every command of the runbook names something that exists in the database', () => {
+  const runbook = readFileSync(`${root}docs/engineering/payments-runbook.md`, 'utf8');
+  const migrations = globSync('supabase/migrations/*.sql', { cwd: root })
+    .map((file) => readFileSync(root + file, 'utf8'))
+    .join('\n');
+  const names = new Set([...runbook.matchAll(/\bapp\.(\w+)/g)].map(([, name]) => name));
+  assert.ok(names.size > 10, 'the search for commands does not work any more');
+  assert.deepEqual(
+    [...names].filter(
+      (name) => !new RegExp(`create (table|function) app\\.${name}\\b`).test(migrations),
+    ),
+    [],
+  );
+});

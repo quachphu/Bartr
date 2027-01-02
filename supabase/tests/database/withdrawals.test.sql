@@ -197,7 +197,7 @@ create function pg_temp.owed(kind text) returns bigint language sql as $$ select
 
 -- From the handoff to the seller ---------------------------------------------------------------------------
 
-select is(pg_temp.money() - 'lines', '{"ready_cents": 0, "soon_cents": 0, "holds_cents": 0, "cost_cents": 200, "setup": "ready", "stop": null, "withdrawal_id": null}', 'nothing was sold: everything is zero, and the cost is shown');
+select is(pg_temp.money() - 'lines', '{"ready_cents": 0, "soon_cents": 0, "holds_cents": 0, "cost_cents": 200, "debt_cents": 0, "setup": "ready", "stop": null, "withdrawal_id": null}', 'nothing was sold: everything is zero, and the cost is shown');
 insert into about values ('fresh', pg_temp.sold('pi_1', '23 hours'));
 select pg_temp.plan();
 select is((pg_temp.transfer(pg_temp.the('fresh'))).id, null, 'before the report time ends, nothing is sent');
@@ -206,7 +206,7 @@ select is(pg_temp.line(pg_temp.the('fresh')) ->> 'state', 'soon', 'not ready yet
 select is((pg_temp.line(pg_temp.the('fresh')) ->> 'cents')::int, 3800, 'the full price of the item');
 select is((pg_temp.line(pg_temp.the('fresh')) ->> 'report_until')::timestamptz, now() + interval '1 hour', 'and until when a problem can be reported');
 select is(pg_temp.line(pg_temp.the('fresh'), pg_temp.noor()) - array['id', 'title', 'photo', 'name', 'number', 'exchange_id', 'began_at', 'confirmed_at', 'report_until', 'ready_at', 'case_id'],
-  '{"kind": "bought", "state": "paid", "cents": -4280}', 'the buyer sees what was charged');
+  '{"kind": "bought", "state": "paid", "cents": -4280, "dispute": null}', 'the buyer sees what was charged');
 select is(jsonb_array_length(pg_temp.money(pg_temp.priya()) -> 'lines'), 0, 'nobody else sees this payment');
 select is(pg_temp.ask(null, 'api.my_money_v1()'), '"42501"', 'a guest sees no money');
 

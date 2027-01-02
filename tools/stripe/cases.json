@@ -92,13 +92,27 @@
     "after 11 months another one",
     "after 18 months a person must act, because Stripe keeps money for at most 2 years"
   ],
-  "45": ["the buyer gets everything, also the fee"],
-  "46": [
-    "refund after a withdrawal: the buyer receives $25, the seller owes $20, Stripe keeps its fee",
-    "the seller owes the part"
+  "45": [
+    "the buyer gets everything, also the fee",
+    "the seller's part never left us, so nobody owes anything",
+    "the seller gets nothing for it later"
   ],
-  "47": "Refunds and disputes come after withdrawals.",
-  "48": ["a buyer can dispute a payment, and Stripe opens a case"],
+  "46": [
+    "the seller withdrew: the buyer gets everything, the seller never falls below zero, and new earnings pay it",
+    "new earnings pay it first",
+    "after 120 days a person decides"
+  ],
+  "47": [
+    "the bank of the buyer sends the refund back: it stays the money of the buyer",
+    "it stays the money of the buyer",
+    "nobody leaves without their refund"
+  ],
+  "48": [
+    "a buyer can dispute a payment, and Stripe opens a case",
+    "a dispute that we win: the payment waits, and then the seller is paid",
+    "a dispute that we lose after the seller was paid: the part comes back from the seller",
+    "other earnings are not affected"
+  ],
   "49": [
     "a new seller has a limit",
     "a new seller has a limit for 30 days",
@@ -109,7 +123,11 @@
     "the worker does it when the phone stops here"
   ],
   "51": ["the same message again", "an old answer does not win", "the message comes again"],
-  "52": ["each hour on the first day of the check, later each day"],
+  "52": [
+    "each hour on the first day of the check, later each day",
+    "the seller still has the money: a part goes back to the buyer, and the same part leaves the seller",
+    "one cent is a difference"
+  ],
   "53": ["a wrong signature, no signature and other events change nothing"],
   "54": ["the seller account has exactly the setup that we chose"],
   "55": [
@@ -148,5 +166,19 @@
     "an open report stops the payment",
     "the other payments of this seller are not affected",
     "\"I do not feel safe\" stays a secret, also here"
+  ],
+  "75": ["a question of a bank takes no money", "and ends without one"],
+  "76": [
+    "no refund now: the buyer would be paid twice",
+    "a payment that a bank gave back is never refunded too"
+  ],
+  "77": ["a refund never waits for a transfer", "then it is taken back at the next minute"],
+  "78": ["a refund that nobody made with our functions becomes work for a person"],
+  "79": ["the disputed money is not used for it"],
+  "80": ["a second click of our team is not a second refund", "never more than the item cost"],
+  "81": ["the seller never gives back more than the price. The rest is a loss of the company"],
+  "82": [
+    "money that moves while we compare is no difference",
+    "once can be a payment that moves at this moment"
   ]
 }

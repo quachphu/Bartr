@@ -113,6 +113,19 @@ We do not let a student sell while the check is running. The buyer would pay for
 | 73  | The bank returns the money some days after "paid"                                  | 15.32. The amount and the cost are back                    | Asks Stripe each day for 10 more days                                           |
 | 74  | Somebody reports a problem in the report time                                      | 15.33 "Under review"                                       | Only this payment waits. Nobody learns that a student did not feel safe         |
 
+## More about refunds and disputes
+
+| #   | What happens                                                       | The student sees                              | BARTR does                                                                   |
+| --- | ------------------------------------------------------------------ | --------------------------------------------- | ---------------------------------------------------------------------------- |
+| 75  | The bank only asks a question and takes no money                   | Seller: 15.39                                 | A person answers. The payment waits. No money moves                          |
+| 76  | The buyer asks us **and** the bank for the same money              | One refund                                    | While a bank decides, no refund. After a lost dispute, none at all           |
+| 77  | The refund is decided while the seller's part is on its way        | Buyer: the refund starts now                  | Refunds at once. Takes the seller's part back in the minute after it arrived |
+| 78  | Somebody makes a refund in Stripe's Dashboard                      | The bank shows it                             | Our books do not know it. A person must write it down                        |
+| 79  | A seller owes something, and a bank checks another sale            | Both are shown                                | Uses only money that no bank can take back                                   |
+| 80  | Our team selects the same refund twice                             | One refund                                    | Refuses the second one for 10 minutes, and always more than the price        |
+| 81  | First a part was refunded, and then the bank gives everything back | The seller gives back the price, and not more | Pays the rest from company money                                             |
+| 82  | Money moves in the same second as the daily comparison             | Nothing                                       | Looks again. A difference is real only when it is seen twice, one hour apart |
+
 ## Loans
 
 The times and every late or damaged case are in [borrowing rules](borrowing-rules.md).

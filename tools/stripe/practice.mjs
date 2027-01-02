@@ -1,10 +1,13 @@
 // A whole BARTR for the tests against Stripe: our real server functions, our real database rules, and Stripe's real
 // test system. Only the phone is missing, so `confirm` does what the payment sheet does. No real money moves.
+import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { setTimeout as wait } from 'node:timers/promises';
 
 import {
+  factsOf,
   readPayment,
+  readSeller,
   sellerDetails,
   startHold,
   stripeFor,
@@ -202,4 +205,75 @@ export async function openOffice(account = 'acct_made_up') {
     return rows[0].state;
   };
   return { db, call, ask, pay, check, handOver, work, sale, codeOf, confirm, atStripe, stateOf };
+}
+
+/** A seller with a finished sale of $38.00. The report time is over, and the worker sent the money. */
+export async function paidSeller(accountNumber) {
+  const { id } = await createStandInSeller(accountNumber);
+  const office = await openOffice(id);
+  const { db, ask, call, sale, pay, confirm, check, handOver, codeOf, work } = office;
+  const readNow = async () =>
+    ask('update_payout_account_v1', {
+      p_account: id,
+      // A stand-in still has open questions. They are not what we test here.
+      p_facts: { ...factsOf(await readSeller(stripe, id)), waits_for_student: false },
+      p_seen_at: new Date(),
+    });
+  await readNow();
+  const plan = async () => {
+    await ask('plan_work_v1');
+    // A stand-in, and the balance of the whole test system: both are not what we test here.
+    await db.exec(`update app.jobs set state = 'done'
+      where kind = 'read_seller' or payload = '{"place": "platform"}'`);
+  };
+  /** One more sale of $38.00, until the seller has the money. With this card, it is in our balance at once. */
+  const sell = async (card = 'pm_card_bypassPending') => {
+    const exchange = await sale();
+    await confirm((await pay(exchange)).clientSecret, card);
+    assert.equal(await check(exchange), 'held');
+    assert.deepEqual(await handOver(exchange, await codeOf(exchange)), { result: 'done' });
+    await db.query(`update app.exchanges set ended_at = now() - interval '25 hours'`);
+    return exchange;
+  };
+  const receive = async () => {
+    await plan();
+    assert.equal((await work()).problems, 0);
+    // Stripe says in whole days when the money arrives.
+    await db.exec(`update app.transfers set ready_at = now()`);
+    await readNow();
+  };
+  const exchange = await sell();
+  await receive();
+  const money = () => call('my_money_v1', {}, maya);
+  const withdraw = () =>
+    call('request_withdrawal_v1', { p_key: randomUUID(), p_cents: 3800, p_cost_cents: 200 }, maya);
+  const atStripe = async () => {
+    const { available, pending } = await stripe.balance.retrieve({}, { stripeAccount: id });
+    return available[0].amount + pending[0].amount;
+  };
+  /** Our books say how much this seller has at Stripe. */
+  const inBooks = async () =>
+    Number((await db.query(`select app.balance_of('seller_balances') as cents`)).rows[0].cents);
+  const jobsAgain = () =>
+    db.exec(`update app.jobs set run_at = now() where state = 'waiting'`).then(() => work());
+  const readWithdrawal = async () => {
+    await db.exec(`update app.withdrawals set seen_at = now() - interval '2 days'`);
+    await plan();
+    await jobsAgain();
+    return (await money()).lines.find(({ kind }) => kind === 'withdrawal');
+  };
+  return {
+    ...office,
+    id,
+    exchange,
+    plan,
+    sell,
+    receive,
+    money,
+    withdraw,
+    atStripe,
+    inBooks,
+    jobsAgain,
+    readWithdrawal,
+  };
 }
