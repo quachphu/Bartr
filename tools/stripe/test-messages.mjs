@@ -31,13 +31,11 @@ const secret = (() => {
 })();
 const skip = !secret && 'The Stripe CLI is missing: https://docs.stripe.com/stripe-cli/install';
 
-const doors = {
-  /** The office that gets the message, and every message that came. */
-  '/stripe-webhook': { office: undefined, came: [] },
-  '/stripe-thin-webhook': { office: undefined, came: [] },
-};
-const open = {
-  '/stripe-webhook': (request, { ask }) =>
+/** Each door has our real handler, the office that gets the message, and every message that came. */
+const normal = {
+  office: undefined,
+  came: [],
+  open: (request, { ask }) =>
     handleStripeWebhook(request, {
       stripe,
       webhookSecret: secret,
@@ -50,7 +48,11 @@ const open = {
           p_livemode: event.livemode,
         }),
     }),
-  '/stripe-thin-webhook': (request, { ask }) =>
+};
+const thin = {
+  office: undefined,
+  came: [],
+  open: (request, { ask }) =>
     handleAccountEvent(request, {
       parse: (body, signature) => stripe.parseEventNotificationAsync(body, signature, secret),
       readAccount: (account) => readSeller(stripe, account),
@@ -58,22 +60,25 @@ const open = {
         ask('update_payout_account_v1', { p_account: account, p_facts: facts, p_seen_at: seenAt }),
     }),
 };
-const knock = (path, { body, signature }) => {
+const doorAt = (path) =>
+  path === '/stripe-webhook' ? normal : path === '/stripe-thin-webhook' ? thin : undefined;
+const knock = (door, { body, signature }) => {
   const headers = signature ? { 'stripe-signature': signature } : {};
-  const request = new Request(`https://example.com${path}`, { method: 'POST', headers, body });
-  return open[path](request, doors[path].office);
+  const request = new Request('https://example.com', { method: 'POST', headers, body });
+  return door.open(request, door.office);
 };
 
 const server = createServer(async (sent, answer) => {
   const parts = [];
   for await (const part of sent) parts.push(part);
-  const door = doors[sent.url];
+  const door = doorAt(sent.url);
+  if (!door) return answer.writeHead(404).end();
   const message = {
     body: Buffer.concat(parts).toString('utf8'),
     signature: sent.headers['stripe-signature'],
   };
   // Other tests use the same test system at the same time. Before an office is open, nobody listens.
-  const { status } = door.office ? await knock(sent.url, message) : { status: 200 };
+  const { status } = door.office ? await knock(door, message) : { status: 200 };
   if (door.office) door.came.push({ ...message, status });
   answer.writeHead(status).end();
 });
@@ -107,9 +112,9 @@ describe('messages of Stripe', { skip, concurrency: true }, () => {
   });
 
   test('a sale: held, a dispute, and a refund, known only from messages', async () => {
-    const { came } = doors['/stripe-webhook'];
+    const { came } = normal;
     const seller = await paidSeller('000123456789');
-    doors['/stripe-webhook'].office = seller;
+    normal.office = seller;
     const { db, pay, confirm, handOver, codeOf, stateOf, sale, jobsAgain } = seller;
     const one = async (sql, ...values) => Object.values((await db.query(sql, values)).rows[0])[0];
     /** The worker does what the messages asked for, until it is true. */
@@ -162,16 +167,15 @@ describe('messages of Stripe', { skip, concurrency: true }, () => {
     const events = () => one('select count(*)::int from app.stripe_events');
     const before = await events();
     const [last] = came;
-    assert.equal((await knock('/stripe-webhook', last)).status, 200);
+    assert.equal((await knock(normal, last)).status, 200);
     const changed = { ...last, body: last.body.replace('"livemode": false', '"livemode": true') };
     assert.notEqual(changed.body, last.body);
-    assert.equal((await knock('/stripe-webhook', changed)).status, 400);
-    assert.equal((await knock('/stripe-webhook', { body: last.body })).status, 400);
+    assert.equal((await knock(normal, changed)).status, 400);
+    assert.equal((await knock(normal, { body: last.body })).status, 400);
     assert.equal(await events(), before);
   });
 
   test('a seller finishes the questions, and our database learns it from a short message', async () => {
-    const door = doors['/stripe-thin-webhook'];
     const { id } = await createSeller('none');
     const office = await openOffice(id);
     const transfers = async () =>
@@ -183,7 +187,7 @@ describe('messages of Stripe', { skip, concurrency: true }, () => {
     await office.db.exec(
       `update app.payout_accounts set transfers = 'pending', seen_at = now() - interval '1 hour'`,
     );
-    door.office = office;
+    thin.office = office;
     await stripe.v2.core.accounts.update(id, {
       identity: {
         attestations: {
@@ -201,11 +205,11 @@ describe('messages of Stripe', { skip, concurrency: true }, () => {
     assert.equal(await until(transfers, (now) => now === 'active', 90), 'active');
 
     assert.ok(
-      door.came.every(({ status }) => status === 200),
+      thin.came.every(({ status }) => status === 200),
       'every real message was accepted',
     );
-    const [last] = door.came;
+    const [last] = thin.came;
     const changed = { ...last, body: `${last.body} ` };
-    assert.equal((await knock('/stripe-thin-webhook', changed)).status, 400);
+    assert.equal((await knock(thin, changed)).status, 400);
   });
 });
