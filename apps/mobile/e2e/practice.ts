@@ -16,7 +16,15 @@ type Backend = {
       questions?: string[],
     ) => void;
     accounts: () => number;
+    /** What the card of a buyer answers, and Stripe with it. */
+    card: (what: 'good' | 'refused' | 'away') => void;
+    /** A bank ends its holds after some days. */
+    endHolds: () => void;
   };
+  /** One minute of our worker. */
+  work: () => Promise<void>;
+  /** What our team sees in the database. */
+  rows: (sql: string) => Promise<unknown[]>;
   close: () => Promise<void>;
 };
 
@@ -97,13 +105,21 @@ export async function newMember({ url, codes }: Backend, name: string) {
   await student.rpc('accept_promises_v1');
   return { student, session: data.session };
 }
-type Student = Awaited<ReturnType<typeof newMember>>['student'];
+export type Student = Awaited<ReturnType<typeof newMember>>['student'];
 
 /** What another student does on another phone. */
 export async function call<Answer = object>(student: Student, name: string, values: object) {
   const { data, error } = await student.rpc(name, values);
   expect(error, name).toBeNull();
   return data as Answer;
+}
+
+/** Finishes the setup at the practice Stripe. earnings.spec.ts walks through the screens. */
+export async function readyToEarn({ stripe }: Backend, student: Student) {
+  stripe.says('ready');
+  for (const name of ['connect-session', 'earnings-check']) {
+    expect((await student.functions.invoke(name, { body: {} })).error, name).toBeNull();
+  }
 }
 
 /** Puts an item on the campus without the screens. listing.spec.ts walks through them. */

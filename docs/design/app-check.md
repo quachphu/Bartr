@@ -1,7 +1,7 @@
 # App check
 
 The result of the [UX checklist](ux-checklist.md) for the real app, not for Figma. State: parts 1 to 3 of the
-[build plan](../engineering/build-plan.md).
+[build plan](../engineering/build-plan.md), the earnings setup and selling.
 
 - **Computer**: a test does it on every pull request.
 - **Eye**: Claude looked at every picture, and put 15 of them next to Figma. A person still has to do it.
@@ -16,7 +16,7 @@ Repeat it after every part: `PICTURES=<folder> npm run test:app` walks all paths
 | 1   | The title says where I am                | Eye. Computer: a screen has one main heading                                                              | Pass                                                                                                |
 | 2   | One question on one screen, with why     | Eye                                                                                                       | Pass                                                                                                |
 | 3   | Words that a new student knows           | Eye                                                                                                       | Open. Ask five students who did not build BARTR                                                     |
-| 4   | The price shows who pays and who gets it | Computer: the tour takes prices from the database                                                         | Pass in the tour. No real prices yet                                                                |
+| 4   | The price shows who pays and who gets it | Computer: the item, the offer, the payment and the receipt show the same three lines from the database    | Pass, with practice prices                                                                          |
 | 5   | Back goes one step, nothing is lost      | Computer: forward and back in the tour and when joining                                                   | Pass. Open: the Android back button and the iPhone edge swipe                                       |
 | 6   | Everything that looks tappable works     | Computer: a lint rule stops empty buttons. Each Figma button is in the app or has a reason                | Pass                                                                                                |
 | 7   | Coming back from Stripe or the camera    | Computer: a test camera, a refused camera, and photos from the library                                    | Pass for the camera in Chrome. Open: a real camera                                                  |
@@ -26,10 +26,10 @@ Repeat it after every part: `PICTURES=<folder> npm run test:app` walks all paths
 | 11  | Error with one way forward               | Computer: wrong, old and fifth code, taken name, unknown address, a removed item, photos without one item | Pass                                                                                                |
 | 12  | No connection                            | Computer: the connection stops and comes back, also in the moment of publishing                           | Pass. Open: a real phone that loses it                                                              |
 | 13  | Pressed twice                            | Computer: a waiting button does nothing. The database creates one account, and one item for one key       | Pass                                                                                                |
-| 14  | Before "Pay"                             | -                                                                                                         | Not built yet                                                                                       |
+| 14  | Before "Pay"                             | Computer: the button names the full amount, and a changed price stops the offer                           | Pass. Open: Stripe's own sheet on a real phone                                                      |
 | 15  | Before "Sell" and "Lend"                 | Computer: the tour explains it when payments are on                                                       | Pass in the tour                                                                                    |
-| 16  | "Started" is not "done"                  | -                                                                                                         | Not built yet                                                                                       |
-| 17  | The end of the card hold                 | -                                                                                                         | Not built yet                                                                                       |
+| 16  | "Started" is not "done"                  | Computer: a closed sheet, a refused card and a payment that is still running never say "done"             | Pass. Open: a real bank page                                                                        |
+| 17  | The end of the card hold                 | Computer: the bank ends its hold, and both students see it                                                | Pass for a sale. Loans are not built yet                                                            |
 | 18  | No promise, late fee or extension        | Computer: a search for forbidden words                                                                    | Pass                                                                                                |
 | 19  | Good with borrowing switched off         | Computer: both settings, in the same test                                                                 | Pass                                                                                                |
 | 20  | Contrast 4.5:1, touch size 48            | Computer: contrast and size on every screen of the paths                                                  | Pass                                                                                                |
@@ -40,43 +40,50 @@ Repeat it after every part: `PICTURES=<folder> npm run test:app` walks all paths
 
 Each one runs in Chrome at two phone sizes, in light and dark, with a practice backend that uses the real database code.
 
-| Path                                                                                                                       | Result |
-| -------------------------------------------------------------------------------------------------------------------------- | ------ |
-| First opening, tour, each step back and forward, wrong and right practice answer                                           | Pass   |
-| Look around as a guest, Home, Profile, help, each document, under 18, and back                                             | Pass   |
-| Age, school email, code, name, username, documents, promises, all preferences, Home                                        | Pass   |
-| Close the app and open it again: Home, without a second tour                                                               | Pass   |
-| Log in without an account, and create one with the same email                                                              | Pass   |
-| Stop before the promises, come back, finish                                                                                | Pass   |
-| Log out: the question, stay, then really log out                                                                           | Pass   |
-| No connection when asking for a code, then the connection is back                                                          | Pass   |
-| An address that does not exist                                                                                             | Pass   |
-| List an item with AI: permission, three photos, check the draft, swap, preview, publish                                    | Pass   |
-| List an item by hand: two photos, give away, publish, edit, change the way, pause, remove                                  | Pass   |
-| No label: tips, measurements, or a size from another country                                                               | Pass   |
-| The camera is refused: photos from the library                                                                             | Pass   |
-| AI cannot find one item: the form by hand keeps the photos                                                                 | Pass   |
-| The connection stops while publishing, then the same button works                                                          | Pass   |
-| A draft waits after the app is closed, can be deleted, and leaves the phone with a logout                                  | Pass   |
-| A guest sees an item without its owner. A member sees the owner. A removed item says so                                    | Pass   |
-| Search, filter, sort, save an item and a search, and the alert for a new match                                             | Pass   |
-| Hide an item, open the page of a student, block, unblock                                                                   | Pass   |
-| A guest searches, finds nothing, and can create an account                                                                 | Pass   |
-| Swap: choose, offer, accepted, plan, a new time, late, arrive, photos of both, check, a wrong code, the right code, record | Pass   |
-| Give away: two requests, choose one, the listing is locked, agree to a plan, show the code, finished items                 | Pass   |
-| Decline an offer, cancel with a message, show the item again, leave because of safety                                      | Pass   |
-| Two students write to each other, a message fails and is sent again once, a block closes the chat                          | Pass   |
-| Both write a review, and both become visible together                                                                      | Pass   |
-| Report an item, a message and a private image, add a photo, read our answer                                                | Pass   |
-| A problem with an exchange: both students are heard, and "I do not feel safe" stays secret                                 | Pass   |
-| Help, a question to our team, a paused account and the way back                                                            | Pass   |
-| A guest reports an item                                                                                                    | Pass   |
-| With payments and borrowing on: all eight steps of the tour, with prices                                                   | Pass   |
+| Path                                                                                                                         | Result |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------ |
+| First opening, tour, each step back and forward, wrong and right practice answer                                             | Pass   |
+| Look around as a guest, Home, Profile, help, each document, under 18, and back                                               | Pass   |
+| Age, school email, code, name, username, documents, promises, all preferences, Home                                          | Pass   |
+| Close the app and open it again: Home, without a second tour                                                                 | Pass   |
+| Log in without an account, and create one with the same email                                                                | Pass   |
+| Stop before the promises, come back, finish                                                                                  | Pass   |
+| Log out: the question, stay, then really log out                                                                             | Pass   |
+| No connection when asking for a code, then the connection is back                                                            | Pass   |
+| An address that does not exist                                                                                               | Pass   |
+| List an item with AI: permission, three photos, check the draft, swap, preview, publish                                      | Pass   |
+| List an item by hand: two photos, give away, publish, edit, change the way, pause, remove                                    | Pass   |
+| No label: tips, measurements, or a size from another country                                                                 | Pass   |
+| The camera is refused: photos from the library                                                                               | Pass   |
+| AI cannot find one item: the form by hand keeps the photos                                                                   | Pass   |
+| The connection stops while publishing, then the same button works                                                            | Pass   |
+| A draft waits after the app is closed, can be deleted, and leaves the phone with a logout                                    | Pass   |
+| A guest sees an item without its owner. A member sees the owner. A removed item says so                                      | Pass   |
+| Search, filter, sort, save an item and a search, and the alert for a new match                                               | Pass   |
+| Hide an item, open the page of a student, block, unblock                                                                     | Pass   |
+| A guest searches, finds nothing, and can create an account                                                                   | Pass   |
+| Swap: choose, offer, accepted, plan, a new time, late, arrive, photos of both, check, a wrong code, the right code, record   | Pass   |
+| Give away: two requests, choose one, the listing is locked, agree to a plan, show the code, finished items                   | Pass   |
+| Decline an offer, cancel with a message, show the item again, leave because of safety                                        | Pass   |
+| Two students write to each other, a message fails and is sent again once, a block closes the chat                            | Pass   |
+| Both write a review, and both become visible together                                                                        | Pass   |
+| Report an item, a message and a private image, add a photo, read our answer                                                  | Pass   |
+| A problem with an exchange: both students are heard, and "I do not feel safe" stays secret                                   | Pass   |
+| Help, a question to our team, a paused account and the way back                                                              | Pass   |
+| A guest reports an item                                                                                                      | Pass   |
+| With payments and borrowing on: all eight steps of the tour, with prices                                                     | Pass   |
+| Sell: a price that is too high, the setup at Stripe, publish, change the price, accept, wait for the payment, hand over      | Pass   |
+| Buy: the full price, a price that changed, a refused card, the right card, check, scan, a payment that takes longer, receipt | Pass   |
+| A sale stops: declined, cancelled, the hold ended, the seller was paused, not paid in time, payments switched off            | Pass   |
 
 ## What the app does differently from Figma, on purpose
 
 | Where                                                     | Difference                                                                                                                                                                                                                                                                               | Reason                                                                                                       |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Buying, 5.02 and 5.32                                     | The buyer confirms the payment after the seller said yes, not with the offer                                                                                                                                                                                                             | A bank holds an amount only for some days. Nobody's money is blocked while the seller thinks                 |
+| Payment sheet, 5.02 and 5.03                              | Stripe's own sheet with Apple Pay, Google Pay and cards                                                                                                                                                                                                                                  | BARTR never sees a card number                                                                               |
+| "The payment is being completed"                          | A screen without a Figma frame                                                                                                                                                                                                                                                           | Both must know that they keep the item until Stripe answers. It needs a frame                                |
+| Price suggestions, another price, saved cards             | Left out for now                                                                                                                                                                                                                                                                         | The first sale must be proven on real phones before we add more                                              |
 | Tour and first screen                                     | Without payments the app speaks only about swapping and giving away                                                                                                                                                                                                                      | Apple does not accept promises about features that are switched off                                          |
 | No account (1.38)                                         | Shown after the right code, not before                                                                                                                                                                                                                                                   | Before it, anybody could find out who has an account                                                         |
 | Promises, no account, first preference (1.07, 1.38, 1.08) | No Back. Each one has a second button instead                                                                                                                                                                                                                                            | The code is used up, or the account exists already. Back would lead to a finished step                       |

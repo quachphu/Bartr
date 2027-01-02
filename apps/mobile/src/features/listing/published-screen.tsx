@@ -7,6 +7,10 @@ import type { Way } from '@/lib/backend';
 import { enter } from '@/lib/enter';
 
 const words: Record<Way, { title: string; text: string }> = {
+  sell: {
+    title: 'Your listing is published',
+    text: 'Thank you. We will inform you about every offer, and you decide whom to accept.',
+  },
   swap: {
     title: 'Your listing is published',
     text: 'Thank you. Students on your campus can see it now.',
@@ -17,7 +21,7 @@ const words: Record<Way, { title: string; text: string }> = {
   },
 };
 
-/** Figma 4.44 and 4.50. */
+/** Figma 4.10, 4.44 and 4.50. */
 export function PublishedScreen({ way, id }: { way: Way; id?: string }) {
   return (
     <Screen

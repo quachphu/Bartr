@@ -2,6 +2,7 @@ import type { AiDraft, OwnItem } from '@/lib/backend';
 import {
   applyAi,
   blankDraft,
+  centsOf,
   confirmed,
   draftOf,
   itemOf,
@@ -104,6 +105,7 @@ test('a published item opens in the same form', () => {
     ...itemOf({ ...full, way: 'gift' }),
     id: 'item-1',
     ways: ['gift'],
+    price: null,
     state: 'active',
     saved: false,
     offer_id: null,
@@ -140,4 +142,18 @@ test('a photo without a name becomes the next missing one', () => {
   expect(nextPart([])).toBe('front');
   expect(nextPart([{ part: 'front', file: 'a' }])).toBe('back');
   expect(nextPart(full.photos)).toBe('more');
+});
+
+test('a price is whole cents, and a wrong one is never guessed', () => {
+  expect(['25', '25.5', '25,50', '0.01', ' 7 ', '$12'].map(centsOf)).toEqual([
+    2500, 2550, 2550, 1, 700, 1200,
+  ]);
+  expect(['', '0', '1.234', '1,000', 'ten', '-5', '1e3'].map(centsOf)).toEqual(
+    Array(7).fill(undefined),
+  );
+  expect(missingWay({ ...full, way: 'sell' })).toEqual(['a price']);
+  expect(missingWay({ ...full, way: 'sell', price: '25' })).toEqual([]);
+  const item = itemOf({ ...full, way: 'sell', price: '25.50' });
+  expect(item).toMatchObject({ sell: { cents: 2550 }, swap: null, gift: null });
+  expect(itemOf({ ...full, way: 'gift', price: '25' }).sell).toBeNull();
 });

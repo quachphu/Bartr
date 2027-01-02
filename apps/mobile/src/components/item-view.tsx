@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import type { Item, Way } from '@/lib/backend';
+import type { Item, Price, Way } from '@/lib/backend';
 import { detailRows, priceWords } from '@/lib/item-words';
 import { useTheme } from '@/theme/use-theme';
 
@@ -23,7 +23,7 @@ type Shown = Pick<
   | 'material'
   | 'brand'
   | 'description'
-> & { readonly ways: readonly Way[] };
+> & { readonly ways: readonly Way[]; readonly price: Price | null };
 
 type ItemViewProps = {
   item: Shown;
@@ -37,13 +37,16 @@ type ItemViewProps = {
   note?: ReactNode;
   /** Replaces "Swap only" or "Free" while the owner has not chosen a way yet. */
   headline?: string;
+  /** Below the price, such as what it includes. */
+  aboutPrice?: ReactNode;
   /** What belongs to this way: the wish of the owner, or days and places. */
   children?: ReactNode;
 };
 
 /** The page of an item. The preview before publishing is the same component, so it never lies. */
 export function ItemView(props: ItemViewProps) {
-  const { item, photos, onBack, onClose, actions, footer, note, headline, children } = props;
+  const { item, photos, onBack, onClose, actions, footer, note, headline, aboutPrice, children } =
+    props;
   const theme = useTheme();
   return (
     <Screen
@@ -56,10 +59,11 @@ export function ItemView(props: ItemViewProps) {
       {note}
       <View style={styles.names}>
         <AppText kind="titleLg" heading>
-          {headline ?? priceWords(item.ways)}
+          {headline ?? priceWords(item)}
         </AppText>
         <AppText kind="titleSm">{item.title}</AppText>
       </View>
+      {aboutPrice}
       <View>
         {detailRows(item).map(([name, value]) => (
           <View key={name} accessible style={[styles.row, { borderColor: theme.borderSubtle }]}>

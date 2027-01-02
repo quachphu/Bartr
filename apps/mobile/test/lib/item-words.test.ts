@@ -1,4 +1,11 @@
-import { detailRows, sizeNotSure, sizeWithLabel, sizeWords, usualSize } from '@/lib/item-words';
+import {
+  detailRows,
+  priceWords,
+  sizeNotSure,
+  sizeWithLabel,
+  sizeWords,
+  usualSize,
+} from '@/lib/item-words';
 
 test('an estimated size always says so', () => {
   expect(sizeWords({ size: 'M', size_is_estimate: false })).toBe('Size M');
@@ -43,4 +50,11 @@ test('a foreign label stays beside the usual size, and fits into the 12 signs of
   expect(sizeWords({ size: 'M/EU 48', size_is_estimate: false })).toBe('Size M / EU 48');
   expect(sizeWithLabel('XL', 'Asia', 'XXXL').length).toBeLessThanOrEqual(12);
   expect(sizeWithLabel('M', 'Not sure', '48')).toBe('M');
+});
+
+test('a price is always the total, never the part without the fee', () => {
+  const price = { item_cents: 2500, fee_cents: 350, total_cents: 2850 };
+  expect(priceWords({ ways: ['sell'], price })).toBe('$28.50');
+  expect(priceWords({ ways: ['gift'], price: null })).toBe('Free');
+  expect(priceWords({ ways: ['swap'], price: null })).toBe('Swap only');
 });

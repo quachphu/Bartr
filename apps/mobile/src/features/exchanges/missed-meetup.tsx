@@ -10,7 +10,7 @@ import { Screen } from '@/components/screen';
 import type { Exchange } from '@/lib/backend';
 import { enter } from '@/lib/enter';
 
-/** Figma 8.13, 12.33 and 12.35. */
+/** Figma 6.16, 8.13, 12.33 and 12.35. */
 export function MissedMeetup({ exchange }: { exchange: Exchange }) {
   const { id, other, kind, is_owner } = exchange;
   const exchanges = () => enter('/exchanges');
@@ -18,7 +18,7 @@ export function MissedMeetup({ exchange }: { exchange: Exchange }) {
     <Screen onClose={exchanges} footer={<Button label="Go to my exchanges" onPress={exchanges} />}>
       <Heading
         title="We are sorry. You did nothing wrong."
-        text={`We recorded that ${other.preferred_name} did not arrive. Nothing was exchanged.`}
+        text={`We recorded that ${other.preferred_name} did not arrive. Nothing was exchanged${exchange.payment ? ', and nobody was charged' : ''}.`}
       />
       <AppText kind="titleSm" heading>
         What would you like to do?

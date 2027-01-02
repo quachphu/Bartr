@@ -7,13 +7,23 @@ import { createServer } from 'node:http';
 import { buffer } from 'node:stream/consumers';
 
 import { handleApplication } from '../../supabase/functions/applications/handler.ts';
-import { factsOf } from '../../supabase/functions/_shared/stripe.ts';
+import {
+  factsOf,
+  readPayment,
+  startHold,
+  takePayment,
+} from '../../supabase/functions/_shared/stripe.ts';
 import { handleConnectSession } from '../../supabase/functions/connect-session/handler.ts';
 import { handleEarningsCheck } from '../../supabase/functions/earnings-check/handler.ts';
 import { handleDeleteAccount } from '../../supabase/functions/delete-account/handler.ts';
 import { handleExchangePhoto } from '../../supabase/functions/exchange-photos/handler.ts';
 import { handleListingDraft } from '../../supabase/functions/listing-draft/handler.ts';
 import { handleListingPhoto } from '../../supabase/functions/listing-photos/handler.ts';
+import { handleHandoff } from '../../supabase/functions/handoff/handler.ts';
+import { handlePaymentCheck } from '../../supabase/functions/payment-check/handler.ts';
+import { handlePayment } from '../../supabase/functions/payment/handler.ts';
+import { handleWork } from '../../supabase/functions/worker/handler.ts';
+import { tasks } from '../../supabase/functions/worker/tasks.ts';
 import { openDatabase } from '../../supabase/tests/local-database.mjs';
 
 const seed = new URL('../../supabase/seed.sql', import.meta.url);
@@ -102,6 +112,64 @@ function practiceStripe() {
 }
 
 /**
+ * Answers like Stripe about payments. The buyer confirms on the phone, in a sheet that a browser does not have.
+ * So the card answers when the app asks our server how the payment is.
+ */
+function practicePayments() {
+  /** @type {Map<string, {id: string, status: string, amount: number, amount_received: number, client_secret: string, latest_charge: object | null}>} */
+  const all = new Map();
+  /** @type {'good' | 'refused' | 'away'} */
+  let card = 'good';
+  const week = 7 * 24 * hour;
+  const change = (id, from, changes) => {
+    if (card === 'away') throw new Error('Stripe does not answer');
+    const payment = all.get(id);
+    if (!payment || (from && !from.test(payment.status))) throw new Error('Stripe refuses this');
+    return Object.assign(payment, typeof changes === 'function' ? changes(payment) : changes);
+  };
+  const holding = { card: { capture_before: Math.floor(Date.now() / 1000) + week } };
+  const stripe = /** @type {import('stripe').default} */ (
+    /** @type {unknown} */ ({
+      paymentIntents: {
+        create: async ({ amount }, { idempotencyKey }) => {
+          if (card === 'away') throw new Error('Stripe does not answer');
+          const id = `pi_practice_${idempotencyKey.replace(/\W/g, '')}`;
+          const begun = { status: 'requires_payment_method', amount, amount_received: 0 };
+          if (!all.has(id)) {
+            all.set(id, { id, ...begun, client_secret: `${id}_secret`, latest_charge: null });
+          }
+          return all.get(id);
+        },
+        retrieve: async (id) => change(id, null, {}),
+        capture: async (id) =>
+          change(id, /^requires_capture$/, ({ amount }) => ({
+            status: 'succeeded',
+            amount_received: amount,
+            latest_charge: { balance_transaction: { fee: Math.round(amount * 0.029) + 30 } },
+          })),
+        cancel: async (id) => change(id, /^requires_/, { status: 'canceled' }),
+      },
+    })
+  );
+  return {
+    stripe,
+    closeSheet(/** @type {string} */ id) {
+      if (card !== 'good' || all.get(id)?.status !== 'requires_payment_method') return;
+      change(id, null, {
+        status: 'requires_capture',
+        latest_charge: { payment_method_details: holding },
+      });
+    },
+    card: (/** @type {typeof card} */ what) => void (card = what),
+    endHolds() {
+      for (const payment of all.values()) {
+        if (payment.status === 'requires_capture') payment.status = 'canceled';
+      }
+    },
+  };
+}
+
+/**
  * @param {{
  *   port?: number,
  *   everything?: boolean,
@@ -120,6 +188,12 @@ export async function startBackend({
   await db.exec(
     `update app.feature_flags set is_on = true ${everything ? '' : "where name = 'ai_drafts'"}`,
   );
+
+  // No paid deal begins before the company has its own money for refunds.
+  if (everything) {
+    await db.exec(`insert into app.reserve_rule (floor_cents) values (1000);
+      select app.post_entry('company_money', 'practice', '[{"account": "stripe_balance", "cents": 100000}, {"account": "company_paid_in", "cents": -100000}]')`);
+  }
 
   const secret = randomUUID();
   const codes = new Map();
@@ -206,6 +280,19 @@ export async function startBackend({
   const studentOf = async (request) =>
     userOf({ headers: { authorization: request.headers.get('authorization') } })?.sub ?? null;
   const stripe = practiceStripe();
+  const payments = practicePayments();
+  const saveAccountFacts = (account, facts, seenAt) =>
+    ask('update_payout_account_v1', {
+      p_account: account,
+      p_facts: facts,
+      p_seen_at: seenAt.toISOString(),
+    });
+  const saveFacts = (intent, facts, seenAt) =>
+    ask('update_payment_v1', {
+      p_intent: intent,
+      p_facts: facts,
+      p_seen_at: seenAt.toISOString(),
+    });
   // The real server functions. Only the storage, the AI and Stripe are replaced.
   const serverFunctions = {
     'listing-photos': (request) =>
@@ -255,12 +342,41 @@ export async function startBackend({
         studentOf,
         accountOf: (student) => ask('payout_account_v1', { p_student: student }),
         readAccount: async (account) => stripe.read(account),
-        saveFacts: (account, facts, seenAt) =>
-          ask('update_payout_account_v1', {
-            p_account: account,
-            p_facts: facts,
-            p_seen_at: seenAt.toISOString(),
+        saveFacts: saveAccountFacts,
+      }),
+    payment: (request) =>
+      handlePayment(request, {
+        studentOf,
+        begin: (student, exchange, total) =>
+          ask('begin_payment_v1', {
+            p_student: student,
+            p_exchange: exchange,
+            p_total_cents: total,
           }),
+        start: (payment) => startHold(payments.stripe, payment),
+        saveIntent: (payment, intent) =>
+          ask('save_payment_intent_v1', { p_payment: payment, p_intent: intent }),
+        read: (intent) => readPayment(payments.stripe, intent),
+        saveFacts,
+      }),
+    'payment-check': (request) =>
+      handlePaymentCheck(request, {
+        studentOf,
+        intentOf: (student, exchange) =>
+          ask('payment_intent_v1', { p_student: student, p_exchange: exchange }),
+        read: (intent) => {
+          payments.closeSheet(intent);
+          return readPayment(payments.stripe, intent);
+        },
+        saveFacts,
+      }),
+    handoff: (request) =>
+      handleHandoff(request, {
+        studentOf,
+        begin: (student, exchange, code) =>
+          ask('begin_handoff_v1', { p_student: student, p_exchange: exchange, p_code: code }),
+        take: (intent) => takePayment(payments.stripe, intent),
+        saveFacts,
       }),
     'delete-account': (request) =>
       handleDeleteAccount(request, {
@@ -401,7 +517,36 @@ export async function startBackend({
   return {
     url: ownAddress,
     /** For tests: what Stripe answers from now on. */
-    stripe: { says: stripe.says, accounts: stripe.accounts },
+    stripe: {
+      says: stripe.says,
+      accounts: stripe.accounts,
+      card: payments.card,
+      endHolds: payments.endHolds,
+    },
+    /** For tests: our worker, as if its clock called now. Waiting tries are due at once. */
+    work: async () => {
+      await ask('plan_work_v1');
+      await db.exec(`update app.jobs set run_at = now() where state = 'waiting'`);
+      const workerSecret = 'a-practice-secret-of-the-worker-00';
+      await handleWork(
+        new Request('http://localhost', {
+          method: 'POST',
+          headers: { authorization: `Bearer ${workerSecret}` },
+        }),
+        {
+          secret: workerSecret,
+          plan: async () => undefined,
+          claim: (most) => ask('claim_jobs_v1', { p_most: most }),
+          finish: (id, attempt, problem) =>
+            ask('finish_job_v1', { p_id: id, p_try: attempt, p_problem: problem }),
+          work: {
+            ...tasks(payments.stripe, ask),
+            read_seller: async ({ account = '' }) =>
+              saveAccountFacts(account, factsOf(stripe.read(account)), new Date()),
+          },
+        },
+      );
+    },
     /** What a person of our team does in the SQL editor of the database. */
     team: async (/** @type {string} */ sql, /** @type {unknown[]} */ values = []) =>
       void (await db.query(sql, values)),

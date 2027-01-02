@@ -1,6 +1,6 @@
 import type { Href } from 'expo-router';
 
-import type { Filters } from './backend';
+import type { Filters, Way } from './backend';
 import { listWords } from './item-words';
 
 export const findPlace = (filters: Filters) =>
@@ -27,6 +27,13 @@ const plural = (type: string) =>
       ? 'Other items'
       : `${type}s`;
 
+const wayTitles: Record<Way, string> = {
+  sell: 'Items to buy',
+  swap: 'Items to swap',
+  gift: 'Free items',
+};
+const wayNames: Record<Way, string> = { sell: 'to buy', swap: 'swap', gift: 'free' };
+
 /** The name of a page that shows one thing. Several choices together are only "Items". */
 export function searchTitle(filters: Filters): string {
   const { types = [], ways = [], my_sizes } = filters;
@@ -35,7 +42,7 @@ export function searchTitle(filters: Filters): string {
   if (answers > 1) return 'Items';
   if (types[0]) return plural(types[0]);
   if (my_sizes) return 'In my sizes';
-  return ways[0] === 'gift' ? 'Free items' : 'Items to swap';
+  return wayTitles[ways[0] ?? 'swap'];
 }
 
 const capital = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
@@ -49,7 +56,7 @@ export function searchName(filters: Filters): string {
     my_sizes && 'my sizes',
     ways.length > 0 &&
       listWords(
-        ways.map((way) => (way === 'gift' ? 'free' : 'swap')),
+        ways.map((way) => wayNames[way]),
         'or',
       ),
     conditions.length > 0 &&

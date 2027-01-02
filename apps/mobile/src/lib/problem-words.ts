@@ -178,6 +178,62 @@ const words: Record<string, Words> = {
     title: 'Selling is not open yet',
     text: 'You can still swap and give items away.',
   },
+  earnings_first: {
+    title: 'Please set up your earnings first',
+    text: 'Stripe needs a few details before you can sell. Nothing that you wrote is lost.',
+  },
+  earnings_old: {
+    title: 'We could not ask Stripe',
+    text: 'We ask Stripe each time before you sell. Please try again in a moment.',
+  },
+  payments_closed: {
+    title: 'Payments are not open at the moment',
+    text: 'Nothing was changed or charged. You can still swap and give items away.',
+  },
+  payments_paused: {
+    title: 'New payments are paused for a moment',
+    text: 'Nothing was changed or charged. What you agreed before continues.',
+  },
+  price_too_low: {
+    title: 'This price is too low',
+    text: 'Please choose a higher price, or give the item away.',
+  },
+  price_too_high: {
+    title: 'This price is above the limit',
+    text: 'The limit is lower for your first exchanges. It protects both students.',
+  },
+  price_changed: {
+    title: 'The price has changed',
+    text: 'You see the new price now. Nothing was sent or charged.',
+  },
+  not_for_sale: {
+    title: 'This item is not for sale any more',
+    text: 'The owner changed the listing. Please open the item again.',
+  },
+  month_limit: {
+    title: 'You reached the limit for this month',
+    text: 'New sellers have a limit for 30 days. You can accept this offer later, or contact us.',
+  },
+  seller_not_ready: {
+    title: 'The seller cannot receive payments at the moment',
+    text: 'Nothing was charged. Please write to the seller, or try again later.',
+  },
+  payment_first: {
+    title: 'The payment comes first',
+    text: 'The buyer confirms the payment before you plan the meetup.',
+  },
+  payment_running: {
+    title: 'The payment is being completed',
+    text: 'Please wait a moment. The exchange can no longer be cancelled.',
+  },
+  app_too_old: {
+    title: 'Please update BARTR',
+    text: 'This step needs the newest version of the app. Nothing was changed.',
+  },
+  money_inside: {
+    title: 'You still have money in BARTR',
+    text: 'Please withdraw it or contact our team first. Your account was not changed.',
+  },
   account_paused: {
     title: 'Your account is paused',
     text: 'You can finish what is open, but not start something new. Your profile tells you why.',

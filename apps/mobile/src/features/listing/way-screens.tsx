@@ -11,20 +11,27 @@ import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { StepProgress } from '@/components/step-progress';
 import { TextField } from '@/components/text-field';
-import type { Gift, Swap } from '@/lib/backend';
+import type { Gift, Swap, Way } from '@/lib/backend';
 import { changeDraft, useDraft } from '@/lib/draft-store';
 import { goBack } from '@/lib/go-back';
 import { missingWay } from '@/lib/item-draft';
-import { useCampusPlaces, useItemChoices } from '@/lib/queries';
+import { useCampusPlaces, useCanBuy, useItemChoices } from '@/lib/queries';
 
 import { FormScreen } from './form-screen';
 
-/** Figma 4.07. Selling and lending join when their switches are on. */
+const forms = {
+  sell: '/new-item/sell',
+  swap: '/new-item/swap',
+  gift: '/new-item/gift',
+} as const;
+
+/** Figma 4.07. Selling is there while its switch is on. Lending joins later. */
 export function WayScreen() {
   const { itemId } = useDraft();
-  const open = (way: 'swap' | 'gift') => {
+  const canSell = useCanBuy();
+  const open = (way: Way) => {
     changeDraft({ way });
-    router.push(way === 'swap' ? '/new-item/swap' : '/new-item/gift');
+    router.push(forms[way]);
   };
   return (
     <Screen title={itemId ? 'Edit listing' : 'New listing'} onBack={goBack}>
@@ -33,6 +40,14 @@ export function WayScreen() {
         title="How would you like to offer this item?"
         text="Each way has its own short form. You can change this later."
       />
+      {canSell && (
+        <LinkCard
+          icon="tag"
+          title="Sell"
+          text="You receive your full price. One short setup"
+          onPress={() => open('sell')}
+        />
+      )}
       <LinkCard
         icon="swap"
         title="Swap"

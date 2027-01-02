@@ -25,7 +25,7 @@ export function ItemGrid({ items }: ItemGridProps) {
             accessibilityLabel={[
               item.title,
               ...(item.is_gone ? ['No longer available'] : []),
-              priceWords(item.ways),
+              priceWords(item),
               sizeWords(item),
             ].join(', ')}
             onPress={() => router.push(`/items/${item.id}`)}
@@ -40,7 +40,7 @@ export function ItemGrid({ items }: ItemGridProps) {
                   No longer available
                 </AppText>
               ) : (
-                <AppText kind="bodyStrong">{priceWords(item.ways)}</AppText>
+                <AppText kind="bodyStrong">{priceWords(item)}</AppText>
               )}
               <AppText kind="bodySm" numberOfLines={2}>
                 {item.title}

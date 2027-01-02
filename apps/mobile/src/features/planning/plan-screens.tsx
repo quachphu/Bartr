@@ -17,7 +17,7 @@ import { StepProgress } from '@/components/step-progress';
 import { TextField } from '@/components/text-field';
 import { suggestPlan, type Exchange, type PlanChoices } from '@/lib/backend';
 import { finishAt } from '@/lib/enter';
-import { clockWords, dayChoices, momentWords, parseTime, timeChoices } from '@/lib/exchange-words';
+import { clockWords, dayChoices, parseTime, timeChoices, untilWords } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { weekWords } from '@/lib/item-words';
 import { useExchangeStep, usePlanChoices } from '@/lib/queries';
@@ -139,7 +139,7 @@ function Days({ answers, exchange, giftDays }: DaysProps) {
       ))}
       <Banner
         tone="info"
-        title={`Meet before ${momentWords(exchange.meet_before)}`}
+        title={`Meet ${untilWords(exchange.meet_before)}`}
         text={
           giftDays && giftDays.length > 0
             ? `The owner can usually meet on ${weekWords(giftDays)}.`

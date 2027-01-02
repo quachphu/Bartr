@@ -1,4 +1,4 @@
-import { BackendError, changeItem, publishItem, sendPhoto } from './backend';
+import { askStripe, BackendError, changeItem, publishItem, sendPhoto } from './backend';
 import { readPhoto } from './draft-files';
 import { changeDraft, currentDraft, deleteDraft } from './draft-store';
 import { itemOf } from './item-draft';
@@ -32,6 +32,7 @@ const send = () => {
 /** Publishes the draft, or saves the changes of a published item. Returns the id of the item. */
 export async function publishDraft(): Promise<string> {
   await sendPhotos();
+  if (currentDraft().way === 'sell') await askStripe();
   let answer: { id: string };
   try {
     answer = await send();

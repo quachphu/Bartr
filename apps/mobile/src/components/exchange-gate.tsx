@@ -14,7 +14,7 @@ type ExchangeGateProps = {
   title?: string;
   /** Asks again every few seconds, while both students stand next to each other. */
   live?: boolean;
-  /** This step is only possible while the exchange is open. After that, the result is shown. */
+  /** This step is only possible while the exchange is open. After that, or while Stripe works, its page is shown. */
   open?: boolean;
   children: (exchange: Exchange) => ReactNode;
 };
@@ -35,7 +35,8 @@ export function ExchangeGate({ id, title, live, open, children }: ExchangeGatePr
       </Screen>
     );
   }
-  if (open && exchange.data && exchange.data.state !== 'open') {
+  const isOver = exchange.data?.state !== 'open' || exchange.data.payment?.state === 'taking';
+  if (open && exchange.data && isOver) {
     return <Redirect href={`/exchanges/${id}`} />;
   }
   return (

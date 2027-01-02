@@ -18,10 +18,18 @@ import { goBack } from '@/lib/go-back';
 import { useExchangeStep } from '@/lib/queries';
 
 type Reasons = Record<string, CancelReason>;
-const swapReasons: Reasons = {
+/** For a swap and for a sale. */
+const ownerReasons: Reasons = {
   'I would like to keep my item': 'keep',
   'The item was damaged': 'damaged',
   'I cannot meet': 'cannot_meet',
+  'I feel unsafe': 'unsafe',
+  Other: 'other',
+};
+const buyerReasons: Reasons = {
+  'I changed my mind': 'not_needed',
+  'I cannot meet': 'cannot_meet',
+  'I found another item': 'not_needed',
   'I feel unsafe': 'unsafe',
   Other: 'other',
 };
@@ -49,7 +57,7 @@ function useEnd(id: string) {
   return { end, send };
 }
 
-/** Figma 9.34 and 12.30. */
+/** Figma 5.28, 6.13, 9.34 and 12.30. */
 export function CancelScreen({ id }: { id: string }) {
   return (
     <ExchangeGate open id={id} title="Cancel exchange">
@@ -59,9 +67,15 @@ export function CancelScreen({ id }: { id: string }) {
 }
 
 function Cancel({ exchange }: { exchange: Exchange }) {
-  const { id, kind, is_owner, other, gives } = exchange;
+  const { id, kind, is_owner, other, gives, payment } = exchange;
   const isGiver = kind === 'gift' && is_owner;
-  const reasons = kind === 'swap' ? swapReasons : isGiver ? giverReasons : receiverReasons;
+  const reasons = isGiver
+    ? giverReasons
+    : kind === 'gift'
+      ? receiverReasons
+      : payment?.is_mine
+        ? buyerReasons
+        : ownerReasons;
   const [answer, setAnswer] = useState('');
   const [message, setMessage] = useState('');
   const { end, send } = useEnd(id);
@@ -117,6 +131,13 @@ function Cancel({ exchange }: { exchange: Exchange }) {
           }
           text={reason === 'unsafe' ? 'This student can no longer contact you' : undefined}
         />
+        {payment && (
+          <InfoRow
+            icon="lock"
+            title={payment.is_mine ? 'You are not charged' : `${name} is not charged`}
+            text="The bank releases the amount. This can take a few days."
+          />
+        )}
         {gives.length > 0 && (
           <InfoRow
             icon="hanger"

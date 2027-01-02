@@ -24,9 +24,11 @@ jest.mock('@/lib/backend', () => ({
   sendPhoto: jest.fn(),
   publishItem: jest.fn(),
   changeItem: jest.fn(),
+  askStripe: jest.fn(),
 }));
 const sendPhoto = jest.mocked(backend.sendPhoto);
 const publishItem = jest.mocked(backend.publishItem);
+const askStripe = jest.mocked(backend.askStripe);
 const saved = () => JSON.parse(mockFiles.get('drafts') ?? '[]') as { title: string }[];
 
 beforeEach(async () => {
@@ -88,4 +90,15 @@ test('photos that the server deleted after a day are sent once more', async () =
   await publishDraft();
   expect(sendPhoto).toHaveBeenCalledTimes(4);
   expect(publishItem.mock.calls[1]?.[1].photos.map(({ id }) => id)).toEqual(['p3', 'p4']);
+});
+
+test('a seller is asked at Stripe first, because an old answer is not enough', async () => {
+  changeDraft({ way: 'sell', price: '25' });
+  sendPhoto.mockResolvedValueOnce({ id: 'p1' }).mockResolvedValueOnce({ id: 'p2' });
+  const steps: string[] = [];
+  askStripe.mockImplementation(async () => void steps.push('stripe'));
+  publishItem.mockImplementation(async () => (steps.push('publish'), { id: 'item-1' }));
+  await publishDraft();
+  expect(steps).toEqual(['stripe', 'publish']);
+  expect(publishItem.mock.lastCall?.[1].sell).toEqual({ cents: 2500 });
 });

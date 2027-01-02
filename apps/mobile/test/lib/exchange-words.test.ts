@@ -8,6 +8,7 @@ import {
   meetStep,
   parseTime,
   timeChoices,
+  untilWords,
   whenWords,
 } from '@/lib/exchange-words';
 
@@ -49,6 +50,7 @@ const exchange: Exchange = {
     campus: 'CSULB',
     me: person,
     them: person,
+    payment: null,
     end: null,
   },
 };
@@ -57,13 +59,18 @@ const plan = { id: 'x', starts_at: at('2027-04-10T14:00:00'), note: '', is_mine:
 const offer: Offer = {
   ...{ id: 'o', kind: 'swap', state: 'waiting', is_mine: false, other: exchange.other, item: card },
   ...{ gives: [card], message: '', meet_days: [], created_at: at('2027-04-10T09:00:00') },
-  ...{ answer_by: at('2027-04-11T17:00:00'), exchange_id: null },
+  ...{ answer_by: at('2027-04-11T17:00:00'), exchange_id: null, price: null },
 };
 
 test('a moment in the words of a person', () => {
   expect(whenWords(at('2027-04-10T14:00:00'), now)).toBe('today at 2:00 PM');
   expect(whenWords(at('2027-04-11T13:30:00'), now)).toBe('tomorrow at 1:30 PM');
   expect(whenWords(at('2027-04-12T14:00:00'), now)).toBe('on Monday, April 12, at 2:00 PM');
+});
+
+test('the last moment to answer, inside one sentence', () => {
+  expect(untilWords(at('2027-04-11T13:30:00'), now)).toBe('before tomorrow at 1:30 PM');
+  expect(untilWords(at('2027-04-12T14:00:00'), now)).toBe('before Monday, April 12, at 2:00 PM');
 });
 
 test('the time that is left', () => {
@@ -169,4 +176,42 @@ test('the calendar entry has the place and the preferred name, and nothing else'
   expect(link.searchParams.get('location')).toBe('Library entrance');
   expect(link.searchParams.get('dates')).toMatch(/^\d{8}T\d{6}Z\/\d{8}T\d{6}Z$/);
   expect(link.search).not.toMatch(/coat/i);
+});
+
+const price = { item_cents: 2500, fee_cents: 350, total_cents: 2850 };
+const payment = { ...price, state: 'waiting', pay_until: at('2027-04-11T10:00:00'), is_mine: true };
+const sale = { ...exchange, kind: 'sale', is_owner: false, gives: [], payment } as Exchange;
+
+test('a sale says who must do what: answer, pay, wait, meet', () => {
+  const rowsOf = (deals: Partial<MyExchanges>) =>
+    dealGroups({ offers: [], exchanges: [], ...deals }, now);
+  const asked = rowsOf({ offers: [{ ...offer, kind: 'sale', gives: [], price }] });
+  expect(asked.needsYou).toMatchObject([
+    {
+      title: 'Priya would like to buy “Camel coat”',
+      text: 'You receive $25.00',
+      place: '/offers/o',
+    },
+  ]);
+  expect(rowsOf({ exchanges: [sale] }).needsYou).toMatchObject([
+    { title: 'Confirm your payment to Priya', text: 'Camel coat' },
+  ]);
+  const seller = { ...sale, is_owner: true, payment: { ...sale.payment!, is_mine: false } };
+  expect(rowsOf({ exchanges: [seller] }).active).toMatchObject([
+    { text: 'Priya confirms the payment' },
+  ]);
+  const taking = { ...sale, plan, payment: { ...sale.payment!, state: 'taking' } } as Exchange;
+  expect(rowsOf({ exchanges: [taking] }).active).toMatchObject([
+    { text: 'The payment is being completed' },
+  ]);
+  const held = { ...sale, payment: { ...sale.payment!, state: 'held' } } as Exchange;
+  expect(rowsOf({ exchanges: [held] }).needsYou).toMatchObject([
+    { title: 'Plan the meetup with Priya' },
+  ]);
+  const ended_at = at('2027-04-10T09:00:00');
+  const done = { ...held, state: 'done', ended_at } as Exchange;
+  expect(rowsOf({ exchanges: [done, { ...done, is_owner: true }] }).finished).toMatchObject([
+    { text: 'Bought on April 10' },
+    { text: 'Sold on April 10' },
+  ]);
 });

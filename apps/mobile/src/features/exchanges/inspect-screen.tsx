@@ -28,7 +28,7 @@ export function InspectScreen({ id }: { id: string }) {
 }
 
 function Inspect({ exchange }: { exchange: Exchange }) {
-  const { id, kind, is_owner, other, receives, them } = exchange;
+  const { id, kind, is_owner, other, receives, them, payment } = exchange;
   const [checked, setChecked] = useState<readonly string[]>([]);
   const accept = useExchangeStep(() => acceptItem(id));
   const list = [
@@ -65,14 +65,17 @@ function Inspect({ exchange }: { exchange: Exchange }) {
           <Button
             look="secondary"
             label={
-              kind === 'swap' ? 'The item is not as described' : 'I would like to decline the item'
+              kind === 'gift' ? 'I would like to decline the item' : 'The item is not as described'
             }
             onPress={() => router.push(`/exchanges/difference?id=${id}`)}
           />
         </>
       }
     >
-      <Heading title="Please check before you scan" text="The scan completes the exchange." />
+      <Heading
+        title="Please check before you scan"
+        text={`The scan completes the exchange.${payment ? ' Your card is charged only after the scan.' : ''}`}
+      />
       {receives.map((item) => (
         <ItemSummary key={item.id} item={item} />
       ))}

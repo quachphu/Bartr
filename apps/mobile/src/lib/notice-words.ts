@@ -18,6 +18,30 @@ export function noticeWords({ kind, about, title, name: from }: Notice): Words {
       };
     case 'swap_offer':
       return { title: `${name} would like to swap`, text: `For “${item}”`, place: offer };
+    case 'buy_offer':
+      return {
+        title: `${name} would like to buy your item`,
+        text: `${item}. You have 48 hours to answer.`,
+        place: offer,
+      };
+    case 'sale_accepted':
+      return {
+        title: `${name} accepted`,
+        text: `${item}. Please confirm the payment.`,
+        place: exchange,
+      };
+    case 'payment_held':
+      return {
+        title: `${name} confirmed the payment`,
+        text: `${item}. Please plan the meetup.`,
+        place: exchange,
+      };
+    case 'payment_needed':
+      return {
+        title: 'Please confirm your payment again',
+        text: `${item}. You were not charged.`,
+        place: exchange,
+      };
     case 'gift_request':
       return {
         title: `${name} asked for your item`,

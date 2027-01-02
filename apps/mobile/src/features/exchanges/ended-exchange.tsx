@@ -3,6 +3,7 @@ import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
+import { InfoRow } from '@/components/info-row';
 import { ProblemBanner } from '@/components/problem-banner';
 import { ProblemRow } from '@/components/problem-row';
 import { Screen } from '@/components/screen';
@@ -11,8 +12,22 @@ import { pauseItem, type Exchange } from '@/lib/backend';
 import { enter } from '@/lib/enter';
 import { useExchangeAction, useMyItems } from '@/lib/queries';
 
-function wordsOf({ kind, other, is_owner, end }: Exchange) {
+function wordsOf({ kind, other, is_owner, end, payment }: Exchange) {
   const name = other.preferred_name;
+  if (end?.kind === 'not_paid') {
+    return {
+      title: 'This exchange has ended',
+      text: `The payment was not confirmed in time. ${payment?.is_mine ? 'You can send a new offer while the item is available.' : 'Your item is visible to other students again.'}`,
+    };
+  }
+  if (end?.kind === 'seller_paused') {
+    return {
+      title: 'This exchange has ended',
+      text: payment?.is_mine
+        ? `${name} cannot receive payments at the moment. You did nothing wrong.`
+        : 'Stripe cannot pay you at the moment. Please open your earnings setup to see why.',
+    };
+  }
   if (end?.kind === 'too_late') {
     return {
       title: 'This exchange has ended',
@@ -39,6 +54,9 @@ function wordsOf({ kind, other, is_owner, end }: Exchange) {
       text: 'The other student sees only that the exchange ended.',
     };
   }
+  if (kind === 'sale') {
+    return { title: 'The exchange was cancelled', text: `${name} was informed politely.` };
+  }
   if (kind === 'swap') {
     return { title: 'The swap was cancelled', text: 'Both items remain with their owners.' };
   }
@@ -47,9 +65,9 @@ function wordsOf({ kind, other, is_owner, end }: Exchange) {
     : { title: 'Your place is free again', text: `${name} can now choose another student.` };
 }
 
-/** Figma 8.17, 8.23, 9.35 and 12.31. */
+/** Figma 5.29, 6.14, 8.17, 8.23, 9.35 and 12.31. */
 export function EndedExchange({ exchange }: { exchange: Exchange }) {
-  const { id, other, gives, end } = exchange;
+  const { id, other, gives, end, payment } = exchange;
   const words = wordsOf(exchange);
   const isUnsafe = end?.by_me === true && end.kind === 'unsafe';
   const exchanges = () => enter('/exchanges');
@@ -83,6 +101,19 @@ export function EndedExchange({ exchange }: { exchange: Exchange }) {
       }
     >
       <Heading done={end?.by_me && !isUnsafe ? 'check' : 'info'} {...words} />
+      {payment && (
+        <InfoRow
+          icon="lock"
+          title={
+            payment.is_mine ? 'You were not charged' : `${other.preferred_name} was not charged`
+          }
+          text={
+            payment.is_mine
+              ? 'If your bank held the amount, it becomes free again. This can take a few days.'
+              : 'There is nothing to pay back.'
+          }
+        />
+      )}
       {end?.message && !end.by_me && (
         <Card tinted>
           <AppText kind="label">{`Message from ${other.preferred_name}`}</AppText>

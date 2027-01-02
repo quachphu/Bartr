@@ -27,6 +27,7 @@ import {
 import { startChange } from '@/lib/draft-store';
 import { goBack } from '@/lib/go-back';
 import { dayWords, priceWords } from '@/lib/item-words';
+import { showMoney } from '@/lib/money';
 import { useChangeItems, useItem } from '@/lib/queries';
 
 const title = 'My listing';
@@ -152,7 +153,7 @@ function MyListing({ item }: { item: Item }) {
   const [asks, setAsks] = useState(false);
   const pause = useChangeItems((paused: boolean) => pauseItem(id, paused));
   const isPaused = item.state === 'paused';
-  const change = (place: '/new-item/details' | '/new-item/way') => {
+  const change = (place: '/new-item/details' | '/new-item/way' | '/new-item/sell') => {
     startChange(item);
     router.push(place);
   };
@@ -164,7 +165,14 @@ function MyListing({ item }: { item: Item }) {
           <AppText kind="titleMd" heading>
             {item.title}
           </AppText>
-          <AppText>{priceWords(item.ways)}</AppText>
+          {item.price ? (
+            <>
+              <AppText>{`Buyer pays ${showMoney(item.price.total_cents)}`}</AppText>
+              <AppText>{`You receive ${showMoney(item.price.item_cents)}`}</AppText>
+            </>
+          ) : (
+            <AppText>{priceWords(item)}</AppText>
+          )}
           <AppText kind="bodySm" color="textSecondary">
             {`Published on ${dayWords(item.published_at)}`}
           </AppText>
@@ -182,6 +190,16 @@ function MyListing({ item }: { item: Item }) {
           detail="Please give them an answer"
           onPress={() => router.push(item.gift ? `/my-items/offers?item=${id}` : '/exchanges')}
         />
+      )}
+      {item.state === 'waiting' && (
+        <>
+          <Banner
+            tone="warning"
+            title="Your listing waits for your earnings setup"
+            text="Stripe needs something from you. Other students see the listing again after that."
+          />
+          <Button label="Open the earnings setup" onPress={() => router.push('/earnings')} />
+        </>
       )}
       {isPaused && (
         <>
@@ -203,6 +221,9 @@ function MyListing({ item }: { item: Item }) {
           title="Edit details or photos"
           onPress={() => change('/new-item/details')}
         />
+        {item.price && (
+          <LinkRow icon="tag" title="Change the price" onPress={() => change('/new-item/sell')} />
+        )}
         <LinkRow
           icon="exchange"
           title="Change how it can be exchanged"
@@ -213,7 +234,7 @@ function MyListing({ item }: { item: Item }) {
           title="Preview as others see it"
           onPress={() => router.push(`/items/${id}`)}
         />
-        {!isPaused && (
+        {item.state === 'active' && (
           <LinkRow
             icon="clock"
             title="Pause this listing"

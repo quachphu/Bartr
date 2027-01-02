@@ -7,9 +7,11 @@ import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
 import { IconButton } from '@/components/icon-button';
 import { ItemView } from '@/components/item-view';
+import { InfoRow } from '@/components/info-row';
 import { LinkRow } from '@/components/list-row';
 import { MessageRow } from '@/components/message-row';
 import { ProblemBanner } from '@/components/problem-banner';
+import { PriceDetails } from '@/components/price-details';
 import { QueryGate } from '@/components/query-gate';
 import { SaveButton } from '@/components/save-button';
 import { Screen } from '@/components/screen';
@@ -18,6 +20,7 @@ import { GiftDetails, SwapDetails } from '@/components/way-details';
 import { codeOf, hideItem, photoUrl, type Item } from '@/lib/backend';
 import { enter } from '@/lib/enter';
 import { goBack } from '@/lib/go-back';
+import { showMoney } from '@/lib/money';
 import { useChangeItems, useItem, useMe } from '@/lib/queries';
 
 /** Figma 3.22 (member), 3.36 (guest) and 3.07 (gone). */
@@ -45,13 +48,18 @@ export function ItemScreen({ id }: { id: string }) {
 }
 
 function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
-  const { swap, gift, owner } = item;
+  const { swap, gift, owner, price } = item;
   return (
     <ItemView
       item={item}
       photos={item.photos.map(({ id }) => photoUrl(id))}
       onBack={goBack}
       actions={!item.is_mine && <OtherButtons item={item} isGuest={isGuest} />}
+      aboutPrice={
+        price && (
+          <PriceDetails price={price} seller={owner?.preferred_name ?? 'The other student'} />
+        )
+      }
       note={
         item.state === 'paused' && (
           <Banner
@@ -74,6 +82,13 @@ function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
         )
       }
     >
+      {price && !item.is_mine && (
+        <InfoRow
+          icon="lock"
+          title="You pay only at the handoff"
+          text="Your bank holds the amount. It is charged after you both confirm the code."
+        />
+      )}
       {swap && <SwapDetails swap={swap} />}
       {gift && <GiftDetails gift={gift} askUntil={gift.ask_until} places={gift.places ?? []} />}
       {owner && !item.is_mine && (
@@ -101,7 +116,7 @@ function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
 
 /** What a member can do with the item, or the page of what was already started. */
 function AskButton({ item }: { item: Item }) {
-  const { id, offer_id: offer, exchange_id: exchange, swap } = item;
+  const { id, offer_id: offer, exchange_id: exchange, swap, gift, price } = item;
   if (exchange) {
     return (
       <Button label="View your exchange" onPress={() => router.push(`/exchanges/${exchange}`)} />
@@ -110,8 +125,16 @@ function AskButton({ item }: { item: Item }) {
   if (offer) {
     return (
       <Button
-        label={swap ? 'View your offer' : 'View your request'}
+        label={gift ? 'View your request' : 'View your offer'}
         onPress={() => router.push(`/offers/${offer}`)}
+      />
+    );
+  }
+  if (price) {
+    return (
+      <Button
+        label={`Buy for ${showMoney(price.total_cents)}`}
+        onPress={() => router.push(`/offers/buy?item=${id}`)}
       />
     );
   }
