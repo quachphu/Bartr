@@ -160,7 +160,7 @@ A person does each point, in this order. Until all of them are done, `paid_deals
 - [ ] The reserve: the company's money is in the balance, booked as `company_money`, and the floor is in `app.reserve_rule`
 - [ ] The prices are in `app.price_rules` and the limits in `app.limits`
 - [ ] Restricted live keys are in the secrets of the production project, and nowhere else
-- [ ] Two webhook endpoints with version `2026-12-16.endive`. `stripe-webhook`: `payment_intent.*`, `refund.*` and `charge.dispute.*`
+- [ ] Two webhook endpoints with version `2026-12-16.endive`. Each one gets exactly the events in [messages.json](../../tools/stripe/messages.json), because Stripe accepts no star in a name
 - [ ] The clock starts the worker each minute, and `app.needs_person()` is empty
 - [ ] Two people know this page. One of them looks each day **[DECIDE: who]**
 - [ ] One payment, one refund and one withdrawal with the team's own cards

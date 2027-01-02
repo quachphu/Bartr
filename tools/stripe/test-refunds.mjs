@@ -116,8 +116,8 @@ describe('money that goes back, with Stripe', { concurrency: true }, () => {
     await until(
       async () => (await seller.worker.read_refund({ refund }), state()),
       (now) => now === 'returned',
-      // Stripe says "succeeded" first. The bank's answer comes some minutes later.
-      300,
+      // Stripe says "succeeded" first. The test bank answers after 2 minutes, and on a slow day after 11.
+      900,
     );
     assert.equal(await state(), 'returned');
     assert.equal(Number(await seller.one(`select app.balance_of('refund_due', $1)`, noor)), -4280);

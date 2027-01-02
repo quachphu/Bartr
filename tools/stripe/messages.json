@@ -1,0 +1,24 @@
+{
+  "stripe-webhook": [
+    "payment_intent.amount_capturable_updated",
+    "payment_intent.canceled",
+    "payment_intent.succeeded",
+    "refund.created",
+    "refund.failed",
+    "refund.updated",
+    "charge.dispute.closed",
+    "charge.dispute.created",
+    "charge.dispute.funds_reinstated",
+    "charge.dispute.funds_withdrawn",
+    "charge.dispute.updated"
+  ],
+  "stripe-thin-webhook": [
+    "v2.core.account.closed",
+    "v2.core.account.updated",
+    "v2.core.account[configuration.recipient].capability_status_updated",
+    "v2.core.account[configuration.recipient].updated",
+    "v2.core.account[future_requirements].updated",
+    "v2.core.account[identity].updated",
+    "v2.core.account[requirements].updated"
+  ]
+}
