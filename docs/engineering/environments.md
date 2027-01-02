@@ -102,6 +102,22 @@ Also by a person, after the migrations. Selling and lending stay off, because th
    and `STRIPE_THIN_WEBHOOK_SECRET`. Deploy `connect-session` and `earnings-check`, and with `--no-verify-jwt` the functions
    `stripe-webhook` and `stripe-thin-webhook`. At Stripe, make one event destination with **thin** events for the second one:
    every `v2.core.account` event. Both use the API version in `supabase/functions/_shared/stripe.ts`.
+   **The worker:** save the secret `WORKER_SECRET` (`openssl rand -hex 32`) and the same value in Supabase Vault as
+   `worker_secret`. Deploy `worker` with `--no-verify-jwt`. Switch on the extensions `pg_cron` and `pg_net`, then run this once,
+   with the address of the project:
+
+   ```sql
+   select cron.schedule('worker', '* * * * *', $$
+     select net.http_post(
+       url := 'https://YOUR-PROJECT.supabase.co/functions/v1/worker',
+       headers := jsonb_build_object('Authorization', 'Bearer ' ||
+         (select decrypted_secret from vault.decrypted_secrets where name = 'worker_secret')),
+       timeout_milliseconds := 40000)
+   $$);
+   ```
+
+   **The reserve:** `insert into app.reserve_rule (floor_cents) values (...)`. While it is empty, no paid deal begins.
+
 4. For AI only: make a key at the AI company, **set a monthly limit there first**, and save it as the secret
    `ANTHROPIC_API_KEY` of the functions. Never put it in the app or in Git.
 5. Test 100 real photos on staging. Then switch on `ai_drafts` in `app.feature_flags`. While it is off, the app never mentions AI.
@@ -125,6 +141,12 @@ Every report, question and request is in one table. A person opens the SQL edito
 | Show an item again after a report        | `select app.show_item('the number of the item');`                               |
 | Pause a student, with a reason they read | `select app.pause_student('maya.wears', 'You did not arrive at two meetups.');` |
 | Open the account again                   | `select app.resume_student('maya.wears');`                                      |
+
+**Money, every day until the staff tool exists.** The first two must be empty. The level should be `green`:
+
+- `select * from app.ledger_problems();`
+- `select * from app.jobs where state = 'needs_person';`
+- `select * from app.reserve_status();`
 
 Messages from the website start with `C-`. Answer them **by email**, to the address in the column `contact`; `app.decide` only closes
 them. Requests for a new campus are in `app.campus_requests`. We promised one email to each address, and nothing else.
