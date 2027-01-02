@@ -1,12 +1,12 @@
 // Runs supabase/tests/database/*.test.sql against a small Postgres inside Node.
 // Fast, and it needs no Docker. GitHub runs the same files on real Supabase.
 // `npm run test:db -- ledger` runs only the files with this word in the name.
+import { fork } from 'node:child_process';
 import { once } from 'node:events';
 import { readdirSync, readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isMainThread, parentPort, Worker } from 'node:worker_threads';
 
 import { openDatabase } from './local-database.mjs';
 
@@ -14,11 +14,11 @@ const testsFolder = join(dirname(fileURLToPath(import.meta.url)), 'database');
 /** Not a test file: the same reading of every function as `supabase db lint` on GitHub. */
 const readFunctions = 'every function';
 
-if (isMainThread) await main();
-else
-  parentPort?.on('message', async (test) => {
-    parentPort?.postMessage(test === readFunctions ? await lint() : await run(test));
+if (process.send) {
+  process.on('message', async (test) => {
+    process.send(test === readFunctions ? await lint() : await run(test));
   });
+} else await main();
 
 async function main() {
   const filter = process.argv[2] ?? '';
@@ -30,20 +30,25 @@ async function main() {
   const waiting = [...tests, readFunctions];
   let passed = 0;
   let failed = 0;
-  // Each group has its own thread, and each file its own database. Half of the computer stays free.
+  // Each group has its own process, and each file its own database. Half of the computer stays free.
+  // Not threads: Node 24 can crash when two threads run a database (github.com/nodejs/node/issues/67556).
   const groups = Math.min(waiting.length, 4, Math.ceil(availableParallelism() / 2));
   await Promise.all(
     Array.from({ length: groups }, async () => {
-      const worker = new Worker(new URL(import.meta.url));
+      const worker = fork(fileURLToPath(import.meta.url));
+      // A process that stops early must fail the run, and never let it wait for ever.
+      const stopped = once(worker, 'exit').then(([code, signal]) => {
+        throw new Error(`A group of database tests stopped early: ${signal ?? code}`);
+      });
+      stopped.catch(() => {});
       for (let test = waiting.shift(); test; test = waiting.shift()) {
-        worker.postMessage(test);
-        // `once` also stops with the error of the thread, so a broken file can never wait for ever.
-        const [result] = await once(worker, 'message');
+        worker.send(test);
+        const [result] = await Promise.race([once(worker, 'message'), stopped]);
         passed += result.passed;
         if (result.problem) failed += 1;
         console.log(result.problem ? `FAIL ${test}: ${result.problem}` : `ok   ${test}`);
       }
-      await worker.terminate();
+      worker.disconnect();
     }),
   );
   console.log(`${passed} database checks passed, ${failed} failed.`);
