@@ -1,0 +1,90 @@
+.heroPhoto {
+  display: block;
+  width: 100%;
+  height: 25rem;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+
+.heroWords {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-20);
+  padding: var(--space-32) var(--space-20) 0;
+}
+
+.heroWords > :global(.button) {
+  justify-self: stretch;
+}
+
+.soon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.purpose {
+  max-width: 58rem;
+}
+
+.ways {
+  display: grid;
+  gap: var(--space-40) var(--space-32);
+}
+
+.ways > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-12);
+}
+
+.ways img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    display: grid;
+  }
+
+  .hero > * {
+    grid-area: 1 / 1;
+  }
+
+  .heroPhoto {
+    height: 100%;
+    min-height: 48.75rem;
+    object-position: 50% 50%;
+  }
+
+  /* The photo is bright in both looks, so the words on it stay dark. */
+  .heroWords {
+    align-content: center;
+    max-width: 36rem;
+    padding: var(--space-64) var(--page-side);
+    color: var(--color-bg-camera);
+  }
+
+  .heroWords :global(.text-link) {
+    color: inherit;
+  }
+
+  .heroWords > :global(.button) {
+    justify-self: start;
+    background: var(--color-bg-camera);
+    color: var(--color-text-on-photo);
+  }
+
+  .ways {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ways img {
+    aspect-ratio: 4 / 5;
+  }
+}

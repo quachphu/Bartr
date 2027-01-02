@@ -1,4 +1,5 @@
 .bar {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -19,6 +20,62 @@
   align-items: center;
   min-height: var(--touch);
   margin-inline: var(--space-16);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.menuLink[aria-current] {
+  color: var(--color-text-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wideMenu,
+.bar .barButton {
+  display: none;
+}
+
+.phoneMenu summary {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  list-style: none;
+  cursor: pointer;
+}
+
+.phoneMenu summary::-webkit-details-marker {
+  display: none;
+}
+
+.phoneMenu nav {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  overflow-y: auto;
+  max-height: calc(100dvh - 4rem);
+  padding: var(--space-16) var(--space-20) var(--space-32);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-primary);
+}
+
+.phoneMenu nav > :last-child {
+  margin-top: var(--space-32);
+}
+
+.phoneMenu[open] .whenClosed,
+.phoneMenu:not([open]) .whenOpen {
+  display: none;
+}
+
+.phoneLink {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  border-bottom: 1px solid var(--color-border-subtle);
   color: var(--color-text-primary);
   text-decoration: none;
 }
@@ -78,6 +135,18 @@
 }
 
 @media (min-width: 900px) {
+  .wideMenu {
+    display: block;
+  }
+
+  .bar .barButton {
+    display: inline-flex;
+  }
+
+  .phoneMenu {
+    display: none;
+  }
+
   .bar {
     padding: var(--space-20) var(--page-side);
   }
@@ -87,8 +156,8 @@
   }
 
   .footerTop {
-    grid-template-columns: minmax(0, 24rem) repeat(auto-fit, 9.5rem);
-    gap: var(--space-64);
+    grid-template-columns: minmax(0, 1.8fr) repeat(5, minmax(0, 1fr));
+    gap: var(--space-32);
   }
 
   .brand {

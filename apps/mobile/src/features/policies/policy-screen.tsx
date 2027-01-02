@@ -1,3 +1,4 @@
+import { contactEmail, isPolicy, policies } from '@bartr/content';
 import { space } from '@bartr/design-tokens';
 import { StyleSheet, View } from 'react-native';
 
@@ -8,11 +9,8 @@ import { Card } from '@/components/card';
 import { Heading } from '@/components/heading';
 import { Icon } from '@/components/icon';
 import { Screen } from '@/components/screen';
-import { contactEmail } from '@/lib/contact';
 import { goBack } from '@/lib/go-back';
 import { useStart } from '@/lib/queries';
-
-import { isPolicy, policies } from './policy-texts';
 
 export function PolicyScreen({ document }: { document: string }) {
   const versions = useStart().data?.policies;

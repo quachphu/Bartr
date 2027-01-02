@@ -1,4 +1,4 @@
-import { answerOf, findAnswers, helpTopics } from '@/features/help/answers';
+import { answerOf, findAnswers, helpTopics } from '@bartr/content';
 import type { Case } from '@/lib/backend';
 import { aboutWords } from '@/lib/case-words';
 

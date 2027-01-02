@@ -16,6 +16,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@bartr/content": "*",
     "@bartr/design-tokens": "*",
     "@expo-google-fonts/hanken-grotesk": "^0.4.3",
     "@expo-google-fonts/libre-caslon-display": "^0.4.1",

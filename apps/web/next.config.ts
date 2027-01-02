@@ -20,7 +20,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  transpilePackages: ['@bartr/design-tokens'],
+  transpilePackages: ['@bartr/content', '@bartr/design-tokens'],
   headers: async () => [{ source: '/:path*', headers: securityHeaders }],
 };
 

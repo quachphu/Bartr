@@ -1,7 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const pages = ['/early-access', '/this-page-does-not-exist'];
+const pages = [
+  ...['/', '/about', '/impact', '/press', '/how-it-works', '/safety', '/campuses', '/early-access'],
+  ...['/help', '/policies', '/policies/terms', '/policies/privacy', '/policies/guidelines'],
+  ...['/accessibility', '/this-page-does-not-exist'],
+];
 
 async function internalLinks(page: Page): Promise<string[]> {
   const links = await page
@@ -12,10 +16,29 @@ async function internalLinks(page: Page): Promise<string[]> {
   return [...new Set(links.filter((link) => link.startsWith(here) && !link.includes('#')))];
 }
 
-test('the first page leads to early access until the home page is ready', async ({ page }) => {
+test('the home page says what BARTR is and leads to early access', async ({ page }) => {
   await page.goto('/');
 
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Good clothes, passed on by hand' }),
+  ).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: 'Join early access' }).first().click();
   await expect(page).toHaveURL('/early-access');
+});
+
+test('the menu opens a page, and closes on a phone', async ({ page, isMobile }) => {
+  await page.goto('/');
+  if (isMobile) await page.getByLabel('Menu').click();
+  const menu = page.getByRole('navigation', { name: isMobile ? 'All pages' : 'Main' });
+  await menu.getByRole('link', { name: 'Safety' }).click();
+
+  await expect(page).toHaveURL('/safety');
+  if (isMobile) await expect(menu).toBeHidden();
+  else
+    await expect(menu.getByRole('link', { name: 'Safety' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
 });
 
 test('an address that does not exist gives a 404 and a way back', async ({ page }) => {

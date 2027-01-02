@@ -1,3 +1,4 @@
+import { contactEmail } from '@bartr/content';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 
@@ -6,7 +7,7 @@ import { Button } from '@/components/button';
 import { Heading } from '@/components/heading';
 import { Screen } from '@/components/screen';
 import { Timeline } from '@/components/timeline';
-import { contactEmail, writeToUs } from '@/lib/contact';
+import { writeToUs } from '@/lib/contact';
 import { goBack } from '@/lib/go-back';
 import { logOut } from '@/lib/sign-in';
 
