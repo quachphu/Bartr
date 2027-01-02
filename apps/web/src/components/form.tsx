@@ -9,11 +9,19 @@ import {
   useContext,
   useId,
   useRef,
+  useState,
   type ReactNode,
   type SubmitEvent,
 } from 'react';
 
-import { emptyForm, notSent, type FormState, type SendForm } from '@/lib/form-state';
+import { sizeOf } from '@/lib/application';
+import {
+  emptyForm,
+  needsAttention,
+  notSent,
+  type FormState,
+  type SendForm,
+} from '@/lib/form-state';
 
 import { Icon } from './icon';
 import { Notice } from './notice';
@@ -24,12 +32,25 @@ const Errors = createContext<FormState['errors']>({});
 /** A new message takes the focus, so a screen reader reads it and a phone scrolls to it. */
 const focusOnce = (message: HTMLElement | null) => message?.focus();
 
-type FormProps = { action: SendForm; button: string; children: ReactNode };
+/** With a review, the visitor reads the answers once more before anything is sent. */
+type ReviewStep = {
+  button: string;
+  change: string;
+  check: (data: FormData) => Record<string, string>;
+  show: (data: FormData) => ReactNode;
+};
+type FormProps = { action: SendForm; button: string; review?: ReviewStep; children: ReactNode };
 
 /** Sends the answers to our server. After a problem, every answer stays on the page. */
-export function Form({ action, button, children }: FormProps) {
+export function Form({ action, button, review, children }: FormProps) {
   const key = useRef<string | null>(null);
   const [state, send, isSending] = useActionState(async (before: FormState, data: FormData) => {
+    if (review && data.get('step') === 'answers') {
+      const errors = review.check(data);
+      if (Object.keys(errors).length > 0) return needsAttention(before, errors);
+      return { attempt: before.attempt + 1, errors, review: data };
+    }
+    if (data.get('step') === 'change') return { attempt: before.attempt + 1, errors: {} };
     try {
       return await action(before, data);
     } catch (problem) {
@@ -49,6 +70,11 @@ export function Form({ action, button, children }: FormProps) {
     const data = new FormData(event.currentTarget);
     key.current ??= crypto.randomUUID();
     data.set('key', key.current);
+    const pressed = (event.nativeEvent as globalThis.SubmitEvent).submitter;
+    data.set(
+      'step',
+      pressed?.getAttribute('value') ?? (review && !state.review ? 'answers' : 'send'),
+    );
     startTransition(() => send(data));
   }
 
@@ -59,7 +85,15 @@ export function Form({ action, button, children }: FormProps) {
           <Notice tone="error" {...state.problem} />
         </div>
       )}
-      <Errors value={state.errors}>{children}</Errors>
+      {review && state.review && (
+        <div key={state.attempt} ref={focusOnce} tabIndex={-1} className={styles.review}>
+          {review.show(state.review)}
+        </div>
+      )}
+      {/* Hidden and not removed, so every answer and the chosen file stay. */}
+      <div hidden={state.review !== undefined} className={styles.answers}>
+        <Errors value={state.errors}>{children}</Errors>
+      </div>
       <div className={styles.trap} aria-hidden="true">
         <label>
           Fax
@@ -67,8 +101,13 @@ export function Form({ action, button, children }: FormProps) {
         </label>
       </div>
       <button type="submit" className="button" disabled={isSending}>
-        {isSending ? 'One moment' : button}
+        {isSending ? 'One moment' : review && !state.review ? review.button : button}
       </button>
+      {review && state.review && (
+        <button type="submit" value="change" className="button button-outline" disabled={isSending}>
+          {review.change}
+        </button>
+      )}
     </form>
   );
 }
@@ -131,6 +170,46 @@ function Explanation({ id, error, help }: { id: string; error?: string; help?: s
     <p id={`${id}-help`} className={`text-small ${error ? styles.error : 'muted'}`}>
       {error ?? help}
     </p>
+  );
+}
+
+type FileFieldProps = {
+  name: string;
+  label: string;
+  accept: string;
+  invitation: string;
+  help: string;
+};
+
+/** The whole box is the file input of the browser, so dragging, clicking and the keyboard all work. */
+export function FileField({ name, label, accept, invitation, help }: FileFieldProps) {
+  const id = useId();
+  const error = useContext(Errors)[name];
+  const [file, setFile] = useState<File | null>(null);
+  return (
+    <div className={styles.field}>
+      <label htmlFor={id} className="text-label">
+        {label}
+      </label>
+      <div className={`${styles.file} ${error ? styles.wrongFile : ''}`}>
+        <Icon name={file ? 'check' : 'plus'} />
+        <p className="text-label">{file ? file.name : invitation}</p>
+        <p className="text-small muted">{file ? sizeOf(file.size) : help}</p>
+        <span className="button button-outline">
+          {file ? 'Choose another file' : 'Choose a file'}
+        </span>
+        <input
+          id={id}
+          type="file"
+          name={name}
+          accept={accept}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={`${id}-help`}
+          onChange={({ target }) => setFile(target.files?.[0] ?? null)}
+        />
+      </div>
+      <Explanation id={id} error={error} help={help} />
+    </div>
   );
 }
 

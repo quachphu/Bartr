@@ -19,17 +19,7 @@ export function FormPage({ path, title, text, aside, children }: FormPageProps) 
   return (
     <div className={styles.page}>
       <div className={styles.words}>
-        <nav aria-label="You are here">
-          <ol className={`text-small ${styles.path}`}>
-            {path.map(({ href, label }) => (
-              <li key={href}>
-                <Link href={href}>{label}</Link>
-                <Icon name="chevronRight" size={16} />
-              </li>
-            ))}
-            <li aria-current="page">{title}</li>
-          </ol>
-        </nav>
+        <Path steps={path} title={title} />
         <h1 className="text-h1">{title}</h1>
         {text.map((paragraph) => (
           <p key={paragraph} className="text-body-lg muted">
@@ -40,6 +30,22 @@ export function FormPage({ path, title, text, aside, children }: FormPageProps) 
       </div>
       <div className={styles.form}>{children}</div>
     </div>
+  );
+}
+
+export function Path({ steps, title }: { steps: readonly Step[]; title: string }) {
+  return (
+    <nav aria-label="You are here">
+      <ol className={`text-small ${styles.path}`}>
+        {steps.map(({ href, label }) => (
+          <li key={href}>
+            <Link href={href}>{label}</Link>
+            <Icon name="chevronRight" size={16} />
+          </li>
+        ))}
+        <li aria-current="page">{title}</li>
+      </ol>
+    </nav>
   );
 }
 

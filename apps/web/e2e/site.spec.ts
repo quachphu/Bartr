@@ -5,6 +5,8 @@ const pages = [
   ...['/', '/about', '/impact', '/press', '/how-it-works', '/safety', '/campuses', '/early-access'],
   ...['/help', '/policies', '/policies/terms', '/policies/privacy', '/policies/guidelines'],
   ...['/accessibility', '/this-page-does-not-exist', '/policies/private-images'],
+  ...['/careers', '/careers/engineer', '/careers/designer', '/careers/gtm', '/careers/growth'],
+  ...['/careers/apply', '/careers/engineer/apply', '/careers/your-application'],
   ...['/contact', '/campuses/request', '/remove-image', '/delete-account'],
 ];
 

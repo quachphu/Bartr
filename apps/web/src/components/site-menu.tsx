@@ -29,7 +29,8 @@ export function SiteMenu() {
     <>
       <nav aria-label="Main" className={styles.wideMenu}>
         {sitePages
-          .filter((page) => page.inMenu)
+          .filter((page) => page.menu)
+          .toSorted((one, other) => (one.menu ?? 0) - (other.menu ?? 0))
           .map((page) => link(page, `text-label ${styles.menuLink}`))}
       </nav>
       {/* A new page starts with a closed menu. */}

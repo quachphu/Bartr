@@ -21,6 +21,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   transpilePackages: ['@bartr/content', '@bartr/design-tokens'],
+  // A resume of 4 MB and the answers around it.
+  experimental: { serverActions: { bodySizeLimit: '4.5mb' } },
   headers: async () => [{ source: '/:path*', headers: securityHeaders }],
 };
 

@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { buffer } from 'node:stream/consumers';
 
+import { handleApplication } from '../../supabase/functions/applications/handler.ts';
 import { handleDeleteAccount } from '../../supabase/functions/delete-account/handler.ts';
 import { handleExchangePhoto } from '../../supabase/functions/exchange-photos/handler.ts';
 import { handleListingDraft } from '../../supabase/functions/listing-draft/handler.ts';
@@ -167,6 +168,13 @@ export async function startBackend({
             p_input_tokens: inputTokens,
             p_output_tokens: outputTokens,
           }),
+      }),
+    applications: (request) =>
+      handleApplication(request, {
+        newApplication: (key, application) =>
+          ask('new_application_v1', { p_key: key, p_application: application }),
+        store: async (id, type, bytes) => void privateFiles.set(`${id}.${type}`, bytes),
+        resumeStored: (id) => ask('resume_stored_v1', { p_id: id }),
       }),
     'delete-account': (request) =>
       handleDeleteAccount(request, {

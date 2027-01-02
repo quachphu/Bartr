@@ -18,6 +18,14 @@ const problems: Record<string, readonly [title: string, text: string]> = {
     `Please write to ${contactEmail}, or try again tomorrow.`,
   ],
   too_many_requests: ['We received many requests today', 'Please try again tomorrow.'],
+  too_many_applications: [
+    'We received many applications today',
+    `Please try again tomorrow, or write to ${contactEmail}.`,
+  ],
+  resume_invalid: [
+    'This file could not be used',
+    'Please choose a PDF or Word (DOCX) file of up to 4 MB.',
+  ],
   too_fast: [
     'Please wait a moment',
     'We sent a code a short time ago. Please try again in one minute.',
@@ -63,4 +71,4 @@ export async function send(
 
 /** Only a number that we could have written ourselves. */
 export const referenceOf = (value: string | string[] | undefined): string | null =>
-  typeof value === 'string' && /^[CI]-\d{1,10}$/.test(value) ? value : null;
+  typeof value === 'string' && /^[ACI]-\d{1,10}$/.test(value) ? value : null;
