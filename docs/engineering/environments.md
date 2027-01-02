@@ -98,17 +98,21 @@ Also by a person, after the migrations. Selling and lending stay off, because th
 2. Deploy the functions `listing-photos`, `listing-draft`, `exchange-photos`, `delete-account` and `applications`. Deploy the last two
    with `--no-verify-jwt`: the website calls them for a person who is not logged in. `delete-account` checks the code itself, and
    `applications` only takes an application.
-3. For AI only: make a key at the AI company, **set a monthly limit there first**, and save it as the secret
+3. Stripe, sandbox only: save the secrets `APP_ENV` (`staging`), `STRIPE_SECRET_KEY` (a restricted test key), `STRIPE_WEBHOOK_SECRET`
+   and `STRIPE_THIN_WEBHOOK_SECRET`. Deploy `connect-session` and `earnings-check`, and with `--no-verify-jwt` the functions
+   `stripe-webhook` and `stripe-thin-webhook`. At Stripe, make one event destination with **thin** events for the second one:
+   every `v2.core.account` event. Both use the API version in `supabase/functions/_shared/stripe.ts`.
+4. For AI only: make a key at the AI company, **set a monthly limit there first**, and save it as the secret
    `ANTHROPIC_API_KEY` of the functions. Never put it in the app or in Git.
-4. Test 100 real photos on staging. Then switch on `ai_drafts` in `app.feature_flags`. While it is off, the app never mentions AI.
-5. Look at the numbers in `app.limits`. They are proposals: 100 photos and 20 AI drafts for a student per day, 500 AI
+5. Test 100 real photos on staging. Then switch on `ai_drafts` in `app.feature_flags`. While it is off, the app never mentions AI.
+6. Look at the numbers in `app.limits`. They are proposals: 100 photos and 20 AI drafts for a student per day, 500 AI
    drafts for all students together, 30 offers per day, 48 hours to answer a swap offer, 7 days to meet, 15 minutes to wait
    for somebody, and 2 changes of an agreed plan, 30 new chats and 500 messages per day, 7 days for a review, 10 messages to our team per day,
    100 reports of all guests together, 3 reports that hide an item, and 48 hours to answer a report. The app says 48 hours, 15 minutes, "twice" and 7 days in its texts, so change
    both together.
-6. Ask the campus police for the right phone number and save it in `app.campuses.police_phone`. While it is empty, the
+7. Ask the campus police for the right phone number and save it in `app.campuses.police_phone`. While it is empty, the
    app shows only 911.
-7. Fill `app.refused_words` with words that must never be in a message or a review, in lower case. The list is not in Git.
+8. Fill `app.refused_words` with words that must never be in a message or a review, in lower case. The list is not in Git.
 
 ## Answering students, until the staff tool exists
 

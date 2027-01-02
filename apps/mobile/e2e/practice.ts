@@ -10,6 +10,13 @@ type Backend = {
   codes: Map<string, string>;
   /** What a person of our team does in the database. */
   team: (sql: string, values?: unknown[]) => Promise<void>;
+  stripe: {
+    says: (
+      what: 'open' | 'checking' | 'ready' | 'asks' | 'paused' | 'refused' | 'nothing',
+      questions?: string[],
+    ) => void;
+    accounts: () => number;
+  };
   close: () => Promise<void>;
 };
 

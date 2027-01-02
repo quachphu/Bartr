@@ -198,7 +198,11 @@ export type NoticeKind =
   | 'problem_answered'
   | 'case_decided'
   | 'item_held'
-  | 'account_paused';
+  | 'account_paused'
+  | 'earnings_ready'
+  | 'earnings_action_needed'
+  | 'earnings_paused'
+  | 'earnings_not_available';
 export type Notice = {
   readonly id: string;
   readonly kind: NoticeKind;
@@ -628,6 +632,41 @@ async function callServer<Answer>(name: string, body: ArrayBuffer | object): Pro
   if (error || data === null) throw new BackendError('offline');
   return data;
 }
+
+/** What Stripe says about the student who wants to earn. Only the backend decides what it means. */
+export type EarningsSetup = {
+  readonly state:
+    | 'not_started'
+    | 'not_finished'
+    | 'checking'
+    | 'ready'
+    | 'action_needed'
+    | 'paused'
+    | 'not_available';
+  readonly asks: readonly EarningsQuestion[];
+  readonly deadline: string | null;
+  /** Since when only Stripe has something to do. */
+  readonly checking_at: string | null;
+};
+export type EarningsQuestion =
+  | 'name'
+  | 'birthday'
+  | 'tax_number'
+  | 'address'
+  | 'contact'
+  | 'bank'
+  | 'photo_id'
+  | 'terms'
+  | 'other';
+
+/** Asks Stripe first. When Stripe does not answer, the app shows the last answer. */
+export async function getEarningsSetup(): Promise<EarningsSetup> {
+  await callServer('earnings-check', {}).catch(() => undefined);
+  return call<EarningsSetup>('my_earnings_setup_v1');
+}
+/** A secret for Stripe's form. It works once, so it is never saved. */
+export const openEarningsForm = async () =>
+  (await callServer<{ clientSecret: string }>('connect-session', {})).clientSecret;
 
 export const sendPhoto = (bytes: ArrayBuffer) =>
   callServer<{ id: string }>('listing-photos', bytes);

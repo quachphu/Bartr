@@ -23,6 +23,7 @@ import {
   getBlockedStudents,
   getChat,
   getChats,
+  getEarningsSetup,
   getExchange,
   getExchangePhotos,
   getFeed,
@@ -241,6 +242,15 @@ export function useChangeAccount() {
     },
   });
 }
+
+/** Every look asks Stripe, so a message that was lost never keeps a student waiting. */
+export const useEarnings = (isOpen = true) =>
+  useQuery({
+    queryKey: ['earnings'],
+    queryFn: getEarningsSetup,
+    enabled: isOpen,
+    refetchInterval: ({ state }) => (state.data?.state === 'checking' ? 30_000 : false),
+  });
 
 /** Saved answers, items and searches change, so all of them are asked again. */
 export function useForget(forget: () => Promise<void>) {

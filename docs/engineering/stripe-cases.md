@@ -3,7 +3,7 @@
 What can happen with Stripe, what the student sees, and what BARTR does. The number is the screen in Figma. The rules
 behind it are in [student accounts](seller-accounts.md), [payments](payments.md) and [when money goes wrong](payment-recovery.md).
 
-Read on December 31, 2026. Nothing here is built yet. Times marked **[PROPOSAL]** need a decision by the team.
+Read on December 31, 2026. Cases 1 to 21 are built for the sandbox, except what needs money or a real phone. Times marked **[PROPOSAL]** need a decision by the team.
 
 **Five rules for every case**
 

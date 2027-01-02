@@ -470,10 +470,13 @@
   "functions": {
     // Stripe cannot sign in to BARTR. The function checks Stripe's signature instead.
     "stripe-webhook": { "verify_jwt": false },
+    "stripe-thin-webhook": { "verify_jwt": false },
     // Only for students who are logged in. Each function also asks the sign-in service who it is.
     "listing-photos": { "verify_jwt": true },
     "listing-draft": { "verify_jwt": true },
     "exchange-photos": { "verify_jwt": true },
+    "connect-session": { "verify_jwt": true },
+    "earnings-check": { "verify_jwt": true },
     // The website calls these two for people without a login. The first one checks the code from the email,
     // the second one only takes an application and never shows one.
     "delete-account": { "verify_jwt": false },

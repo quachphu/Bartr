@@ -157,7 +157,25 @@
     "settings/about": ["16.08"],
     "settings/policies": ["16.23"],
     "settings/about-me": ["14.23"],
-    "settings/edit-profile": ["14.03"]
+    "settings/edit-profile": ["14.03"],
+    "earnings/index": [
+      "15.14",
+      "15.16",
+      "15.19",
+      "15.20",
+      "15.26",
+      "15.29",
+      "15.30",
+      "15.31",
+      "15.35",
+      "15.53",
+      "15.54"
+    ],
+    "earnings/name": ["15.23"],
+    "earnings/form": ["15.49", "15.56"],
+    "earnings/ready": ["15.17"],
+    "earnings/country": ["15.28"],
+    "earnings/times": ["15.57"]
   },
   "renamed": {
     "N": "Noor",
@@ -388,7 +406,6 @@
     "3.25": {
       "Share this profile": "A profile has no public page yet"
     },
-    "17.15": {},
     "12.01": {
       "T": "The whole row with the name opens the profile",
       "Action": "The button \"Options for\" with the name of the item"
@@ -678,6 +695,23 @@
       "Prompts": "\"About you\" does the same in the first version",
       "Location permission": "The app never asks for a location",
       "Full name and contact details": "In Settings, under \"Personal information\""
+    },
+    "15.17": {
+      "Publish my listing": "Selling is the next part. Until then \"List an item\"",
+      "Go to my payments": "The page Payments is the next part"
+    },
+    "15.19": {
+      "Correct it": "The button \"Continue\". One page names every open question"
+    },
+    "15.23": {
+      "Send to Stripe": "The button \"Continue\". The form of Stripe sends the details, not this page"
+    },
+    "15.26": {
+      "Bank account": "Stripe tells us nothing about it. The student changes it in the pages of Stripe",
+      "Legal name": "Changed in Settings, or in the form of Stripe",
+      "How earnings work": "The page Payments is the next part",
+      "Withdraw": "The page Payments is the next part",
+      "Go to my payments": "The page Payments is the next part"
     }
   }
 }

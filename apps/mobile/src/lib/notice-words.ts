@@ -100,6 +100,30 @@ export function noticeWords({ kind, about, title, name: from }: Notice): Words {
         text: 'Please read why, and what you can do',
         place: '/settings/paused',
       };
+    case 'earnings_ready':
+      return {
+        title: 'You are ready to earn',
+        text: 'Stripe can pay you. Nothing is missing.',
+        place: '/earnings',
+      };
+    case 'earnings_action_needed':
+      return {
+        title: 'Stripe needs something from you',
+        text: 'Accepted exchanges continue. Please complete it soon.',
+        place: '/earnings',
+      };
+    case 'earnings_paused':
+      return {
+        title: 'Your earnings setup is paused',
+        text: 'Your earnings stay yours. Please see what you can do.',
+        place: '/earnings',
+      };
+    case 'earnings_not_available':
+      return {
+        title: 'Earning is not available for you yet',
+        text: 'Please see what still works',
+        place: '/earnings',
+      };
     case 'exchange_done':
       return { title: 'Your exchange is complete', text: 'Both of you confirmed', place: exchange };
   }

@@ -12,7 +12,7 @@
 
 **Decision (December 31, 2026):** earnings setup comes **before** anything that can earn money. Express stays. No wallet, no late fee, no loan extension, no guarantee. Borrowing is behind a flag.
 
-**Status:** waiting for a person's OK. Task 1 needs `app.users` from part 1 of the [build plan](../../engineering/build-plan.md). Tasks 5 to 8 need deals from part 5.
+**Status:** approved for the sandbox on January 1, 2027. Everything stays behind switches that are off. Task 1 needs `app.users` from part 1 of the [build plan](../../engineering/build-plan.md). Tasks 5 to 8 need deals from part 5.
 
 ## Global Constraints
 
@@ -78,6 +78,10 @@ fails, stop and ask.
 
 ## Tasks
 
+> **Built, January 2027, different from the plan in three names.** The server sends Stripe's _facts_ and the database decides the state
+> (`app.earning_state`), so the rule exists once. `earnings-check` is a third function: it asks Stripe when the form closes and before an
+> action that needs "ready". The screens are in `apps/mobile/src/features/money`. The phone test is still open.
+
 ### Task 1: Create the seller account once
 
 **Files:** Create `_shared/stripe.ts`, `_shared/student.ts`, `connect-session/`, `*_payout_accounts.sql`. Test: `supabase/tests/database/payout_accounts.test.sql`, `supabase/functions/tests/connect-session.test.ts`.
@@ -89,11 +93,11 @@ fails, stop and ask.
 - `api.save_payout_account_v1(p_user_id uuid, p_stripe_account_id text) returns text`, service role only. It returns the account that is saved, also when another request was first.
 - `POST /functions/v1/connect-session` returns `{ clientSecret: string }`
 
-- [ ] Write database tests: the second save returns the first account; a student cannot run the function (`42501`); `security_problems()` is empty.
-- [ ] Write handler tests: no session gives 401; the created account equals the locked configuration exactly; the idempotency key is `payout-account:<user id>`; two calls create one account; an account id in the request body is ignored; a Stripe connection error gives 503 and no details.
-- [ ] See them fail. Build. The account session enables `account_onboarding` and `notification_banner`. Prefill email, legal name, BARTR's website, country `US` and entity type `individual`. The account is created at the first tap on **Begin** (F5a), never when a student joins. Save the dashboard type with the account.
-- [ ] Test `_shared/stripe.ts`: `sk_live_` with `APP_ENV=staging` stops the function, `sk_test_` with `APP_ENV=production` stops it too.
-- [ ] `npm run check`. Commit.
+- [x] Write database tests: the second save returns the first account; a student cannot run the function (`42501`); `security_problems()` is empty.
+- [x] Write handler tests: no session gives 401; the created account equals the locked configuration exactly; the idempotency key is `payout-account:<user id>`; two calls create one account; an account id in the request body is ignored; a Stripe connection error gives 503 and no details.
+- [x] See them fail. Build. The account session enables `account_onboarding` and `notification_banner`. Prefill email, legal name, BARTR's website, country `US` and entity type `individual`. The account is created at the first tap on **Begin** (F5a), never when a student joins. Save the dashboard type with the account.
+- [x] Test `_shared/stripe.ts`: `sk_live_` with `APP_ENV=staging` stops the function, `sk_test_` with `APP_ENV=production` stops it too.
+- [x] `npm run check`. Commit.
 
 ### Task 2: Know when a student may earn
 
@@ -101,21 +105,21 @@ fails, stop and ask.
 
 **Interfaces — produces:** `api.update_payout_account_v1(p_stripe_account_id text, p_state text, p_deadline timestamptz, p_seen_at timestamptz) returns boolean`, and `stateOf(account): State` in `_shared/stripe.ts`
 
-- [ ] Write tests for `v2.core.account.updated`, `v2.core.account[requirements].updated` and `v2.core.account[configuration.recipient].capability_status_updated`: each asks Stripe for the account and saves its state; an older `p_seen_at` changes nothing; a wrong signature gives 400; a missing secret stops the function when it starts.
-- [ ] Write tests for `stateOf`: both capabilities `active` but a birthday still `eventually_due` is `not_finished` for a new seller and `action_needed` for a seller who was ready before, and **both** have `can_start = false`; `pending` is `checking`; an entry that waits for Stripe does not block; `restricted` is `paused` with `can_finish = false`; no answer from Stripe refuses start and finish.
-- [ ] Write database tests: without `can_start` a listing to sell or lend stays a draft and an offer that pays this student cannot be accepted; without `can_finish` the handoff is refused; with `can_finish` only, an accepted deal ends normally and the listing is hidden, not deleted. Buying, borrowing, a gift and a swap without cash work.
-- [ ] See them fail. Build with `parseEventNotificationAsync`. This endpoint has its own secret, `STRIPE_THIN_WEBHOOK_SECRET`.
-- [ ] `npm run check`. Commit.
+- [x] Write tests for `v2.core.account.updated`, `v2.core.account[requirements].updated` and `v2.core.account[configuration.recipient].capability_status_updated`: each asks Stripe for the account and saves its state; an older `p_seen_at` changes nothing; a wrong signature gives 400; a missing secret stops the function when it starts.
+- [x] Write tests for `stateOf`: both capabilities `active` but a birthday still `eventually_due` is `not_finished` for a new seller and `action_needed` for a seller who was ready before, and **both** have `can_start = false`; `pending` is `checking`; an entry that waits for Stripe does not block; `restricted` is `paused` with `can_finish = false`; no answer from Stripe refuses start and finish.
+- [ ] (With task 5, when an item can be sold) Write database tests: without `can_start` a listing to sell or lend stays a draft and an offer that pays this student cannot be accepted; without `can_finish` the handoff is refused; with `can_finish` only, an accepted deal ends normally and the listing is hidden, not deleted. Buying, borrowing, a gift and a swap without cash work.
+- [x] See them fail. Build with `parseEventNotificationAsync`. This endpoint has its own secret, `STRIPE_THIN_WEBHOOK_SECRET`.
+- [x] `npm run check`. Commit.
 
 ### Task 3: Verification in the app
 
 **Files:** Create `apps/mobile/src/features/money/{payout-setup,payout-banner,use-payout-status}.tsx`. Test: `apps/mobile/test/payout-setup.test.tsx`.
 
 - [ ] Test first on a phone build that `ConnectNotificationBanner` loads for a sandbox seller. If not, stop and ask.
-- [ ] Write tests: one screen for each state, and no connection. Closing the form without finishing never shows "Ready to earn". The draft is still there after each path.
+- [x] Write tests: one screen for each state, and no connection. Closing the form without finishing never shows "Ready to earn". The draft is still there after each path.
 - [ ] Count where students stop: started, sign-in opened, sign-in done, finished. No personal details in these numbers.
 - [ ] Tax forms and the Express Dashboard open in the phone's browser, not inside an app window.
-- [ ] Build from the Figma frame F5 with our colors. After closing, ask our backend for the state.
+- [x] Build from the Figma frame F5 with our colors. After closing, ask our backend for the state.
 - [ ] A person does the whole [phone test](../../engineering/express-device-test.md) on a real iPhone and a real Android phone with our development build. All 13 lines pass, and the results are in that file. Without this, tasks 5 to 8 do not start. Commit.
 
 ### Task 4: Jobs, ledger, flags and limits

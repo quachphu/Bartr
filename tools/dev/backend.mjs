@@ -7,6 +7,9 @@ import { createServer } from 'node:http';
 import { buffer } from 'node:stream/consumers';
 
 import { handleApplication } from '../../supabase/functions/applications/handler.ts';
+import { factsOf } from '../../supabase/functions/_shared/stripe.ts';
+import { handleConnectSession } from '../../supabase/functions/connect-session/handler.ts';
+import { handleEarningsCheck } from '../../supabase/functions/earnings-check/handler.ts';
 import { handleDeleteAccount } from '../../supabase/functions/delete-account/handler.ts';
 import { handleExchangePhoto } from '../../supabase/functions/exchange-photos/handler.ts';
 import { handleListingDraft } from '../../supabase/functions/listing-draft/handler.ts';
@@ -36,6 +39,67 @@ const exampleAnswer = {
   brand: null,
   material: 'Wool',
 };
+
+/**
+ * Answers like Stripe about seller accounts. At first, every question is open.
+ */
+function practiceStripe() {
+  /** @type {Map<string, string>} */
+  const accounts = new Map();
+  const answers = {
+    open: ['restricted', ['external_account']],
+    checking: ['pending', []],
+    ready: ['active', []],
+    asks: ['active', ['external_account']],
+    paused: ['restricted', ['external_account']],
+    refused: ['rejected', []],
+    nothing: null,
+  };
+  /** @type {[string, string[]] | null} */
+  let answer = ['restricted', ['external_account']];
+  const heard = () => {
+    if (!answer) throw new Error('Stripe does not answer');
+    return answer;
+  };
+  return {
+    accountFor(/** @type {string} */ key) {
+      heard();
+      accounts.set(key, accounts.get(key) ?? `acct_practice${accounts.size + 1}`);
+      return /** @type {string} */ (accounts.get(key));
+    },
+    openForm() {
+      heard();
+      return 'practice_secret';
+    },
+    read(/** @type {string} */ id) {
+      const [status, questions] = heard();
+      return /** @type {Parameters<typeof factsOf>[0]} */ (
+        /** @type {unknown} */ ({
+          id,
+          closed: false,
+          configuration: {
+            recipient: {
+              capabilities: {
+                stripe_balance: { stripe_transfers: { status }, payouts: { status } },
+              },
+            },
+          },
+          requirements: {
+            entries: questions.map((description) => ({
+              awaiting_action_from: 'user',
+              description,
+            })),
+          },
+        })
+      );
+    },
+    says(/** @type {keyof typeof answers} */ what, /** @type {string[] | undefined} */ questions) {
+      const [status, usual] = answers[what] ?? [];
+      answer = status ? [String(status), questions ?? /** @type {string[]} */ (usual)] : null;
+    },
+    accounts: () => accounts.size,
+  };
+}
 
 /**
  * @param {{
@@ -141,7 +205,8 @@ export async function startBackend({
   let ownAddress = '';
   const studentOf = async (request) =>
     userOf({ headers: { authorization: request.headers.get('authorization') } })?.sub ?? null;
-  // The real server functions. Only the storage and the AI are replaced.
+  const stripe = practiceStripe();
+  // The real server functions. Only the storage, the AI and Stripe are replaced.
   const serverFunctions = {
     'listing-photos': (request) =>
       handleListingPhoto(request, {
@@ -175,6 +240,27 @@ export async function startBackend({
           ask('new_application_v1', { p_key: key, p_application: application }),
         store: async (id, type, bytes) => void privateFiles.set(`${id}.${type}`, bytes),
         resumeStored: (id) => ask('resume_stored_v1', { p_id: id }),
+      }),
+    'connect-session': (request) =>
+      handleConnectSession(request, {
+        studentOf,
+        begin: (student) => ask('begin_earnings_v1', { p_student: student }),
+        createAccount: async (_details, key) => stripe.accountFor(key),
+        saveAccount: (student, account) =>
+          ask('save_payout_account_v1', { p_student: student, p_account: account }),
+        openForm: async () => stripe.openForm(),
+      }),
+    'earnings-check': (request) =>
+      handleEarningsCheck(request, {
+        studentOf,
+        accountOf: (student) => ask('payout_account_v1', { p_student: student }),
+        readAccount: async (account) => stripe.read(account),
+        saveFacts: (account, facts, seenAt) =>
+          ask('update_payout_account_v1', {
+            p_account: account,
+            p_facts: facts,
+            p_seen_at: seenAt.toISOString(),
+          }),
       }),
     'delete-account': (request) =>
       handleDeleteAccount(request, {
@@ -314,6 +400,8 @@ export async function startBackend({
 
   return {
     url: ownAddress,
+    /** For tests: what Stripe answers from now on. */
+    stripe: { says: stripe.says, accounts: stripe.accounts },
     /** What a person of our team does in the SQL editor of the database. */
     team: async (/** @type {string} */ sql, /** @type {unknown[]} */ values = []) =>
       void (await db.query(sql, values)),
