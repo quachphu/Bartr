@@ -59,8 +59,43 @@ function MyItemGate({ id, children }: { id: string; children: (item: Item) => Re
 export function MyListingScreen({ id }: { id: string }) {
   return (
     <MyItemGate id={id}>
-      {(item) => (item.exchange_id ? <Reserved item={item} /> : <MyListing item={item} />)}
+      {(item) =>
+        item.state === 'held' ? (
+          <Held item={item} />
+        ) : item.exchange_id ? (
+          <Reserved item={item} />
+        ) : (
+          <MyListing item={item} />
+        )
+      }
     </MyItemGate>
+  );
+}
+
+/** Nobody else sees it, and nothing can change until a person of our team has looked at it. */
+function Held({ item }: { item: Item }) {
+  return (
+    <Screen
+      title={title}
+      onBack={goBack}
+      footer={<Button label="Contact our team" onPress={() => router.push('/help/contact')} />}
+    >
+      <Banner
+        tone="warning"
+        title="We are reviewing this listing"
+        text="It is hidden until a member of our team has looked at it. Nothing has been decided."
+      />
+      {item.photos[0] && <Photo source={{ uri: photoUrl(item.photos[0].id) }} width={96} />}
+      <AppText kind="titleMd" heading>
+        {item.title}
+      </AppText>
+      <LinkRow
+        icon="user"
+        title="Community Guidelines"
+        detail="What can be listed on BARTR"
+        onPress={() => router.push('/policies/guidelines')}
+      />
+    </Screen>
   );
 }
 

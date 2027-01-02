@@ -142,6 +142,26 @@ const words: Record<string, Words> = {
     text: 'The code opens after you have checked what you receive.',
   },
   reason_invalid: { title: 'Please choose a reason', text: 'Nothing was changed.' },
+  item_held: {
+    title: 'We are reviewing this listing',
+    text: 'You cannot change it until our team has looked at it.',
+  },
+  account_paused: {
+    title: 'Your account is paused',
+    text: 'You can finish what is open, but not start something new. Your profile tells you why.',
+  },
+  case_invalid: {
+    title: 'Something is missing',
+    text: 'Please look at your answers again. Nothing was sent.',
+  },
+  case_closed: {
+    title: 'Our team has answered already',
+    text: 'If you still need help, please write to us again.',
+  },
+  too_many_cases: {
+    title: 'We received many messages today',
+    text: 'Please write to contact@bartrinc.com, or try again tomorrow.',
+  },
   message_empty: { title: 'Your message is empty', text: 'Please write a few words.' },
   words_refused: {
     title: 'Please choose other words',

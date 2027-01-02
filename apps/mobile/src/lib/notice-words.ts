@@ -70,6 +70,36 @@ export function noticeWords({ kind, about, title, name: from }: Notice): Words {
       };
     case 'exchange_ended':
       return { title: 'An exchange has ended', text: item, place: exchange };
+    case 'problem_new':
+      return {
+        title: `${name} reported a problem`,
+        text: `${item}. Please tell us your view.`,
+        place: `/cases/${about.case_id ?? ''}`,
+      };
+    case 'problem_answered':
+      return {
+        title: `${name} answered your report`,
+        text: 'Our team compares both views',
+        place: `/cases/${about.case_id ?? ''}`,
+      };
+    case 'case_decided':
+      return {
+        title: 'Our team has answered',
+        text: title ?? 'Please open your report',
+        place: `/cases/${about.case_id ?? ''}`,
+      };
+    case 'item_held':
+      return {
+        title: 'We are reviewing your listing',
+        text: `${item}. It is hidden until then.`,
+        place: `/my-items/${about.item_id ?? ''}`,
+      };
+    case 'account_paused':
+      return {
+        title: 'Your account is paused',
+        text: 'Please read why, and what you can do',
+        place: '/settings/paused',
+      };
     case 'exchange_done':
       return { title: 'Your exchange is complete', text: 'Both of you confirmed', place: exchange };
   }

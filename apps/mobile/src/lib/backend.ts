@@ -31,6 +31,8 @@ export type Member = {
   readonly news: boolean;
   /** Null until the student answered. */
   readonly ai_allowed: boolean | null;
+  /** Why our team paused the account. The student finishes what is open and starts nothing new. */
+  readonly paused_why: string | null;
 };
 export type Me = { readonly state: 'new' } | Member;
 export type JoinDetails = {
@@ -150,7 +152,8 @@ type ItemLine = {
   readonly photo: string;
 };
 /** Reserved: promised to one student. Exchanged: it has a new owner. */
-export type ItemState = 'active' | 'paused' | 'reserved' | 'exchanged';
+/** `held`: our team looks at it. */
+export type ItemState = 'active' | 'paused' | 'reserved' | 'exchanged' | 'held';
 export type FeedItem = ItemLine & { readonly saved: boolean };
 /** `count` is every item that fits. It stops at 101. */
 export type Feed = {
@@ -190,7 +193,12 @@ export type NoticeKind =
   | 'arrived'
   | 'missed'
   | 'exchange_ended'
-  | 'exchange_done';
+  | 'exchange_done'
+  | 'problem_new'
+  | 'problem_answered'
+  | 'case_decided'
+  | 'item_held'
+  | 'account_paused';
 export type Notice = {
   readonly id: string;
   readonly kind: NoticeKind;
@@ -198,6 +206,7 @@ export type Notice = {
     readonly item_id?: string;
     readonly offer_id?: string;
     readonly exchange_id?: string;
+    readonly case_id?: string;
     readonly minutes?: number;
   };
   /** The preferred name of the other student. */
@@ -370,6 +379,43 @@ export type Student = {
     readonly written_at: string;
   })[];
 };
+export type ReportReason = 'stolen' | 'pay_outside' | 'disrespectful' | 'not_allowed';
+export type ProblemReason = 'not_as_described' | 'no_show' | 'damaged' | 'unsafe' | 'other';
+export type QuestionKind = 'help' | 'data' | 'review';
+/** Something that a person of our team reads. */
+export type Case = {
+  readonly id: string;
+  /** Such as "P-1001". */
+  readonly number: string;
+  readonly kind: 'report' | 'problem' | 'image' | QuestionKind;
+  readonly reason: string;
+  readonly words: string;
+  readonly is_mine: boolean;
+  readonly state: 'open' | 'closed';
+  readonly created_at: string;
+  readonly exchange_id: string | null;
+  readonly item: ItemCard | null;
+  /** The other student of an exchange. */
+  readonly other: Person | null;
+  /** False when the other student does not know about it. */
+  readonly asks_other: boolean;
+  readonly answer_by: string;
+  readonly can_answer: boolean;
+  readonly answer: string | null;
+  readonly agrees: boolean | null;
+  readonly answered_at: string | null;
+  readonly closed_at: string | null;
+  readonly took_action: boolean | null;
+  readonly outcome: string | null;
+};
+export type Reported = { item_id: string } | { username: string } | { chat_id: string };
+export type ImageRequest = {
+  where: string;
+  contact: string;
+  mayBeMinor: boolean;
+  signature: string;
+  isTrue: boolean;
+};
 export type BlockedStudent = {
   readonly username: string;
   readonly preferred_name: string;
@@ -514,6 +560,27 @@ export const getChats = () => call<ChatLine[]>('my_chats_v1');
 export const sendMessage = (key: string, chat: string, body: string) =>
   call<Message>('send_message_v1', { p_key: key, p_chat_id: chat, p_body: body });
 
+type Received = Pick<Case, 'id' | 'number'>;
+export const sendReport = (key: string, about: Reported, reason: ReportReason, words: string) =>
+  call<Received>('report_v1', { p_key: key, p_about: about, p_reason: reason, p_words: words });
+export const sendImageRequest = (key: string, request: ImageRequest) =>
+  call<Received>('image_request_v1', {
+    p_key: key,
+    p_where: request.where,
+    p_contact: request.contact,
+    p_may_be_minor: request.mayBeMinor,
+    p_signature: request.signature,
+    p_is_true: request.isTrue,
+  });
+export const sendProblem = (key: string, exchange: string, reason: ProblemReason, words: string) =>
+  onExchange<Case>('problem_v1', exchange, { p_key: key, p_reason: reason, p_words: words });
+export const askTeam = (key: string, kind: QuestionKind, topic: string, words: string) =>
+  call<Case>('ask_team_v1', { p_key: key, p_kind: kind, p_topic: topic, p_words: words });
+export const getCases = () => call<Case[]>('my_cases_v1');
+export const getCase = (id: string) => call<Case>('case_v1', { p_case_id: id });
+export const answerCase = (id: string, words: string, agrees: boolean) =>
+  call<Case>('answer_case_v1', { p_case_id: id, p_words: words, p_agrees: agrees });
+
 /** Our own server functions, for work with files and AI. They answer with the same short words. */
 async function callServer<Answer>(name: string, body: ArrayBuffer | object): Promise<Answer> {
   const { data, error } = await supabase.functions.invoke<Answer>(name, { body });
@@ -535,5 +602,9 @@ export const sendExchangePhoto = (exchange: string, item: string, bytes: ArrayBu
   callServer<Id>(`exchange-photos?exchange=${exchange}&item=${item}`, bytes);
 export const getExchangePhotos = async (exchange: string) =>
   (await callServer<{ photos: ExchangePhoto[] }>('exchange-photos', { exchange })).photos;
+export const sendCasePhoto = (id: string, bytes: ArrayBuffer) =>
+  callServer<Id>(`exchange-photos?case=${id}`, bytes);
+export const getCasePhotos = async (id: string) =>
+  (await callServer<{ photos: ExchangePhoto[] }>('exchange-photos', { case: id })).photos;
 export const photoUrl = (id: string) =>
   supabase.storage.from('listing-photos').getPublicUrl(`${id}.jpg`).data.publicUrl;

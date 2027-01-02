@@ -170,11 +170,19 @@ export async function startBackend({
     'exchange-photos': (request) =>
       handleExchangePhoto(request, {
         studentOf,
-        newPhoto: (student, exchange, item) =>
-          ask('new_exchange_photo_v1', { p_student: student, p_exchange: exchange, p_item: item }),
+        newPhoto: (student, place) =>
+          'case' in place
+            ? ask('new_case_photo_v1', { p_student: student, p_case: place.case })
+            : ask('new_exchange_photo_v1', {
+                p_student: student,
+                p_exchange: place.exchange,
+                p_item: place.item,
+              }),
         photoStored: (photo) => ask('exchange_photo_stored_v1', { p_photo: photo }),
-        photos: (student, exchange) =>
-          ask('exchange_photos_v1', { p_student: student, p_exchange: exchange }),
+        photos: (student, place) =>
+          'case' in place
+            ? ask('case_photos_v1', { p_student: student, p_case: place.case })
+            : ask('exchange_photos_v1', { p_student: student, p_exchange: place.exchange }),
         store: async (photo, bytes) => void privateFiles.set(photo, bytes),
         shortLinks: async (photos) =>
           photos.map(
@@ -279,6 +287,9 @@ export async function startBackend({
 
   return {
     url: ownAddress,
+    /** What a person of our team does in the SQL editor of the database. */
+    team: async (/** @type {string} */ sql, /** @type {unknown[]} */ values = []) =>
+      void (await db.query(sql, values)),
     close: async () => {
       server.closeAllConnections();
       await new Promise((resolve) => server.close(resolve));

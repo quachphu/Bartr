@@ -2,9 +2,9 @@ import { router } from 'expo-router';
 
 import { Button } from '@/components/button';
 import { Heading } from '@/components/heading';
-import { HelpRow } from '@/components/help-row';
 import { ItemSummary, TwoItems } from '@/components/item-sides';
 import { LinkRow } from '@/components/list-row';
+import { ProblemRow } from '@/components/problem-row';
 import { Screen } from '@/components/screen';
 import { Timeline } from '@/components/timeline';
 import type { Exchange } from '@/lib/backend';
@@ -29,7 +29,7 @@ function wordsOf({ kind, is_owner, other }: Exchange) {
 
 /** Figma 9.18, 12.17 and 12.27. */
 export function DoneExchange({ exchange }: { exchange: Exchange }) {
-  const { id, number, kind, is_owner, other, gives, receives, ended_at, created_at } = exchange;
+  const { id, kind, is_owner, other, gives, receives, ended_at, created_at } = exchange;
   const item = mainItem(exchange);
   const exchanges = () => enter('/exchanges');
   return (
@@ -77,7 +77,7 @@ export function DoneExchange({ exchange }: { exchange: Exchange }) {
         title={kind === 'swap' ? 'Swap record' : 'Exchange record'}
         onPress={() => router.push(`/exchanges/record?id=${id}`)}
       />
-      <HelpRow title="Report a problem" subject={`Exchange ${String(number)}`} />
+      <ProblemRow title="Report a problem" exchange={id} />
     </Screen>
   );
 }

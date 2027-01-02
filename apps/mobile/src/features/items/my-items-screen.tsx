@@ -88,6 +88,7 @@ function statusOf(item: MyItem, now: number): string {
     const way = item.ways.includes('gift') ? 'Given away' : 'Swapped';
     return item.exchanged_at ? `${way} on ${dayWords(item.exchanged_at)}` : way;
   }
+  if (item.state === 'held') return 'Our team is reviewing it';
   if (item.state === 'reserved') return 'Reserved for one student';
   if (item.offers > 0)
     return item.offers === 1 ? '1 student asked' : `${String(item.offers)} students asked`;

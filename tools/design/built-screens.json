@@ -127,7 +127,17 @@
     "exchanges/cancel": ["9.34", "12.30"],
     "exchanges/difference": ["8.14"],
     "chats/[id]": ["13.03", "13.04", "13.07", "13.08", "13.32", "13.41"],
-    "exchanges/rate": ["8.10", "8.11"]
+    "exchanges/rate": ["8.10", "8.11"],
+    "report/index": ["17.13", "17.14", "17.42", "17.43"],
+    "report/image": ["17.40"],
+    "exchanges/problem": ["17.16"],
+    "cases/index": ["17.19"],
+    "cases/[id]": ["17.11", "17.17", "17.20", "17.33", "17.34", "16.40", "18.06"],
+    "help/index": ["17.01", "17.03"],
+    "help/[answer]": ["17.02"],
+    "help/safety": ["17.12"],
+    "help/contact": ["17.10", "16.36", "18.05"],
+    "settings/paused": ["18.04"]
   },
   "renamed": {
     "N": "Noor",
@@ -180,7 +190,6 @@
       "Edit profile": "This setting is not built yet",
       "Share profile": "A profile has no public page yet",
       "Action": "A layer name of the settings button. Settings are not built yet",
-      "Help": "The app has \"Contact our team\" until the help center is built",
       "9": "Looks, collections and their numbers are not a part of the first version",
       "24": "Looks, collections and their numbers are not a part of the first version",
       "31": "Looks, collections and their numbers are not a part of the first version",
@@ -203,7 +212,6 @@
       "Your data and your rights": "This setting is not built yet",
       "Delete Account": "Not built yet. Apple and Google require it before the app is in the stores",
       "Payments": "Money is switched off",
-      "Help": "The app has \"Contact our team\" until the help center is built",
       "Sizes and style": "Two rows in the profile: Sizes, Style",
       "Terms and policies": "Three rows in the profile, one for each document"
     },
@@ -249,18 +257,18 @@
       "Share this listing": "An item has no public page yet, so a link would open nothing"
     },
     "3.07": {
-      "Action": "Report and share need the safety center, which is not built yet",
       "$…": "The page does not know what the item was, so it has no similar items",
-      "$… (2)": "The page does not know what the item was, so it has no similar items"
+      "$… (2)": "The page does not know what the item was, so it has no similar items",
+      "Action": "An item that is gone has nothing to report or share"
     },
     "3.22": {
-      "Action": "Report and share need the safety center, which is not built yet",
       "D": "The whole row with the name opens the profile",
-      "Message Daniel": "The app puts the name into the button"
+      "Message Daniel": "The app puts the name into the button",
+      "Action": "The button \"Options for\" with the name of the item"
     },
     "3.36": {
-      "Action": "Report and share need the safety center, which is not built yet",
-      "Total price. View the details": "Money is switched off"
+      "Total price. View the details": "Money is switched off",
+      "Action": "The button \"Options for\" with the name of the item"
     },
     "14.09": {
       "Action": "The button \"List an item\" on the same screen does this"
@@ -291,13 +299,11 @@
     },
     "3.39": {
       "Copy the link": "An item has no public page yet, so a link would open nothing",
-      "Share in another app": "An item has no public page yet, so a link would open nothing",
-      "Report this item": "Reports are not built yet (part 8 of the build plan)"
+      "Share in another app": "An item has no public page yet, so a link would open nothing"
     },
     "3.40": {
       "Copy the link": "An item has no public page yet, so a link would open nothing",
-      "Share in another app": "An item has no public page yet, so a link would open nothing",
-      "Report this item": "Reports are not built yet (part 8 of the build plan)"
+      "Share in another app": "An item has no public page yet, so a link would open nothing"
     },
     "2.02": {
       "wool": "An example search",
@@ -348,11 +354,11 @@
     "2.10": {
       "Action": "Settings for alerts come with the first alerts outside of the app",
       "A price changed": "Money is switched off",
-      "Please answer a report": "Reports are not built yet (part 8 of the build plan)",
       "Jordan would like to swap": "An example alert. The app builds the words with the name",
       "Meet Priya at 2:00": "An example alert. The app builds the words with the name",
       "Ana accepted your request": "An example alert. The app builds the words with the name",
-      "Priya changed a listing": "An example alert. The app builds the words with the name"
+      "Priya changed a listing": "An example alert. The app builds the words with the name",
+      "Please answer a report": "The alert says who reported a problem: \"Priya reported a problem\""
     },
     "3.08": {
       "$…": "An example item or folder",
@@ -368,15 +374,12 @@
       "Message": "A chat is always about an item, so it starts on the page of the item"
     },
     "3.25": {
-      "Share this profile": "A profile has no public page yet",
-      "Report this student": "Reports are not built yet (part 8 of the build plan)"
+      "Share this profile": "A profile has no public page yet"
     },
-    "17.15": {
-      "Report this student instead": "Reports are not built yet (part 8 of the build plan)"
-    },
+    "17.15": {},
     "12.01": {
-      "Action": "Report and share need the safety center, which is not built yet",
-      "T": "The whole row with the name opens the profile"
+      "T": "The whole row with the name opens the profile",
+      "Action": "The button \"Options for\" with the name of the item"
     },
     "14.11": {
       "Action": "The button \"List an item\" on the same screen does this",
@@ -557,7 +560,7 @@
     },
     "9.36": {
       "Action": "Downloading a record comes with \"Download my data\" (part 8 of the build plan)",
-      "Report hidden damage": "The row \"Get help with this exchange\" until reports are built (part 8 of the build plan)"
+      "Report hidden damage": "The row \"Get help with this exchange\", where damage is one of the answers"
     },
     "8.14": {
       "Photo 1": "The photos of both items are taken before the check",
@@ -565,8 +568,7 @@
       "Agree on a lower price": "Money is switched off"
     },
     "13.04": {
-      "Block Priya": "The app puts the name into the button",
-      "Report a message": "Reports are not built yet (part 8 of the build plan)"
+      "Block Priya": "The app puts the name into the button"
     },
     "13.02": {
       "P": "The whole row opens the chat",
@@ -588,6 +590,37 @@
     },
     "13.41": {
       "Action": "The button \"Options for Priya\" with the name of the student"
+    },
+    "17.16": {
+      "Photo 1": "An example photo"
+    },
+    "17.33": {
+      "Photo 1": "An example photo",
+      "April 10": "An example photo"
+    },
+    "17.17": {
+      "Add more photos": "The button \"Add a photo\" above the list of photos"
+    },
+    "17.19": {
+      "P-318, camel wool coat": "An example report",
+      "R-1042, a message": "An example report"
+    },
+    "17.01": {
+      "When will I receive my payment?": "Money is switched off. The answer comes with the payments",
+      "How does a card hold work?": "Money is switched off. The answer comes with the payments",
+      "What are the fees?": "\"Does it cost anything?\" until the payments are built",
+      "All help topics": "All topics are on the first page of Help, because there are few"
+    },
+    "17.03": {
+      "Payments and fees": "Money and borrowing are switched off",
+      "Buying and selling": "Money and borrowing are switched off",
+      "Borrowing and lending (2)": "Money and borrowing are switched off",
+      "Buying and swapping": "One topic: \"Swapping and giving away\"",
+      "Swapping": "One topic: \"Swapping and giving away\"",
+      "Giving away": "One topic: \"Swapping and giving away\""
+    },
+    "17.02": {
+      "No, contact our team": "The row \"Contact our team\" below the answer"
     }
   }
 }

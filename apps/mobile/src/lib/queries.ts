@@ -15,6 +15,9 @@ import {
   askForDraft,
   BackendError,
   getCampusPlaces,
+  getCase,
+  getCasePhotos,
+  getCases,
   getBlockedStudents,
   getChat,
   getChats,
@@ -220,6 +223,30 @@ export function useSendMessage(id: string) {
     networkMode: 'always',
     mutationFn: ({ key, body }: { key: string; body: string }) => sendMessage(key, id, body),
     onSuccess: () => client.invalidateQueries({ queryKey: chatsKey }),
+  });
+}
+
+const casesKey = ['cases'] as const;
+export const useCases = (on = true) =>
+  useQuery({ queryKey: [...casesKey, 'list'], queryFn: getCases, enabled: on });
+export const useCase = (id: string) =>
+  useQuery({
+    queryKey: [...casesKey, 'one', id],
+    queryFn: () => getCase(id),
+    refetchInterval: 30_000,
+  });
+export const useCasePhotos = (id: string) =>
+  useQuery({ queryKey: [...casesKey, 'photos', id], queryFn: () => getCasePhotos(id) });
+/** A report can hide an item, so the lists of items are old after it. */
+export function useCaseAction<Input, Answer>(action: (input: Input) => Promise<Answer>) {
+  const client = useQueryClient();
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: action,
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: casesKey });
+      void client.invalidateQueries({ queryKey: ['items'] });
+    },
   });
 }
 

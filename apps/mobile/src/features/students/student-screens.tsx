@@ -147,6 +147,14 @@ function Profile({ student }: { student: Student }) {
       )}
       <Sheet visible={open} title="Options" onClose={() => setOpen(false)}>
         <LinkRow
+          icon="flag"
+          title="Report this student"
+          onPress={() => {
+            setOpen(false);
+            router.push(`/report?student=${username}`);
+          }}
+        />
+        <LinkRow
           danger
           icon="block"
           title="Block this student"
@@ -180,6 +188,11 @@ export function BlockScreen({ username }: { username: string }) {
             label="Block this student"
             loading={block.isPending}
             onPress={() => block.mutate(undefined, { onSuccess: () => enter('/home') })}
+          />
+          <Button
+            look="secondary"
+            label="Report this student instead"
+            onPress={() => router.replace(`/report?student=${username}`)}
           />
           <Button look="quiet" label="Go back" onPress={goBack} />
         </>

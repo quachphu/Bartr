@@ -13,8 +13,8 @@ import { LinkRow } from '@/components/list-row';
 import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
+import { TeamRow } from '@/components/team-row';
 import type { Member, Preferences } from '@/lib/backend';
-import { contactEmail, writeToUs } from '@/lib/contact';
 import { enter } from '@/lib/enter';
 import { deleteAllDrafts, useSavedDrafts } from '@/lib/draft-store';
 import { useMe, usePreferences, useStart } from '@/lib/queries';
@@ -98,6 +98,20 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
           {`@${me.username}, ${me.campus}`}
         </AppText>
       </View>
+      {me.state === 'active' && me.paused_why && (
+        <>
+          <Banner
+            tone="warning"
+            title="Your account is paused"
+            text="You can finish what is open, but not start something new."
+          />
+          <Button
+            look="secondary"
+            label="Read why"
+            onPress={() => router.push('/settings/paused')}
+          />
+        </>
+      )}
       {me.state === 'active' ? (
         <>
           <Group title="My items">
@@ -136,6 +150,7 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
               title="Blocked students"
               onPress={() => router.push('/settings/blocked')}
             />
+            <LinkRow icon="flag" title="My reports" onPress={() => router.push('/cases')} />
           </Group>
         </>
       ) : (
@@ -175,14 +190,11 @@ function SavedAnswers({ answers }: { answers: Answers }) {
 }
 
 function HelpRows() {
-  const write = useMutation({
-    networkMode: 'always',
-    mutationFn: () => writeToUs('A question about BARTR'),
-  });
   return (
     <Group title="Help and documents">
-      <LinkRow icon="help" title="Guide to BARTR" onPress={() => router.push('/tour/ways')} />
-      <LinkRow icon="mail" title="Contact our team" onPress={() => write.mutate()} />
+      <LinkRow icon="help" title="Help" onPress={() => router.push('/help')} />
+      <LinkRow icon="shield" title="Safety center" onPress={() => router.push('/help/safety')} />
+      <TeamRow />
       <LinkRow
         icon="info"
         title="Terms of Service"
@@ -198,13 +210,6 @@ function HelpRows() {
         title="Privacy Policy"
         onPress={() => router.push('/policies/privacy')}
       />
-      {write.data === false && (
-        <Banner
-          tone="warning"
-          title="We could not open your mail app"
-          text={`Please write to ${contactEmail}.`}
-        />
-      )}
     </Group>
   );
 }

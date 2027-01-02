@@ -51,7 +51,7 @@ function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
       item={item}
       photos={item.photos.map(({ id }) => photoUrl(id))}
       onBack={goBack}
-      actions={!isGuest && !item.is_mine && <MemberButtons item={item} />}
+      actions={!item.is_mine && <OtherButtons item={item} isGuest={isGuest} />}
       note={
         item.state === 'paused' && (
           <Banner
@@ -123,12 +123,12 @@ function AskButton({ item }: { item: Item }) {
 }
 
 /** The heart, and Figma 3.39 behind the three dots. */
-function MemberButtons({ item }: { item: Item }) {
+function OtherButtons({ item, isGuest }: { item: Item; isGuest: boolean }) {
   const [open, setOpen] = useState(false);
   const hide = useChangeItems(() => hideItem(item.id));
   return (
     <>
-      <SaveButton item={item} />
+      {!isGuest && <SaveButton item={item} />}
       <IconButton
         on="photo"
         label={`Options for ${item.title}`}
@@ -137,11 +137,21 @@ function MemberButtons({ item }: { item: Item }) {
       />
       <Sheet visible={open} title="Options for this item" onClose={() => setOpen(false)}>
         <ProblemBanner problem={hide.error} />
+        {!isGuest && (
+          <LinkRow
+            icon="block"
+            title="Hide this item"
+            detail="You will not see it again"
+            onPress={() => hide.mutate(undefined, { onSuccess: goBack })}
+          />
+        )}
         <LinkRow
-          icon="block"
-          title="Hide this item"
-          detail="You will not see it again"
-          onPress={() => hide.mutate(undefined, { onSuccess: goBack })}
+          icon="flag"
+          title="Report this item"
+          onPress={() => {
+            setOpen(false);
+            router.push(`/report?item=${item.id}`);
+          }}
         />
       </Sheet>
     </>
