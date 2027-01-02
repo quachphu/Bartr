@@ -1,5 +1,5 @@
 import { space } from '@bartr/design-tokens';
-import type { ReactNode } from 'react';
+import { useRef, type ComponentRef, type ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -28,6 +28,8 @@ type ScreenProps = {
   hero?: ReactNode;
   /** Something above the scrolling part, such as the logo on Home. */
   header?: ReactNode;
+  /** A chat starts at the newest message, and stays there when another one arrives. */
+  startAtEnd?: boolean;
   /** A screen above the tab bar already has space at the bottom. */
   aboveTabs?: boolean;
 };
@@ -36,7 +38,9 @@ type ScreenProps = {
 const veryLargeText = 1.5;
 
 export function Screen(props: ScreenProps) {
-  const { children, title, onBack, onClose, footer, header, hero, actions, aboveTabs } = props;
+  const { children, title, onBack, onClose, footer, header, hero, actions } = props;
+  const { aboveTabs, startAtEnd = false } = props;
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const theme = useTheme();
   const { fontScale } = useWindowDimensions();
   const footerScrolls = fontScale >= veryLargeText;
@@ -79,6 +83,10 @@ export function Screen(props: ScreenProps) {
           ))}
         {header}
         <ScrollView
+          ref={scroll}
+          onContentSizeChange={
+            startAtEnd ? () => scroll.current?.scrollToEnd({ animated: false }) : undefined
+          }
           style={styles.fill}
           contentContainerStyle={[styles.content, !leave && !header && !hero && styles.noBar]}
           keyboardShouldPersistTaps="handled"

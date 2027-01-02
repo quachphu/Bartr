@@ -10,6 +10,7 @@ import { Heading } from '@/components/heading';
 import { InfoRow } from '@/components/info-row';
 import { ItemSummary, TwoItems } from '@/components/item-sides';
 import { LinkRow } from '@/components/list-row';
+import { MessageRow } from '@/components/message-row';
 import { PersonRow } from '@/components/person-row';
 import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
@@ -98,6 +99,7 @@ function SentOffer({ offer }: { offer: Offer }) {
           },
         ]}
       />
+      <MessageRow item={item.id} other={other} />
       <LinkRow
         icon="hanger"
         title="View the item"
@@ -161,6 +163,7 @@ function ReceivedOffer({ offer }: { offer: Offer }) {
         />
       ))}
       <PersonRow person={other} />
+      <MessageRow isOwner item={item.id} other={other} />
       {message !== '' && (
         <Card tinted>
           <AppText>{message}</AppText>
@@ -227,6 +230,9 @@ function EndedOffer({ offer }: { offer: Offer }) {
         action={isGift ? 'View all free items' : 'Browse items'}
         onAction={() => router.push(findPlace(isGift ? { ways: ['gift'] } : {}))}
       />
+      {state !== 'item_gone' && (
+        <MessageRow item={offer.item.id} other={other} isOwner={!is_mine} />
+      )}
     </Screen>
   );
 }

@@ -32,7 +32,8 @@ const person = {
 };
 const exchange: Exchange = {
   ...{ id: 'e', number: 1001, kind: 'swap', state: 'open', is_owner: true },
-  other: { preferred_name: 'Priya', username: 'priya.wears', exchanges: 2 },
+  other: { preferred_name: 'Priya', username: 'priya.wears', exchanges: 2, rating: null },
+  ...{ item_id: 'i', review: { mine: null, can_write: false } },
   ...{ gives: [{ ...card, id: 'mine', title: 'Blazer' }], receives: [card] },
   ...{
     created_at: at('2027-04-09T10:00:00'),

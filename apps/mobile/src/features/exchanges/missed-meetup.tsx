@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
+import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
 import { HelpRow } from '@/components/help-row';
 import { LinkRow } from '@/components/list-row';
@@ -22,6 +23,7 @@ export function MissedMeetup({ exchange }: { exchange: Exchange }) {
       <AppText kind="titleSm" heading>
         What would you like to do?
       </AppText>
+      <ExchangeMessage exchange={exchange} />
       <LinkRow
         icon="calendar"
         title="Suggest another day"

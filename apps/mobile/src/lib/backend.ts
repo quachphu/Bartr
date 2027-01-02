@@ -213,6 +213,8 @@ export type Person = {
   readonly username: string | null;
   /** How many exchanges this student finished. */
   readonly exchanges: number;
+  /** The average with one decimal, such as "4.8". Null without a visible review. */
+  readonly rating: string | null;
 };
 /** An item in an offer or an exchange. */
 export type ItemCard = {
@@ -246,6 +248,36 @@ export type Plan = {
   readonly is_mine: boolean;
   readonly place: { readonly id: string; readonly name: string; readonly note: string };
 };
+export const reviewTags = ['On time', 'As described', 'Friendly', 'Clean'] as const;
+export type Review = {
+  readonly stars: number;
+  readonly tags: readonly string[];
+  readonly comment: string;
+};
+export type Message = {
+  readonly id: string;
+  readonly is_mine: boolean;
+  readonly body: string;
+  readonly sent_at: string;
+};
+export type Chat = {
+  readonly id: string;
+  readonly is_owner: boolean;
+  readonly other: Person;
+  readonly item: ItemCard & {
+    readonly state: ItemState | 'removed';
+    readonly ways: readonly Way[];
+  };
+  readonly exchange_id: string | null;
+  /** False after a block. Nobody is told who did it. */
+  readonly can_write: boolean;
+  readonly messages: readonly Message[];
+};
+export type ChatLine = Pick<Chat, 'id' | 'other'> & {
+  readonly item: ItemCard;
+  readonly last: Message;
+  readonly unread: number;
+};
 type ExchangePerson = {
   /** How the other student recognizes this one. */
   readonly sign: string;
@@ -266,6 +298,9 @@ export type Exchange = {
   readonly other: Person;
   readonly gives: readonly ItemCard[];
   readonly receives: readonly ItemCard[];
+  /** The item that both talk about. */
+  readonly item_id: string | null;
+  readonly review: { readonly mine: Review | null; readonly can_write: boolean };
   readonly created_at: string;
   readonly meet_before: string;
   readonly ended_at: string | null;
@@ -326,6 +361,14 @@ export type Student = {
   readonly is_blocked: boolean;
   readonly styles: readonly string[];
   readonly items: readonly FeedItem[];
+  readonly exchanges: number;
+  readonly rating: string | null;
+  readonly review_count: number;
+  readonly reviews: readonly (Review & {
+    readonly id: string;
+    readonly name: string;
+    readonly written_at: string;
+  })[];
 };
 export type BlockedStudent = {
   readonly username: string;
@@ -459,6 +502,17 @@ export const sendCodeOfOther = (id: string, code: string) =>
   onExchange<{ result: 'done' | 'wrong' | 'old' }>('use_code_v1', id, { p_code: code });
 export const cancelExchange = (id: string, reason: CancelReason, message = '') =>
   onExchange('cancel_exchange_v1', id, { p_reason: reason, p_message: message });
+
+export const sendReview = (id: string, { stars, tags, comment }: Review) =>
+  onExchange('review_v1', id, { p_stars: stars, p_tags: tags, p_comment: comment });
+
+/** `asker` is only for the owner of the item, who answers one of several students. */
+export const openChat = (item: string, asker: string | null = null) =>
+  call<Id>('open_chat_v1', { p_item_id: item, p_username: asker });
+export const getChat = (id: string) => call<Chat>('chat_v1', { p_chat_id: id });
+export const getChats = () => call<ChatLine[]>('my_chats_v1');
+export const sendMessage = (key: string, chat: string, body: string) =>
+  call<Message>('send_message_v1', { p_key: key, p_chat_id: chat, p_body: body });
 
 /** Our own server functions, for work with files and AI. They answer with the same short words. */
 async function callServer<Answer>(name: string, body: ArrayBuffer | object): Promise<Answer> {

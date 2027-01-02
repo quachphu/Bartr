@@ -11,6 +11,7 @@ import { ConfirmDialog } from '@/components/confirm-dialog';
 import { EmptyState } from '@/components/empty-state';
 import { Heading } from '@/components/heading';
 import { ItemSummary } from '@/components/item-sides';
+import { MessageRow } from '@/components/message-row';
 import { OptionCard } from '@/components/option-card';
 import { PersonRow, personWords } from '@/components/person-row';
 import { ProblemBanner } from '@/components/problem-banner';
@@ -153,6 +154,7 @@ function ChooseStudent({ offers }: { offers: readonly Offer[] }) {
         <>
           <AppText kind="label">{`More about ${name}`}</AppText>
           <PersonRow person={offer.other} />
+          <MessageRow isOwner item={offer.item.id} other={offer.other} />
         </>
       )}
       <Banner

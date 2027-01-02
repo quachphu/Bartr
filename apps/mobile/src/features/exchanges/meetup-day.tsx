@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { AppText } from '@/components/app-text';
 import { Banner } from '@/components/banner';
 import { Button } from '@/components/button';
+import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
 import { InfoRow } from '@/components/info-row';
 import { LinkRow } from '@/components/list-row';
@@ -127,6 +128,7 @@ function OnTheWay({ exchange, plan, onOpen }: PageProps) {
         )
       )}
       <PersonRow person={other} />
+      <ExchangeMessage exchange={exchange} />
       {them?.sign && <InfoRow icon="user" title={them.sign} text={`How to recognize ${name}`} />}
       <LinkRow
         icon="pin"
@@ -196,6 +198,7 @@ function Waiting({ exchange, plan, onOpen }: PageProps) {
         />
       )}
       {them?.sign && <InfoRow icon="user" title={them.sign} text={`How to recognize ${name}`} />}
+      <ExchangeMessage exchange={exchange} />
       <LinkRow
         icon="pin"
         title="View the map"

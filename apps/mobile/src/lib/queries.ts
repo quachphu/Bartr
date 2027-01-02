@@ -16,6 +16,8 @@ import {
   BackendError,
   getCampusPlaces,
   getBlockedStudents,
+  getChat,
+  getChats,
   getExchange,
   getExchangePhotos,
   getFeed,
@@ -36,6 +38,7 @@ import {
   readNotices,
   saveItem,
   savePreferences,
+  sendMessage,
   showCode,
   type Answers,
   type Exchange,
@@ -187,6 +190,37 @@ export function useExchangeAction<Input, Answer>(action: (input: Input) => Promi
 function refreshExchanges(client: QueryClient): void {
   void client.invalidateQueries({ queryKey: ['items'] });
   void client.invalidateQueries({ queryKey: exchangesKey });
+}
+
+const chatsKey = ['chats'] as const;
+export const useChats = (on = true) =>
+  useQuery({
+    queryKey: [...chatsKey, 'list'],
+    queryFn: getChats,
+    enabled: on,
+    refetchInterval: 30_000,
+  });
+/** Opening a chat marks it as read, so the list is asked again after that. */
+export function useChat(id: string) {
+  const client = useQueryClient();
+  return useQuery({
+    queryKey: [...chatsKey, 'one', id],
+    queryFn: async () => {
+      const chat = await getChat(id);
+      void client.invalidateQueries({ queryKey: [...chatsKey, 'list'] });
+      return chat;
+    },
+    refetchInterval: 4_000,
+    refetchOnMount: 'always',
+  });
+}
+export function useSendMessage(id: string) {
+  const client = useQueryClient();
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: ({ key, body }: { key: string; body: string }) => sendMessage(key, id, body),
+    onSuccess: () => client.invalidateQueries({ queryKey: chatsKey }),
+  });
 }
 
 const noticesKey = ['notices'] as const;
