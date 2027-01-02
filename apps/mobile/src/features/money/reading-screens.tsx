@@ -16,12 +16,12 @@ export function CountryScreen() {
       onBack={goBack}
       footer={
         <>
+          <Button label="Continue" onPress={() => router.push('/earnings/name')} />
           <Button
             look="secondary"
             label="Contact our team"
             onPress={() => router.push('/help/contact')}
           />
-          <Button label="Continue" onPress={() => router.push('/earnings/name')} />
         </>
       }
     >

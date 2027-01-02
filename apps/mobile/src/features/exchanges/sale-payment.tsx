@@ -13,7 +13,7 @@ import { Screen } from '@/components/screen';
 import { Timeline } from '@/components/timeline';
 import type { Exchange, Payment } from '@/lib/backend';
 import { enter } from '@/lib/enter';
-import { capital, mainItem, momentWords, untilWords } from '@/lib/exchange-words';
+import { capital, inSentence, mainItem, momentWords, untilWords } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { showMoney } from '@/lib/money';
 
@@ -82,7 +82,7 @@ export function SalePayment({ exchange, payment }: Props) {
           {
             title: plan ? 'Meet as you agreed' : 'Plan the meetup',
             text: plan
-              ? `${plan.place.name}, ${momentWords(plan.starts_at)}`
+              ? `${plan.place.name}, ${inSentence(plan.starts_at)}`
               : 'Place, day and time',
             state: 'next',
           },

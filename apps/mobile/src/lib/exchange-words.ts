@@ -49,13 +49,20 @@ export const momentWords = (moment: string, now = new Date()) => {
   return words.startsWith('on ') ? words.slice(3) : capital(words);
 };
 
+/** "tomorrow at 1:30 PM" or "Monday, April 12, at 1:30 PM", inside a sentence. */
+export const inSentence = (moment: string, now = new Date()) =>
+  whenWords(moment, now).replace(/^on /, '');
+
 /** "before tomorrow at 1:30 PM": the last moment for something, inside a sentence. */
-export const untilWords = (moment: string, now = new Date()) =>
-  `before ${whenWords(moment, now).replace(/^on /, '')}`;
+export const untilWords = (moment: string, now = new Date()) => `before ${inSentence(moment, now)}`;
 
 /** "Until tomorrow at 1:30 PM", at the start of a line. */
 export const untilTime = (moment: string, now = new Date()) =>
   capital(untilWords(moment, now).replace(/^before /, 'until '));
+
+/** "1:00" or "0:09", for a code that changes soon. */
+export const timerWords = (seconds: number) =>
+  `${String(Math.floor(seconds / 60))}:${two(seconds % 60)}`;
 
 export const many = (count: number, word: string) =>
   `${String(count)} ${word}${count === 1 ? '' : 's'}`;

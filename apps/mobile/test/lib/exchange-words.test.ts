@@ -4,10 +4,12 @@ import {
   calendarLink,
   codeOfPicture,
   dayChoices,
+  inSentence,
   leftWords,
   meetStep,
   parseTime,
   timeChoices,
+  timerWords,
   untilTime,
   untilWords,
   whenWords,
@@ -226,4 +228,13 @@ test('a sale says who must do what: answer, pay, wait, meet', () => {
     { text: 'Bought on April 10' },
     { text: 'Sold on April 10' },
   ]);
+});
+
+test('a moment inside a sentence has no capital and no "on"', () => {
+  expect(inSentence(at('2027-04-11T18:00:00'), now)).toBe('tomorrow at 6:00 PM');
+  expect(inSentence(at('2027-04-12T18:00:00'), now)).toBe('Monday, April 12, at 6:00 PM');
+});
+
+test('a full minute reads as 1:00', () => {
+  expect([60, 59, 9].map(timerWords)).toEqual(['1:00', '0:59', '0:09']);
 });

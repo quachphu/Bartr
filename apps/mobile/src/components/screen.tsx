@@ -22,7 +22,7 @@ type ScreenProps = {
   onClose?: () => void;
   /** One or two icon buttons on the other side of Back. */
   actions?: ReactNode;
-  /** The buttons. The main one comes last. */
+  /** The buttons. The main one comes first, as in Figma. */
   footer?: ReactNode;
   /** A picture that starts at the top edge, behind the clock of the phone. */
   hero?: ReactNode;
