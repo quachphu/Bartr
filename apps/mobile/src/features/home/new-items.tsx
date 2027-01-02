@@ -1,4 +1,4 @@
-import { space } from '@bartr/design-tokens';
+import { space, type IconName } from '@bartr/design-tokens';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
@@ -10,19 +10,27 @@ import { EmptyState } from '@/components/empty-state';
 import { ItemGrid } from '@/components/item-grid';
 import { codeOf, type Filters } from '@/lib/backend';
 import { problemWords } from '@/lib/problem-words';
-import { useFeed } from '@/lib/queries';
+import { useCanBuy, useFeed } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 
 const ways: Record<string, Filters> = {
   All: {},
+  Buy: { ways: ['sell'] },
   Swap: { ways: ['swap'] },
   Free: { ways: ['gift'] },
+};
+
+const emptyWords: Record<string, { icon: IconName; title: string }> = {
+  Buy: { icon: 'tag', title: 'No items to buy today' },
+  Swap: { icon: 'swap', title: 'No items to swap today' },
+  Free: { icon: 'gift', title: 'No free items today' },
 };
 
 /** The items of this campus, the newest first. */
 export function NewItems({ isGuest }: { isGuest: boolean }) {
   const theme = useTheme();
   const [chosen, setChosen] = useState('All');
+  const canBuy = useCanBuy();
   const feed = useFeed(ways[chosen] ?? {});
   const items = feed.data?.pages.flatMap((page) => page.items) ?? [];
   const words = problemWords(feed.error ? codeOf(feed.error) : 'unknown');
@@ -33,7 +41,7 @@ export function NewItems({ isGuest }: { isGuest: boolean }) {
       <ChipGroup
         single
         label="Show"
-        options={Object.keys(ways)}
+        options={Object.keys(ways).filter((name) => name !== 'Buy' || canBuy)}
         selected={[chosen]}
         onChange={([answer = 'All']) => setChosen(answer)}
       />
@@ -45,8 +53,7 @@ export function NewItems({ isGuest }: { isGuest: boolean }) {
           <ItemGrid items={items} />
         ) : (
           <EmptyState
-            icon={chosen === 'Free' ? 'gift' : 'swap'}
-            title={chosen === 'Free' ? 'No free items today' : 'No items to swap today'}
+            {...(emptyWords[chosen] ?? emptyWords.Swap!)}
             text="New items appear here as soon as students share them."
             action="Show all items"
             onAction={() => setChosen('All')}

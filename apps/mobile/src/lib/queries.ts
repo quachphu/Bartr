@@ -39,6 +39,7 @@ import {
   getPreferences,
   getSavedItems,
   getSearches,
+  getSelling,
   getStart,
   getStudent,
   readNotices,
@@ -84,6 +85,8 @@ export const meQuery = {
 const preferencesKey = ['preferences'] as const;
 
 export const useStart = () => useQuery(startQuery);
+/** The words about buying and selling exist only while the switch is on. */
+export const useCanBuy = () => useStart().data?.switches.paid_deals === true;
 export const useMe = () => useQuery(meQuery);
 export const usePreferences = () => useQuery({ queryKey: preferencesKey, queryFn: getPreferences });
 export const useCampusPlaces = () =>
@@ -251,6 +254,9 @@ export const useEarnings = (isOpen = true) =>
     enabled: isOpen,
     refetchInterval: ({ state }) => (state.data?.state === 'checking' ? 30_000 : false),
   });
+
+/** The limits of a price grow after the first exchanges. */
+export const useSelling = () => useQuery({ queryKey: ['selling'], queryFn: getSelling });
 
 /** Saved answers, items and searches change, so all of them are asked again. */
 export function useForget(forget: () => Promise<void>) {

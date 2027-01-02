@@ -10,9 +10,21 @@ import { Timeline } from '@/components/timeline';
 import type { Exchange } from '@/lib/backend';
 import { enter } from '@/lib/enter';
 import { mainItem, momentWords } from '@/lib/exchange-words';
+import { showMoney } from '@/lib/money';
 
-function wordsOf({ kind, is_owner, other }: Exchange) {
+function wordsOf({ kind, is_owner, other, payment }: Exchange) {
   const name = other.preferred_name;
+  if (payment) {
+    return is_owner
+      ? {
+          title: 'Your item has been sold',
+          text: `${name} confirmed. You receive ${showMoney(payment.item_cents)}, about 2 business days after the meetup, if no problem is reported.`,
+        }
+      : {
+          title: 'The item is yours',
+          text: `You and ${name} both confirmed. Your card was charged ${showMoney(payment.total_cents)}.`,
+        };
+  }
   if (kind === 'swap') {
     return { title: 'Your swap is complete', text: 'Both items have a new owner.' };
   }
@@ -27,9 +39,9 @@ function wordsOf({ kind, is_owner, other }: Exchange) {
       };
 }
 
-/** Figma 9.18, 12.17 and 12.27. */
+/** Figma 6.09, 8.08, 9.18, 12.17 and 12.27. */
 export function DoneExchange({ exchange }: { exchange: Exchange }) {
-  const { id, kind, is_owner, other, gives, receives, ended_at, created_at } = exchange;
+  const { id, kind, is_owner, other, gives, receives, ended_at, created_at, payment } = exchange;
   const item = mainItem(exchange);
   const exchanges = () => enter('/exchanges');
   return (
@@ -54,14 +66,17 @@ export function DoneExchange({ exchange }: { exchange: Exchange }) {
         </>
       }
     >
-      <Heading done={kind === 'swap' ? 'swap' : 'gift'} {...wordsOf(exchange)} />
+      <Heading
+        done={payment ? 'check' : kind === 'swap' ? 'swap' : 'gift'}
+        {...wordsOf(exchange)}
+      />
       {kind === 'swap' ? (
         <TwoItems
           first={{ items: receives, caption: 'Now yours' }}
           second={{ items: gives, caption: `Now with ${other.preferred_name}` }}
         />
       ) : (
-        item && <ItemSummary item={item} text="Free" />
+        item && <ItemSummary item={item} text={payment ? undefined : 'Free'} />
       )}
       <Timeline
         steps={[
@@ -74,7 +89,7 @@ export function DoneExchange({ exchange }: { exchange: Exchange }) {
       />
       <LinkRow
         icon="info"
-        title={kind === 'swap' ? 'Swap record' : 'Exchange record'}
+        title={payment?.is_mine ? 'Receipt' : kind === 'swap' ? 'Swap record' : 'Exchange record'}
         onPress={() => router.push(`/exchanges/record?id=${id}`)}
       />
       <ProblemRow title="Report a problem" exchange={id} />

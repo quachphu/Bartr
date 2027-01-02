@@ -164,7 +164,7 @@ const isNewDay = ({ sent_at: now }: Message, before: Message | undefined) =>
 /** The item that both talk about. It opens the exchange, or the page of the item. */
 function ItemBar({ chat: { item, exchange_id, is_owner } }: { chat: Chat }) {
   const theme = useTheme();
-  const text = exchange_id ? 'View your exchange' : priceWords(item.ways);
+  const text = exchange_id ? 'View your exchange' : priceWords(item);
   return (
     <Pressable
       accessibilityRole="button"

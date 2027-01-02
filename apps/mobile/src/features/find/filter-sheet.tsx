@@ -7,9 +7,9 @@ import { Sheet } from '@/components/sheet';
 import type { Filters, Way } from '@/lib/backend';
 import { countWords } from '@/lib/filters';
 import { sizeChips } from '@/lib/item-words';
-import { useFeed } from '@/lib/queries';
+import { useCanBuy, useFeed } from '@/lib/queries';
 
-const ways: Record<string, Way> = { Swap: 'swap', Free: 'gift' };
+const ways: Record<string, Way> = { Buy: 'sell', Swap: 'swap', Free: 'gift' };
 const conditions = ['New with tag', 'Like new', 'Good', 'Worn'] as const;
 
 type FilterSheetProps = {
@@ -22,6 +22,7 @@ type FilterSheetProps = {
 /** Figma 2.04. The button says how many items are left before the student presses it. */
 export function FilterSheet({ filters, isMember, onChange, onClose }: FilterSheetProps) {
   const [draft, setDraft] = useState(filters);
+  const canBuy = useCanBuy();
   const count = useFeed(draft).data?.pages[0]?.count;
   return (
     <Sheet visible title="Filters" onClose={onClose}>
@@ -41,7 +42,7 @@ export function FilterSheet({ filters, isMember, onChange, onClose }: FilterShee
       />
       <ChipGroup
         label="Ways to receive it"
-        options={Object.keys(ways)}
+        options={Object.keys(ways).filter((name) => name !== 'Buy' || canBuy)}
         selected={Object.keys(ways).filter((name) => draft.ways?.includes(ways[name]!))}
         onChange={(names) => setDraft({ ...draft, ways: names.map((name) => ways[name]!) })}
       />

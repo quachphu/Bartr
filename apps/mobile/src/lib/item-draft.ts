@@ -33,6 +33,8 @@ export type ItemDraft = {
   readonly description: string;
   readonly condition: string;
   readonly way?: Way;
+  /** As the seller typed it, such as "25" or "25.50". */
+  readonly price: string;
   readonly swap: Swap;
   readonly gift: Gift;
   readonly promise: boolean;
@@ -61,6 +63,7 @@ export const blankDraft = (key: string, aiKey: string): ItemDraft => ({
   brand: '',
   description: '',
   condition: '',
+  price: '',
   swap: { kinds: [], sizes: [], wish: '' },
   gift: { days: 3, meet_days: [], places: [], note: '' },
   promise: false,
@@ -86,14 +89,23 @@ export function missingDetails(draft: ItemDraft): string[] {
   return needed.filter(([done]) => !done).map(([, words]) => words);
 }
 
-export function missingWay({ way, swap, gift }: ItemDraft): string[] {
-  const needed: [boolean, string][] =
-    way === 'swap'
-      ? [
-          [swap.kinds.length > 0, 'a kind of item'],
-          [swap.sizes.length > 0, 'a size'],
-        ]
-      : [[gift.meet_days.length > 0, 'a day']];
+/** Whole cents, or nothing when the words could mean two amounts. */
+export function centsOf(text: string): number | undefined {
+  const parts = /^\$?(\d{1,5})(?:[.,](\d{1,2}))?$/.exec(text.trim());
+  const cents = Number(parts?.[1] ?? 0) * 100 + Number((parts?.[2] ?? '').padEnd(2, '0'));
+  return cents > 0 ? cents : undefined;
+}
+
+export function missingWay({ way, price, swap, gift }: ItemDraft): string[] {
+  const needs: Record<Way, [boolean, string][]> = {
+    sell: [[centsOf(price) !== undefined, 'a price']],
+    swap: [
+      [swap.kinds.length > 0, 'a kind of item'],
+      [swap.sizes.length > 0, 'a size'],
+    ],
+    gift: [[gift.meet_days.length > 0, 'a day']],
+  };
+  const needed = needs[way ?? 'gift'];
   return needed.filter(([done]) => !done).map(([, words]) => words);
 }
 
@@ -135,6 +147,10 @@ export function measured({ measurements }: Pick<ItemDraft, 'measurements'>) {
   ) as NewItem['measurements'];
 }
 
+const sellOf = ({ way, price }: ItemDraft): NewItem['sell'] => {
+  const cents = centsOf(price);
+  return way === 'sell' && cents !== undefined ? { cents } : null;
+};
 /** The draft in the form that the backend checks. */
 export const itemOf = (draft: ItemDraft): NewItem => ({
   title: draft.title.trim(),
@@ -148,6 +164,7 @@ export const itemOf = (draft: ItemDraft): NewItem => ({
   description: draft.description.trim(),
   condition: draft.condition,
   photos: draft.photos.flatMap(({ id, part }) => (id ? [{ id, part }] : [])),
+  sell: sellOf(draft),
   swap: draft.way === 'swap' ? draft.swap : null,
   gift: draft.way === 'gift' ? draft.gift : null,
   is_mine_and_genuine: draft.promise,
@@ -173,6 +190,7 @@ export function draftOf(item: OwnItem, key: string, aiKey: string): ItemDraft {
     description: item.description,
     condition: item.condition,
     way: item.ways[0],
+    price: item.price ? (item.price.item_cents / 100).toFixed(2) : '',
     swap: item.swap ?? blank.swap,
     gift: item.gift
       ? {

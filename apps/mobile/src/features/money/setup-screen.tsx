@@ -8,7 +8,9 @@ import { Heading } from '@/components/heading';
 import { InfoRow } from '@/components/info-row';
 import { Screen } from '@/components/screen';
 import type { EarningsSetup } from '@/lib/backend';
+import { useDraft } from '@/lib/draft-store';
 import { goBack } from '@/lib/go-back';
+import { missingDetails, missingWay } from '@/lib/item-draft';
 import { useAccount, useStart } from '@/lib/queries';
 
 import { CheckingScreen } from './checking-screen';
@@ -108,11 +110,7 @@ function NotFinished() {
 function Ready() {
   const account = useAccount().data;
   return (
-    <Screen
-      title={title}
-      onBack={goBack}
-      footer={<Button label="List an item" onPress={() => router.dismissTo('/list')} />}
-    >
+    <Screen title={title} onBack={goBack} footer={<NextItem />}>
       <Heading title="Ready to earn" text="Stripe can pay you. Nothing is missing." />
       {account && (
         <InfoRow
@@ -130,14 +128,26 @@ function Ready() {
   );
 }
 
+/** Who came from a listing goes back to it. */
+function NextItem() {
+  const draft = useDraft();
+  const isWaiting =
+    draft.way === 'sell' && missingDetails(draft).length + missingWay(draft).length === 0;
+  return isWaiting ? (
+    <Button
+      label="Continue my listing"
+      onPress={() => router.dismissTo(draft.itemId ? '/new-item/sell' : '/new-item/preview')}
+    />
+  ) : (
+    <Button label="List an item" onPress={() => router.dismissTo('/list')} />
+  );
+}
+
 /** Figma 15.17: the first moment after the setup. */
 export function ReadyScreen() {
   const canLend = useStart().data?.switches.borrowing === true;
   return (
-    <Screen
-      onClose={() => router.dismissTo('/profile')}
-      footer={<Button label="List an item" onPress={() => router.dismissTo('/list')} />}
-    >
+    <Screen onClose={() => router.dismissTo('/profile')} footer={<NextItem />}>
       <EmptyState
         icon="check"
         title="You are ready to earn"

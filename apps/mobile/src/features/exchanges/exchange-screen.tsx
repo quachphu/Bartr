@@ -15,14 +15,25 @@ import { ProblemRow } from '@/components/problem-row';
 import { Screen } from '@/components/screen';
 import { Timeline } from '@/components/timeline';
 import { cancelExchange, type Exchange } from '@/lib/backend';
-import { capital, isMeetupTime, mainItem, momentWords, whenWords } from '@/lib/exchange-words';
+import {
+  capital,
+  dealWords,
+  isMeetupTime,
+  mainItem,
+  momentWords,
+  needsPayment,
+  untilWords,
+  whenWords,
+} from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
+import { showMoney } from '@/lib/money';
 import { useExchangeStep } from '@/lib/queries';
 
 import { DoneExchange } from './done-exchange';
 import { EndedExchange } from './ended-exchange';
 import { MeetupDay } from './meetup-day';
 import { MissedMeetup } from './missed-meetup';
+import { PaymentRunning, SalePayment } from './sale-payment';
 
 /** One address for an exchange. It always shows the step where the two students are now. */
 export function ExchangeScreen({ id }: { id: string }) {
@@ -34,9 +45,12 @@ export function ExchangeScreen({ id }: { id: string }) {
 }
 
 function ExchangeNow({ exchange }: { exchange: Exchange }) {
-  const { state, plan, idea, me, them } = exchange;
+  const { state, plan, idea, me, them, payment } = exchange;
   if (state === 'done') return <DoneExchange exchange={exchange} />;
   if (state === 'cancelled') return <EndedExchange exchange={exchange} />;
+  if (payment?.state === 'taking') return <PaymentRunning exchange={exchange} payment={payment} />;
+  if (payment && needsPayment(exchange))
+    return <SalePayment exchange={exchange} payment={payment} />;
   if (plan && (isMeetupTime(plan.starts_at) || me.arrived_at)) {
     return <MeetupDay exchange={exchange} plan={plan} />;
   }
@@ -44,8 +58,16 @@ function ExchangeNow({ exchange }: { exchange: Exchange }) {
   return <AgreedExchange exchange={exchange} />;
 }
 
-function agreedWords({ kind, is_owner, other }: Exchange) {
+function agreedWords({ kind, is_owner, other, payment }: Exchange) {
   const name = other.preferred_name;
+  if (payment) {
+    const total = showMoney(payment.total_cents);
+    return {
+      title: payment.is_mine ? 'The item is reserved for you' : `${name} is buying your item`,
+      text: 'Please agree together on where and when to meet.',
+      step: payment.is_mine ? `Your bank holds ${total}` : `The bank of ${name} holds ${total}`,
+    };
+  }
   if (kind === 'swap') {
     return {
       title: 'Your swap is agreed',
@@ -66,9 +88,10 @@ function agreedWords({ kind, is_owner, other }: Exchange) {
       };
 }
 
-/** Figma 8.02, 9.06, 9.22, 12.05 and 12.21: everything before the day of the meetup. */
+/** Figma 5.07, 6.03, 8.02, 9.06, 9.22, 12.05 and 12.21: everything before the day of the meetup. */
 function AgreedExchange({ exchange }: { exchange: Exchange }) {
-  const { id, kind, is_owner, other, gives, receives, created_at, plan, idea, me } = exchange;
+  const { id, kind, is_owner, other, gives, receives, created_at, plan, idea, me, payment } =
+    exchange;
   const name = other.preferred_name;
   const words = agreedWords(exchange);
   const item = mainItem(exchange);
@@ -98,18 +121,22 @@ function AgreedExchange({ exchange }: { exchange: Exchange }) {
           second={{ items: receives, caption: `${name} brings this item` }}
         />
       ) : (
-        item && <ItemSummary item={item} text="Free" />
+        item && <ItemSummary item={item} text={dealWords(exchange)} />
       )}
       <Timeline
         steps={[
-          { title: words.step, text: momentWords(created_at), state: 'done' },
+          {
+            title: words.step,
+            text: payment ? 'It is charged after you both confirm' : momentWords(created_at),
+            state: 'done',
+          },
           {
             title: plan ? 'Place and time agreed' : 'Plan the meetup',
             text: plan
               ? `${plan.place.name}, ${whenWords(plan.starts_at)}`
               : idea
                 ? `${idea.is_mine ? 'Your idea' : `The idea of ${name}`}: ${whenWords(idea.starts_at)}`
-                : `Before ${momentWords(exchange.meet_before)}`,
+                : capital(untilWords(exchange.meet_before)),
             state: plan ? 'done' : 'now',
           },
           {
@@ -117,7 +144,13 @@ function AgreedExchange({ exchange }: { exchange: Exchange }) {
             text: 'Please check before you scan',
             state: plan ? 'now' : 'next',
           },
-          { title: 'Scan the code', text: 'Then the exchange is complete', state: 'next' },
+          {
+            title: 'Scan the code',
+            text: payment
+              ? `Then ${payment.is_mine ? `${name} receives` : 'you receive'} ${showMoney(payment.item_cents)}`
+              : 'Then the exchange is complete',
+            state: 'next',
+          },
         ]}
       />
       <PersonRow person={other} />

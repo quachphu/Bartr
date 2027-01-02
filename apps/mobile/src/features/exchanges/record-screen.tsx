@@ -5,6 +5,7 @@ import { AppText } from '@/components/app-text';
 import { ExchangeGate } from '@/components/exchange-gate';
 import { Heading } from '@/components/heading';
 import { ItemSummary, TwoItems } from '@/components/item-sides';
+import { PriceRows } from '@/components/price-details';
 import { Photo } from '@/components/photo';
 import { ProblemRow } from '@/components/problem-row';
 import { Screen } from '@/components/screen';
@@ -12,16 +13,18 @@ import { Timeline, type TimelineStep } from '@/components/timeline';
 import type { Exchange } from '@/lib/backend';
 import { mainItem, momentWords } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
+import { showMoney } from '@/lib/money';
 import { useExchangePhotos } from '@/lib/queries';
 
 const numberWords = ({ number }: Exchange) => `D-${String(number)}`;
 
 /** What happened, from what the database saved. */
-function recordOf({ kind, created_at, plan, me, them, ended_at, other }: Exchange): TimelineStep[] {
+function recordOf(exchange: Exchange): TimelineStep[] {
+  const { kind, created_at, plan, me, them, ended_at, other, payment } = exchange;
   const later = (...moments: (string | null | undefined)[]) =>
     moments.every(Boolean) ? [...(moments as string[])].sort().at(-1) : undefined;
   const steps: [string, string | null | undefined, string?][] = [
-    [kind === 'swap' ? 'Terms agreed' : 'Student chosen', created_at],
+    [{ sale: 'Offer accepted', swap: 'Terms agreed', gift: 'Student chosen' }[kind], created_at],
     ['Meetup agreed', plan?.starts_at, plan?.place.name],
     ['Both arrived', later(me.arrived_at, them?.arrived_at)],
     ['Photos by both students', later(me.photos_ok_at, them?.photos_ok_at)],
@@ -30,9 +33,14 @@ function recordOf({ kind, created_at, plan, me, them, ended_at, other }: Exchang
       kind === 'swap'
         ? later(me.checked_at, them?.checked_at)
         : (me.checked_at ?? them?.checked_at),
-      kind === 'gift' ? (me.checked_at ? 'By you' : `By ${other.preferred_name}`) : undefined,
+      kind === 'swap' ? undefined : me.checked_at ? 'By you' : `By ${other.preferred_name}`,
     ],
     ['Code confirmed', ended_at, 'Ownership changed at this moment'],
+    [
+      'Payment completed',
+      payment && ended_at,
+      payment ? showMoney(payment.total_cents) : undefined,
+    ],
   ];
   return steps.flatMap(([title, moment, more]) =>
     moment
@@ -41,7 +49,7 @@ function recordOf({ kind, created_at, plan, me, them, ended_at, other }: Exchang
   );
 }
 
-/** Figma 8.22 and 9.36. */
+/** Figma 8.09, 8.22 and 9.36. */
 export function RecordScreen({ id }: { id: string }) {
   return (
     <ExchangeGate id={id} title="Exchange record">
@@ -51,12 +59,12 @@ export function RecordScreen({ id }: { id: string }) {
 }
 
 function Record({ exchange }: { exchange: Exchange }) {
-  const { kind, gives, receives, other } = exchange;
+  const { kind, gives, receives, other, payment } = exchange;
   const item = mainItem(exchange);
   return (
     <Screen title={`Exchange ${numberWords(exchange)}`} onBack={goBack}>
       <Heading
-        title={kind === 'swap' ? 'Swap record' : 'Exchange record'}
+        title={payment?.is_mine ? 'Receipt' : kind === 'swap' ? 'Swap record' : 'Exchange record'}
         text="Both students see the same record. It cannot be changed afterwards."
       />
       {kind === 'swap' ? (
@@ -68,7 +76,14 @@ function Record({ exchange }: { exchange: Exchange }) {
           <RecordPhotos exchange={exchange} />
         </>
       ) : (
-        item && <ItemSummary item={item} text="Free" />
+        item && <ItemSummary item={item} text={payment ? undefined : 'Free'} />
+      )}
+      {payment && (
+        <PriceRows
+          price={payment}
+          receiver={payment.is_mine ? `${other.preferred_name} receives` : 'You receive'}
+          pays="Total"
+        />
       )}
       <Timeline steps={recordOf(exchange)} />
       <AppText kind="bodySm" color="textSecondary">

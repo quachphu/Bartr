@@ -19,9 +19,10 @@ import { ProblemBanner } from '@/components/problem-banner';
 import { ProblemRow } from '@/components/problem-row';
 import { QrCode } from '@/components/qr-code';
 import { Screen } from '@/components/screen';
-import { codeOf, sendCodeOfOther, type Exchange } from '@/lib/backend';
+import { codeOf, handOver, sendCodeOfOther, type Exchange } from '@/lib/backend';
 import { codeOfPicture, pictureOfCode } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
+import { showMoney } from '@/lib/money';
 import { useCode, useExchangeAction } from '@/lib/queries';
 import { useCameraAccess } from '@/lib/use-camera';
 import { useSecondsUntil } from '@/lib/use-clock';
@@ -46,7 +47,15 @@ function ShowOrScan({ id, now }: { id: string; now: typeof showMine | typeof sca
   );
 }
 
-/** Figma 8.21 and 9.28. */
+/** What the scan changes, before somebody scans. */
+function scanWords({ receives, payment, other }: Exchange): string {
+  const checked = receives.length > 0 ? 'You checked the item. ' : '';
+  if (!payment) return `${checked}The scan is final.`;
+  const cents = showMoney(payment.item_cents);
+  return `${checked}After the scan, ${payment.is_mine ? `your card is charged and ${other.preferred_name} receives` : 'you receive'} ${cents}.`;
+}
+
+/** Figma 6.08, 8.21 and 9.28. */
 export function ShowCodeScreen({ id }: { id: string }) {
   return (
     <ExchangeGate open live id={id} title="Your code">
@@ -56,7 +65,7 @@ export function ShowCodeScreen({ id }: { id: string }) {
 }
 
 function ShowCode({ exchange }: { exchange: Exchange }) {
-  const { id, other, receives, them } = exchange;
+  const { id, other, them } = exchange;
   const code = useCode(id);
   const name = other.preferred_name;
   const isReady = exchange.gives.length === 0 || them?.checked_at;
@@ -76,12 +85,7 @@ function ShowCode({ exchange }: { exchange: Exchange }) {
   return (
     <Screen title="Your code" onClose={goBack}>
       <ShowOrScan id={id} now={showMine} />
-      <Heading
-        title={`Please let ${name} scan this code`}
-        text={
-          receives.length > 0 ? 'You checked the item. The scan is final.' : 'The scan is final.'
-        }
-      />
+      <Heading title={`Please let ${name} scan this code`} text={scanWords(exchange)} />
       <ProblemBanner problem={code.error} />
       {code.data && (
         <Code
@@ -146,14 +150,17 @@ const wrongWords = (result: string, name: string) =>
         }
       : { title: 'This code is not right', text: `Please try again with the code of ${name}.` };
 
-function useSendCode(id: string) {
-  const send = useExchangeAction((code: string) => sendCodeOfOther(id, code));
-  const isDone = send.data?.result === 'done';
-  const wrong = send.data && !isDone ? send.data.result : undefined;
-  return { send, wrong, isDone };
+function useSendCode({ id, payment }: Exchange) {
+  const send = useExchangeAction((code: string) =>
+    payment ? handOver(id, code) : sendCodeOfOther(id, code),
+  );
+  const result = send.data?.result;
+  // Everything else is for the page of the exchange: it is done, or Stripe is still working, or it refused.
+  const wrong = result === 'wrong' || result === 'old' ? result : undefined;
+  return { send, wrong, isDone: result !== undefined && !wrong };
 }
 
-/** Figma 8.07, 8.18, 8.19 and 8.20. */
+/** Figma 6.17, 8.07, 8.18, 8.19 and 8.20. */
 export function ScanScreen({ id }: { id: string }) {
   return (
     <ExchangeGate open live id={id} title="Scan the code">
@@ -163,12 +170,12 @@ export function ScanScreen({ id }: { id: string }) {
 }
 
 function Scan({ exchange }: { exchange: Exchange }) {
-  const { id, other, receives } = exchange;
+  const { id, other } = exchange;
   const theme = useTheme();
   const access = useCameraAccess();
   const [isLight, setLight] = useState(false);
   const [isOther, setOther] = useState(false);
-  const { send, wrong, isDone } = useSendCode(id);
+  const { send, wrong, isDone } = useSendCode(exchange);
   const name = other.preferred_name;
   const byHand = () => router.push(`/exchanges/enter-code?id=${id}`);
   const problem = send.error;
@@ -277,9 +284,7 @@ function Scan({ exchange }: { exchange: Exchange }) {
                 {isWorking ? 'Code found' : `Please place the code of ${name} inside the frame`}
               </AppText>
               <AppText color="textSecondary" style={styles.centered}>
-                {receives.length > 0
-                  ? 'You checked the item. The scan is final.'
-                  : 'The scan is final.'}
+                {scanWords(exchange)}
               </AppText>
             </View>
           )}
@@ -295,7 +300,7 @@ function Scan({ exchange }: { exchange: Exchange }) {
   );
 }
 
-/** Figma 8.25. */
+/** Figma 6.18 and 8.25. */
 export function EnterCodeScreen({ id }: { id: string }) {
   return (
     <ExchangeGate open live id={id} title="Enter the code">
@@ -305,9 +310,9 @@ export function EnterCodeScreen({ id }: { id: string }) {
 }
 
 function EnterCode({ exchange }: { exchange: Exchange }) {
-  const { id, other } = exchange;
+  const { other } = exchange;
   const [code, setCode] = useState('');
-  const { send, wrong, isDone } = useSendCode(id);
+  const { send, wrong, isDone } = useSendCode(exchange);
   const name = other.preferred_name;
   return (
     <Screen

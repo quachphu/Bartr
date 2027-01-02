@@ -1,5 +1,6 @@
 import type { Exchange, MyExchanges, Offer, Plan, PlanChoices } from './backend';
 import { dayWords } from './item-words';
+import { showMoney } from './money';
 
 const minute = 60_000;
 const hour = 60 * minute;
@@ -47,6 +48,10 @@ export const momentWords = (moment: string, now = new Date()) => {
   const words = whenWords(moment, now);
   return words.startsWith('on ') ? words.slice(3) : capital(words);
 };
+
+/** "before tomorrow at 1:30 PM": the last moment for something, inside a sentence. */
+export const untilWords = (moment: string, now = new Date()) =>
+  `before ${whenWords(moment, now).replace(/^on /, '')}`;
 
 const many = (count: number, word: string) => `${String(count)} ${word}${count === 1 ? '' : 's'}`;
 
@@ -165,16 +170,31 @@ export const capital = (words: string) => words.charAt(0).toUpperCase() + words.
 /** What the exchange is about: the item that this student receives, or else gives. */
 export const mainItem = ({ receives, gives }: Exchange) => receives[0] ?? gives[0];
 
+/** A sale whose buyer still has to confirm the payment. Everything else waits for it. */
+export const needsPayment = ({ state, payment }: Exchange) =>
+  state === 'open' && (payment?.state === 'waiting' || payment?.state === 'ended');
+
+/** What the item costs the one and brings the other, or "Free". */
+export const dealWords = ({ payment }: Exchange) =>
+  !payment
+    ? 'Free'
+    : payment.is_mine
+      ? `You pay ${showMoney(payment.total_cents)}`
+      : `You receive ${showMoney(payment.item_cents)}`;
+
 /** The three parts of the Exchanges tab. */
 export function dealGroups({ offers, exchanges }: MyExchanges, now = new Date()): Groups {
   const groups: Groups = { needsYou: [], active: [], finished: [] };
   const requests = new Map<string, Offer[]>();
   for (const offer of offers) {
-    const { id, item, other, is_mine, kind, answer_by } = offer;
+    const { id, item, other, is_mine, kind, answer_by, price } = offer;
     const row = { key: id, photo: item.photo, place: `/offers/${id}` };
     if (is_mine) {
       const text = `${other.preferred_name} is deciding`;
       groups.active.push({ ...row, title: item.title, text });
+    } else if (price) {
+      const title = `${other.preferred_name} would like to buy “${item.title}”`;
+      groups.needsYou.push({ ...row, title, text: `You receive ${showMoney(price.item_cents)}` });
     } else if (kind === 'swap') {
       const title = `Swap offer from ${other.preferred_name}`;
       const text = answer_by ? `${leftWords(answer_by, now)} to answer` : 'Your answer is needed';
@@ -199,13 +219,21 @@ export function dealGroups({ offers, exchanges }: MyExchanges, now = new Date())
 }
 
 function addExchange(groups: Groups, exchange: Exchange, now: Date): void {
-  const { id, state, plan, idea, other } = exchange;
+  const { id, state, plan, idea, other, payment } = exchange;
   const name = other.preferred_name;
   const item = mainItem(exchange);
   const row = { key: id, photo: item?.photo ?? null, place: `/exchanges/${id}` };
   const title = item?.title ?? 'Exchange';
   if (state !== 'open') {
     groups.finished.push({ ...row, title, text: endWords(exchange) });
+  } else if (payment?.state === 'taking') {
+    groups.active.push({ ...row, title, text: 'The payment is being completed' });
+  } else if (needsPayment(exchange)) {
+    if (payment?.is_mine) {
+      groups.needsYou.push({ ...row, title: `Confirm your payment to ${name}`, text: title });
+    } else {
+      groups.active.push({ ...row, title, text: `${name} confirms the payment` });
+    }
   } else if (idea && !idea.is_mine) {
     groups.needsYou.push({
       ...row,
@@ -228,10 +256,12 @@ function addExchange(groups: Groups, exchange: Exchange, now: Date): void {
 }
 
 /** One line about an exchange that is over. */
-export function endWords({ state, kind, receives, ended_at, created_at }: Exchange): string {
+export function endWords(exchange: Exchange): string {
+  const { state, kind, is_owner, receives, ended_at, created_at } = exchange;
   const day = dayWords(ended_at ?? created_at);
   if (state === 'cancelled') return `Ended on ${day}`;
   if (kind === 'swap') return `Swapped on ${day}`;
+  if (kind === 'sale') return is_owner ? `Sold on ${day}` : `Bought on ${day}`;
   return receives.length > 0 ? `Received on ${day}` : `Given away on ${day}`;
 }
 

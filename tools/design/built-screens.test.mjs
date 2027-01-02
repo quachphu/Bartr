@@ -12,7 +12,7 @@ const app = new URL('../../apps/mobile/src/', import.meta.url).pathname;
 const files = globSync('**/*.{ts,tsx}', { cwd: app });
 const routeFiles = files
   .filter((file) => file.startsWith('app/') && !file.endsWith('_layout.tsx'))
-  .map((file) => file.slice('app/'.length).replace(/\.tsx$/, ''));
+  .map((file) => file.slice('app/'.length).replace(/\.tsx?$/, ''));
 // The help and the policies, which the app shows too.
 const shared = new URL('../../packages/content/src/', import.meta.url).pathname;
 const sources = [
@@ -64,7 +64,8 @@ test('every address of the app can be reached from another screen', () => {
     })),
   );
   const lost = Object.keys(routes).filter((route) => {
-    if (route === '+not-found') return false;
+    // A plus sign: the system opens it, never a button.
+    if (route.startsWith('+')) return false;
     const address = `/${route}`.replace(/\/\([^)]+\)/, '').replace(/\/?index$/, '') || '/';
     const pattern = address
       .split(/\[\w+\]/)

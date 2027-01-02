@@ -16,7 +16,7 @@ import { Timeline, type TimelineStep } from '@/components/timeline';
 import { answerCase, codeOf, type Case } from '@/lib/backend';
 import { aboutWords } from '@/lib/case-words';
 import { answerTime } from '@/lib/contact';
-import { momentWords } from '@/lib/exchange-words';
+import { momentWords, untilWords } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { useCase, useCaseAction } from '@/lib/queries';
 
@@ -204,7 +204,7 @@ function Respond({ one }: { one: Case }) {
       />
       <CasePhotos canAdd id={id} />
       <AppText kind="bodySm" color="textSecondary">
-        {`Please answer before ${momentWords(answer_by)}. Without an answer, we decide with the information that we have.`}
+        {`Please answer ${untilWords(answer_by)}. Without an answer, we decide with the information that we have.`}
       </AppText>
     </Screen>
   );

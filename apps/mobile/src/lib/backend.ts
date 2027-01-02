@@ -86,7 +86,25 @@ export type Preferences = Answers & {
   readonly choices: { readonly [kind in ChoiceKind]: readonly string[] };
 };
 
-export type Way = 'swap' | 'gift';
+export type Way = 'sell' | 'swap' | 'gift';
+/** What an offer and its exchange are about. */
+export type DealKind = 'sale' | 'swap' | 'gift';
+/** The seller receives the item part. Only the backend adds the fee. */
+export type Price = {
+  readonly item_cents: number;
+  readonly fee_cents: number;
+  readonly total_cents: number;
+};
+/**
+ * `held`: the bank keeps the amount. `taking`: the code was right, and Stripe completes the payment.
+ * `ended`: the hold stopped before the meetup, so the buyer confirms again.
+ */
+export type Payment = Price & {
+  readonly state: 'waiting' | 'held' | 'taking' | 'charged' | 'releasing' | 'released' | 'ended';
+  readonly pay_until: string;
+  /** True for the buyer. */
+  readonly is_mine: boolean;
+};
 export type PhotoPart = 'front' | 'back' | 'label' | 'damage' | 'more';
 export type ItemPhoto = { readonly id: string; readonly part: PhotoPart };
 export type ItemMeasurements = {
@@ -120,6 +138,7 @@ type ItemDetails = {
 };
 /** What the phone sends to publish. */
 export type NewItem = ItemDetails & {
+  readonly sell: { readonly cents: number } | null;
   readonly swap: Swap | null;
   readonly gift: Gift | null;
   readonly is_mine_and_genuine: boolean;
@@ -128,6 +147,7 @@ export type NewItem = ItemDetails & {
 export type Item = ItemDetails & {
   readonly id: string;
   readonly ways: readonly Way[];
+  readonly price: Price | null;
   readonly state: ItemState;
   readonly is_mine: boolean;
   readonly saved: boolean;
@@ -149,11 +169,12 @@ type ItemLine = {
   readonly size: string;
   readonly size_is_estimate: boolean;
   readonly ways: readonly Way[];
+  readonly price: Price | null;
   readonly photo: string;
 };
 /** Reserved: promised to one student. Exchanged: it has a new owner. */
-/** `held`: our team looks at it. */
-export type ItemState = 'active' | 'paused' | 'reserved' | 'exchanged' | 'held';
+/** `held`: our team looks at it. `waiting`: for sale, and Stripe needs something from the seller first. */
+export type ItemState = 'active' | 'paused' | 'reserved' | 'exchanged' | 'held' | 'waiting';
 export type FeedItem = ItemLine & { readonly saved: boolean };
 /** `count` is every item that fits. It stops at 101. */
 export type Feed = {
@@ -181,6 +202,10 @@ export type SavedSearch = {
 export type NoticeKind =
   | 'search_match'
   | 'swap_offer'
+  | 'buy_offer'
+  | 'sale_accepted'
+  | 'payment_held'
+  | 'payment_needed'
   | 'gift_request'
   | 'offer_accepted'
   | 'offer_declined'
@@ -240,7 +265,9 @@ export type ItemCard = {
 };
 export type Offer = {
   readonly id: string;
-  readonly kind: Way;
+  readonly kind: DealKind;
+  /** Only when it is a sale. */
+  readonly price: Price | null;
   readonly state:
     'waiting' | 'accepted' | 'declined' | 'withdrawn' | 'too_late' | 'not_chosen' | 'item_gone';
   /** True for the student who asked. */
@@ -280,6 +307,7 @@ export type Chat = {
   readonly item: ItemCard & {
     readonly state: ItemState | 'removed';
     readonly ways: readonly Way[];
+    readonly price: Price | null;
   };
   readonly exchange_id: string | null;
   /** False after a block. Nobody is told who did it. */
@@ -304,7 +332,9 @@ type ExchangePerson = {
 export type Exchange = {
   readonly id: string;
   readonly number: number;
-  readonly kind: Way;
+  readonly kind: DealKind;
+  /** Only when it is a sale. */
+  readonly payment: Payment | null;
   readonly state: 'open' | 'done' | 'cancelled';
   /** True for the student whose item was wanted first. */
   readonly is_owner: boolean;
@@ -330,7 +360,15 @@ export type Exchange = {
   /** Empty after the other account was deleted. */
   readonly them: ExchangePerson | null;
   readonly end: {
-    readonly kind: 'cancelled' | 'not_as_described' | 'unsafe' | 'blocked' | 'too_late' | 'ended';
+    readonly kind:
+      | 'cancelled'
+      | 'not_as_described'
+      | 'unsafe'
+      | 'blocked'
+      | 'too_late'
+      | 'not_paid'
+      | 'seller_paused'
+      | 'ended';
     readonly by_me: boolean;
     readonly message: string | null;
   } | null;
@@ -541,12 +579,25 @@ export const removeItem = (id: string, why: RemoveReason) =>
 type Id = { readonly id: string };
 export const offerSwap = (key: string, item: string, give: readonly string[], message: string) =>
   call<Id>('offer_swap_v1', { p_key: key, p_item_id: item, p_give: give, p_message: message });
+/** The total is what the student saw. The backend refuses it when the price is different now. */
+export const offerToBuy = (key: string, item: string, totalCents: number, message: string) =>
+  call<Id>('offer_to_buy_v1', {
+    p_key: key,
+    p_item_id: item,
+    p_total_cents: totalCents,
+    p_message: message,
+  });
 export const requestGift = (key: string, item: string, message: string, days: readonly string[]) =>
   call<Id>('request_gift_v1', { p_key: key, p_item_id: item, p_message: message, p_days: days });
 export const getOffer = (id: string) => call<Offer>('offer_v1', { p_offer_id: id });
 export const withdrawOffer = (id: string) => call('withdraw_offer_v1', { p_offer_id: id });
 export const answerOffer = (id: string, accept: boolean) =>
   call<{ exchange_id?: string }>('answer_offer_v1', { p_offer_id: id, p_accept: accept });
+/** "Yes" to a buyer needs a new answer of Stripe about the seller. */
+export async function acceptSale(id: string) {
+  await askStripe();
+  return answerOffer(id, true);
+}
 export const getItemOffers = (item: string) => call<Offer[]>('item_offers_v1', { p_item_id: item });
 
 const onExchange = <Answer = Exchange>(name: string, id: string, more: object = {}) =>
@@ -659,9 +710,35 @@ export type EarningsQuestion =
   | 'terms'
   | 'other';
 
+/** Without an answer of Stripe the last one stays, and the backend decides if it is new enough. */
+export const askStripe = async (): Promise<void> => {
+  await callServer('earnings-check', {}).catch(() => undefined);
+};
+/** The limits of a price. */
+export type Selling = {
+  readonly least_cents: number;
+  readonly most_cents: number;
+};
+export const getSelling = () => call<Selling>('selling_v1');
+
+/** The secret opens Stripe's payment sheet. Without one, the payment is confirmed already. */
+export const openPayment = (exchange: string, totalCents: number) =>
+  callServer<{ state: Payment['state']; clientSecret?: string }>('payment', {
+    exchange_id: exchange,
+    total_cents: totalCents,
+  });
+export const checkPayment = (exchange: string) =>
+  callServer<{ state: Payment['state'] }>('payment-check', { exchange_id: exchange });
+/** The code of the other student, when an item is sold. The payment is taken before the answer is "done". */
+export const handOver = (exchange: string, code: string) =>
+  callServer<{ result: 'done' | 'wrong' | 'old' | 'paying' | 'payment_ended' }>('handoff', {
+    exchange_id: exchange,
+    code,
+  });
+
 /** Asks Stripe first. When Stripe does not answer, the app shows the last answer. */
 export async function getEarningsSetup(): Promise<EarningsSetup> {
-  await callServer('earnings-check', {}).catch(() => undefined);
+  await askStripe();
   return call<EarningsSetup>('my_earnings_setup_v1');
 }
 /** A secret for Stripe's form. It works once, so it is never saved. */

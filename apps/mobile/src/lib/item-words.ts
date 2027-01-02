@@ -1,4 +1,5 @@
 import type { Item, ItemMeasurements, Way } from './backend';
+import { showMoney } from './money';
 
 type Sized = Pick<Item, 'size' | 'size_is_estimate'>;
 
@@ -16,9 +17,11 @@ function longSize({ size, size_is_estimate }: Sized): string {
   return size_is_estimate ? `About ${spaced(size)}, estimated by the owner` : spaced(size);
 }
 
-/** The words that stand where a price would be. */
-export const priceWords = (ways: readonly Way[]) => (ways.includes('gift') ? 'Free' : 'Swap only');
-export const wayWords = (ways: readonly Way[]) => (ways.includes('gift') ? 'Give away' : 'Swap');
+/** The whole price, or the words that stand in its place. */
+export const priceWords = ({ ways, price }: Pick<Item, 'ways' | 'price'>) =>
+  price ? showMoney(price.total_cents) : ways.includes('gift') ? 'Free' : 'Swap only';
+const wayNames: Record<Way, string> = { sell: 'For sale', swap: 'Swap', gift: 'Give away' };
+export const wayWords = (ways: readonly Way[]) => ways.map((way) => wayNames[way]).join(', ');
 
 export function measurementWords(measurements: ItemMeasurements): string {
   const sides = (['width', 'length', 'sleeve'] as const).flatMap((side) => {
