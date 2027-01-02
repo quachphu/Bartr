@@ -13,7 +13,7 @@ import { PriceRow } from '@/components/price-row';
 import { ProblemBanner } from '@/components/problem-banner';
 import { Screen } from '@/components/screen';
 import { checkPayment, openPayment } from '@/lib/backend';
-import { isHeld, mainItem, momentWords, whenWords } from '@/lib/exchange-words';
+import { inSentence, isHeld, mainItem, whenWords } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { useIsDark } from '@/lib/look';
 import { showMoney } from '@/lib/money';
@@ -162,7 +162,7 @@ function PickupPayment({ exchange, loan }: LoanProps) {
           text="You have seen the item. Please confirm the payment and the card hold."
         />
       )}
-      {item && <ItemSummary item={item} text={`Return it by ${momentWords(loan.return_by)}`} />}
+      {item && <ItemSummary item={item} text={`Return it by ${inSentence(loan.return_by)}`} />}
       <View>
         <PriceRow
           label="Rental price"

@@ -11,10 +11,12 @@ type EmptyStateProps = {
   text: string;
   action?: string;
   onAction?: () => void;
+  /** A second, quiet way. */
+  more?: { label: string; onPress: () => void };
 };
 
 /** Says why nothing is here and what to do next. */
-export function EmptyState({ icon, title, text, action, onAction }: EmptyStateProps) {
+export function EmptyState({ icon, title, text, action, onAction, more }: EmptyStateProps) {
   return (
     <View style={styles.empty}>
       <Seal icon={icon} />
@@ -27,6 +29,7 @@ export function EmptyState({ icon, title, text, action, onAction }: EmptyStatePr
         </AppText>
       </View>
       {action && onAction && <Button label={action} onPress={onAction} />}
+      {more && <Button look="quiet" {...more} />}
     </View>
   );
 }

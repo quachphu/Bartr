@@ -8,7 +8,10 @@ export type Campus = {
   readonly email_endings: readonly string[];
 };
 export type PriceRule = { readonly percent_hundredths: number; readonly fixed_cents: number };
+type AppRule = { readonly oldest: string; readonly store_url: string | null };
 export type Start = {
+  /** The oldest version that may still be used. */
+  readonly apps: { readonly ios: AppRule; readonly android: AppRule };
   readonly switches: {
     readonly paid_deals: boolean;
     readonly borrowing: boolean;
@@ -33,6 +36,15 @@ export type Member = {
   readonly ai_allowed: boolean | null;
   /** Why our team paused the account. The student finishes what is open and starts nothing new. */
   readonly paused_why: string | null;
+  /** Documents that changed after the last "I agree". */
+  readonly new_policies: readonly NewPolicy[];
+};
+export type NewPolicy = {
+  readonly document: 'terms' | 'guidelines' | 'privacy';
+  readonly version: string;
+  /** A day, such as "2027-05-15". */
+  readonly valid_from: string | null;
+  readonly changes: readonly { readonly title: string; readonly text: string }[];
 };
 export type Me = { readonly state: 'new' } | Member;
 export type JoinDetails = {
@@ -647,6 +659,11 @@ export const getUsernameIdeas = (name: string) =>
   call<string[]>('username_ideas_v1', { p_name: name });
 export const join = (details: JoinDetails) => call<Me>('join_v1', { p_details: details });
 export const acceptPromises = () => call<Me>('accept_promises_v1');
+/** Exactly the versions that were on the screen. */
+export const agreeToPolicies = (policies: readonly NewPolicy[]) =>
+  call<Me>('agree_policies_v1', {
+    p_versions: Object.fromEntries(policies.map(({ document, version }) => [document, version])),
+  });
 export const getCampusPlaces = () => call<CampusPlace[]>('campus_places_v1');
 export const getPreferences = () => call<Preferences>('preferences_v1');
 export const savePreferences = (changes: Partial<Answers>) =>

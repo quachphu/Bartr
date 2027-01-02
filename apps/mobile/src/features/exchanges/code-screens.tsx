@@ -20,7 +20,7 @@ import { ProblemRow } from '@/components/problem-row';
 import { QrCode } from '@/components/qr-code';
 import { Screen } from '@/components/screen';
 import { codeOf, handOver, sendCodeOfOther, type Exchange } from '@/lib/backend';
-import { codeOfPicture, isHeld, pictureOfCode, whenWords } from '@/lib/exchange-words';
+import { codeOfPicture, isHeld, pictureOfCode, timerWords, whenWords } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { showMoney } from '@/lib/money';
 import { useCode, useExchangeAction } from '@/lib/queries';
@@ -189,7 +189,7 @@ function Code({ exchange, code, until, onNew }: CodeProps) {
         {`Or enter ${numbers}`}
       </AppText>
       <AppText kind="bodySm" color="textSecondary" style={styles.centered}>
-        {`New code in 0:${String(left).padStart(2, '0')}`}
+        {`New code in ${timerWords(left)}`}
       </AppText>
     </View>
   );

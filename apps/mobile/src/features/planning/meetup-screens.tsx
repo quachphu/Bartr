@@ -14,7 +14,7 @@ import { ProblemBanner } from '@/components/problem-banner';
 import { Screen } from '@/components/screen';
 import { ToExchange } from '@/components/to-exchange';
 import { agreePlan, type Exchange, type Plan } from '@/lib/backend';
-import { clockWords, dayAndMonth, momentWords, weekdayOf } from '@/lib/exchange-words';
+import { clockWords, dayAndMonth, inSentence, weekdayOf } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { useExchangeStep } from '@/lib/queries';
 import { addToCalendar, openMap, tellFriend } from '@/lib/share-meetup';
@@ -67,7 +67,7 @@ function MyIdea({ exchange, idea }: IdeaProps) {
       </Card>
       {plan && (
         <AppText kind="bodySm" color="textSecondary">
-          {`Until ${name} agrees, your old plan stays: ${momentWords(plan.starts_at)}, ${plan.place.name}.`}
+          {`Until ${name} agrees, your old plan stays: ${inSentence(plan.starts_at)}, ${plan.place.name}.`}
         </AppText>
       )}
       <LinkRow

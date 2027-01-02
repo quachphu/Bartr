@@ -124,3 +124,32 @@ tester.run('explain-disable', rules['explain-disable'], {
     bad('/* eslint-disable no-undef */\nfoo;'),
   ],
 });
+
+tester.run('main-button-first', rules['main-button-first'], {
+  valid: [
+    'const a = <><Button label="Go" /><Button look="secondary" label="Or" /><Button look="quiet" label="No" /></>;',
+    'const a = <><Button look="danger" label="Delete" /><Button look="quiet" label="Keep" /></>;',
+    'const a = <>{can && <Button label="Go" />}<Button look={can ? "quiet" : "primary"} label="No" /></>;',
+    'const a = open ? <Button look="secondary" label="Or" /> : <Button label="Done" />;',
+    'const a = <View><Button look="quiet" label="Add" /><Text /><Button label="Go" /></View>;',
+  ],
+  invalid: [
+    bad('const a = <><Button look="quiet" label="No" /><Button label="Go" /></>;'),
+    bad('const a = <><Button look="quiet" label="No" /><Button look="secondary" label="Or" /></>;'),
+    bad(
+      'const a = <>{x ? <Button look="secondary" label="A" /> : <Button look="quiet" label="B" />}<Button label="Go" /></>;',
+    ),
+    bad(
+      'const a = <><Button look={can ? "quiet" : "primary"} label="No" />{is && <Button look="secondary" label="Or" />}</>;',
+    ),
+  ],
+});
+
+tester.run('no-capital-inside', rules['no-capital-inside'], {
+  valid: [
+    'const a = `${momentWords(at)}. ${place}`;',
+    'const a = `Picked up. ${momentWords(at)}`;',
+    'const a = `Return it by ${inSentence(at)}`;',
+  ],
+  invalid: [bad('const a = `Return it by ${momentWords(at)}`;')],
+});

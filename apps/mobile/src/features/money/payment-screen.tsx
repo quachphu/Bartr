@@ -92,8 +92,8 @@ function UnderReview({ line: { cents, case_id, ...line } }: { line: SaleLine }) 
       onBack={goBack}
       footer={
         <>
-          <Button look="quiet" label="Go to my payments" onPress={payments} />
           <Button label="Explain my view" onPress={() => router.push(`/cases/${case_id ?? ''}`)} />
+          <Button look="quiet" label="Go to my payments" onPress={payments} />
         </>
       }
     >

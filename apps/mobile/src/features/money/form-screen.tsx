@@ -58,8 +58,8 @@ function FormProblem({ code, onTryAgain }: { code: string; onTryAgain: () => voi
       onBack={later}
       footer={
         <>
-          <Button look="quiet" label="Do it later" onPress={later} />
           <Button label="Try again" onPress={onTryAgain} />
+          <Button look="quiet" label="Do it later" onPress={later} />
         </>
       }
     >

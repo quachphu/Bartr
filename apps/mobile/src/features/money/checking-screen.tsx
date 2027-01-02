@@ -19,6 +19,7 @@ export function CheckingScreen({ since }: { since: string | null }) {
       onBack={goBack}
       footer={
         <>
+          <Button label="Go to Home" onPress={() => router.dismissTo('/home')} />
           {phase === 'days' ? (
             <Button
               look="secondary"
@@ -32,7 +33,6 @@ export function CheckingScreen({ since }: { since: string | null }) {
               onPress={() => router.push('/earnings/times')}
             />
           )}
-          <Button label="Go to Home" onPress={() => router.dismissTo('/home')} />
         </>
       }
     >

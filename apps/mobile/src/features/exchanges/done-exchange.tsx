@@ -55,14 +55,14 @@ export function DoneExchange({ exchange }: { exchange: Exchange }) {
               onPress={() => router.push(`/exchanges/rate?id=${id}`)}
             />
           )}
+          {is_owner && (
+            <Button look="secondary" label="List another item" onPress={() => enter('/list')} />
+          )}
           <Button
             look={exchange.review.can_write ? 'quiet' : 'primary'}
             label="Go to my exchanges"
             onPress={exchanges}
           />
-          {is_owner && (
-            <Button look="secondary" label="List another item" onPress={() => enter('/list')} />
-          )}
         </>
       }
     >

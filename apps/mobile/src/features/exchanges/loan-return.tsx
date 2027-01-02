@@ -16,7 +16,7 @@ import { Screen } from '@/components/screen';
 import { Timeline } from '@/components/timeline';
 import { finishReturn } from '@/lib/backend';
 import { enter } from '@/lib/enter';
-import { mainItem, momentWords } from '@/lib/exchange-words';
+import { inSentence, mainItem, momentWords, untilTime } from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { showMoney } from '@/lib/money';
 import { useExchangeStep } from '@/lib/queries';
@@ -31,7 +31,7 @@ export function InspectLoan({ exchange, loan }: LoanProps) {
   const { id, other } = exchange;
   const [asks, setAsks] = useState(false);
   const finish = useExchangeStep((accept: boolean) => finishReturn(id, accept));
-  const until = momentWords(loan.inspect_until ?? loan.returned_at ?? '');
+  const until = loan.inspect_until ?? loan.returned_at ?? '';
   const item = mainItem(exchange);
   const isLater = loan.inspects;
   return (
@@ -68,7 +68,7 @@ export function InspectLoan({ exchange, loan }: LoanProps) {
         }
         text={
           isLater
-            ? `Until ${until}. The card hold stays active.`
+            ? `${untilTime(until)}. The card hold stays active.`
             : 'Please compare it with the photos from the pickup.'
         }
       />
@@ -80,7 +80,7 @@ export function InspectLoan({ exchange, loan }: LoanProps) {
         <Banner
           tone="info"
           title="Not sure? Choose “Inspect later”"
-          text={`The card hold stays for 48 hours, until ${until}, and you can report damage.`}
+          text={`The card hold stays for 48 hours, until ${inSentence(until)}, and you can report damage.`}
         />
       )}
       <ExchangeMessage exchange={exchange} />
@@ -105,7 +105,7 @@ export function ReturnedLoan({ exchange, loan }: LoanProps) {
   const name = other.preferred_name;
   const item = mainItem(exchange);
   const value = showMoney(loan.value_cents);
-  const until = momentWords(loan.inspect_until ?? loan.returned_at ?? '');
+  const until = loan.inspect_until ?? loan.returned_at ?? '';
   return (
     <Screen onClose={exchanges} footer={<Button label="Go to my exchanges" onPress={exchanges} />}>
       <Heading
@@ -126,7 +126,7 @@ export function ReturnedLoan({ exchange, loan }: LoanProps) {
             text: momentWords(loan.returned_at ?? ''),
             state: 'done',
           },
-          { title: `${name} looks at the item`, text: `Until ${until}`, state: 'now' },
+          { title: `${name} looks at the item`, text: untilTime(until), state: 'now' },
           {
             title: `Your ${value} card hold ends`,
             text: 'Without a report, this happens by itself',

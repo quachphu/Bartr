@@ -36,7 +36,7 @@ language sql as $$
   ) || changes));
 $$;
 
-select plan(62);
+select plan(77);
 
 -- Start without the made-up settings of seed.sql. The rollback at the end brings them back.
 delete from app.price_rules;
@@ -108,7 +108,7 @@ select is(pg_temp.join('a0000000-0000-4000-8000-000000000005'), '"not_a_school_e
 select is((select count(*) from app.students), 0::bigint, 'nothing was saved by the refused tries');
 
 select is(pg_temp.join('a0000000-0000-4000-8000-000000000001', '{"preferred_name": "  May  ", "news": true}'),
-  '{"state": "promises", "preferred_name": "May", "username": "maya.wears", "campus": "Example", "news": true, "ai_allowed": null, "paused_why": null}', 'a student joins');
+  '{"state": "promises", "preferred_name": "May", "username": "maya.wears", "campus": "Example", "news": true, "ai_allowed": null, "paused_why": null, "new_policies": []}', 'a student joins');
 select is(pg_temp.join('a0000000-0000-4000-8000-000000000001', '{"username": "other.name"}') ->> 'username', 'maya.wears', 'sending it twice changes nothing');
 select is((select count(*) from app.agreements where student_id = 'a0000000-0000-4000-8000-000000000001'), 3::bigint, 'each agreement is saved once');
 select is(pg_temp.join('a0000000-0000-4000-8000-000000000002', '{"username": "Maya.Wears"}'), '"username_taken"', 'two students cannot have the same username');
@@ -129,6 +129,34 @@ select is(pg_temp.ask(null, $$api.username_state_v1('maya.wears')$$), '"42501"',
 select is(jsonb_array_length(pg_temp.ask('a0000000-0000-4000-8000-000000000006', $$api.username_ideas_v1('Maya')$$)), 3, 'three free ideas');
 select ok(not pg_temp.ask('a0000000-0000-4000-8000-000000000006', $$api.username_ideas_v1('Maya')$$) ? 'maya.wears', 'an idea is never taken');
 select is(jsonb_array_length(pg_temp.ask('a0000000-0000-4000-8000-000000000006', $$api.username_ideas_v1('明')$$)), 3, 'a name in another alphabet also gets ideas');
+
+-- The app can ask for an update, and a new document is shown once ---------------------------------------
+
+select is(pg_temp.ask(null, 'api.start_v1()') #> '{apps,ios}', '{"oldest": "0.0.0", "store_url": null}', 'every version may work until a person changes it');
+update app.app_versions set oldest = '1.2.0', store_url = 'https://apps.example/bartr' where platform = 'android';
+select is(pg_temp.ask(null, 'api.start_v1()') #> '{apps,android}', '{"oldest": "1.2.0", "store_url": "https://apps.example/bartr"}', 'the app knows its oldest version and its store');
+select throws_ok($$ update app.app_versions set oldest = 'new' $$, '23514', null, 'a version is three numbers');
+
+select is(pg_temp.ask('a0000000-0000-4000-8000-000000000001', 'api.me_v1()') -> 'new_policies', '[]', 'a student who agreed has nothing to read');
+insert into app.policy_versions (document, version, published_at, valid_from, changes) values
+  ('terms', '2', now() + interval '1 minute', '2027-05-01', '[{"title": "Loans", "text": "Loans last up to 72 hours"}]');
+select is(pg_temp.ask('a0000000-0000-4000-8000-000000000001', 'api.me_v1()') -> 'new_policies', '[]', 'a document that is not published yet is not shown');
+update app.agreements set agreed_at = agreed_at - interval '3 days';
+update app.policy_versions set published_at = now() - interval '3 days' where version = '1';
+update app.policy_versions set published_at = now() - interval '2 days' where version = '2';
+insert into app.policy_versions (document, version, published_at, valid_from, changes) values
+  ('terms', '3', now() - interval '1 day', '2027-05-15', '[{"title": "Privacy", "text": "A clearer list"}]');
+select is(pg_temp.ask('a0000000-0000-4000-8000-000000000001', 'api.me_v1()') #>> '{new_policies,0,version}', '3', 'the student sees the newest version');
+select is(pg_temp.ask('a0000000-0000-4000-8000-000000000001', 'api.me_v1()') #>> '{new_policies,0,valid_from}', '2027-05-15', 'and since when it is valid');
+select is(pg_temp.ask('a0000000-0000-4000-8000-000000000001', 'api.me_v1()') #> '{new_policies,0,changes}',
+  '[{"title": "Loans", "text": "Loans last up to 72 hours"}, {"title": "Privacy", "text": "A clearer list"}]', 'with the changes of a version that the student missed');
+select is(jsonb_array_length(pg_temp.ask('a0000000-0000-4000-8000-000000000001', 'api.me_v1()') -> 'new_policies'), 1, 'only the document that changed');
+select is(pg_temp.ask('a0000000-0000-4000-8000-000000000001', $$api.agree_policies_v1('{"terms": "2"}')$$), '"policies_changed"', 'an older text is not an agreement');
+select is(pg_temp.ask('a0000000-0000-4000-8000-000000000001', $$api.agree_policies_v1('{"terms": "3"}')$$) -> 'new_policies', '[]', 'the student agrees');
+select is(pg_temp.ask('a0000000-0000-4000-8000-000000000001', $$api.agree_policies_v1('{"terms": "3"}')$$) -> 'new_policies', '[]', 'two taps are one agreement');
+select is((select count(*)::int from app.agreements where version = '3'), 1, 'and it is saved once, for this student only');
+select is(pg_temp.ask(null, $$api.agree_policies_v1('{"terms": "3"}')$$), '"42501"', 'a guest cannot agree');
+select throws_ok($$ insert into app.policy_versions (document, version, changes) values ('terms', '4', '{"title": "x"}') $$, '23514', null, 'the changes are a list');
 
 -- Preferences.
 select is(pg_temp.ask('a0000000-0000-4000-8000-000000000001', 'api.campus_places_v1()') #>> '{0,name}', 'Library', 'a student sees the places of the own campus');

@@ -53,7 +53,7 @@ export const hourWords = (hour: number) =>
 export const longDayWords = (day: string) =>
   dateOf(day).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 /** "April 16" */
-const shortDayWords = (day: string) =>
+export const shortDayWords = (day: string) =>
   dateOf(day).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
 /** "April 16 to 18" */
 export function rangeWords(first: string, last: string): string {

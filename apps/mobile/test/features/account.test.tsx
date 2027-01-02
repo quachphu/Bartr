@@ -1,10 +1,10 @@
 import { act, render, screen, userEvent } from '@testing-library/react-native';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import type { ReactNode } from 'react';
 
 import { AccountDraftProvider } from '@/features/account/account-draft';
-import { AgeScreen } from '@/features/account/age-screen';
+import { AgeScreen, NotYetScreen } from '@/features/account/age-screen';
 import { AgreeScreen } from '@/features/account/agree-screen';
 import { JoinCodeScreen, LogInCodeScreen } from '@/features/account/code-screens';
 import { EmailScreen } from '@/features/account/email-screen';
@@ -13,6 +13,7 @@ import { UsernameScreen } from '@/features/account/username-screen';
 import * as backend from '@/lib/backend';
 import { createQueryClient } from '@/lib/queries';
 import * as signIn from '@/lib/sign-in';
+import { askStoreAge } from '@/lib/store-age';
 
 jest.mock('@/lib/supabase', () => ({ supabase: {} }));
 jest.mock('expo-router', () => ({
@@ -24,7 +25,9 @@ jest.mock('expo-router', () => ({
     canGoBack: () => true,
     canDismiss: () => true,
   },
+  useLocalSearchParams: jest.fn(() => ({})),
 }));
+jest.mock('@/lib/store-age', () => ({ askStoreAge: jest.fn(async () => 'unknown') }));
 jest.mock('@/lib/sign-in', () => ({
   codeLifeMs: 600_000,
   sendCode: jest.fn(async () => undefined),
@@ -41,6 +44,10 @@ jest.mock('@/lib/backend', () => ({
 }));
 
 const start: backend.Start = {
+  apps: {
+    ios: { oldest: '0.0.0', store_url: null },
+    android: { oldest: '0.0.0', store_url: null },
+  },
   switches: { paid_deals: false, borrowing: false, new_sellers: false, ai_drafts: false },
   prices: null,
   policies: { terms: '3', guidelines: '2', privacy: '5' },
@@ -76,6 +83,22 @@ test('the age question needs an answer, and each answer has its own way', async 
   await press('Continue');
   expect(router.push).toHaveBeenLastCalledWith('/join/email');
 });
+
+test.each(['under', 'verify'] as const)(
+  'the store says "%s", and no account begins',
+  async (age) => {
+    jest.mocked(askStoreAge).mockResolvedValueOnce(age);
+    await show(<AgeScreen />);
+    await user.press(screen.getByRole('radio', { name: 'I am 18 or older' }));
+    await press('Continue');
+    expect(router.push).toHaveBeenLastCalledWith(`/join/not-yet?store=${age}`);
+
+    jest.mocked(useLocalSearchParams).mockReturnValueOnce({ store: age });
+    await show(<NotYetScreen />);
+    expect(screen.getByText(/We have not saved any information about you/)).toBeVisible();
+    expect(screen.queryByText('Thank you for your honesty')).toBeNull();
+  },
+);
 
 test('a personal email is explained and no code is sent', async () => {
   await show(<EmailScreen purpose="join" />);
