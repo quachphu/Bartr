@@ -15,12 +15,24 @@ const words: Record<MoneyLine['state'], string> = {
   paid: 'Paid',
   sending: 'On its way',
   returned: 'Returned',
+  dispute: 'Bank review',
+  done: 'Started',
+  settled: 'Complete',
+  open: 'Still open',
 };
-export const stateWords = ({ kind, state }: MoneyLine) =>
-  kind === 'withdrawal' && state === 'paid' ? 'Sent' : words[state];
+export function stateWords({ kind, state }: MoneyLine) {
+  if (kind === 'withdrawal' && state === 'paid') return 'Sent';
+  // Stripe sent the refund. Only the bank knows when it arrives.
+  if (kind === 'refund' && state === 'sending') return 'Started';
+  if (kind === 'back' && state === 'done') return 'Taken back';
+  return words[state];
+}
 
-export const titleOf = (line: MoneyLine) =>
-  line.kind === 'withdrawal' ? 'Withdrawal to your bank' : line.title;
+export function titleOf(line: MoneyLine) {
+  if (line.kind === 'withdrawal') return 'Withdrawal to your bank';
+  if (line.kind === 'refund') return `Refund: ${line.title}`;
+  return line.kind === 'back' ? `Back to the buyer: ${line.title}` : line.title;
+}
 
 export const shortDate = (moment: string) =>
   new Date(moment).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -32,6 +44,20 @@ type Step = { title: string; text: string; state: 'done' | 'now' | 'next' };
 /** The way of one sale from the buyer to the earnings of the seller. */
 export function saleSteps(line: SaleLine, now = Date.now()): Step[] {
   const { state, began_at, confirmed_at, report_until, ready_at } = line;
+  if (state === 'returned') {
+    return [
+      {
+        title: `${line.name ?? 'The buyer'} confirmed the payment`,
+        text: longDate(began_at),
+        state: 'done',
+      },
+      {
+        title: 'The amount went back to the buyer',
+        text: 'Nothing was taken from your other earnings',
+        state: 'done',
+      },
+    ];
+  }
   const canReport = report_until !== null && new Date(report_until).getTime() > now;
   const isAhead = ready_at !== null && new Date(ready_at).getTime() > now;
   return [

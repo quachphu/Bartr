@@ -17,18 +17,22 @@ import { showMoney } from '@/lib/money';
 import { amountWords, saleSteps } from '@/lib/payment-words';
 
 import { MoneyGate } from './money-gate';
+import { BankReview, PartTaken, RefundDetails } from './refund-details';
 import { WithdrawalDetails } from './withdrawal-details';
 
 const title = 'Payment';
 const payments = () => router.dismissTo('/payments');
 
-/** Figma 15.02, 15.04, 15.05 and 15.33. A withdrawal has its own look. */
+/** Figma 15.02, 15.04, 15.05 and 15.33. A withdrawal and money that goes back have their own look. */
 export const PaymentScreen = ({ id }: { id: string }) => (
   <MoneyGate title={title}>
     {({ lines }) => {
       const line = lines.find((one) => one.id === id);
       if (line?.kind === 'withdrawal') return <WithdrawalDetails line={line} />;
+      if (line?.kind === 'refund') return <RefundDetails line={line} />;
+      if (line?.kind === 'back') return <PartTaken line={line} />;
       if (line?.kind !== 'sold') return <Unknown />;
+      if (line.dispute) return <BankReview line={line} dispute={line.dispute} />;
       return line.state === 'review' ? <UnderReview line={line} /> : <Sold line={line} />;
     }}
   </MoneyGate>
@@ -53,7 +57,8 @@ function Sold({ line }: { line: SaleLine }) {
     <Screen title={title} onBack={goBack}>
       <View>
         <AppText kind="display" heading>
-          {amountWords(cents)}
+          {/* No plus: the seller did not keep it. */}
+          {state === 'returned' ? showMoney(cents) : amountWords(cents)}
         </AppText>
         <AppText kind="bodySm" color="textSecondary">
           {`${line.title}, sold to ${name ?? 'a student'}`}

@@ -34,7 +34,9 @@ const setupWords: Record<EarningsSetup['state'], string> = {
 function Payments({ money }: { money: Money }) {
   const { ready_cents, soon_cents, holds_cents, setup, lines } = money;
   const isSelling = useStart().data?.switches.new_sellers === true;
-  const next = lines.find(({ kind, state }) => kind === 'sold' && state !== 'ready');
+  const next = lines.find(
+    ({ kind, state }) => kind === 'sold' && state !== 'ready' && state !== 'returned',
+  );
   return (
     <Screen
       title="Payments"
@@ -57,7 +59,7 @@ function Payments({ money }: { money: Money }) {
           <LinkRow
             icon="clock"
             title="Not ready yet"
-            detail="About 2 business days after a sale"
+            detail={next.state === 'soon' ? 'About 2 business days after a sale' : stateWords(next)}
             value={showMoney(soon_cents)}
             onPress={() => router.push(`/payments/${next.id}`)}
           />

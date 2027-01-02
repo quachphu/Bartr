@@ -133,6 +133,10 @@ function practicePayments() {
   let bank = 'pays';
   /** @type {Map<string, {id: string, status: string, arrival_date: number, failure_code: string | null}>} */
   const payouts = new Map();
+  /** @type {Map<string, {id: string, status: string, metadata: object, failure_reason: string | null}>} */
+  const refunds = new Map();
+  /** @type {Map<string, {id: string, payment_intent: string, [fact: string]: unknown}>} */
+  const disputes = new Map();
   const named = (kind, key) => `${kind}_${key.replace(/\W/g, '')}`;
   const inDays = (days) => Math.floor(Date.now() / 1000) + days * 24 * hour;
   const week = 7 * 24 * hour;
@@ -177,6 +181,20 @@ function practicePayments() {
           id: named('trr', idempotencyKey),
         }),
       },
+      refunds: {
+        create: async ({ metadata }, { idempotencyKey }) => {
+          const id = named('re', idempotencyKey);
+          const begun = { id, status: 'pending', metadata, failure_reason: null };
+          refunds.set(id, refunds.get(id) ?? begun);
+          return refunds.get(id);
+        },
+        retrieve: async (id) => {
+          const [status, failure_reason] =
+            bank === 'pays' ? ['succeeded', null] : ['failed', 'expired_or_canceled_card'];
+          return Object.assign(refunds.get(id) ?? {}, { status, failure_reason });
+        },
+      },
+      disputes: { retrieve: async (id) => disputes.get(id) },
       payouts: {
         create: async (_details, { idempotencyKey }) => {
           const id = named('po', idempotencyKey);
@@ -203,6 +221,23 @@ function practicePayments() {
     },
     card: (/** @type {typeof card} */ what) => void (card = what),
     bank: (/** @type {typeof bank} */ what) => void (bank = what),
+    /** The bank of the newest buyer asks for the money back, and decides later. Returns the id. */
+    dispute(/** @type {'needs_response' | 'under_review' | 'won' | 'lost'} */ status) {
+      const paid = [...all.values()].filter((one) => one.status === 'succeeded').at(-1);
+      if (!paid) throw new Error('Nobody paid yet');
+      const id = named('dp', paid.id.replace('pi_practice_', ''));
+      const taken = [{ amount: -paid.amount, fee: 1500 }];
+      const back = [{ amount: paid.amount, fee: 0 }];
+      disputes.set(id, {
+        id,
+        payment_intent: paid.id,
+        status,
+        reason: 'product_not_received',
+        evidence_details: { due_by: inDays(9) },
+        balance_transactions: status === 'won' ? [...taken, ...back] : taken,
+      });
+      return id;
+    },
     endHolds() {
       for (const payment of all.values()) {
         if (payment.status === 'requires_capture') payment.status = 'canceled';
@@ -570,6 +605,16 @@ export async function startBackend({
       accounts: stripe.accounts,
       card: payments.card,
       bank: payments.bank,
+      dispute: async (/** @type {Parameters<typeof payments.dispute>[0]} */ status) => {
+        const dispute = payments.dispute(status);
+        await ask('record_stripe_event_v1', {
+          p_id: `evt_${crypto.randomUUID()}`,
+          p_type: 'charge.dispute.updated',
+          p_object_id: dispute,
+          p_created_at: new Date(),
+          p_livemode: false,
+        });
+      },
       changeBank: stripe.changeBank,
       endHolds: payments.endHolds,
     },
@@ -591,6 +636,8 @@ export async function startBackend({
             ask('finish_job_v1', { p_id: id, p_try: attempt, p_problem: problem }),
           work: {
             ...tasks(payments.stripe, ask),
+            // The practice Stripe keeps no balance. tools/stripe/test-refunds.mjs compares with the real one.
+            compare: async () => undefined,
             read_seller: async ({ account = '' }) =>
               saveAccountFacts(account, factsOf(stripe.read(account)), new Date()),
           },
