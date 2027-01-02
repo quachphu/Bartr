@@ -7,11 +7,11 @@ import { ConfirmDialog } from '@/components/confirm-dialog';
 import { ExchangeGate } from '@/components/exchange-gate';
 import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
-import { HelpRow } from '@/components/help-row';
 import { ItemSummary, TwoItems } from '@/components/item-sides';
 import { LinkRow } from '@/components/list-row';
 import { PersonRow } from '@/components/person-row';
 import { ProblemBanner } from '@/components/problem-banner';
+import { ProblemRow } from '@/components/problem-row';
 import { Screen } from '@/components/screen';
 import { Timeline } from '@/components/timeline';
 import { cancelExchange, type Exchange } from '@/lib/backend';
@@ -68,8 +68,7 @@ function agreedWords({ kind, is_owner, other }: Exchange) {
 
 /** Figma 8.02, 9.06, 9.22, 12.05 and 12.21: everything before the day of the meetup. */
 function AgreedExchange({ exchange }: { exchange: Exchange }) {
-  const { id, number, kind, is_owner, other, gives, receives, created_at, plan, idea, me } =
-    exchange;
+  const { id, kind, is_owner, other, gives, receives, created_at, plan, idea, me } = exchange;
   const name = other.preferred_name;
   const words = agreedWords(exchange);
   const item = mainItem(exchange);
@@ -124,7 +123,7 @@ function AgreedExchange({ exchange }: { exchange: Exchange }) {
       <PersonRow person={other} />
       <ExchangeMessage exchange={exchange} />
       <Options exchange={exchange} isGiftForMe={kind === 'gift' && !is_owner} />
-      <HelpRow subject={`Exchange ${String(number)}`} />
+      <ProblemRow exchange={id} />
     </Screen>
   );
 }

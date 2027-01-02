@@ -1,5 +1,8 @@
 import { Linking } from 'react-native';
 
+/** What we promise everywhere. Change it only together with the people who answer. */
+export const answerTime = 'usually within 2 days';
+
 export const contactEmail = 'contact@bartrinc.com';
 
 /** Opens the student's own mail app. Nothing is sent before the student presses send there. */

@@ -16,7 +16,7 @@ import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { confirmPhotos, type Exchange, type ExchangePhoto, type ItemCard } from '@/lib/backend';
-import { photographItem } from '@/lib/exchange-photo';
+import { photographItem } from '@/lib/private-photo';
 import { goBack } from '@/lib/go-back';
 import { useExchangePhotos, useExchangeStep } from '@/lib/queries';
 

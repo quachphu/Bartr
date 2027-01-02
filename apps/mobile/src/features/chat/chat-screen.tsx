@@ -1,12 +1,11 @@
 import { radius, space } from '@bartr/design-tokens';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Banner } from '@/components/banner';
 import { EmptyState } from '@/components/empty-state';
-import { HelpRow } from '@/components/help-row';
 import { Icon } from '@/components/icon';
 import { IconButton } from '@/components/icon-button';
 import { LinkRow } from '@/components/list-row';
@@ -231,21 +230,29 @@ function Bubble({ body, isMine, detail, onAgain }: BubbleProps) {
 
 /** Figma 13.04. */
 type OptionsProps = { chat: Chat; visible: boolean; onClose: () => void };
-function Options({ chat: { other }, visible, onClose }: OptionsProps) {
+function Options({ chat: { id, other, exchange_id }, visible, onClose }: OptionsProps) {
   const { preferred_name: name, username } = other;
-  const open = (place: 'profile' | 'block') => {
+  const go = (place: Href) => {
     onClose();
-    router.push(
-      place === 'profile'
-        ? `/students/${username ?? ''}`
-        : `/students/block?username=${username ?? ''}`,
-    );
+    router.push(place);
   };
   return (
     <Sheet visible={visible} title={`Chat with ${name}`} onClose={onClose}>
-      <LinkRow icon="user" title="View profile" onPress={() => open('profile')} />
-      <HelpRow title="Get help with this exchange" subject="A question about a chat" />
-      <LinkRow danger icon="block" title={`Block ${name}`} onPress={() => open('block')} />
+      <LinkRow icon="user" title="View profile" onPress={() => go(`/students/${username ?? ''}`)} />
+      {exchange_id && (
+        <LinkRow
+          icon="help"
+          title="Get help with this exchange"
+          onPress={() => go(`/exchanges/problem?id=${exchange_id}`)}
+        />
+      )}
+      <LinkRow icon="flag" title="Report a message" onPress={() => go(`/report?chat=${id}`)} />
+      <LinkRow
+        danger
+        icon="block"
+        title={`Block ${name}`}
+        onPress={() => go(`/students/block?username=${username ?? ''}`)}
+      />
     </Sheet>
   );
 }

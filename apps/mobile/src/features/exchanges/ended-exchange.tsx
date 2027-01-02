@@ -3,8 +3,8 @@ import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { ExchangeMessage } from '@/components/exchange-message';
 import { Heading } from '@/components/heading';
-import { HelpRow } from '@/components/help-row';
 import { ProblemBanner } from '@/components/problem-banner';
+import { ProblemRow } from '@/components/problem-row';
 import { Screen } from '@/components/screen';
 import { Timeline } from '@/components/timeline';
 import { pauseItem, type Exchange } from '@/lib/backend';
@@ -49,7 +49,7 @@ function wordsOf({ kind, other, is_owner, end }: Exchange) {
 
 /** Figma 8.17, 8.23, 9.35 and 12.31. */
 export function EndedExchange({ exchange }: { exchange: Exchange }) {
-  const { number, other, gives, end } = exchange;
+  const { id, other, gives, end } = exchange;
   const words = wordsOf(exchange);
   const isUnsafe = end?.by_me === true && end.kind === 'unsafe';
   const exchanges = () => enter('/exchanges');
@@ -106,15 +106,15 @@ export function EndedExchange({ exchange }: { exchange: Exchange }) {
               },
             ]}
           />
-          <HelpRow title="Tell us what happened" subject={`Exchange ${String(number)}`} />
+          <ProblemRow isUnsafe title="Tell us what happened" exchange={id} />
           <AppText kind="bodySm" color="textSecondary">
-            Please write to us when you are ready. The support office on campus can also help you
+            Please tell us when you are ready. The support office on campus can also help you
             confidentially.
           </AppText>
         </>
       )}
       {!isUnsafe && <ExchangeMessage exchange={exchange} />}
-      {!isUnsafe && <HelpRow subject={`Exchange ${String(number)}`} />}
+      {!isUnsafe && <ProblemRow exchange={id} />}
     </Screen>
   );
 }

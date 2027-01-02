@@ -101,11 +101,26 @@ Also by a person, after the migrations. Selling and lending stay off, because th
 4. Test 100 real photos on staging. Then switch on `ai_drafts` in `app.feature_flags`. While it is off, the app never mentions AI.
 5. Look at the numbers in `app.limits`. They are proposals: 100 photos and 20 AI drafts for a student per day, 500 AI
    drafts for all students together, 30 offers per day, 48 hours to answer a swap offer, 7 days to meet, 15 minutes to wait
-   for somebody, and 2 changes of an agreed plan, 30 new chats and 500 messages per day, and 7 days for a review. The app says 48 hours, 15 minutes, "twice" and 7 days in its texts, so change
+   for somebody, and 2 changes of an agreed plan, 30 new chats and 500 messages per day, 7 days for a review, 10 messages to our team per day,
+   100 reports of all guests together, 3 reports that hide an item, and 48 hours to answer a report. The app says 48 hours, 15 minutes, "twice" and 7 days in its texts, so change
    both together.
 6. Ask the campus police for the right phone number and save it in `app.campuses.police_phone`. While it is empty, the
    app shows only 911.
 7. Fill `app.refused_words` with words that must never be in a message or a review, in lower case. The list is not in Git.
+
+## Answering students, until the staff tool exists
+
+Every report, question and request is in one table. A person opens the SQL editor of the database **every day**:
+
+| What                                     | Command                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------- |
+| See everything that waits, urgent first  | `select * from app.cases_waiting();`                                            |
+| Answer. The student reads the last text  | `select app.decide(1001, true, 'Thank you. We removed the item.');`             |
+| Show an item again after a report        | `select app.show_item('the number of the item');`                               |
+| Pause a student, with a reason they read | `select app.pause_student('maya.wears', 'You did not arrive at two meetups.');` |
+| Open the account again                   | `select app.resume_student('maya.wears');`                                      |
+
+Private images (`I-…`) come first. The law gives us 48 hours to remove them.
 
 ## The website
 

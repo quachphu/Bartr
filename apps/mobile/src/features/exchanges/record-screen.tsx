@@ -4,9 +4,9 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { ExchangeGate } from '@/components/exchange-gate';
 import { Heading } from '@/components/heading';
-import { HelpRow } from '@/components/help-row';
 import { ItemSummary, TwoItems } from '@/components/item-sides';
 import { Photo } from '@/components/photo';
+import { ProblemRow } from '@/components/problem-row';
 import { Screen } from '@/components/screen';
 import { Timeline, type TimelineStep } from '@/components/timeline';
 import type { Exchange } from '@/lib/backend';
@@ -74,7 +74,7 @@ function Record({ exchange }: { exchange: Exchange }) {
       <AppText kind="bodySm" color="textSecondary">
         Our team uses this record only if one of you asks for help.
       </AppText>
-      <HelpRow title="Get help with this exchange" subject={`Exchange ${numberWords(exchange)}`} />
+      <ProblemRow title="Get help with this exchange" exchange={exchange.id} />
     </Screen>
   );
 }

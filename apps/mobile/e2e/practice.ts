@@ -5,7 +5,13 @@ import { createClient } from '@supabase/supabase-js';
 import { backendAddress } from './addresses';
 import { photoFile } from './photo-file.mjs';
 
-type Backend = { url: string; codes: Map<string, string>; close: () => Promise<void> };
+type Backend = {
+  url: string;
+  codes: Map<string, string>;
+  /** What a person of our team does in the database. */
+  team: (sql: string, values?: unknown[]) => Promise<void>;
+  close: () => Promise<void>;
+};
 
 async function openBackend(everything: boolean, aiAnswer?: object) {
   const { startBackend } = await import('../../../tools/dev/backend.mjs');

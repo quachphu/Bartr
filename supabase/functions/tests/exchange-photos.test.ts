@@ -18,7 +18,10 @@ function setup(changes: Partial<Parameters<typeof handleExchangePhoto>[1]> = {})
   const handle = (request: Request) =>
     handleExchangePhoto(request, {
       studentOf: async () => 'maya',
-      newPhoto: async (...who) => (log.push(`new ${who.join(' ')}`), 'photo-1'),
+      newPhoto: async (student, place) => (
+        log.push(`new ${[student, ...Object.values(place)].join(' ')}`),
+        'photo-1'
+      ),
       store: async (photo, bytes) => void files.set(photo, bytes),
       photoStored: async (photo) => void log.push(`stored ${photo}`),
       photos: async () => [{ id: 'photo-1', item_id: item, is_mine: true, taken_at: 'now' }],
@@ -38,6 +41,16 @@ test('a photo of the handoff is cleaned and stored for one item of one exchange'
   assert.deepEqual(await response.json(), { id: 'photo-1' });
   assert.deepEqual(log, [`new maya ${exchange} ${item}`, 'stored photo-1']);
   assert.ok(!asText(files.get('photo-1')!).includes(secret));
+});
+
+test('a photo for our team belongs to a case', async () => {
+  const { log, handle } = setup();
+  await handle(photoOf(`case=${exchange}`));
+  assert.deepEqual(log, [`new maya ${exchange}`, 'stored photo-1']);
+  const asked: object[] = [];
+  const { handle: show } = setup({ photos: async (_, place) => (asked.push(place), []) });
+  await show(look(JSON.stringify({ case: exchange })));
+  assert.deepEqual(asked, [{ case: exchange }]);
 });
 
 test('the two students see the photos through links that end soon', async () => {

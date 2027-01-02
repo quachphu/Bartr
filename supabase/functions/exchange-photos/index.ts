@@ -8,15 +8,19 @@ const linkLifeSeconds = 600;
 Deno.serve((request) =>
   handleExchangePhoto(request, {
     studentOf,
-    newPhoto: (student, exchange, item) =>
-      ask<string>('new_exchange_photo_v1', {
-        p_student: student,
-        p_exchange: exchange,
-        p_item: item,
-      }),
+    newPhoto: (student, place) =>
+      'case' in place
+        ? ask<string>('new_case_photo_v1', { p_student: student, p_case: place.case })
+        : ask<string>('new_exchange_photo_v1', {
+            p_student: student,
+            p_exchange: place.exchange,
+            p_item: place.item,
+          }),
     photoStored: (photo) => ask('exchange_photo_stored_v1', { p_photo: photo }),
-    photos: (student, exchange) =>
-      ask('exchange_photos_v1', { p_student: student, p_exchange: exchange }),
+    photos: (student, place) =>
+      'case' in place
+        ? ask('case_photos_v1', { p_student: student, p_case: place.case })
+        : ask('exchange_photos_v1', { p_student: student, p_exchange: place.exchange }),
     store: async (photo, bytes) => {
       const { error } = await files.upload(fileOf(photo), bytes, { contentType: 'image/jpeg' });
       if (error) throw error;

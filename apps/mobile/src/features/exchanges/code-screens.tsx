@@ -14,9 +14,9 @@ import { CodeField, codeLength } from '@/components/code-field';
 import { EmptyState } from '@/components/empty-state';
 import { ExchangeGate } from '@/components/exchange-gate';
 import { Heading } from '@/components/heading';
-import { HelpRow } from '@/components/help-row';
 import { IconButton } from '@/components/icon-button';
 import { ProblemBanner } from '@/components/problem-banner';
+import { ProblemRow } from '@/components/problem-row';
 import { QrCode } from '@/components/qr-code';
 import { Screen } from '@/components/screen';
 import { codeOf, sendCodeOfOther, type Exchange } from '@/lib/backend';
@@ -56,7 +56,7 @@ export function ShowCodeScreen({ id }: { id: string }) {
 }
 
 function ShowCode({ exchange }: { exchange: Exchange }) {
-  const { id, number, other, receives, them } = exchange;
+  const { id, other, receives, them } = exchange;
   const code = useCode(id);
   const name = other.preferred_name;
   const isReady = exchange.gives.length === 0 || them?.checked_at;
@@ -103,7 +103,7 @@ function ShowCode({ exchange }: { exchange: Exchange }) {
         title="This code can be used once"
         text="It changes every minute, so a screenshot does not work."
       />
-      <HelpRow title="Report a problem" subject={`Exchange ${String(number)}`} />
+      <ProblemRow title="Report a problem" exchange={id} />
     </Screen>
   );
 }
