@@ -12,7 +12,7 @@ import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
 import { TeamRow } from '@/components/team-row';
 import type { EarningsSetup, Member } from '@/lib/backend';
-import { useEarnings, useMe, useStart } from '@/lib/queries';
+import { useEarnings, useMe, useMoney, useStart } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 
 /**
@@ -129,15 +129,25 @@ const earningsWords: Record<EarningsSetup['state'], string> = {
   not_available: 'Not available for you yet',
 };
 
-/** Only while selling is switched on, so the first version shows nothing that does not work. */
+/**
+ * Only while selling is switched on, so the first version shows nothing that does not work. Who has earnings
+ * still finds them after the switch is off.
+ */
 function Payments() {
   const isOpen = useStart().data?.switches.new_sellers === true;
   const state = useEarnings(isOpen).data?.state;
-  if (!isOpen) return null;
+  const hasMoney = (useMoney().data?.lines.length ?? 0) > 0;
+  if (!isOpen && !hasMoney) return null;
   return (
     <Group title="Payments">
       <LinkRow
         icon="card"
+        title="Payments"
+        detail="What you earned and what you paid"
+        onPress={() => router.push('/payments')}
+      />
+      <LinkRow
+        icon="building"
         title="Earnings setup"
         detail={state && earningsWords[state]}
         onPress={() => router.push('/earnings')}

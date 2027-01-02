@@ -5,7 +5,7 @@ import { createClient } from '@supabase/supabase-js';
 import { backendAddress } from './addresses';
 import { photoFile } from './photo-file.mjs';
 
-type Backend = {
+export type Backend = {
   url: string;
   codes: Map<string, string>;
   /** What a person of our team does in the database. */
@@ -18,6 +18,10 @@ type Backend = {
     accounts: () => number;
     /** What the card of a buyer answers, and Stripe with it. */
     card: (what: 'good' | 'refused' | 'away') => void;
+    /** What the bank of a seller does with a withdrawal. */
+    bank: (what: 'pays' | 'returns') => void;
+    /** The student adds another bank account on the page of Stripe. */
+    changeBank: (last4: string) => void;
     /** A bank ends its holds after some days. */
     endHolds: () => void;
   };

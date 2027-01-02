@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Banner } from '@/components/banner';
@@ -6,16 +7,18 @@ import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
 import { Heading } from '@/components/heading';
 import { InfoRow } from '@/components/info-row';
+import { LinkRow } from '@/components/list-row';
 import { Screen } from '@/components/screen';
 import type { EarningsSetup } from '@/lib/backend';
 import { useDraft } from '@/lib/draft-store';
 import { goBack } from '@/lib/go-back';
 import { missingDetails, missingWay } from '@/lib/item-draft';
-import { useAccount, useStart } from '@/lib/queries';
+import { useAccount, useMoneyAndBank, useStart } from '@/lib/queries';
 
 import { CheckingScreen } from './checking-screen';
 import { EarningsGate, title } from './earnings-gate';
 import { questionWords } from './question-words';
+import { StripePageButton } from './stripe-page-button';
 
 const openForm = () => router.push('/earnings/form');
 const contact = () => router.push('/help/contact');
@@ -109,6 +112,7 @@ function NotFinished() {
 /** Figma 15.26. */
 function Ready() {
   const account = useAccount().data;
+  const bank = useMoneyAndBank().data?.bank;
   return (
     <Screen title={title} onBack={goBack} footer={<NextItem />}>
       <Heading title="Ready to earn" text="Stripe can pay you. Nothing is missing." />
@@ -121,9 +125,21 @@ function Ready() {
       )}
       <InfoRow
         icon="building"
-        title="Bank account"
+        title={bank ? `${bank.name}, ending ${bank.last4}` : 'Bank account'}
         text="Stripe stores your bank account. BARTR never sees the full number or your bank password."
       />
+      <View>
+        <LinkRow icon="card" title="Go to my payments" onPress={() => router.push('/payments')} />
+        <LinkRow
+          icon="info"
+          title="How earnings work"
+          onPress={() => router.push('/payments/how')}
+        />
+      </View>
+      <StripePageButton label="Change my bank account" />
+      <AppText kind="bodySm" color="textSecondary">
+        After a change, withdrawals wait some days for your safety.
+      </AppText>
     </Screen>
   );
 }

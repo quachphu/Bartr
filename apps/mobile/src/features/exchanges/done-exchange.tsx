@@ -92,6 +92,9 @@ export function DoneExchange({ exchange }: { exchange: Exchange }) {
         title={payment?.is_mine ? 'Receipt' : kind === 'swap' ? 'Swap record' : 'Exchange record'}
         onPress={() => router.push(`/exchanges/record?id=${id}`)}
       />
+      {payment && is_owner && (
+        <LinkRow icon="card" title="View my earnings" onPress={() => router.push('/payments')} />
+      )}
       <ProblemRow title="Report a problem" exchange={id} />
     </Screen>
   );
