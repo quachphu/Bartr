@@ -6,17 +6,39 @@
     "orientation": "portrait",
     "scheme": "bartr",
     "userInterfaceStyle": "automatic",
+    "icon": "./assets/app/icon.png",
     "ios": {
       "entitlements": {
         "com.apple.developer.declared-age-range": true
-      }
+      },
+      "bundleIdentifier": "com.quachphu.bartr"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app/android-front.png",
+        "monochromeImage": "./assets/app/android-one-color.png",
+        "backgroundColor": "#1A120E"
+      },
+      "permissions": [],
+      "package": "com.quachphu.bartr"
     },
     "web": {
       "output": "single"
     },
     "plugins": [
       "expo-router",
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/app/start-light.png",
+          "imageWidth": 160,
+          "backgroundColor": "#FCFAF5",
+          "dark": {
+            "image": "./assets/app/start-dark.png",
+            "backgroundColor": "#1A120E"
+          }
+        }
+      ],
       [
         "@stripe/stripe-react-native",
         {
