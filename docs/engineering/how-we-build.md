@@ -59,6 +59,8 @@ They are in `tools/lint/rules.mjs`, each with a test.
 | `no-timer`                | "Wait a bit" as a repair                                |
 | `no-dead-button`          | A button or link that does nothing                      |
 | `no-skipped-test`         | A test that is turned off                               |
+| `main-button-first`       | Buttons in another order than in Figma                  |
+| `no-capital-inside`       | "Return it by Tomorrow"                                 |
 | `explain-disable`         | Turning off a rule without a reason                     |
 
 **Add a rule:** write the bad example in `rules.test.mjs`, see it fail, then write the rule. The message

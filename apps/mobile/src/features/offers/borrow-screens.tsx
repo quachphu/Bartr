@@ -23,7 +23,7 @@ import { TextField } from '@/components/text-field';
 import { codeOf, requestLoan, type BorrowChoices, type Item, type Price } from '@/lib/backend';
 import { daysOf, hourWords, longDayWords, nextRange, rangeWords, type Range } from '@/lib/days';
 import { enter, finishAt } from '@/lib/enter';
-import { momentWords } from '@/lib/exchange-words';
+import { inSentence } from '@/lib/exchange-words';
 import { findPlace } from '@/lib/filters';
 import { goBack } from '@/lib/go-back';
 import { showMoney } from '@/lib/money';
@@ -126,7 +126,7 @@ function Stopped({ choices }: { choices: BorrowChoices }) {
         <Heading {...words} />
       )}
       {item && (
-        <ItemSummary item={item} text={until ? `Return it by ${momentWords(until)}` : undefined} />
+        <ItemSummary item={item} text={until ? `Return it by ${inSentence(until)}` : undefined} />
       )}
       {stop === 'one_loan' && (
         <InfoRow

@@ -15,7 +15,14 @@ import { ProblemRow } from '@/components/problem-row';
 import { Screen } from '@/components/screen';
 import { Timeline } from '@/components/timeline';
 import type { Case } from '@/lib/backend';
-import { mainItem, momentWords, untilWords, whenWords, untilTime } from '@/lib/exchange-words';
+import {
+  inSentence,
+  mainItem,
+  momentWords,
+  untilTime,
+  untilWords,
+  whenWords,
+} from '@/lib/exchange-words';
 import { goBack } from '@/lib/go-back';
 import { backIn, daysLeft, isNewLoan, overdueWords } from '@/lib/loan-words';
 import { showMoney } from '@/lib/money';
@@ -77,7 +84,7 @@ function Borrowed({ exchange, loan }: LoanProps) {
           <AppText kind="titleMd" heading>
             {daysLeft(return_by)}
           </AppText>
-          <AppText>{`Return it by ${momentWords(return_by)}`}</AppText>
+          <AppText>{`Return it by ${inSentence(return_by)}`}</AppText>
         </Card>
       )}
       {item && <ItemSummary item={item} text={`From ${name}`} />}

@@ -1,6 +1,7 @@
 import { space } from '@bartr/design-tokens';
 import { StyleSheet } from 'react-native';
 
+import { timerWords } from '@/lib/exchange-words';
 import { useSecondsUntil } from '@/lib/use-clock';
 
 import { AppText } from './app-text';
@@ -20,7 +21,7 @@ export function NewCode({ sentAt, loading, onPress }: NewCodeProps) {
   }
   return (
     <AppText kind="bodySm" color="textSecondary" style={styles.wait}>
-      {`New code in ${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, '0')}`}
+      {`New code in ${timerWords(seconds)}`}
     </AppText>
   );
 }
