@@ -8,18 +8,22 @@ import { Button } from '@/components/button';
 import { ChipGroup } from '@/components/chip-group';
 import { EmptyState } from '@/components/empty-state';
 import { ItemGrid } from '@/components/item-grid';
-import { codeOf, type Way } from '@/lib/backend';
+import { codeOf, type Filters } from '@/lib/backend';
 import { problemWords } from '@/lib/problem-words';
 import { useFeed } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 
-const ways: Record<string, Way | null> = { All: null, Swap: 'swap', Free: 'gift' };
+const ways: Record<string, Filters> = {
+  All: {},
+  Swap: { ways: ['swap'] },
+  Free: { ways: ['gift'] },
+};
 
 /** The items of this campus, the newest first. */
 export function NewItems({ isGuest }: { isGuest: boolean }) {
   const theme = useTheme();
   const [chosen, setChosen] = useState('All');
-  const feed = useFeed(ways[chosen] ?? null);
+  const feed = useFeed(ways[chosen] ?? {});
   const items = feed.data?.pages.flatMap((page) => page.items) ?? [];
   const words = problemWords(feed.error ? codeOf(feed.error) : 'unknown');
 

@@ -50,7 +50,7 @@
     "preferences/review": ["1.28"],
     "preferences/done": ["1.29"],
     "policies/[document]": ["16.24", "16.25", "16.26"],
-    "(tabs)/home": ["2.11", "2.12", "2.18"],
+    "(tabs)/home": ["2.01", "2.11", "2.12", "2.18"],
     "(tabs)/profile": ["14.01", "16.01", "16.09"],
     "(tabs)/list": ["4.01"],
     "new-item/photos": ["4.02", "4.03", "4.12", "4.13", "4.21", "18.16"],
@@ -65,11 +65,19 @@
     "new-item/gift": ["4.31"],
     "new-item/preview": ["4.16", "4.27", "4.34", "4.36"],
     "new-item/published": ["4.44", "4.50"],
-    "items/[id]": ["3.07", "3.22", "3.36"],
+    "items/[id]": ["3.07", "3.22", "3.36", "3.39", "3.40"],
     "my-items/index": ["14.09", "14.10"],
     "my-items/[id]": ["14.12", "14.14", "14.32"],
     "my-items/remove": ["14.15", "14.33"],
-    "settings/ai": ["16.15"]
+    "settings/ai": ["16.15"],
+    "(tabs)/search": ["2.02", "2.31"],
+    "find": ["2.03", "2.04", "2.05", "2.06", "2.15", "2.32"],
+    "saved/index": ["2.07", "2.16"],
+    "saved/searches": ["2.09"],
+    "notifications": ["2.10", "2.17"],
+    "students/[username]": ["3.08", "3.15", "3.25"],
+    "students/block": ["17.15"],
+    "settings/blocked": ["16.16"]
   },
   "renamed": {
     "N": "Noor",
@@ -82,13 +90,10 @@
   },
   "leftOut": {
     "everywhere": {
-      "Search": "Search and saved items are not built yet (part 3 of the build plan)",
       "Exchanges": "Exchanges are not built yet (part 5 of the build plan)"
     },
     "2.11": {
-      "Search clothes": "Search and saved items are not built yet (part 3 of the build plan)",
       "Buy": "Money is switched off",
-      "Swap": "Search and saved items are not built yet (part 3 of the build plan)",
       "Borrow": "Money is switched off",
       "Free": "An example item or folder",
       "Free (2)": "An example item or folder",
@@ -102,10 +107,7 @@
       "Borrow for one evening": "Money is switched off"
     },
     "2.18": {
-      "Search clothes": "Search and saved items are not built yet (part 3 of the build plan)",
-      "Saved": "Search and saved items are not built yet (part 3 of the build plan)",
       "Buy": "Money is switched off",
-      "Swap": "Search and saved items are not built yet (part 3 of the build plan)",
       "Borrow": "Money is switched off",
       "Free": "An example item or folder",
       "Free (2)": "An example item or folder",
@@ -117,27 +119,15 @@
       "$… (5)": "An example item or folder",
       "$… (6)": "An example item or folder",
       "Borrow for one evening": "Money is switched off",
-      "Notifications": "Nothing is sent yet, so nothing could be listed",
-      "Add your first item": "Search and saved items are not built yet (part 3 of the build plan)",
-      "Save three items you like": "Search and saved items are not built yet (part 3 of the build plan)",
       "Learn how payments work": "Money is switched off",
-      "See three short tips": "Search and saved items are not built yet (part 3 of the build plan)"
+      "See three short tips": "The tour and the guide to BARTR show the same three things"
     },
     "14.01": {
       "$…": "An example item or folder",
-      "Add": "Search and saved items are not built yet (part 3 of the build plan)",
       "Events": "An example item or folder",
-      "Found here": "Search and saved items are not built yet (part 3 of the build plan)",
       "Free": "An example item or folder",
       "Interview": "An example item or folder",
-      "Looks": "Search and saved items are not built yet (part 3 of the build plan)",
-      "My items": "Search and saved items are not built yet (part 3 of the build plan)",
-      "New": "Search and saved items are not built yet (part 3 of the build plan)",
-      "Saved": "Search and saved items are not built yet (part 3 of the build plan)",
       "Winter": "An example item or folder",
-      "24": "Search and saved items are not built yet (part 3 of the build plan)",
-      "31": "Search and saved items are not built yet (part 3 of the build plan)",
-      "9": "Search and saved items are not built yet (part 3 of the build plan)",
       "Exchanged": "Exchanges are not built yet (part 5 of the build plan)",
       "Exchanged (2)": "Exchanges are not built yet (part 5 of the build plan)",
       "4.8": "Exchanges are not built yet (part 5 of the build plan)",
@@ -146,13 +136,18 @@
       "Edit profile": "This setting is not built yet",
       "Share profile": "A profile has no public page yet",
       "Action": "A layer name of the settings button. Settings are not built yet",
-      "Help": "The app has \"Contact our team\" until the help center is built"
+      "Help": "The app has \"Contact our team\" until the help center is built",
+      "9": "Looks, collections and their numbers are not a part of the first version",
+      "24": "Looks, collections and their numbers are not a part of the first version",
+      "31": "Looks, collections and their numbers are not a part of the first version",
+      "New": "Looks, collections and their numbers are not a part of the first version",
+      "Looks": "Looks, collections and their numbers are not a part of the first version",
+      "Found here": "Looks, collections and their numbers are not a part of the first version"
     },
     "16.01": {
       "AI for new listings": "This setting is not built yet",
       "About BARTR": "This setting is not built yet",
       "Appearance and text size": "This setting is not built yet",
-      "Blocked students": "This setting is not built yet",
       "Location": "This setting is not built yet",
       "Notifications": "This setting is not built yet",
       "Personal information": "This setting is not built yet",
@@ -181,9 +176,6 @@
       "Action": "A layer name of the share button. The documents are drafts, so they are not shared yet"
     },
     "2.12": {
-      "Saved": "Search and saved items are not built yet (part 3 of the build plan)",
-      "Notifications": "Nothing is sent yet, so nothing could be listed",
-      "Search clothes": "Search and saved items are not built yet (part 3 of the build plan)",
       "Borrow": "Money is switched off"
     },
     "18.16": {
@@ -210,14 +202,14 @@
     },
     "3.07": {
       "Action": "Report and share need the safety center, which is not built yet",
-      "$…": "Similar items need the search (part 3 of the build plan)",
-      "$… (2)": "Similar items need the search (part 3 of the build plan)"
+      "$…": "The page does not know what the item was, so it has no similar items",
+      "$… (2)": "The page does not know what the item was, so it has no similar items"
     },
     "3.22": {
       "Action": "Report and share need the safety center, which is not built yet",
-      "D": "Other students have no public profile yet",
       "Swap for this item": "Offers are not built yet (part 5 of the build plan)",
-      "Message Daniel": "Messages are not built yet (part 7 of the build plan)"
+      "Message Daniel": "Messages are not built yet (part 7 of the build plan)",
+      "D": "The whole row with the name opens the profile"
     },
     "3.36": {
       "Action": "Report and share need the safety center, which is not built yet",
@@ -238,6 +230,102 @@
     },
     "16.15": {
       "Read how we use AI": "The document about AI is a draft. The screen links to the Privacy Policy"
+    },
+    "2.01": {
+      "$…": "An example item or folder",
+      "$… (2)": "An example item or folder",
+      "$… (3)": "An example item or folder",
+      "$… (4)": "An example item or folder",
+      "$… (5)": "An example item or folder",
+      "$… (6)": "An example item or folder",
+      "Borrow": "Money is switched off",
+      "Free (2)": "An example item or folder",
+      "Borrow for one evening": "Money is switched off"
+    },
+    "3.39": {
+      "Copy the link": "An item has no public page yet, so a link would open nothing",
+      "Share in another app": "An item has no public page yet, so a link would open nothing",
+      "Report this item": "Reports are not built yet (part 8 of the build plan)"
+    },
+    "3.40": {
+      "Copy the link": "An item has no public page yet, so a link would open nothing",
+      "Share in another app": "An item has no public page yet, so a link would open nothing",
+      "Report this item": "Reports are not built yet (part 8 of the build plan)"
+    },
+    "2.02": {
+      "wool": "An example search",
+      "black dress": "An example search",
+      "Coats": "A word that the app builds from the type \"Coat\"",
+      "Knits": "A word that the app builds from the type \"Knit\"",
+      "Bags": "A word that the app builds from the type \"Bag\""
+    },
+    "2.31": {
+      "wool": "An example search",
+      "black dress": "An example search",
+      "Coats": "A word that the app builds from the type \"Coat\"",
+      "Knits": "A word that the app builds from the type \"Knit\"",
+      "Bags": "A word that the app builds from the type \"Bag\""
+    },
+    "2.03": {
+      "$…": "An example item or folder",
+      "$… (2)": "An example item or folder",
+      "wool": "An example search",
+      "Filters: 2": "The app counts the filters itself"
+    },
+    "2.04": {
+      "Show 3 items": "The app counts the items itself"
+    },
+    "2.05": {
+      "Lowest price": "Money is switched off",
+      "Best reviews": "Reviews are not built yet (part 8 of the build plan)"
+    },
+    "2.06": {
+      "$…": "An example item or folder",
+      "$… (2)": "An example item or folder",
+      "Action": "A layer name of the search button. The Search tab does this"
+    },
+    "2.15": {
+      "green velvet suit": "An example search"
+    },
+    "2.07": {
+      "$…": "An example item or folder",
+      "$… (2)": "An example item or folder",
+      "$… (3)": "An example item or folder",
+      "My lists": "One list of saved items is enough for the first version"
+    },
+    "2.09": {
+      "Green velvet suit": "An example search",
+      "Wool coat, size S": "An example search",
+      "Shoes, size 8": "An example search"
+    },
+    "2.10": {
+      "Action": "Settings for alerts come with the first alerts outside of the app",
+      "Jordan would like to swap": "Exchanges are not built yet (part 5 of the build plan)",
+      "Meet Priya at 2:00": "Exchanges are not built yet (part 5 of the build plan)",
+      "Ana accepted your request": "Exchanges are not built yet (part 5 of the build plan)",
+      "A price changed": "Money is switched off",
+      "Priya changed a listing": "Exchanges are not built yet (part 5 of the build plan)",
+      "Please answer a report": "Reports are not built yet (part 8 of the build plan)"
+    },
+    "3.08": {
+      "$…": "An example item or folder",
+      "$… (2)": "An example item or folder",
+      "Action": "The button \"Options for Priya\" with the name of the student",
+      "4.9": "Reviews are not built yet (part 8 of the build plan)",
+      "Follow": "Following a student is not a part of the first version",
+      "Message": "Messages are not built yet (part 7 of the build plan)"
+    },
+    "3.15": {
+      "Action": "The button \"Options for Noor\" with the name of the student",
+      "Follow": "Following a student is not a part of the first version",
+      "Message": "Messages are not built yet (part 7 of the build plan)"
+    },
+    "3.25": {
+      "Share this profile": "A profile has no public page yet",
+      "Report this student": "Reports are not built yet (part 8 of the build plan)"
+    },
+    "17.15": {
+      "Report this student instead": "Reports are not built yet (part 8 of the build plan)"
     }
   }
 }

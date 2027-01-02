@@ -61,6 +61,10 @@ const words: Record<string, Words> = {
     title: 'AI is switched off for your listings',
     text: 'You can change this in your profile. You may fill in the details yourself.',
   },
+  too_many_searches: {
+    title: 'You have 20 saved searches',
+    text: 'Please remove one of them before you save a new one.',
+  },
 };
 const unknown: Words = {
   title: 'Something went wrong',

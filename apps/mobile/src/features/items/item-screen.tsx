@@ -1,18 +1,23 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 
 import { AppText } from '@/components/app-text';
 import { Banner } from '@/components/banner';
 import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
+import { IconButton } from '@/components/icon-button';
 import { ItemView } from '@/components/item-view';
-import { FactRow } from '@/components/list-row';
+import { LinkRow } from '@/components/list-row';
+import { ProblemBanner } from '@/components/problem-banner';
 import { QueryGate } from '@/components/query-gate';
+import { SaveButton } from '@/components/save-button';
 import { Screen } from '@/components/screen';
+import { Sheet } from '@/components/sheet';
 import { GiftDetails, SwapDetails } from '@/components/way-details';
-import { codeOf, photoUrl, type Item } from '@/lib/backend';
+import { codeOf, hideItem, photoUrl, type Item } from '@/lib/backend';
 import { enter } from '@/lib/enter';
 import { goBack } from '@/lib/go-back';
-import { useItem, useMe } from '@/lib/queries';
+import { useChangeItems, useItem, useMe } from '@/lib/queries';
 
 /** Figma 3.22 (member), 3.36 (guest) and 3.07 (gone). */
 export function ItemScreen({ id }: { id: string }) {
@@ -45,6 +50,7 @@ function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
       item={item}
       photos={item.photos.map(({ id }) => photoUrl(id))}
       onBack={goBack}
+      actions={!isGuest && !item.is_mine && <MemberButtons item={item} />}
       note={
         item.state === 'paused' && (
           <Banner
@@ -68,7 +74,12 @@ function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
       {swap && <SwapDetails swap={swap} />}
       {gift && <GiftDetails gift={gift} askUntil={gift.ask_until} places={gift.places ?? []} />}
       {owner && !item.is_mine && (
-        <FactRow icon="user" title={owner.preferred_name} detail={`@${owner.username}`} />
+        <LinkRow
+          icon="user"
+          title={owner.preferred_name}
+          detail={`@${owner.username}`}
+          onPress={() => router.push(`/students/${owner.username}`)}
+        />
       )}
       {isGuest && (
         <>
@@ -79,5 +90,31 @@ function ItemPage({ item, isGuest }: { item: Item; isGuest: boolean }) {
         </>
       )}
     </ItemView>
+  );
+}
+
+/** The heart, and Figma 3.39 behind the three dots. */
+function MemberButtons({ item }: { item: Item }) {
+  const [open, setOpen] = useState(false);
+  const hide = useChangeItems(() => hideItem(item.id));
+  return (
+    <>
+      <SaveButton item={item} />
+      <IconButton
+        on="photo"
+        label={`Options for ${item.title}`}
+        icon="more"
+        onPress={() => setOpen(true)}
+      />
+      <Sheet visible={open} title="Options for this item" onClose={() => setOpen(false)}>
+        <ProblemBanner problem={hide.error} />
+        <LinkRow
+          icon="block"
+          title="Hide this item"
+          detail="You will not see it again"
+          onPress={() => hide.mutate(undefined, { onSuccess: goBack })}
+        />
+      </Sheet>
+    </>
   );
 }

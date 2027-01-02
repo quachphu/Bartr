@@ -7,20 +7,20 @@ import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { Icon } from '@/components/icon';
 import { LinkRow } from '@/components/list-row';
+import { IconButton } from '@/components/icon-button';
 import { Logo } from '@/components/logo';
 import { QueryGate } from '@/components/query-gate';
 import { Screen } from '@/components/screen';
+import { SearchLink } from '@/components/search-field';
 import type { Me, Preferences } from '@/lib/backend';
 import { openDraft, useSavedDrafts } from '@/lib/draft-store';
 import { placeOf } from '@/lib/item-draft';
-import { useMe, useMyItems, usePreferences } from '@/lib/queries';
+import { findPlace } from '@/lib/filters';
+import { useMe, useMyItems, useNotices, usePreferences, useSavedItems } from '@/lib/queries';
 
 import { NewItems } from './new-items';
 
-/**
- * Figma 2.11 (guest), 2.12 (new campus) and 2.18 (first visit). Search and saved items are not built yet,
- * so their parts are not on the screen: a button that does nothing is worse than no button.
- */
+/** Figma 2.01 (member), 2.11 (guest), 2.12 (new campus) and 2.18 (first visit). */
 export function HomeScreen() {
   return (
     <QueryGate query={useMe()} back={false}>
@@ -40,9 +40,11 @@ function Home({ me }: { me: Me | null }) {
           {isGuest && (
             <Button small label="Create an account" onPress={() => router.push('/join/age')} />
           )}
+          {me?.state === 'active' && <HeaderButtons />}
         </View>
       }
     >
+      <SearchLink label="Search clothes" onPress={() => router.navigate('/search')} />
       {me?.state === 'promises' && (
         <Card tinted>
           <AppText kind="titleSm" heading>
@@ -57,7 +59,35 @@ function Home({ me }: { me: Me | null }) {
       {me?.state === 'active' && <OpenDraft />}
       {me?.state === 'active' && <GettingStarted />}
       <NewItems isGuest={me?.state !== 'active'} />
+      {me?.state === 'active' && <ForMySizes />}
     </Screen>
+  );
+}
+
+function HeaderButtons() {
+  const hasNews = useNotices().data?.some((notice) => notice.is_new) ?? false;
+  return (
+    <View style={styles.buttons}>
+      <IconButton label="Saved" icon="heart" onPress={() => router.push('/saved')} />
+      <IconButton
+        label={hasNews ? 'Notifications, new' : 'Notifications'}
+        icon="bell"
+        dot={hasNews}
+        onPress={() => router.push('/notifications')}
+      />
+    </View>
+  );
+}
+
+function ForMySizes() {
+  const sizes = usePreferences().data?.sizes;
+  if (!sizes || Object.keys(sizes).length === 0) return null;
+  return (
+    <LinkRow
+      icon="ruler"
+      title="More for your sizes"
+      onPress={() => router.push(findPlace({ my_sizes: true }))}
+    />
   );
 }
 
@@ -84,7 +114,8 @@ const hasAnswers = ({ sizes, styles: liked, places, free_times }: Preferences) =
 function GettingStarted() {
   const preferences = usePreferences().data;
   const items = useMyItems().data;
-  if (!preferences || !items) return null;
+  const saved = useSavedItems().data;
+  if (!preferences || !items || !saved) return null;
   const steps = [
     { title: 'Tour completed', done: true },
     { title: 'School email verified', done: true },
@@ -99,6 +130,12 @@ function GettingStarted() {
       done: items.length > 0,
       icon: 'camera',
       open: () => router.push('/list'),
+    },
+    {
+      title: 'Save three items you like',
+      done: saved.length >= 3,
+      icon: 'heart',
+      open: () => router.navigate('/search'),
     },
   ] as const;
   const done = steps.filter((step) => step.done).length;
@@ -155,6 +192,7 @@ const styles = StyleSheet.create({
     paddingVertical: space[4],
     paddingHorizontal: space[20],
   },
+  buttons: { flexDirection: 'row' },
   between: { flexDirection: 'row', justifyContent: 'space-between', gap: space[8] },
   step: { flexDirection: 'row', alignItems: 'center', gap: space[12], minHeight: 48 },
   fill: { flex: 1 },

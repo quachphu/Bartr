@@ -20,6 +20,8 @@ type ScreenProps = {
   title?: string;
   onBack?: () => void;
   onClose?: () => void;
+  /** One or two icon buttons on the other side of Back. */
+  actions?: ReactNode;
   /** The buttons. The main one comes last. */
   footer?: ReactNode;
   /** A picture that starts at the top edge, behind the clock of the phone. */
@@ -34,7 +36,7 @@ type ScreenProps = {
 const veryLargeText = 1.5;
 
 export function Screen(props: ScreenProps) {
-  const { children, title, onBack, onClose, footer, header, hero, aboveTabs } = props;
+  const { children, title, onBack, onClose, footer, header, hero, actions, aboveTabs } = props;
   const theme = useTheme();
   const { fontScale } = useWindowDimensions();
   const footerScrolls = fontScale >= veryLargeText;
@@ -51,11 +53,13 @@ export function Screen(props: ScreenProps) {
         onPress={leave}
       />
       {title && (
-        <AppText kind="bodyStrong" maxFontSizeMultiplier={1.6} style={styles.title}>
+        <AppText heading kind="bodyStrong" maxFontSizeMultiplier={1.6} style={styles.title}>
           {title}
         </AppText>
       )}
-      <View style={styles.otherSide} />
+      <View pointerEvents="box-none" style={styles.otherSide}>
+        {actions}
+      </View>
     </View>
   );
 
@@ -100,6 +104,7 @@ const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     minHeight: 56,
     paddingVertical: space[4],
     paddingHorizontal: space[8],
@@ -107,7 +112,7 @@ const styles = StyleSheet.create({
   // The picture starts at the top edge, and the button stays over it.
   overHero: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1 },
   title: { flex: 1, textAlign: 'center' },
-  otherSide: { width: 48 },
+  otherSide: { minWidth: 48, flexDirection: 'row', gap: space[8] },
   content: {
     flexGrow: 1,
     gap: space[24],

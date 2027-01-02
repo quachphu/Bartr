@@ -105,6 +105,7 @@ test('a published item opens in the same form', () => {
     id: 'item-1',
     ways: ['gift'],
     state: 'active',
+    saved: false,
     is_mine: true,
     published_at: '2027-01-01T00:00:00Z',
     owner: { preferred_name: 'Maya', username: 'maya.wears' },

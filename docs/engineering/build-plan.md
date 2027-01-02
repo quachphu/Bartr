@@ -6,17 +6,17 @@ What exists, what is missing, and the order we build it in. Screen IDs come from
 
 ## Where we are
 
-| Area                | We have                                                                                                     | Missing                                                   |
-| ------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Design              | Every screen in Figma, tokens and 21 components in the code                                                 | Components of later parts                                 |
-| Phone app           | Tour, joining, login, preferences, home with items, listing with and without AI, drafts, own items, profile | Search, exchanges, chat, other settings, money            |
-| Backend             | Locked schemas, campuses, students, preferences, policies, settings, items, photos, AI drafts               | Offers, deals, ledger, jobs, chat, reports                |
-| Payments            | Signed event receiver. Hold, charge, refund, seller setup and failed payout tested in a sandbox             | Seller accounts, payments for real deals, withdrawals     |
-| AI listing          | Photo storage, the AI function with limits and a switch, all screens. Tested with practice answers only     | A key and a monthly limit, a test with 100 real photos    |
-| Website             | An empty page with security headers and browser tests                                                       | All pages, contact and job forms                          |
-| Staff tool          | Nothing                                                                                                     | Reports, refunds and account review. Needed before launch |
-| Checks              | Lint, types, tests, database, browser, security reading                                                     | A robot on a real phone, load test, restore test          |
-| Running it for real | A hosted database project, still empty                                                                      | Backups, error alerts, email sending, store accounts      |
+| Area                | We have                                                                                                                          | Missing                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Design              | Every screen in Figma, tokens and 21 components in the code                                                                      | Components of later parts                                 |
+| Phone app           | Tour, joining, login, preferences, home with items, search, saved items, listing with and without AI, drafts, own items, profile | Exchanges, chat, other settings, money                    |
+| Backend             | Locked schemas, campuses, students, preferences, policies, settings, items, photos, AI drafts, search, blocking                  | Offers, deals, ledger, jobs, chat, reports                |
+| Payments            | Signed event receiver. Hold, charge, refund, seller setup and failed payout tested in a sandbox                                  | Seller accounts, payments for real deals, withdrawals     |
+| AI listing          | Photo storage, the AI function with limits and a switch, all screens. Tested with practice answers only                          | A key and a monthly limit, a test with 100 real photos    |
+| Website             | An empty page with security headers and browser tests                                                                            | All pages, contact and job forms                          |
+| Staff tool          | Nothing                                                                                                                          | Reports, refunds and account review. Needed before launch |
+| Checks              | Lint, types, tests, database, browser, security reading                                                                          | A robot on a real phone, load test, restore test          |
+| Running it for real | A hosted database project, still empty                                                                                           | Backups, error alerts, email sending, store accounts      |
 
 ## How we start
 

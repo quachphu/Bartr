@@ -128,6 +128,7 @@ export type Item = ItemDetails & {
   readonly ways: readonly Way[];
   readonly state: 'active' | 'paused';
   readonly is_mine: boolean;
+  readonly saved: boolean;
   readonly published_at: string;
   readonly owner: { readonly preferred_name: string; readonly username: string } | null;
   readonly swap: Swap | null;
@@ -143,8 +144,54 @@ type ItemLine = {
   readonly ways: readonly Way[];
   readonly photo: string;
 };
-export type FeedItem = ItemLine;
-export type Feed = { readonly items: readonly FeedItem[]; readonly next: string | null };
+export type FeedItem = ItemLine & { readonly saved: boolean };
+/** `count` is every item that fits. It stops at 101. */
+export type Feed = {
+  readonly items: readonly FeedItem[];
+  readonly next: string | null;
+  readonly count: number;
+};
+export type Filters = {
+  readonly words?: string;
+  readonly types?: readonly string[];
+  readonly sizes?: readonly string[];
+  readonly ways?: readonly Way[];
+  readonly conditions?: readonly string[];
+  readonly my_sizes?: boolean;
+  readonly sort?: 'newest' | 'my_sizes';
+};
+export type SavedItem = FeedItem & { readonly is_gone: boolean };
+export type SavedSearch = {
+  readonly id: string;
+  readonly filters: Filters;
+  readonly informs: boolean;
+  /** Since the student looked the last time. It stops at 10. */
+  readonly new_items: number;
+};
+export type Notice = {
+  readonly id: string;
+  readonly kind: 'search_match';
+  readonly about: { readonly item_id?: string; readonly search_id?: string };
+  readonly created_at: string;
+  readonly is_new: boolean;
+  readonly title: string | null;
+  readonly photo: string | null;
+};
+/** What one student may know about another one. */
+export type Student = {
+  readonly username: string;
+  readonly preferred_name: string;
+  readonly joined_at: string;
+  readonly is_me: boolean;
+  readonly is_blocked: boolean;
+  readonly styles: readonly string[];
+  readonly items: readonly FeedItem[];
+};
+export type BlockedStudent = {
+  readonly username: string;
+  readonly preferred_name: string;
+  readonly blocked_at: string;
+};
 export type MyItem = ItemLine & {
   readonly state: 'active' | 'paused';
   readonly ask_until: string | null;
@@ -200,8 +247,24 @@ export const savePreferences = (changes: Partial<Answers>) =>
 
 export const allowAi = (allowed: boolean) => call<Me>('allow_ai_v1', { p_allowed: allowed });
 export const getItemChoices = () => call<ItemChoices>('item_choices_v1');
-export const getFeed = (way: Way | null, after: string | null) =>
-  call<Feed>('feed_v1', { p_way: way, p_after: after });
+export const getFeed = (filters: Filters, after: string | null) =>
+  call<Feed>('feed_v2', { p_filters: filters, p_after: after });
+export const saveItem = (id: string, saved: boolean) =>
+  call('save_item_v1', { p_item_id: id, p_saved: saved });
+export const getSavedItems = () => call<SavedItem[]>('saved_items_v1');
+export const hideItem = (id: string) => call('hide_item_v1', { p_item_id: id, p_hidden: true });
+export const getSearches = () => call<SavedSearch[]>('my_searches_v1');
+export const saveSearch = (filters: Filters) =>
+  call<SavedSearch[]>('save_search_v1', { p_filters: filters });
+export const changeSearch = (id: string, change: 'inform' | 'silent' | 'seen' | 'removed') =>
+  call<SavedSearch[]>('change_search_v1', { p_search_id: id, p_change: change });
+export const getNotices = () => call<Notice[]>('notices_v1');
+export const readNotices = () => call('notices_read_v1');
+export const getStudent = (username: string) =>
+  call<Student>('student_v1', { p_username: username });
+export const blockStudent = (username: string, blocked: boolean) =>
+  call('block_student_v1', { p_username: username, p_blocked: blocked });
+export const getBlockedStudents = () => call<BlockedStudent[]>('blocked_students_v1');
 export const getItem = (id: string) => call<Item>('item_v1', { p_item_id: id });
 export const getMyItems = () => call<MyItem[]>('my_items_v1');
 export const publishItem = (key: string, item: NewItem) =>

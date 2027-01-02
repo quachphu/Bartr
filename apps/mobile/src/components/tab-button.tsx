@@ -8,6 +8,7 @@ import { Icon } from './icon';
 
 export const appTabs = [
   { name: 'home', label: 'Home', icon: 'home' },
+  { name: 'search', label: 'Search', icon: 'search' },
   { name: 'list', label: 'List', icon: 'camera' },
   { name: 'profile', label: 'Profile', icon: 'user' },
 ] as const satisfies readonly { name: string; label: string; icon: IconName }[];
@@ -31,7 +32,14 @@ export function TabButton({ label, icon, onPress, 'aria-selected': selected }: T
       style={styles.tab}
     >
       <View style={[styles.line, selected && { backgroundColor: theme.actionAccent }]} />
-      <Icon name={icon} color={color} />
+      {icon === 'camera' ? (
+        // The most important action has its own color.
+        <View style={[styles.main, { backgroundColor: theme.actionAccent }]}>
+          <Icon name={icon} size={20} color="textInverse" />
+        </View>
+      ) : (
+        <Icon name={icon} color={color} />
+      )}
       <AppText kind="tab" color={color} maxFontSizeMultiplier={1.3}>
         {label}
       </AppText>
@@ -41,5 +49,13 @@ export function TabButton({ label, icon, onPress, 'aria-selected': selected }: T
 
 const styles = StyleSheet.create({
   tab: { flex: 1, alignItems: 'center', gap: space[4] },
+  main: {
+    width: 48,
+    height: 32,
+    marginVertical: -space[4],
+    borderRadius: radius.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   line: { width: 24, height: 2, borderRadius: radius.full },
 });
