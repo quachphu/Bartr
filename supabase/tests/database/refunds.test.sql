@@ -209,7 +209,7 @@ exception when others then
   return case when sqlstate = 'P0001' then sqlerrm else sqlstate || ' ' || sqlerrm end;
 end;
 $$;
-create function pg_temp.number(exchange text) returns int language sql as $$ select number from app.exchanges where id = exchange::uuid $$;
+create function pg_temp.number(exchange text) returns bigint language sql as $$ select number from app.exchanges where id = exchange::uuid $$;
 create function pg_temp.refund(exchange text, item bigint, fee bigint) returns text
 language sql as $$
   select pg_temp.team(format('app.refund(%s, %s, %s, %L)', pg_temp.number(exchange), item, fee, 'The lining was torn.'));

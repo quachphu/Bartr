@@ -216,7 +216,7 @@ $$;
 -- For a person of our team, in the SQL editor, until the staff tool exists -----------------------------------------------
 
 -- app.refund(1042, 2500, 350, 'The lining was torn.'): the number of the exchange, the seller's part, our fee, the reason.
-create function app.refund(p_exchange int, p_seller_cents bigint, p_fee_cents bigint, p_words text) returns uuid
+create function app.refund(p_exchange bigint, p_seller_cents bigint, p_fee_cents bigint, p_words text) returns uuid
 language plpgsql volatile set search_path = '' as $$
 declare
   exchange app.exchanges;
