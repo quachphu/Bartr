@@ -355,12 +355,14 @@ select is(pg_temp.books(), 'payable 3800, available 0, debt 0, disputed 4280', '
 select is(app.balance_of('company_costs'), 7 * 154 + 1500::bigint, 'the fee of the dispute is a cost of the company, once');
 select is(pg_temp.last_alert(pg_temp.maya()), 'dispute_new', 'the seller is told');
 select is(pg_temp.line(pg_temp.the('bank')) ->> 'state', 'dispute', 'and sees it at the sale');
+select is(pg_temp.line(pg_temp.the('bank')) #>> '{dispute,is_answered}', 'false', 'our team did not answer yet');
 select pg_temp.plan();
 select is((pg_temp.transfer(pg_temp.the('bank'))).id, null, 'this payment waits');
 select is(pg_temp.refund(pg_temp.the('bank'), 3800, 480), 'dispute_open', 'no refund now: the buyer would be paid twice');
 select is(pg_temp.task('dispute'), 1::bigint, 'a person must answer the bank');
 select is(pg_temp.dispute('pi_7', 'under_review', 4280), '"open"', 'we answered');
 select is(pg_temp.task('dispute'), 0::bigint, 'then we wait');
+select is(pg_temp.line(pg_temp.the('bank')) #>> '{dispute,is_answered}', 'true', 'the seller sees it');
 select is(pg_temp.dispute('pi_7', 'won', 4280), '"won"', 'we won');
 select is(pg_temp.books(), 'payable 3800, available 0, debt 0, disputed 4280', 'the money is not back yet');
 select is(pg_temp.dispute('pi_7', 'won', 0), '"won"', 'now it is');

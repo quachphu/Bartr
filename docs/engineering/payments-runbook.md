@@ -65,7 +65,7 @@ select app.refund_settled('the id of the refund');
 3. Decide: answer with this record, or accept the loss. You can answer **once**.
 4. Do nothing in our database. Our worker reads the decision of the bank, and books it.
 
-A bank needs 2 to 3 months. The seller sees "Under review by a bank", and only this payment waits.
+A bank needs 2 to 3 months. The seller sees "Bank review", and only this payment waits.
 
 ## Close what a seller owes
 

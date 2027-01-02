@@ -625,7 +625,11 @@ language sql stable set search_path = '' as $$
     'began_at', payment.created_at, 'confirmed_at', exchange.ended_at,
     'report_until', exchange.ended_at + make_interval(hours => app.most('report_hours')),
     'ready_at', coalesce(transfer.ready_at, greatest(exchange.ended_at + make_interval(hours => app.most('report_hours')), payment.available_on)),
-    'case_id', case when app.reads_case(report, p_me) then report.id end
+    'case_id', case when app.reads_case(report, p_me) then report.id end,
+    'dispute', (
+      select jsonb_build_object('since', created_at, 'is_answered', not needs_answer) from app.disputes
+      where payment_id = payment.id and state = 'open' and payment.seller_id is not distinct from p_me order by created_at desc limit 1
+    )
   ), coalesce(exchange.ended_at, payment.created_at)
   from app.payments payment
   join app.exchanges exchange on exchange.id = payment.exchange_id
