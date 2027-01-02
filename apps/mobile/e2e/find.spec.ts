@@ -111,12 +111,15 @@ test('a student hides an item, and blocks and unblocks another student', async (
   await expect(heading(page, 'BARTR is new at your campus')).toBeVisible();
 
   await page.getByRole('tab', { name: 'Profile' }).click();
+  await button(page, /^Privacy and safety/).click();
   await button(page, 'Blocked students').click();
   await expect(page.getByText(/@priya.wears, blocked on/)).toBeVisible();
   await expectGoodScreen(page);
   await button(page, 'Unblock').click();
   await expect(heading(page, 'You have not blocked anyone')).toBeVisible();
   await expectGoodScreen(page);
+  await button(page, 'Back').click();
+  await expect(heading(page, 'Privacy and safety')).toBeVisible();
   await button(page, 'Back').click();
   await button(page, 'View my profile as others see it').click();
   await expect(page.getByText('There are no items at the moment.')).toBeVisible();

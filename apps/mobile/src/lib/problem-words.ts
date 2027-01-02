@@ -142,6 +142,30 @@ const words: Record<string, Words> = {
     text: 'The code opens after you have checked what you receive.',
   },
   reason_invalid: { title: 'Please choose a reason', text: 'Nothing was changed.' },
+  wrong_code: {
+    title: 'This code is not correct',
+    text: 'Please use the 6 numbers from the most recent email. A code is valid for 10 minutes.',
+  },
+  username_taken: {
+    title: 'Please choose another username',
+    text: 'This username is not available. Please choose another one.',
+  },
+  username_invalid: {
+    title: 'Please choose another username',
+    text: 'Please use 3 to 20 small letters, numbers, points or underscores.',
+  },
+  username_too_soon: {
+    title: 'Please wait a little longer',
+    text: 'You may change your username once every 30 days.',
+  },
+  exchanges_open: {
+    title: 'Please complete your exchanges first',
+    text: 'Another student is counting on you. Your account was not changed.',
+  },
+  account_invalid: {
+    title: 'One of the answers does not fit',
+    text: 'Please look at it again. Nothing was changed.',
+  },
   item_held: {
     title: 'We are reviewing this listing',
     text: 'You cannot change it until our team has looked at it.',

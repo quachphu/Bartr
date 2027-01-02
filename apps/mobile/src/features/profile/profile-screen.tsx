@@ -16,10 +16,9 @@ import { Screen } from '@/components/screen';
 import { TeamRow } from '@/components/team-row';
 import type { Member, Preferences } from '@/lib/backend';
 import { enter } from '@/lib/enter';
-import { deleteAllDrafts, useSavedDrafts } from '@/lib/draft-store';
+import { forgetPhone } from '@/lib/forget-phone';
+import { useSavedDrafts } from '@/lib/draft-store';
 import { useMe, usePreferences, useStart } from '@/lib/queries';
-import { forgetSearches } from '@/lib/recent-searches';
-import { logOut } from '@/lib/sign-in';
 import { useTheme } from '@/theme/use-theme';
 
 type Answers = (preferences: Preferences) => ReactNode;
@@ -73,11 +72,7 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
   const leave = useMutation({
     networkMode: 'always',
     mutationFn: async () => {
-      await logOut();
-      // The next person on this phone must not see anything of this student.
-      client.clear();
-      deleteAllDrafts();
-      forgetSearches();
+      await forgetPhone(client);
       setAsks(false);
       enter('/welcome');
     },
@@ -139,18 +134,23 @@ function MemberProfile({ me, answers }: { me: Member; answers: Answers }) {
           <Group title="My preferences">
             <SavedAnswers answers={answers} />
           </Group>
-          <Group title="Privacy">
+          <Group title="My account">
             <LinkRow
-              icon="user"
+              icon="search"
               title="View my profile as others see it"
               onPress={() => router.push(`/students/${me.username}`)}
             />
             <LinkRow
-              icon="block"
-              title="Blocked students"
-              onPress={() => router.push('/settings/blocked')}
+              icon="user"
+              title="Personal information"
+              onPress={() => router.push('/settings/personal')}
             />
-            <LinkRow icon="flag" title="My reports" onPress={() => router.push('/cases')} />
+            <LinkRow
+              icon="lock"
+              title="Privacy and safety"
+              detail="Your data, blocked students and reports"
+              onPress={() => router.push('/settings/privacy')}
+            />
           </Group>
         </>
       ) : (

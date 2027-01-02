@@ -14,6 +14,8 @@ import {
   allowAi,
   askForDraft,
   BackendError,
+  changeAccount,
+  getAccount,
   getCampusPlaces,
   getCase,
   getCasePhotos,
@@ -223,6 +225,30 @@ export function useSendMessage(id: string) {
     networkMode: 'always',
     mutationFn: ({ key, body }: { key: string; body: string }) => sendMessage(key, id, body),
     onSuccess: () => client.invalidateQueries({ queryKey: chatsKey }),
+  });
+}
+
+const accountKey = ['account'] as const;
+export const useAccount = () => useQuery({ queryKey: accountKey, queryFn: getAccount });
+export function useChangeAccount() {
+  const client = useQueryClient();
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: changeAccount,
+    onSuccess: (account) => {
+      client.setQueryData(accountKey, account);
+      void client.invalidateQueries({ queryKey: meQuery.queryKey });
+    },
+  });
+}
+
+/** Saved answers, items and searches change, so all of them are asked again. */
+export function useForget(forget: () => Promise<void>) {
+  const client = useQueryClient();
+  return useMutation({
+    networkMode: 'always',
+    mutationFn: forget,
+    onSuccess: () => client.invalidateQueries(),
   });
 }
 

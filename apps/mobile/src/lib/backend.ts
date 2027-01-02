@@ -379,6 +379,29 @@ export type Student = {
     readonly written_at: string;
   })[];
 };
+export type Account = {
+  readonly first_name: string;
+  readonly last_name: string;
+  readonly preferred_name: string;
+  readonly username: string;
+  readonly email: string;
+  readonly campus: string;
+  readonly email_confirmed_at: string;
+  readonly joined_at: string;
+  readonly said_over_18_at: string;
+  readonly news: boolean;
+  readonly ai_allowed: boolean | null;
+  readonly ai_answered_at: string | null;
+  readonly agreements: readonly {
+    readonly document: 'terms' | 'guidelines' | 'privacy';
+    readonly version: string;
+    readonly agreed_at: string;
+  }[];
+};
+export type AccountChanges = Partial<
+  Pick<Account, 'first_name' | 'last_name' | 'preferred_name' | 'username' | 'news'>
+>;
+export type Forgettable = 'saved_searches' | 'sizes' | 'style' | 'times';
 export type ReportReason = 'stolen' | 'pay_outside' | 'disrespectful' | 'not_allowed';
 export type ProblemReason = 'not_as_described' | 'no_show' | 'damaged' | 'unsafe' | 'other';
 export type QuestionKind = 'help' | 'data' | 'review';
@@ -559,6 +582,16 @@ export const getChat = (id: string) => call<Chat>('chat_v1', { p_chat_id: id });
 export const getChats = () => call<ChatLine[]>('my_chats_v1');
 export const sendMessage = (key: string, chat: string, body: string) =>
   call<Message>('send_message_v1', { p_key: key, p_chat_id: chat, p_body: body });
+
+export const getAccount = () => call<Account>('my_account_v1');
+export const changeAccount = (changes: AccountChanges) =>
+  call<Account>('change_account_v1', { p_changes: changes });
+/** A copy of everything that belongs to this student. */
+export const getMyData = () => call<object>('my_data_v1');
+export const forgetData = (what: readonly Forgettable[]) => call('forget_v1', { p_what: what });
+/** Needs a new code from the school email. Nothing can bring the account back after it. */
+export const deleteAccount = (code: string, why: readonly string[]) =>
+  callServer<{ deleted: true }>('delete-account', { code, why });
 
 type Received = Pick<Case, 'id' | 'number'>;
 export const sendReport = (key: string, about: Reported, reason: ReportReason, words: string) =>

@@ -465,6 +465,7 @@
     "listing-photos": { "verify_jwt": true },
     "listing-draft": { "verify_jwt": true },
     "exchange-photos": { "verify_jwt": true },
+    "delete-account": { "verify_jwt": true },
   },
 
   "edge_runtime": {
