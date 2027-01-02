@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { button, expect, expectGoodScreen, heading, newEmail, test } from './practice';
+import { button, expect, expectGoodScreen, heading, newEmail, sheetButton, test } from './practice';
 
 async function agreeToAll(page: Page) {
   for (const document of ['Terms of Service', 'Community Guidelines', 'Privacy Policy']) {
@@ -138,7 +138,7 @@ test('a new student joins, saves preferences and logs out', async ({ page, backe
   await button(page, 'Stay logged in').click();
   await expect(page.getByRole('dialog')).toBeHidden();
   await button(page, 'Log out').click();
-  await button(page, 'Log out').last().click();
+  await sheetButton(page, 'Log out').click();
   await expect(button(page, 'Begin the tour')).toBeVisible();
 });
 

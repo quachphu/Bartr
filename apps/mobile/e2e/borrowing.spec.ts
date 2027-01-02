@@ -26,6 +26,7 @@ import {
   heading,
   newMember,
   readyToEarn,
+  sheetButton,
   test,
   type Backend,
 } from './practice';
@@ -297,7 +298,7 @@ test('a lender lists, suggests other days, hands over and looks at the return', 
   await button(page, 'Go back').click();
   await expect(page.getByRole('dialog')).toBeHidden();
   await button(page, 'Accept and complete').click();
-  await button(page, 'Accept and complete').last().click();
+  await sheetButton(page, 'Accept and complete').click();
   await good(page, 'Your item has been returned');
   // The page stands once in the history, so Back never shows it again.
   await expect(page.getByText(/Your \$4.00 is added to your earnings/)).toHaveCount(1);
@@ -472,6 +473,8 @@ test('a borrower confirms a new hold, objects to a later charge, and pays an ope
   await good(page, 'Your card refused $12.00');
   backend.stripe.card('good');
   await button(page, 'Pay with another card').click();
+  // Two pages have this button. So first wait for the second page.
+  await expect(heading(page, 'Open amount')).toBeVisible();
   await button(page, 'Pay with another card').last().click();
   await good(page, 'Our decision: $12.00');
 });

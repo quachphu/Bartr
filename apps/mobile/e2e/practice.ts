@@ -84,6 +84,10 @@ export const newEmail = () => {
 export const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: true });
 
+/** A button of the sheet, when the page below has one with the same name. `.last()` can still find the one below. */
+export const sheetButton = (page: Page, name: string) =>
+  page.getByRole('dialog').getByRole('button', { name, exact: true });
+
 export const heading = (page: Page, name: string | RegExp) =>
   page.getByRole('heading', { name, exact: true });
 
