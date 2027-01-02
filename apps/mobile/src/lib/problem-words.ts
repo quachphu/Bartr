@@ -61,6 +61,87 @@ const words: Record<string, Words> = {
     title: 'AI is switched off for your listings',
     text: 'You can change this in your profile. You may fill in the details yourself.',
   },
+  already_asked: {
+    title: 'You already asked for this item',
+    text: 'Your offer is in Exchanges.',
+  },
+  too_many_offers: {
+    title: 'This is enough for today',
+    text: 'You sent many offers in one day. Please continue tomorrow.',
+  },
+  give_invalid: {
+    title: 'One of your items is not available',
+    text: 'It may be reserved or paused. Please go back and choose again.',
+  },
+  days_invalid: {
+    title: 'Please choose at least one day',
+    text: 'The owner needs to know when you can meet.',
+  },
+  message_too_long: { title: 'Your message is too long', text: 'Please use fewer words.' },
+  own_item: { title: 'This is your own item', text: 'Please choose an item of another student.' },
+  not_for_swap: {
+    title: 'This item is not for a swap any more',
+    text: 'The owner changed the listing. Please open the item again.',
+  },
+  not_for_free: {
+    title: 'This item is not open for requests',
+    text: 'The owner changed the listing, or the time for requests is over.',
+  },
+  offer_ended: {
+    title: 'This offer has ended',
+    text: 'It was taken back, or the time for an answer is over.',
+  },
+  item_taken: {
+    title: 'One of the items is not available any more',
+    text: 'It is part of another exchange. Nothing was changed for you.',
+  },
+  item_reserved: {
+    title: 'This item is reserved',
+    text: 'You accepted an offer, so the listing is locked. You can cancel the exchange first.',
+  },
+  exchange_ended: {
+    title: 'This exchange has ended',
+    text: 'Nothing can be changed any more.',
+  },
+  plan_invalid: {
+    title: 'This plan is not possible',
+    text: 'Please choose an open place and a later time, before the last day.',
+  },
+  plan_old: {
+    title: 'This plan is no longer open',
+    text: 'The time is over, or there is a newer plan. Please look again.',
+  },
+  too_many_changes: {
+    title: 'This plan is final',
+    text: 'It was changed twice already. Please meet as agreed, or cancel the exchange.',
+  },
+  no_plan: { title: 'There is no meetup yet', text: 'Please agree on a place and a time first.' },
+  too_early: {
+    title: 'Please wait a little longer',
+    text: 'The other student may still be on the way.',
+  },
+  has_arrived: {
+    title: 'The other student has arrived',
+    text: 'Please look for each other at the meetup place.',
+  },
+  nothing_to_check: { title: 'There is nothing to check', text: 'Please continue with the code.' },
+  photos_missing: {
+    title: 'One photo is missing',
+    text: 'Each of you takes a photo of the item that you receive.',
+  },
+  photos_first: {
+    title: 'Please confirm the photos first',
+    text: 'The code opens after both of you confirmed the photos.',
+  },
+  photos_final: {
+    title: 'The photos are final',
+    text: 'One of you confirmed them already, so they cannot be changed.',
+  },
+  check_first: {
+    title: 'Please check the item first',
+    text: 'The code opens after you have checked what you receive.',
+  },
+  reason_invalid: { title: 'Please choose a reason', text: 'Nothing was changed.' },
   too_many_searches: {
     title: 'You have 20 saved searches',
     text: 'Please remove one of them before you save a new one.',

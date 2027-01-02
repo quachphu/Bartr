@@ -1,10 +1,14 @@
 import { appTabs, TabButton } from '@/components/tab-button';
+import { dealGroups } from '@/lib/exchange-words';
+import { useMe, useMyExchanges } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 import { Tabs } from 'expo-router';
 
-/** Only tabs that exist. Search and Exchanges join when their screens are built. */
 export default function TabsLayout() {
   const theme = useTheme();
+  const isMember = useMe().data?.state === 'active';
+  const exchanges = useMyExchanges(isMember).data;
+  const isNeeded = exchanges !== undefined && dealGroups(exchanges).needsYou.length > 0;
   return (
     <Tabs
       screenOptions={{
@@ -24,7 +28,14 @@ export default function TabsLayout() {
           name={name}
           options={{
             title: label,
-            tabBarButton: (props) => <TabButton {...props} label={label} icon={icon} />,
+            tabBarButton: (props) => (
+              <TabButton
+                {...props}
+                label={label}
+                icon={icon}
+                dot={name === 'exchanges' && isNeeded}
+              />
+            ),
           }}
         />
       ))}

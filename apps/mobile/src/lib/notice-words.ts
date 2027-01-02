@@ -1,10 +1,14 @@
 import type { Notice } from './backend';
+import { findPlace } from './filters';
 
 type Words = { title: string; text: string; place: string };
 
 /** What a notice says, and the page that it opens. */
-export function noticeWords({ kind, about, title }: Notice): Words {
+export function noticeWords({ kind, about, title, name: from }: Notice): Words {
   const item = title ?? 'An item';
+  const name = from ?? 'The other student';
+  const offer = `/offers/${about.offer_id ?? ''}`;
+  const exchange = `/exchanges/${about.exchange_id ?? ''}`;
   switch (kind) {
     case 'search_match':
       return {
@@ -12,6 +16,62 @@ export function noticeWords({ kind, about, title }: Notice): Words {
         text: item,
         place: `/items/${about.item_id ?? ''}`,
       };
+    case 'swap_offer':
+      return { title: `${name} would like to swap`, text: `For “${item}”`, place: offer };
+    case 'gift_request':
+      return {
+        title: `${name} asked for your item`,
+        text: item,
+        place: `/my-items/offers?item=${about.item_id ?? ''}`,
+      };
+    case 'offer_accepted':
+      return {
+        title: `${name} said yes`,
+        text: `${item}. Please plan the meetup.`,
+        place: exchange,
+      };
+    case 'offer_declined':
+      return { title: `${name} declined your offer`, text: item, place: offer };
+    case 'not_chosen':
+      return { title: `${name} chose another student`, text: item, place: offer };
+    case 'item_gone':
+      return {
+        title: 'An item is not available any more',
+        text: item,
+        place: about.offer_id ? offer : findPlace({}),
+      };
+    case 'item_changed':
+      return { title: `${name} changed a listing`, text: `Please review “${item}”`, place: offer };
+    case 'plan_new':
+      return {
+        title: `${name} suggests a meetup`,
+        text: 'Please look at the place and the time',
+        place: `/exchanges/meetup?id=${about.exchange_id ?? ''}`,
+      };
+    case 'plan_agreed':
+      return {
+        title: `${name} agreed to your plan`,
+        text: 'Your meetup is confirmed',
+        place: `/exchanges/meetup?id=${about.exchange_id ?? ''}`,
+      };
+    case 'late':
+      return {
+        title: `${name} will be late`,
+        text: `About ${String(about.minutes ?? 5)} minutes`,
+        place: exchange,
+      };
+    case 'arrived':
+      return { title: `${name} has arrived`, text: 'At your meetup place', place: exchange };
+    case 'missed':
+      return {
+        title: `${name} waited for you`,
+        text: 'You can suggest another day',
+        place: exchange,
+      };
+    case 'exchange_ended':
+      return { title: 'An exchange has ended', text: item, place: exchange };
+    case 'exchange_done':
+      return { title: 'Your exchange is complete', text: 'Both of you confirmed', place: exchange };
   }
 }
 

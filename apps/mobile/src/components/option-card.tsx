@@ -5,18 +5,22 @@ import { useTheme } from '@/theme/use-theme';
 
 import { AppText } from './app-text';
 import { Icon } from './icon';
+import { Photo } from './photo';
 
 type OptionCardProps = {
   title: string;
   text?: string;
-  icon: IconName;
+  icon?: IconName;
+  /** The address of a picture, instead of the drawing. */
+  photo?: string;
   selected: boolean;
   /** True when only one card of the group can be chosen. */
   single?: boolean;
   onPress: () => void;
 };
 
-export function OptionCard({ title, text, icon, selected, single, onPress }: OptionCardProps) {
+export function OptionCard(props: OptionCardProps) {
+  const { title, text, icon, photo, selected, single, onPress } = props;
   const theme = useTheme();
   return (
     <Pressable
@@ -35,7 +39,8 @@ export function OptionCard({ title, text, icon, selected, single, onPress }: Opt
         selected ? { borderWidth: 2, padding: space[16] - 1 } : { borderWidth: 1 },
       ]}
     >
-      <Icon name={icon} />
+      {icon && <Icon name={icon} />}
+      {photo && <Photo source={{ uri: photo }} width={56} />}
       <View style={styles.words}>
         <AppText kind="bodyStrong">{title}</AppText>
         {text && (

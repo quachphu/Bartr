@@ -57,7 +57,59 @@ function MyItemGate({ id, children }: { id: string; children: (item: Item) => Re
 
 /** Figma 14.12, 14.14 and 14.32. */
 export function MyListingScreen({ id }: { id: string }) {
-  return <MyItemGate id={id}>{(item) => <MyListing item={item} />}</MyItemGate>;
+  return (
+    <MyItemGate id={id}>
+      {(item) => (item.exchange_id ? <Reserved item={item} /> : <MyListing item={item} />)}
+    </MyItemGate>
+  );
+}
+
+/** Figma 14.31: promised to one student, so nothing of the listing can change. */
+function Reserved({ item }: { item: Item }) {
+  const { exchange_id: exchange, photos } = item;
+  const isOver = item.state === 'exchanged';
+  return (
+    <Screen
+      title={title}
+      onBack={goBack}
+      footer={
+        <Button
+          label="View your exchange"
+          onPress={() => router.push(`/exchanges/${exchange ?? ''}`)}
+        />
+      }
+    >
+      <Banner
+        tone={isOver ? 'success' : 'warning'}
+        title={isOver ? 'This item has a new owner' : 'This item is reserved for one student'}
+        text={
+          isOver
+            ? 'The listing is no longer visible.'
+            : 'You accepted an offer, so the photos and the description are locked. This protects both of you.'
+        }
+      />
+      {photos[0] && <Photo source={{ uri: photoUrl(photos[0].id) }} width={96} />}
+      <AppText kind="titleMd" heading>
+        {item.title}
+      </AppText>
+      {!isOver && (
+        <View>
+          <AppText kind="label">What you can still do</AppText>
+          <LinkRow
+            icon="calendar"
+            title="Change place or time"
+            onPress={() => router.push(`/exchanges/change?id=${exchange ?? ''}`)}
+          />
+          <LinkRow
+            danger
+            icon="close"
+            title="Cancel this exchange"
+            onPress={() => router.push(`/exchanges/cancel?id=${exchange ?? ''}`)}
+          />
+        </View>
+      )}
+    </Screen>
+  );
 }
 
 function MyListing({ item }: { item: Item }) {
@@ -84,6 +136,18 @@ function MyListing({ item }: { item: Item }) {
         </View>
       </View>
       <ProblemBanner problem={pause.error} />
+      {item.offers > 0 && (
+        <LinkRow
+          icon="exchange"
+          title={
+            item.offers === 1
+              ? '1 student asked for it'
+              : `${String(item.offers)} students asked for it`
+          }
+          detail="Please give them an answer"
+          onPress={() => router.push(item.gift ? `/my-items/offers?item=${id}` : '/exchanges')}
+        />
+      )}
       {isPaused && (
         <>
           <Banner

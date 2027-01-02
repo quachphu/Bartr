@@ -93,13 +93,18 @@ Then check: the security page of the project shows no warning, and `api.health_v
 
 Also by a person, after the migrations. Selling and lending stay off, because their switches are separate.
 
-1. Create the public bucket `listing-photos` from `supabase/config.jsonc`: 5 MB, only JPEG.
-2. Deploy the functions `listing-photos` and `listing-draft`.
+1. Create the buckets from `supabase/config.jsonc`, 5 MB and only JPEG: `listing-photos` is public, `exchange-photos` is
+   **private**.
+2. Deploy the functions `listing-photos`, `listing-draft` and `exchange-photos`.
 3. For AI only: make a key at the AI company, **set a monthly limit there first**, and save it as the secret
    `ANTHROPIC_API_KEY` of the functions. Never put it in the app or in Git.
 4. Test 100 real photos on staging. Then switch on `ai_drafts` in `app.feature_flags`. While it is off, the app never mentions AI.
-5. Look at the numbers in `app.limits`. They are proposals: 100 photos and 20 AI drafts for a student per day, and 500 AI
-   drafts for all students together.
+5. Look at the numbers in `app.limits`. They are proposals: 100 photos and 20 AI drafts for a student per day, 500 AI
+   drafts for all students together, 30 offers per day, 48 hours to answer a swap offer, 7 days to meet, 15 minutes to wait
+   for somebody, and 2 changes of an agreed plan. The app says 48 hours, 15 minutes and "twice" in its texts, so change
+   both together.
+6. Ask the campus police for the right phone number and save it in `app.campuses.police_phone`. While it is empty, the
+   app shows only 911.
 
 ## The website
 

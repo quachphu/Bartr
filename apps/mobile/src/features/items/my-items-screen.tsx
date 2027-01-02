@@ -20,10 +20,10 @@ import { dayWords, listWords, sizeWords, wayWords } from '@/lib/item-words';
 import { useMyItems } from '@/lib/queries';
 import { useTheme } from '@/theme/use-theme';
 
-const tabs = ['On campus', 'Drafts'] as const;
+const tabs = ['On campus', 'Drafts', 'Finished'] as const;
 type Tab = (typeof tabs)[number];
 
-/** Figma 14.09 and 14.10. "Finished" joins when exchanges are built. */
+/** Figma 14.09, 14.10 and 14.11. */
 export function MyItemsScreen({ show }: { show: 'items' | 'drafts' }) {
   const [tab, setTab] = useState<Tab>(show === 'drafts' ? 'Drafts' : 'On campus');
   const list = () => router.push('/list');
@@ -45,17 +45,10 @@ export function MyItemsScreen({ show }: { show: 'items' | 'drafts' }) {
           />
           {tab === 'Drafts' ? (
             <Drafts />
-          ) : mine.length > 0 ? (
-            <View>
-              {mine.map((item) => (
-                <PublishedRow key={item.id} item={item} />
-              ))}
-            </View>
           ) : (
-            <EmptyState
-              icon="hanger"
-              title="You have not listed an item yet"
-              text="Your published items appear here."
+            <Published
+              items={mine.filter(({ state }) => (state === 'exchanged') === (tab === 'Finished'))}
+              isFinished={tab === 'Finished'}
             />
           )}
         </Screen>
@@ -64,24 +57,58 @@ export function MyItemsScreen({ show }: { show: 'items' | 'drafts' }) {
   );
 }
 
+type PublishedProps = { items: readonly MyItem[]; isFinished: boolean };
+function Published({ items, isFinished }: PublishedProps) {
+  if (items.length === 0) {
+    return isFinished ? (
+      <EmptyState
+        icon="checkCircle"
+        title="No finished items yet"
+        text="Items with a new owner appear here."
+      />
+    ) : (
+      <EmptyState
+        icon="hanger"
+        title="You have not listed an item yet"
+        text="Your published items appear here."
+      />
+    );
+  }
+  return (
+    <View>
+      {items.map((item) => (
+        <PublishedRow key={item.id} item={item} />
+      ))}
+    </View>
+  );
+}
+
+function statusOf(item: MyItem, now: number): string {
+  if (item.state === 'exchanged') {
+    const way = item.ways.includes('gift') ? 'Given away' : 'Swapped';
+    return item.exchanged_at ? `${way} on ${dayWords(item.exchanged_at)}` : way;
+  }
+  if (item.state === 'reserved') return 'Reserved for one student';
+  if (item.offers > 0)
+    return item.offers === 1 ? '1 student asked' : `${String(item.offers)} students asked`;
+  if (item.state === 'paused') return 'Paused';
+  if (!item.ask_until) return 'Visible on campus';
+  return Date.parse(item.ask_until) < now
+    ? 'The time for requests is over'
+    : `Open until ${dayWords(item.ask_until)}`;
+}
+
 function PublishedRow({ item }: { item: MyItem }) {
   const [now] = useState(() => Date.now());
-  const isOver = item.ask_until !== null && Date.parse(item.ask_until) < now;
-  const status =
-    item.state === 'paused'
-      ? 'Paused'
-      : isOver
-        ? 'The time for requests is over'
-        : item.ask_until
-          ? `Open until ${dayWords(item.ask_until)}`
-          : 'Visible on campus';
   return (
     <Row
       photo={photoUrl(item.photo)}
       title={item.title}
       detail={`${sizeWords(item)}. ${wayWords(item.ways)}.`}
-      status={status}
-      onPress={() => router.push(`/my-items/${item.id}`)}
+      status={statusOf(item, now)}
+      onPress={() =>
+        router.push(item.exchange_id ? `/exchanges/${item.exchange_id}` : `/my-items/${item.id}`)
+      }
     />
   );
 }

@@ -65,9 +65,9 @@
     "new-item/gift": ["4.31"],
     "new-item/preview": ["4.16", "4.27", "4.34", "4.36"],
     "new-item/published": ["4.44", "4.50"],
-    "items/[id]": ["3.07", "3.22", "3.36", "3.39", "3.40"],
-    "my-items/index": ["14.09", "14.10"],
-    "my-items/[id]": ["14.12", "14.14", "14.32"],
+    "items/[id]": ["3.07", "3.22", "3.36", "3.39", "3.40", "12.01"],
+    "my-items/index": ["14.09", "14.10", "14.11"],
+    "my-items/[id]": ["14.12", "14.14", "14.32", "14.31"],
     "my-items/remove": ["14.15", "14.33"],
     "settings/ai": ["16.15"],
     "(tabs)/search": ["2.02", "2.31"],
@@ -77,7 +77,55 @@
     "notifications": ["2.10", "2.17"],
     "students/[username]": ["3.08", "3.15", "3.25"],
     "students/block": ["17.15"],
-    "settings/blocked": ["16.16"]
+    "settings/blocked": ["16.16"],
+    "(tabs)/exchanges": ["13.01", "13.06"],
+    "offers/swap": ["9.02", "9.25"],
+    "offers/review": ["9.01", "9.03"],
+    "offers/gift": ["12.02"],
+    "offers/[id]": ["9.04", "9.19", "9.21", "9.26", "12.03", "12.28"],
+    "my-items/offers": ["12.19", "12.20"],
+    "exchanges/[id]": [
+      "8.02",
+      "8.03",
+      "8.04",
+      "8.05",
+      "8.12",
+      "8.13",
+      "8.16",
+      "8.17",
+      "8.23",
+      "8.24",
+      "9.06",
+      "9.14",
+      "9.15",
+      "9.18",
+      "9.22",
+      "9.35",
+      "12.05",
+      "12.17",
+      "12.21",
+      "12.24",
+      "12.25",
+      "12.27",
+      "12.29",
+      "12.31",
+      "12.33",
+      "12.35"
+    ],
+    "exchanges/place": ["7.01"],
+    "exchanges/day": ["7.03"],
+    "exchanges/time": ["7.04", "7.05"],
+    "exchanges/review": ["7.06"],
+    "exchanges/meetup": ["7.07", "7.09", "7.14", "12.22"],
+    "exchanges/change": ["7.13"],
+    "exchanges/photos": ["9.32", "9.33"],
+    "exchanges/inspect": ["8.06", "9.16", "12.15"],
+    "exchanges/code": ["8.21", "9.28"],
+    "exchanges/scan": ["8.07", "8.18", "8.19", "8.20"],
+    "exchanges/enter-code": ["8.25"],
+    "exchanges/record": ["8.22", "9.36"],
+    "exchanges/cancel": ["9.34", "12.30"],
+    "exchanges/difference": ["8.14"]
   },
   "renamed": {
     "N": "Noor",
@@ -89,9 +137,7 @@
     "View more jackets": "View other items"
   },
   "leftOut": {
-    "everywhere": {
-      "Exchanges": "Exchanges are not built yet (part 5 of the build plan)"
-    },
+    "everywhere": {},
     "2.11": {
       "Buy": "Money is switched off",
       "Borrow": "Money is switched off",
@@ -128,10 +174,6 @@
       "Free": "An example item or folder",
       "Interview": "An example item or folder",
       "Winter": "An example item or folder",
-      "Exchanged": "Exchanges are not built yet (part 5 of the build plan)",
-      "Exchanged (2)": "Exchanges are not built yet (part 5 of the build plan)",
-      "4.8": "Exchanges are not built yet (part 5 of the build plan)",
-      "Impact": "Exchanges are not built yet (part 5 of the build plan)",
       "Payments": "Money is switched off",
       "Edit profile": "This setting is not built yet",
       "Share profile": "A profile has no public page yet",
@@ -142,7 +184,11 @@
       "31": "Looks, collections and their numbers are not a part of the first version",
       "New": "Looks, collections and their numbers are not a part of the first version",
       "Looks": "Looks, collections and their numbers are not a part of the first version",
-      "Found here": "Looks, collections and their numbers are not a part of the first version"
+      "Found here": "Looks, collections and their numbers are not a part of the first version",
+      "4.8": "Reviews are not built yet (part 7 of the build plan)",
+      "Impact": "Numbers in the profile come with the reviews (part 7 of the build plan)",
+      "Exchanged": "Numbers in the profile come with the reviews (part 7 of the build plan)",
+      "Exchanged (2)": "Numbers in the profile come with the reviews (part 7 of the build plan)"
     },
     "16.01": {
       "AI for new listings": "This setting is not built yet",
@@ -207,7 +253,6 @@
     },
     "3.22": {
       "Action": "Report and share need the safety center, which is not built yet",
-      "Swap for this item": "Offers are not built yet (part 5 of the build plan)",
       "Message Daniel": "Messages are not built yet (part 7 of the build plan)",
       "D": "The whole row with the name opens the profile"
     },
@@ -223,10 +268,10 @@
       "Cream sweater": "An example item"
     },
     "14.12": {
-      "1 offer to buy": "Offers are not built yet (part 5 of the build plan)",
-      "1 request to borrow": "Offers are not built yet (part 5 of the build plan)",
       "Days when it is available": "Money is switched off",
-      "Action": "An item has no public page yet, so a link would open nothing"
+      "Action": "An item has no public page yet, so a link would open nothing",
+      "1 offer to buy": "Money is switched off. Swap offers and gift requests have their own row",
+      "1 request to borrow": "Money is switched off. Swap offers and gift requests have their own row"
     },
     "16.15": {
       "Read how we use AI": "The document about AI is a draft. The screen links to the Privacy Policy"
@@ -300,12 +345,12 @@
     },
     "2.10": {
       "Action": "Settings for alerts come with the first alerts outside of the app",
-      "Jordan would like to swap": "Exchanges are not built yet (part 5 of the build plan)",
-      "Meet Priya at 2:00": "Exchanges are not built yet (part 5 of the build plan)",
-      "Ana accepted your request": "Exchanges are not built yet (part 5 of the build plan)",
       "A price changed": "Money is switched off",
-      "Priya changed a listing": "Exchanges are not built yet (part 5 of the build plan)",
-      "Please answer a report": "Reports are not built yet (part 8 of the build plan)"
+      "Please answer a report": "Reports are not built yet (part 8 of the build plan)",
+      "Jordan would like to swap": "An example alert. The app builds the words with the name",
+      "Meet Priya at 2:00": "An example alert. The app builds the words with the name",
+      "Ana accepted your request": "An example alert. The app builds the words with the name",
+      "Priya changed a listing": "An example alert. The app builds the words with the name"
     },
     "3.08": {
       "$…": "An example item or folder",
@@ -326,6 +371,197 @@
     },
     "17.15": {
       "Report this student instead": "Reports are not built yet (part 8 of the build plan)"
+    },
+    "12.01": {
+      "Action": "Report and share need the safety center, which is not built yet",
+      "T": "The whole row with the name opens the profile"
+    },
+    "14.11": {
+      "Action": "The button \"List an item\" on the same screen does this",
+      "White oxford shirt": "An example item or folder",
+      "Canvas tote": "An example item or folder"
+    },
+    "14.31": {
+      "Send Daniel a message": "Messages are not built yet (part 7 of the build plan)",
+      "Suggest a change to Daniel": "Money is switched off, so there is no price to change",
+      "Change the place or time": "The row \"Change place or time\", with the words of 8.02"
+    },
+    "13.01": {
+      "Messages": "Messages are not built yet (part 7 of the build plan)",
+      "Swap offer from Jordan": "An example row. The app builds the words",
+      "Meet Priya on Monday at 2:00": "An example row. The app builds the words",
+      "3 students asked for your loafers": "An example row. The app builds the words",
+      "Green hoodie": "An example row. The app builds the words",
+      "White oxford shirt": "An example row. The app builds the words",
+      "Daniel would like to buy your blazer": "Money is switched off",
+      "Leila would like to borrow your blazer": "Money is switched off"
+    },
+    "9.02": {
+      "Offer the blazer": "The button \"Offer this item\""
+    },
+    "9.03": {
+      "Apple Pay": "Money is switched off"
+    },
+    "12.02": {
+      "Ask Theo": "The app puts the name of the owner into the button"
+    },
+    "9.04": {
+      "(the whole screen)": "The prototype moves on by itself. In the app the other student answers"
+    },
+    "12.03": {
+      "(the whole screen)": "The prototype moves on by itself. In the app the other student answers"
+    },
+    "7.07": {
+      "(the whole screen)": "The prototype moves on by itself. In the app the other student answers"
+    },
+    "9.19": {
+      "J": "The whole row with the name opens the profile",
+      "Change offer": "Money is switched off, so there is no cash to change. The student declines, and the other one may offer again"
+    },
+    "9.26": {
+      "Message Jordan": "Messages are not built yet (part 7 of the build plan)"
+    },
+    "8.02": {
+      "P": "The whole row with the name opens the profile",
+      "Message Priya": "Messages are not built yet (part 7 of the build plan)",
+      "Action": "The row \"Get help\" on the same screen does this",
+      "I am on my way": "The same page changes to the day of the meetup by itself, one hour before"
+    },
+    "8.03": {
+      "P": "The whole row with the name opens the profile",
+      "Message Priya": "Messages are not built yet (part 7 of the build plan)",
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup"
+    },
+    "9.14": {
+      "P": "The whole row with the name opens the profile",
+      "Message Priya": "Messages are not built yet (part 7 of the build plan)",
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup"
+    },
+    "9.22": {
+      "J": "The whole row with the name opens the profile",
+      "Message Jordan": "Messages are not built yet (part 7 of the build plan)",
+      "Action": "The row \"Get help\" on the same screen does this"
+    },
+    "9.06": {
+      "Message Priya": "Messages are not built yet (part 7 of the build plan)",
+      "Change or cancel this swap": "Two rows: \"Change place or time\" and \"Cancel this exchange\""
+    },
+    "12.21": {
+      "Message Noor": "Messages are not built yet (part 7 of the build plan)",
+      "View the plan from Noor": "The app puts the name into the button"
+    },
+    "12.24": {
+      "Message Noor": "Messages are not built yet (part 7 of the build plan)",
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup"
+    },
+    "8.12": {
+      "Send a message": "Messages are not built yet (part 7 of the build plan)",
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup"
+    },
+    "8.23": {
+      "Send a kind reply": "Messages are not built yet (part 7 of the build plan)",
+      "Look for a similar item": "The button \"Look for another item\""
+    },
+    "8.05": {
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup",
+      "Check the coat": "The button \"Check the item\"",
+      "I cannot find Priya": "The app puts the name into the button"
+    },
+    "9.15": {
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup",
+      "I cannot find Priya": "The app puts the name into the button"
+    },
+    "12.25": {
+      "Action": "The row \"I do not feel comfortable\" is the help that matters at a meetup",
+      "I cannot find Noor": "The app puts the name into the button"
+    },
+    "9.18": {
+      "Review Priya": "Reviews are not built yet (part 7 of the build plan)"
+    },
+    "12.17": {
+      "Thank Theo with a review": "Reviews are not built yet (part 7 of the build plan)"
+    },
+    "12.27": {
+      "Review Noor": "Reviews are not built yet (part 7 of the build plan)"
+    },
+    "9.35": {
+      "Make my blazer visible again": "The button \"Make my item visible again\""
+    },
+    "12.33": {
+      "View other free items": "Ending the exchange comes first. The page after it has \"Look for another item\""
+    },
+    "7.01": {
+      "Student union": "There is no drawn map of the campus yet. The list has every place",
+      "Recreation center": "There is no drawn map of the campus yet. The list has every place",
+      "Bookstore": "There is no drawn map of the campus yet. The list has every place",
+      "Arts garden": "There is no drawn map of the campus yet. The list has every place",
+      "Library entrance": "The places come from the database",
+      "Student union, first floor": "The places come from the database",
+      "Recreation center lobby": "The places come from the database",
+      "Campus bookstore": "The places come from the database",
+      "Action": "The help is on the page of the exchange"
+    },
+    "7.03": {
+      "13": "A list of the possible days, because a meetup is within a few days",
+      "15": "A list of the possible days, because a meetup is within a few days",
+      "19": "A list of the possible days, because a meetup is within a few days",
+      "20": "A list of the possible days, because a meetup is within a few days",
+      "21": "A list of the possible days, because a meetup is within a few days",
+      "22": "A list of the possible days, because a meetup is within a few days",
+      "23": "A list of the possible days, because a meetup is within a few days",
+      "26": "A list of the possible days, because a meetup is within a few days",
+      "27": "A list of the possible days, because a meetup is within a few days",
+      "28": "A list of the possible days, because a meetup is within a few days",
+      "29": "A list of the possible days, because a meetup is within a few days",
+      "30": "A list of the possible days, because a meetup is within a few days"
+    },
+    "7.04": {
+      "2:00 in the afternoon": "The button \"Continue\" after choosing a time"
+    },
+    "7.06": {
+      "Library entrance": "The button \"Change the place\"",
+      "2:00 in the afternoon": "The button \"Change the day or the time\"",
+      "Share the plan with a friend": "The next screen has \"Share with a friend\", when the plan is sent",
+      "Send to Priya": "The app puts the name into the button"
+    },
+    "7.09": {
+      "Monday, April 12, at 2:00": "The row \"Add to my calendar\""
+    },
+    "7.14": {
+      "Agree on 3:30": "The button \"Agree to this plan\", as in 12.22"
+    },
+    "7.13": {
+      "Send this change": "Each row opens the step to change. Its last page sends the plan"
+    },
+    "9.32": {
+      "Action": "A drawing without a function"
+    },
+    "9.33": {
+      "Action": "A drawing without a function"
+    },
+    "8.06": {
+      "Action": "The button \"The item is not as described\" is the help here"
+    },
+    "9.16": {
+      "Action": "The button \"The item is not as described\" is the help here"
+    },
+    "12.15": {
+      "Action": "The button \"The item is not as described\" is the help here"
+    },
+    "8.21": {
+      "Priya has scanned the code": "The app sees the scan by itself and opens the next page"
+    },
+    "8.22": {
+      "Action": "Downloading a record comes with \"Download my data\" (part 8 of the build plan)"
+    },
+    "9.36": {
+      "Action": "Downloading a record comes with \"Download my data\" (part 8 of the build plan)",
+      "Report hidden damage": "The row \"Get help with this exchange\" until reports are built (part 8 of the build plan)"
+    },
+    "8.14": {
+      "Photo 1": "The photos of both items are taken before the check",
+      "Cancel and receive a refund of $…": "Money is switched off. The button is \"End the exchange\"",
+      "Agree on a lower price": "Money is switched off"
     }
   }
 }
