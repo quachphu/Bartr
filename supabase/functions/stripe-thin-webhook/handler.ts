@@ -1,11 +1,11 @@
 import type Stripe from 'stripe';
 
-import { factsOf, type SellerFacts } from '../_shared/stripe.ts';
+import { factsOf, type SellerAtStripe, type SellerFacts } from '../_shared/stripe.ts';
 
 type Dependencies = {
   /** Checks the signature on the exact text. It throws when it is wrong. */
   parse: (body: string, signature: string) => Promise<Stripe.V2.Core.EventNotification>;
-  readAccount: (account: string) => Promise<Stripe.V2.Core.Account>;
+  readAccount: (account: string) => Promise<SellerAtStripe>;
   saveFacts: (account: string, facts: SellerFacts, seenAt: Date) => Promise<string | null>;
 };
 

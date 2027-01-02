@@ -99,7 +99,7 @@ Also by a person, after the migrations. Selling and lending stay off, because th
    with `--no-verify-jwt`: the website calls them for a person who is not logged in. `delete-account` checks the code itself, and
    `applications` only takes an application.
 3. Stripe, sandbox only: save the secrets `APP_ENV` (`staging`), `STRIPE_SECRET_KEY` (a restricted test key), `STRIPE_WEBHOOK_SECRET`
-   and `STRIPE_THIN_WEBHOOK_SECRET`. Deploy `connect-session`, `earnings-check`, `payment`, `payment-check` and `handoff`, and with `--no-verify-jwt` the functions
+   and `STRIPE_THIN_WEBHOOK_SECRET`. Deploy `connect-session`, `earnings-check`, `payment`, `payment-check`, `handoff` and `stripe-page`, and with `--no-verify-jwt` the functions
    `stripe-webhook` and `stripe-thin-webhook`. At Stripe, make one event destination with **thin** events for the second one:
    every `v2.core.account` event. And one normal endpoint for the first one: every `payment_intent` event. Both use the API version in `supabase/functions/_shared/stripe.ts`.
    **The worker:** save the secret `WORKER_SECRET` (`openssl rand -hex 32`) and the same value in Supabase Vault as

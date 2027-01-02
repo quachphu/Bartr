@@ -37,9 +37,10 @@ const refusing = (word: string) => async () => Promise.reject(new Error(word));
 
 test('the facts of a payment: no card, no name, no email', () => {
   const charge = {
+    id: 'ch_1',
     payment_method_details: { card: { capture_before: 1_800_000_000, last4: '4242' } },
     billing_details: { name: 'Noor' },
-    balance_transaction: { fee: 154 },
+    balance_transaction: { fee: 154, available_on: 1_800_144_000 },
   };
   assert.deepEqual(
     paymentFactsOf(intent('succeeded', { amount_received: 4280, latest_charge: charge })),
@@ -48,6 +49,8 @@ test('the facts of a payment: no card, no name, no email', () => {
       captured_cents: 4280,
       capture_before: '2027-01-15T08:00:00.000Z',
       cost_cents: 154,
+      charge: 'ch_1',
+      available_on: '2027-01-17T00:00:00.000Z',
     },
   );
   assert.deepEqual(paymentFactsOf(intent('requires_payment_method')), {
@@ -55,6 +58,8 @@ test('the facts of a payment: no card, no name, no email', () => {
     captured_cents: 0,
     capture_before: null,
     cost_cents: null,
+    charge: null,
+    available_on: null,
   });
 });
 

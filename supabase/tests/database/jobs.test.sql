@@ -87,10 +87,10 @@ insert into app.payout_accounts (stripe_account_id, seen_at, checking_at, transf
   ('acct_ready', now() - interval '25 hours', null, 'active', 'active', false, now()),
   ('acct_not_finished', now() - interval '25 hours', null, 'restricted', 'restricted', true, null);
 select pg_temp.server('api.plan_work_v1()');
-select is((select array_agg(payload ->> 'account' order by 1) from app.jobs where state = 'waiting'),
+select is((select array_agg(payload ->> 'account' order by 1) from app.jobs where state = 'waiting' and kind = 'read_seller'),
   array['acct_new_check', 'acct_ready'], 'each hour on the first day of the check, later each day');
 select pg_temp.server('api.plan_work_v1()');
-select is((select count(*) from app.jobs where state = 'waiting'), 2::bigint, 'planning twice adds nothing');
+select is((select count(*) from app.jobs where state = 'waiting' and kind = 'read_seller'), 2::bigint, 'planning twice adds nothing');
 
 select is(pg_temp.server('api.claim_jobs_v1(1)', 'authenticated'), '"42501"', 'a phone cannot take a job');
 select is((select count(*) from app.jobs where payload::text ~ '@'), 0::bigint, 'a job holds only numbers, no email');

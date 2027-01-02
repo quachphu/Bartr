@@ -21,6 +21,7 @@ import { handleListingDraft } from '../../supabase/functions/listing-draft/handl
 import { handleListingPhoto } from '../../supabase/functions/listing-photos/handler.ts';
 import { handleHandoff } from '../../supabase/functions/handoff/handler.ts';
 import { handlePaymentCheck } from '../../supabase/functions/payment-check/handler.ts';
+import { handleStripePage } from '../../supabase/functions/stripe-page/handler.ts';
 import { handlePayment } from '../../supabase/functions/payment/handler.ts';
 import { handleWork } from '../../supabase/functions/worker/handler.ts';
 import { tasks } from '../../supabase/functions/worker/tasks.ts';
@@ -65,6 +66,7 @@ function practiceStripe() {
     refused: ['rejected', []],
     nothing: null,
   };
+  let bank = { id: 'ba_practice1', name: 'Example Bank', last4: '6789' };
   /** @type {[string, string[]] | null} */
   let answer = ['restricted', ['external_account']];
   const heard = () => {
@@ -85,23 +87,30 @@ function practiceStripe() {
       const [status, questions] = heard();
       return /** @type {Parameters<typeof factsOf>[0]} */ (
         /** @type {unknown} */ ({
-          id,
-          closed: false,
-          configuration: {
-            recipient: {
-              capabilities: {
-                stripe_balance: { stripe_transfers: { status }, payouts: { status } },
+          bank,
+          account: {
+            id,
+            closed: false,
+            configuration: {
+              recipient: {
+                capabilities: {
+                  stripe_balance: { stripe_transfers: { status }, payouts: { status } },
+                },
               },
             },
-          },
-          requirements: {
-            entries: questions.map((description) => ({
-              awaiting_action_from: 'user',
-              description,
-            })),
+            requirements: {
+              entries: questions.map((description) => ({
+                awaiting_action_from: 'user',
+                description,
+              })),
+            },
           },
         })
       );
+    },
+    /** The student added another bank account on Stripe's own page. */
+    changeBank(/** @type {string} */ last4) {
+      bank = { ...bank, id: `ba_practice${last4}`, last4 };
     },
     says(/** @type {keyof typeof answers} */ what, /** @type {string[] | undefined} */ questions) {
       const [status, usual] = answers[what] ?? [];
@@ -120,6 +129,12 @@ function practicePayments() {
   const all = new Map();
   /** @type {'good' | 'refused' | 'away'} */
   let card = 'good';
+  /** @type {'pays' | 'returns'} */
+  let bank = 'pays';
+  /** @type {Map<string, {id: string, status: string, arrival_date: number, failure_code: string | null}>} */
+  const payouts = new Map();
+  const named = (kind, key) => `${kind}_${key.replace(/\W/g, '')}`;
+  const inDays = (days) => Math.floor(Date.now() / 1000) + days * 24 * hour;
   const week = 7 * 24 * hour;
   const change = (id, from, changes) => {
     if (card === 'away') throw new Error('Stripe does not answer');
@@ -145,9 +160,35 @@ function practicePayments() {
           change(id, /^requires_capture$/, ({ amount }) => ({
             status: 'succeeded',
             amount_received: amount,
-            latest_charge: { balance_transaction: { fee: Math.round(amount * 0.029) + 30 } },
+            latest_charge: {
+              id: `ch_${id}`,
+              balance_transaction: {
+                fee: Math.round(amount * 0.029) + 30,
+                available_on: inDays(2),
+              },
+            },
           })),
         cancel: async (id) => change(id, /^requires_/, { status: 'canceled' }),
+      },
+      balanceSettings: { update: async () => ({}) },
+      transfers: {
+        create: async (_details, { idempotencyKey }) => ({ id: named('tr', idempotencyKey) }),
+        createReversal: async (_transfer, _details, { idempotencyKey }) => ({
+          id: named('trr', idempotencyKey),
+        }),
+      },
+      payouts: {
+        create: async (_details, { idempotencyKey }) => {
+          const id = named('po', idempotencyKey);
+          const begun = { id, status: 'pending', arrival_date: inDays(2), failure_code: null };
+          payouts.set(id, payouts.get(id) ?? begun);
+          return payouts.get(id);
+        },
+        retrieve: async (id) => {
+          const [status, failure_code] =
+            bank === 'pays' ? ['paid', null] : ['failed', 'account_closed'];
+          return Object.assign(payouts.get(id) ?? {}, { status, failure_code });
+        },
       },
     })
   );
@@ -161,6 +202,7 @@ function practicePayments() {
       });
     },
     card: (/** @type {typeof card} */ what) => void (card = what),
+    bank: (/** @type {typeof bank} */ what) => void (bank = what),
     endHolds() {
       for (const payment of all.values()) {
         if (payment.status === 'requires_capture') payment.status = 'canceled';
@@ -344,6 +386,12 @@ export async function startBackend({
         readAccount: async (account) => stripe.read(account),
         saveFacts: saveAccountFacts,
       }),
+    'stripe-page': (request) =>
+      handleStripePage(request, {
+        studentOf,
+        accountOf: (student) => ask('payout_account_v1', { p_student: student }),
+        openPage: async () => 'https://connect.stripe.com/express/practice',
+      }),
     payment: (request) =>
       handlePayment(request, {
         studentOf,
@@ -521,6 +569,8 @@ export async function startBackend({
       says: stripe.says,
       accounts: stripe.accounts,
       card: payments.card,
+      bank: payments.bank,
+      changeBank: stripe.changeBank,
       endHolds: payments.endHolds,
     },
     /** For tests: our worker, as if its clock called now. Waiting tries are due at once. */

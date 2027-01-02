@@ -3,66 +3,19 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { describe, test } from 'node:test';
-import { setTimeout as wait } from 'node:timers/promises';
 
-import {
-  factsOf,
-  readSeller,
-  sellerDetails,
-  stripeFor,
-} from '../../supabase/functions/_shared/stripe.ts';
+import { factsOf, readSeller } from '../../supabase/functions/_shared/stripe.ts';
+import { createSeller, createStandInSeller, stripe, transfersStatus, until } from './practice.mjs';
 
-const key = process.env.STRIPE_SECRET_KEY ?? '';
-if (!/^[sr]k_test_/.test(key)) {
-  throw new Error('This needs a Stripe TEST key in supabase/functions/.env. Never use a live key.');
-}
-const stripe = stripeFor(key, 'local');
 const once = () => ({ idempotencyKey: randomUUID() });
 const include = ['configuration.recipient', 'requirements'];
 
-// The real app uses "express". Only a person can finish that type, in Stripe's own form. Tests that need a finished
-// seller use a STAND-IN with "none", which a script may fill in. They are a good sign for Express, not a proof.
-// The proof is docs/engineering/express-device-test.md.
-// The setup is the one that our server function sends.
-const person = { email: 'seller@example.com', first_name: 'Test', last_name: 'Student' };
-const createSeller = (dashboard, options) =>
-  stripe.v2.core.accounts.create({ ...sellerDetails(person), dashboard, include }, options);
-
-const transfersStatus = (seller) =>
-  seller.configuration.recipient.capabilities.stripe_balance.stripe_transfers.status;
 const needs = (seller, deadline) =>
   (seller.requirements?.entries ?? [])
     .filter((entry) => entry.minimum_deadline.status === deadline)
     .map((entry) => entry.description);
 const asksForBirthdayOrSsn = (list) =>
   list.filter((name) => /date_of_birth|ssn|id_number/.test(name));
-
-async function until(read, isDone, seconds = 40) {
-  const end = Date.now() + seconds * 1000;
-  let value = await read();
-  while (!isDone(value) && Date.now() < end) {
-    await wait(2000);
-    value = await read();
-  }
-  return value;
-}
-
-async function createStandInSeller(bank) {
-  const { id } = await createSeller('none');
-  const accepted = {
-    date: new Date(Date.now() - 60_000).toISOString(),
-    ip: '8.8.8.8',
-    user_agent: 'test',
-  };
-  await stripe.v2.core.accounts.update(id, {
-    identity: { attestations: { terms_of_service: { account: accepted } } },
-  });
-  await stripe.accounts.createExternalAccount(id, { external_account: bank });
-  return until(
-    () => stripe.v2.core.accounts.retrieve(id, { include }),
-    (seller) => transfersStatus(seller) === 'active',
-  );
-}
 
 const buy = (paymentMethod = 'pm_card_bypassPending') =>
   stripe.paymentIntents.create(
@@ -90,14 +43,6 @@ const paySeller = (payment, destination) =>
   );
 const available = async (sellerId) =>
   (await stripe.balance.retrieve({}, { stripeAccount: sellerId })).available[0].amount;
-const bankAccount = (accountNumber) => ({
-  object: 'bank_account',
-  country: 'US',
-  currency: 'usd',
-  routing_number: '110000000',
-  account_number: accountNumber,
-});
-
 describe('Express seller who has not finished the form', { concurrency: true }, () => {
   test('two taps on "Begin" make one account, and our server reads "not finished"', async () => {
     const same = { idempotencyKey: `payout-account:${randomUUID()}` };
@@ -169,7 +114,7 @@ describe('Express seller who has not finished the form', { concurrency: true }, 
 
 describe('stand-in seller (type "none", not Express)', { concurrency: true }, () => {
   test('transfers can be "active" while a birthday and an SSN are still open', async () => {
-    const seller = await createStandInSeller(bankAccount('000123456789'));
+    const seller = await createStandInSeller('000123456789');
 
     assert.equal(transfersStatus(seller), 'active');
     assert.deepEqual(asksForBirthdayOrSsn(needs(seller, 'currently_due')), []);
@@ -177,10 +122,7 @@ describe('stand-in seller (type "none", not Express)', { concurrency: true }, ()
   });
 
   test('refund before a withdrawal: the seller gives back $20, the buyer receives $25', async () => {
-    const [payment, seller] = await Promise.all([
-      buy(),
-      createStandInSeller(bankAccount('000123456789')),
-    ]);
+    const [payment, seller] = await Promise.all([buy(), createStandInSeller('000123456789')]);
     const transfer = await paySeller(payment, seller.id);
 
     const reversal = await stripe.transfers.createReversal(transfer.id, {}, once());
@@ -193,10 +135,7 @@ describe('stand-in seller (type "none", not Express)', { concurrency: true }, ()
   });
 
   test('refund after a withdrawal: the buyer receives $25, the seller owes $20, Stripe keeps its fee', async () => {
-    const [payment, seller] = await Promise.all([
-      buy(),
-      createStandInSeller(bankAccount('000123456789')),
-    ]);
+    const [payment, seller] = await Promise.all([buy(), createStandInSeller('000123456789')]);
     const transfer = await paySeller(payment, seller.id);
     const payout = await until(
       () =>
@@ -223,10 +162,7 @@ describe('stand-in seller (type "none", not Express)', { concurrency: true }, ()
   });
 
   test('a closed bank account makes the payout fail, with a reason we can show', async () => {
-    const [payment, seller] = await Promise.all([
-      buy(),
-      createStandInSeller(bankAccount('000111111113')),
-    ]);
+    const [payment, seller] = await Promise.all([buy(), createStandInSeller('000111111113')]);
     await paySeller(payment, seller.id);
     const account = { stripeAccount: seller.id };
 
