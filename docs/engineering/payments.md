@@ -137,7 +137,7 @@ The detailed plan is [here](../superpowers/plans/2026-12-30-stripe-connect.md).
 3. Earnings setup, then the hold when an offer is accepted.
 4. Capture when both confirm. Cancel when the time ends.
 5. Transfer after the report time, and withdrawals.
-6. Refunds, disputes and a daily comparison between Stripe and our ledger.
+6. Refunds, disputes and a daily comparison between Stripe and our ledger. What a person does: [runbook](payments-runbook.md).
 
 `npm run test:stripe` runs holds, charges, refunds, disputes and the seller setup in Stripe's test system.
 

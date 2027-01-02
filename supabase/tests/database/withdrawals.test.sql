@@ -197,7 +197,7 @@ create function pg_temp.owed(kind text) returns bigint language sql as $$ select
 
 -- From the handoff to the seller ---------------------------------------------------------------------------
 
-select is(pg_temp.money() - 'lines', '{"ready_cents": 0, "soon_cents": 0, "holds_cents": 0, "cost_cents": 200, "setup": "ready", "stop": null, "withdrawal_id": null}', 'nothing was sold: everything is zero, and the cost is shown');
+select is(pg_temp.money() - 'lines', '{"ready_cents": 0, "soon_cents": 0, "holds_cents": 0, "cost_cents": 200, "debt_cents": 0, "setup": "ready", "stop": null, "withdrawal_id": null}', 'nothing was sold: everything is zero, and the cost is shown');
 insert into about values ('fresh', pg_temp.sold('pi_1', '23 hours'));
 select pg_temp.plan();
 select is((pg_temp.transfer(pg_temp.the('fresh'))).id, null, 'before the report time ends, nothing is sent');

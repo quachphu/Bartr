@@ -244,3 +244,60 @@ export const payoutFactsOf = (payout: Stripe.Payout) => ({
   arrives_on: new Date(payout.arrival_date * 1000).toISOString(),
   why: payout.failure_code ?? null,
 });
+
+export type Refund = {
+  id: string;
+  state: string;
+  stripe_id: string | null;
+  intent: string;
+  cents: number;
+  refusals: number;
+};
+/** Stripe sends it to the card that paid. There is no other way, so we never ask for a card number. */
+export const sendRefund = (stripe: Stripe, one: Refund) =>
+  stripe.refunds.create(
+    { payment_intent: one.intent, amount: one.cents, metadata: { refund: one.id } },
+    { idempotencyKey: `refund:${one.id}:${String(one.refusals)}` },
+  );
+export const refundFactsOf = (refund: Stripe.Refund) => ({
+  stripe_id: refund.id,
+  /** Empty when somebody made it in Stripe's Dashboard. */
+  refund: refund.metadata?.refund ?? null,
+  status: refund.status ?? 'pending',
+  why: refund.failure_reason ?? null,
+});
+
+export type TransferBack = {
+  id: string;
+  transfer: string;
+  cents: number;
+  stripe_id: string | null;
+  refusals: number;
+};
+export const takeBack = (stripe: Stripe, one: TransferBack) =>
+  stripe.transfers.createReversal(
+    one.transfer,
+    { amount: one.cents, metadata: { back: one.id } },
+    { idempotencyKey: `back:${one.id}:${String(one.refusals)}` },
+  );
+
+/** Every movement of money says what is true now: a bank takes it, and gives it back when we win. */
+export const disputeFactsOf = (dispute: Stripe.Dispute) => {
+  const { id, status, reason, payment_intent: paid, balance_transactions: moves } = dispute;
+  const until = dispute.evidence_details.due_by;
+  return {
+    stripe_id: id,
+    intent: typeof paid === 'string' ? paid : (paid?.id ?? null),
+    status,
+    reason,
+    taken_cents: 0 - moves.reduce((sum, { amount }) => sum + amount, 0),
+    fee_cents: moves.reduce((sum, { fee }) => sum + fee, 0),
+    answer_by: until ? new Date(until * 1000).toISOString() : null,
+  };
+};
+
+/** All dollars that Stripe keeps for one account: ready, on the way, and kept back for the balances of sellers. */
+export const balanceOf = ({ available, pending, connect_reserved }: Stripe.Balance) =>
+  [...available, ...pending, ...(connect_reserved ?? [])]
+    .filter(({ currency }) => currency === 'usd')
+    .reduce((sum, { amount }) => sum + amount, 0);

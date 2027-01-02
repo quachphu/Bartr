@@ -20,9 +20,12 @@ const reasons = {
   'only the website can get it': [
     ...['too_many_requests', 'request_invalid', 'too_many_applications', 'application_invalid'],
   ],
+  'only a person of our team can get it, in the SQL editor': [
+    ...['nothing_to_refund', 'refund_too_large', 'refund_just_made', 'dispute_open'],
+  ],
   'only our own server can get it': [
     ...['ledger_is_final', 'entry_invalid', 'entry_not_zero', 'entry_changed', 'not_enough_money'],
-    ...['amount_differs', 'charged_after_end'],
+    ...['amount_differs', 'charged_after_end', 'refund_unknown', 'payment_unknown'],
   ],
 };
 

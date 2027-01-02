@@ -202,6 +202,10 @@ const words: Record<string, Words> = {
     title: 'One withdrawal is on its way',
     text: 'You can ask for the next one when it has reached your bank.',
   },
+  debt_open: {
+    title: 'Withdrawals wait for a refund',
+    text: 'A part of an older sale went back to the buyer. Your next earnings pay it first.',
+  },
   cost_changed: {
     title: 'The withdrawal cost has changed',
     text: 'You see the new cost now. Nothing was sent.',
