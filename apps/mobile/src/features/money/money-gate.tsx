@@ -61,6 +61,25 @@ export function WithdrawalStop({ money }: { money: Money }) {
       </>
     );
   }
+  if (stop === 'debt_open') {
+    const open = money.lines.find(({ kind, state }) => kind === 'back' && state === 'open');
+    return (
+      <>
+        <Banner
+          tone="warning"
+          title={`${showMoney(money.debt_cents)} is still open`}
+          text={problemWords(stop).text}
+        />
+        {open && (
+          <Button
+            look="secondary"
+            label="Read why"
+            onPress={() => router.push(`/payments/${open.id}`)}
+          />
+        )}
+      </>
+    );
+  }
   if (money.ready_cents === 0) return null;
   if (stop) {
     const next = stop in open ? open[stop as keyof typeof open] : undefined;

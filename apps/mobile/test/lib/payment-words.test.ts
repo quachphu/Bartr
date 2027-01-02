@@ -19,6 +19,13 @@ test('each state has one short word, and nothing is called "received" too early'
   expect(stateWords(line('withdrawal', 'sending'))).toBe('On its way');
   expect(stateWords(line('withdrawal', 'paid'))).toBe('Sent');
   expect(stateWords(line('withdrawal', 'returned'))).toBe('Returned');
+  expect(stateWords(line('sold', 'dispute'))).toBe('Bank review');
+  expect(stateWords(line('refund', 'sending'))).toBe('Started');
+  expect(stateWords(line('refund', 'done'))).toBe('Started');
+  expect(stateWords(line('refund', 'returned'))).toBe('Returned');
+  expect(stateWords(line('refund', 'settled'))).toBe('Complete');
+  expect(stateWords(line('back', 'open'))).toBe('Still open');
+  expect(stateWords(line('back', 'done'))).toBe('Taken back');
 });
 
 const april = (day: number, hour = 13) => new Date(2027, 3, day, hour).toISOString();

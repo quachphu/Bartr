@@ -22,6 +22,7 @@ export type Backend = {
     bank: (what: 'pays' | 'returns') => void;
     /** The student adds another bank account on the page of Stripe. */
     changeBank: (last4: string) => void;
+    dispute: (status: 'needs_response' | 'under_review' | 'won' | 'lost') => Promise<void>;
     /** A bank ends its holds after some days. */
     endHolds: () => void;
   };

@@ -166,6 +166,36 @@ export function noticeWords({ kind, about, title, name: from }: Notice): Words {
         text: 'If this was not you, please write to our team at once',
         place: '/earnings',
       };
+    case 'refund_started':
+      return {
+        title: 'Your refund has started',
+        text: 'Your bank usually shows it after 5 to 10 days',
+        place: `/payments/${about.refund_id ?? ''}`,
+      };
+    case 'refund_returned':
+      return {
+        title: 'Your bank sent the refund back',
+        text: 'The amount stays yours. Please contact our team',
+        place: `/payments/${about.refund_id ?? ''}`,
+      };
+    case 'part_taken':
+      return {
+        title: 'A payment goes back to the buyer',
+        text: 'Please see what it means for your earnings',
+        place: `/payments/${about.part_id ?? ''}`,
+      };
+    case 'dispute_new':
+      return {
+        title: 'A bank is checking one payment',
+        text: 'Your other earnings are not affected',
+        place: `/payments/${about.payment_id ?? ''}`,
+      };
+    case 'dispute_won':
+      return {
+        title: 'The bank has decided for you',
+        text: 'The payment is yours',
+        place: `/payments/${about.payment_id ?? ''}`,
+      };
     case 'money_waiting':
       return {
         title: 'Your earnings are waiting for you',

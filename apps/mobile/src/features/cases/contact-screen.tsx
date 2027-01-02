@@ -45,10 +45,12 @@ const forms: Record<
   },
 };
 
-/** Figma 17.10, 16.36 and 18.05: one form, three reasons to write. */
-export function ContactScreen({ kind }: { kind: QuestionKind }) {
+type ContactProps = { kind: QuestionKind; exchange?: string };
+
+/** Figma 17.10, 16.36 and 18.05: one form, three reasons to write. `exchange`: its number, so nobody looks for it. */
+export function ContactScreen({ kind, exchange }: ContactProps) {
   const cases = useCases(kind === 'review');
-  if (kind !== 'review') return <Contact kind={kind} />;
+  if (kind !== 'review') return <Contact kind={kind} {...(exchange && { exchange })} />;
   return (
     <QueryGate query={cases} title={forms.review.bar}>
       {(all) => <AskForReview cases={all} />}
@@ -62,12 +64,14 @@ function AskForReview({ cases }: { cases: readonly Case[] }) {
   return open ? <Redirect href={`/cases/${open.id}`} /> : <Contact kind="review" />;
 }
 
-function Contact({ kind }: { kind: QuestionKind }) {
+function Contact({ kind, exchange }: ContactProps) {
   const { bar, title, text, field, hint, send: label } = forms[kind];
   const names = Object.keys(topics[kind]);
   const [key] = useState(newKey);
-  const [topic, setTopic] = useState(names.length === 1 ? names[0] : undefined);
-  const [words, setWords] = useState('');
+  const [topic, setTopic] = useState(
+    exchange ? 'An exchange' : names.length === 1 ? names[0] : undefined,
+  );
+  const [words, setWords] = useState(exchange ? `Exchange D-${exchange}: ` : '');
   const send = useCaseAction((chosen: string) => askTeam(key, kind, chosen, words));
   const chosen = topics[kind][topic ?? ''];
   return (

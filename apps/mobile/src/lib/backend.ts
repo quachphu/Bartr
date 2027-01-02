@@ -231,7 +231,12 @@ export type NoticeKind =
   | 'withdrawal_paid'
   | 'withdrawal_returned'
   | 'bank_changed'
-  | 'money_waiting';
+  | 'money_waiting'
+  | 'refund_started'
+  | 'refund_returned'
+  | 'part_taken'
+  | 'dispute_new'
+  | 'dispute_won';
 export type Notice = {
   readonly id: string;
   readonly kind: NoticeKind;
@@ -241,6 +246,9 @@ export type Notice = {
     readonly exchange_id?: string;
     readonly case_id?: string;
     readonly withdrawal_id?: string;
+    readonly refund_id?: string;
+    readonly part_id?: string;
+    readonly payment_id?: string;
     readonly minutes?: number;
   };
   /** The preferred name of the other student. */
@@ -756,7 +764,8 @@ type LineBase = {
 /** One sale: the part of the seller, or what the buyer pays. */
 export type SaleLine = LineBase & {
   readonly kind: 'sold' | 'bought';
-  readonly state: 'soon' | 'review' | 'paused' | 'ready' | 'held' | 'paid';
+  /** dispute: a bank decides. returned: everything went back before the seller had it. */
+  readonly state: 'soon' | 'review' | 'paused' | 'ready' | 'held' | 'paid' | 'dispute' | 'returned';
   readonly title: string;
   readonly photo: string | null;
   readonly number: number;
@@ -767,6 +776,25 @@ export type SaleLine = LineBase & {
   /** Empty until the bank of the buyer says when the card money arrives. */
   readonly ready_at: string | null;
   readonly case_id: string | null;
+  readonly dispute: { readonly since: string; readonly is_answered: boolean } | null;
+};
+type SaleBase = LineBase & Pick<SaleLine, 'title' | 'photo' | 'number' | 'exchange_id' | 'name'>;
+/** Money that goes back to the buyer. done: Stripe sent it. The bank can still send it back. */
+export type RefundLine = SaleBase & {
+  readonly kind: 'refund';
+  readonly state: 'sending' | 'done' | 'returned' | 'settled';
+  /** The reason of our team. */
+  readonly words: string;
+  readonly sent_at: string | null;
+  readonly ended_at: string | null;
+};
+/** The part that the seller gives back. `open_cents` is what the next earnings pay. */
+export type BackLine = SaleBase & {
+  readonly kind: 'back';
+  readonly state: 'open' | 'done';
+  readonly open_cents: number;
+  readonly why: 'refund' | 'dispute';
+  readonly words: string | null;
 };
 export type WithdrawalLine = LineBase & {
   readonly kind: 'withdrawal';
@@ -777,12 +805,14 @@ export type WithdrawalLine = LineBase & {
   readonly arrives_on: string | null;
   readonly ended_at: string | null;
 };
-export type MoneyLine = SaleLine | WithdrawalLine;
+export type MoneyLine = SaleLine | WithdrawalLine | RefundLine | BackLine;
 /** What a student earned and paid. The backend adds it up, never the phone. */
 export type Money = {
   readonly ready_cents: number;
   readonly soon_cents: number;
   readonly holds_cents: number;
+  /** What a seller still owes after a refund. */
+  readonly debt_cents: number;
   /** Empty while withdrawals are not open. */
   readonly cost_cents: number | null;
   readonly setup: EarningsSetup['state'];
