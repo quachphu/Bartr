@@ -203,7 +203,16 @@
     "+native-intent": "It catches the link with which a bank opens the app again. It has no look.",
     "new-item/sell": ["4.08"],
     "offers/buy": ["5.01"],
-    "exchanges/pay": ["5.02", "5.13", "5.32"]
+    "exchanges/pay": ["5.02", "5.13", "5.32"],
+    "payments/index": ["15.01", "15.21", "15.40", "15.41"],
+    "payments/[id]": ["15.02", "15.04", "15.05", "15.25", "15.32", "15.33"],
+    "payments/holds": ["15.06"],
+    "payments/withdraw": ["15.24"],
+    "payments/review": ["15.08"],
+    "payments/sent": ["15.09"],
+    "payments/how": ["15.27"],
+    "payments/tax": ["15.07"],
+    "payments/reminder": ["15.34"]
   },
   "renamed": {
     "N": "Noor",
@@ -252,7 +261,6 @@
       "Free": "An example item or folder",
       "Interview": "An example item or folder",
       "Winter": "An example item or folder",
-      "Payments": "Money is switched off",
       "Share profile": "A profile has no public page yet",
       "Action": "A layer name of the settings button. \"Settings\" is a row of the list",
       "9": "Looks, collections and their numbers are not a part of the first version",
@@ -723,7 +731,7 @@
     },
     "15.17": {
       "Publish my listing": "Selling is the next part. Until then \"List an item\"",
-      "Go to my payments": "The page Payments is the next part"
+      "Go to my payments": "Profile opens the payments. After the setup the next step is a listing"
     },
     "15.19": {
       "Correct it": "The button \"Continue\". One page names every open question"
@@ -732,11 +740,9 @@
       "Send to Stripe": "The button \"Continue\". The form of Stripe sends the details, not this page"
     },
     "15.26": {
-      "Bank account": "Stripe tells us nothing about it. The student changes it in the pages of Stripe",
+      "Bank account": "Stripe tells us only the name of the bank and the last four digits. \"Change my bank account\" opens the page of Stripe",
       "Legal name": "Changed in Settings, or in the form of Stripe",
-      "How earnings work": "The page Payments is the next part",
-      "Withdraw": "The page Payments is the next part",
-      "Go to my payments": "The page Payments is the next part"
+      "Withdraw": "The page Payments has this button, where the amount is shown"
     },
     "4.10": {
       "Share this listing": "An item has no public page yet, so a link would open nothing"
@@ -803,7 +809,6 @@
       "I cannot find Daniel": "The app puts the name into the button"
     },
     "6.09": {
-      "View my earnings": "The page of the earnings comes with the withdrawals",
       "Review Daniel": "The app puts the name into the button"
     },
     "6.15": {
@@ -831,6 +836,35 @@
     "5.32": {
       "Apple Pay": "Stripe's own sheet has Apple Pay, Google Pay and cards",
       "Confirm with your phone": "Stripe's own sheet has this button"
+    },
+    "15.01": {
+      "Ways to pay": "The sheet of Stripe shows the saved cards, Apple Pay and Google Pay. BARTR keeps no card",
+      "About our fees": "\"How earnings work\" says the cost and the service fee",
+      "Apr 10": "An example line of the list",
+      "Apr 10 (2)": "An example line of the list",
+      "Apr 2": "An example line of the list",
+      "Mar 28": "An example line of the list"
+    },
+    "15.02": {
+      "Send me a receipt": "No email is sent yet. \"View the exchange\" leads to the record, which is the receipt"
+    },
+    "15.04": {
+      "Send me a receipt": "No email is sent yet. \"View the exchange\" leads to the record, which is the receipt"
+    },
+    "15.05": {
+      "Send me a receipt": "No email is sent yet. \"View the exchange\" leads to the record, which is the receipt"
+    },
+    "15.07": {
+      "Read about taxes": "A tax adviser must check this text first"
+    },
+    "15.08": {
+      "Withdraw $…": "The app puts the amount into the button"
+    },
+    "15.27": {
+      "Read about our fees": "The page itself says the cost and the service fee"
+    },
+    "15.41": {
+      "(the whole screen)": "Loading is a state without a button"
     }
   }
 }

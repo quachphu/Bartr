@@ -7,6 +7,12 @@ import { AppText } from './app-text';
 import { Icon } from './icon';
 
 type RowProps = { title: string; detail?: string; icon: IconName };
+type LinkRowProps = RowProps & {
+  /** A short word or an amount at the end of the row. */
+  value?: string;
+  danger?: boolean;
+  onPress: () => void;
+};
 
 function Words({ title, detail, danger }: Omit<RowProps, 'icon'> & { danger?: boolean }) {
   return (
@@ -21,20 +27,16 @@ function Words({ title, detail, danger }: Omit<RowProps, 'icon'> & { danger?: bo
   );
 }
 
-const nameOf = ({ title, detail }: Omit<RowProps, 'icon'>) =>
-  detail ? `${title}, ${detail}` : title;
+const nameOf = ({ title, detail, value }: Omit<RowProps, 'icon'> & { value?: string }) =>
+  [title, detail, value].filter(Boolean).join(', ');
 
 /** A row that opens something. */
-export function LinkRow({
-  danger = false,
-  onPress,
-  ...row
-}: RowProps & { danger?: boolean; onPress: () => void }) {
+export function LinkRow({ danger = false, value, onPress, ...row }: LinkRowProps) {
   const theme = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={nameOf(row)}
+      accessibilityLabel={nameOf({ ...row, value })}
       onPress={onPress}
       style={({ pressed }) => [
         styles.row,
@@ -44,6 +46,11 @@ export function LinkRow({
     >
       <Icon name={row.icon} color={danger ? 'statusErrorText' : 'textPrimary'} />
       <Words {...row} danger={danger} />
+      {value && (
+        <AppText kind="bodySm" color="textSecondary">
+          {value}
+        </AppText>
+      )}
       <Icon name="chevronRight" size={20} color={danger ? 'statusErrorText' : 'textSecondary'} />
     </Pressable>
   );

@@ -148,6 +148,30 @@ export function noticeWords({ kind, about, title, name: from }: Notice): Words {
         text: 'Please see what still works',
         place: '/earnings',
       };
+    case 'withdrawal_paid':
+      return {
+        title: 'Your withdrawal is complete',
+        text: 'The money is at your bank',
+        place: `/payments/${about.withdrawal_id ?? ''}`,
+      };
+    case 'withdrawal_returned':
+      return {
+        title: 'Your bank returned a withdrawal',
+        text: 'The amount is back in your earnings',
+        place: `/payments/${about.withdrawal_id ?? ''}`,
+      };
+    case 'bank_changed':
+      return {
+        title: 'Your bank account was changed',
+        text: 'If this was not you, please write to our team at once',
+        place: '/earnings',
+      };
+    case 'money_waiting':
+      return {
+        title: 'Your earnings are waiting for you',
+        text: 'You can withdraw them to your bank',
+        place: '/payments/reminder',
+      };
     case 'exchange_done':
       return { title: 'Your exchange is complete', text: 'Both of you confirmed', place: exchange };
   }

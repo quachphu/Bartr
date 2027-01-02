@@ -227,7 +227,11 @@ export type NoticeKind =
   | 'earnings_ready'
   | 'earnings_action_needed'
   | 'earnings_paused'
-  | 'earnings_not_available';
+  | 'earnings_not_available'
+  | 'withdrawal_paid'
+  | 'withdrawal_returned'
+  | 'bank_changed'
+  | 'money_waiting';
 export type Notice = {
   readonly id: string;
   readonly kind: NoticeKind;
@@ -236,6 +240,7 @@ export type Notice = {
     readonly offer_id?: string;
     readonly exchange_id?: string;
     readonly case_id?: string;
+    readonly withdrawal_id?: string;
     readonly minutes?: number;
   };
   /** The preferred name of the other student. */
@@ -741,6 +746,73 @@ export async function getEarningsSetup(): Promise<EarningsSetup> {
   await askStripe();
   return call<EarningsSetup>('my_earnings_setup_v1');
 }
+
+type LineBase = {
+  readonly id: string;
+  /** Below zero when it left the student. */
+  readonly cents: number;
+  readonly began_at: string;
+};
+/** One sale: the part of the seller, or what the buyer pays. */
+export type SaleLine = LineBase & {
+  readonly kind: 'sold' | 'bought';
+  readonly state: 'soon' | 'review' | 'paused' | 'ready' | 'held' | 'paid';
+  readonly title: string;
+  readonly photo: string | null;
+  readonly number: number;
+  readonly exchange_id: string;
+  readonly name: string | null;
+  readonly confirmed_at: string | null;
+  readonly report_until: string | null;
+  /** Empty until the bank of the buyer says when the card money arrives. */
+  readonly ready_at: string | null;
+  readonly case_id: string | null;
+};
+export type WithdrawalLine = LineBase & {
+  readonly kind: 'withdrawal';
+  readonly state: 'sending' | 'paid' | 'returned';
+  readonly cost_cents: number;
+  readonly bank_cents: number;
+  readonly sent_at: string | null;
+  readonly arrives_on: string | null;
+  readonly ended_at: string | null;
+};
+export type MoneyLine = SaleLine | WithdrawalLine;
+/** What a student earned and paid. The backend adds it up, never the phone. */
+export type Money = {
+  readonly ready_cents: number;
+  readonly soon_cents: number;
+  readonly holds_cents: number;
+  /** Empty while withdrawals are not open. */
+  readonly cost_cents: number | null;
+  readonly setup: EarningsSetup['state'];
+  /** Why a withdrawal is not possible now: one of the words of problem-words.ts. */
+  readonly stop: string | null;
+  readonly withdrawal_id: string | null;
+  readonly lines: readonly MoneyLine[];
+};
+export const getMoney = () => call<Money>('my_money_v1');
+
+/** Shown, and never saved on this phone. */
+export type Bank = { readonly name: string; readonly last4: string };
+/** Before a withdrawal Stripe must answer, because the bank account can be a new one. */
+export async function getMoneyAndBank(): Promise<{ money: Money; bank: Bank | null }> {
+  const { bank } = await callServer<{ bank: Bank | null }>('earnings-check', {});
+  return { bank, money: await getMoney() };
+}
+/** The cost is what the student saw. The backend refuses when it is another one now. */
+export async function requestWithdrawal(key: string, cents: number, costCents: number) {
+  await askStripe();
+  return call<Id>('request_withdrawal_v1', {
+    p_key: key,
+    p_cents: cents,
+    p_cost_cents: costCents,
+  });
+}
+/** The student's own page at Stripe, for the bank account and the tax documents. The link works once. */
+export const openStripePage = async () =>
+  (await callServer<{ url: string }>('stripe-page', {})).url;
+
 /** A secret for Stripe's form. It works once, so it is never saved. */
 export const openEarningsForm = async () =>
   (await callServer<{ clientSecret: string }>('connect-session', {})).clientSecret;

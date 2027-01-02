@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
 import { fillIn, kind, openForm } from './listing-form';
 import {
@@ -12,63 +12,13 @@ import {
   readyToEarn,
   share,
   test,
-  type Student,
 } from './practice';
+import { accept, ask, buy, dealOf, line, pay, plan, sell } from './sales';
 
 // Stripe's payment sheet exists only on a phone. Chrome leaves it out: our server asks the practice Stripe,
 // and the test says what the card of the buyer answers. The prices are the made-up ones of seed.sql.
 test.use({ everything: true, own: true });
 test.setTimeout(90_000);
-
-type Deal = {
-  id: string;
-  state: string;
-  payment: { state: string };
-  end: { kind: string } | null;
-};
-const dealOf = async (student: Student) =>
-  (await call<{ exchanges: Deal[] }>(student, 'my_exchanges_v1', {})).exchanges[0]!;
-const offerOf = async (student: Student) =>
-  (await call<{ offers: { id: string }[] }>(student, 'my_exchanges_v1', {})).offers[0]!.id;
-const buy = (student: Student, item: string, total: number, message = '') =>
-  call<{ id: string }>(student, 'offer_to_buy_v1', {
-    p_key: crypto.randomUUID(),
-    p_item_id: item,
-    p_total_cents: total,
-    p_message: message,
-  });
-const accept = async (student: Student) =>
-  call(student, 'answer_offer_v1', { p_offer_id: await offerOf(student), p_accept: true });
-async function ask<Answer>(student: Student, name: string, body: object) {
-  const { data, error } = await student.functions.invoke<Answer>(name, { body });
-  expect(error, name).toBeNull();
-  return data!;
-}
-async function pay(student: Student, total_cents: number) {
-  const { id: exchange_id } = await dealOf(student);
-  await ask(student, 'payment', { exchange_id, total_cents });
-  return ask<{ state: string }>(student, 'payment-check', { exchange_id });
-}
-/** One student suggests a place and a time in two minutes, and the other one agrees. */
-async function plan(one: Student, two: Student) {
-  const { id } = await dealOf(one);
-  const { places } = await call<{ places: { id: string }[] }>(one, 'plan_choices_v1', {
-    p_exchange_id: id,
-  });
-  const { idea } = await call<{ idea: { id: string } }>(one, 'suggest_plan_v1', {
-    p_exchange_id: id,
-    p_place_id: places[0]!.id,
-    p_starts_at: new Date(Date.now() + 120_000).toISOString(),
-    p_sign: '',
-    p_note: '',
-  });
-  await call(two, 'agree_plan_v1', { p_plan_id: idea.id });
-  return id;
-}
-/** One line of a price: the words, and the amount beside them. */
-const line = (within: Page | Locator, words: string) =>
-  within.getByText(words, { exact: true }).last().locator('xpath=../..');
-const sell = { swap: null, sell: { cents: 2500 } };
 
 async function openItem(page: Page, title: string) {
   await page.goto('/home');

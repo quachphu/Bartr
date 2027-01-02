@@ -52,6 +52,9 @@ import {
   type Filters,
   type Me,
   type PhotoPart,
+  getMoney,
+  getMoneyAndBank,
+  requestWithdrawal,
 } from './backend';
 import { readPhotoText } from './draft-files';
 import { addPhoto } from './draft-store';
@@ -254,6 +257,27 @@ export const useEarnings = (isOpen = true) =>
     enabled: isOpen,
     refetchInterval: ({ state }) => (state.data?.state === 'checking' ? 30_000 : false),
   });
+
+const moneyKey = ['money'] as const;
+/** It changes without this phone, so every look asks again. */
+export const useMoney = () =>
+  useQuery({ queryKey: [...moneyKey, 'all'], queryFn: getMoney, staleTime: 0 });
+export const useMoneyAndBank = (isOpen = true) =>
+  useQuery({
+    queryKey: [...moneyKey, 'bank'],
+    queryFn: getMoneyAndBank,
+    staleTime: 0,
+    enabled: isOpen,
+  });
+/** After a refusal too: the page then shows the new cost or the new reason. */
+export function useWithdraw(key: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ cents, cost }: { cents: number; cost: number }) =>
+      requestWithdrawal(key, cents, cost),
+    onSettled: () => client.invalidateQueries({ queryKey: moneyKey }),
+  });
+}
 
 /** The limits of a price grow after the first exchanges. */
 export const useSelling = () => useQuery({ queryKey: ['selling'], queryFn: getSelling });

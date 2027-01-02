@@ -38,20 +38,20 @@ function Gate({
   return (
     <QueryGate query={useEarnings()} title={title}>
       {(setup) =>
-        isOpen || setup.state !== 'not_started' ? (
-          children(setup)
-        ) : (
-          <Screen title={title} onBack={goBack}>
-            <EmptyState
-              icon="tag"
-              title="Selling is not open yet"
-              text="You can swap items and give them away today."
-              action="List an item"
-              onAction={() => router.dismissTo('/list')}
-            />
-          </Screen>
-        )
+        isOpen || setup.state !== 'not_started' ? children(setup) : <SellingClosed title={title} />
       }
     </QueryGate>
   );
 }
+
+export const SellingClosed = ({ title }: { title: string }) => (
+  <Screen title={title} onBack={goBack}>
+    <EmptyState
+      icon="tag"
+      title="Selling is not open yet"
+      text="You can swap items and give them away today."
+      action="List an item"
+      onAction={() => router.dismissTo('/list')}
+    />
+  </Screen>
+);

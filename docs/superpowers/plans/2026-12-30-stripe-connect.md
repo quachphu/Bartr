@@ -176,7 +176,7 @@ fails, stop and ask.
       Found in the sandbox: an unfinished Express seller gets "no money", not "not allowed". Line 10 of the phone test is the last proof.
 - [x] Write a daily job and its test: reminders after 6 and 11 months, and a list for staff of money older than 18 months.
 - [x] Write tests: every transfer uses `source_transaction` and stays inside the amount of that payment; two taps withdraw once; the payout schedule is `manual`; the withdrawal cost is shown first and taken from the earnings, never from the rental price line; `payout.failed` returns the amount and the fee, saves the reason, and shows F5e.
-- [x] See them fail. Build. Commit. (The screens are their own pull request)
+- [x] See them fail. Build. Commit. The screens 15.01 to 15.34 are built too.
 
 ### Task 8: Refunds, disputes and the full run
 

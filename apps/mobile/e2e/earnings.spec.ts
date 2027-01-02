@@ -111,4 +111,6 @@ test('while selling is switched off, the setup does not exist', async ({ page, b
   await expect(page.getByText('Earnings setup')).toBeHidden();
   await page.goto('/earnings');
   await expect(heading(page, 'Selling is not open yet')).toBeVisible();
+  await page.goto('/payments');
+  await expect(heading(page, 'Selling is not open yet')).toBeVisible();
 });

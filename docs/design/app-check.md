@@ -40,47 +40,57 @@ Repeat it after every part: `PICTURES=<folder> npm run test:app` walks all paths
 
 Each one runs in Chrome at two phone sizes, in light and dark, with a practice backend that uses the real database code.
 
-| Path                                                                                                                         | Result |
-| ---------------------------------------------------------------------------------------------------------------------------- | ------ |
-| First opening, tour, each step back and forward, wrong and right practice answer                                             | Pass   |
-| Look around as a guest, Home, Profile, help, each document, under 18, and back                                               | Pass   |
-| Age, school email, code, name, username, documents, promises, all preferences, Home                                          | Pass   |
-| Close the app and open it again: Home, without a second tour                                                                 | Pass   |
-| Log in without an account, and create one with the same email                                                                | Pass   |
-| Stop before the promises, come back, finish                                                                                  | Pass   |
-| Log out: the question, stay, then really log out                                                                             | Pass   |
-| No connection when asking for a code, then the connection is back                                                            | Pass   |
-| An address that does not exist                                                                                               | Pass   |
-| List an item with AI: permission, three photos, check the draft, swap, preview, publish                                      | Pass   |
-| List an item by hand: two photos, give away, publish, edit, change the way, pause, remove                                    | Pass   |
-| No label: tips, measurements, or a size from another country                                                                 | Pass   |
-| The camera is refused: photos from the library                                                                               | Pass   |
-| AI cannot find one item: the form by hand keeps the photos                                                                   | Pass   |
-| The connection stops while publishing, then the same button works                                                            | Pass   |
-| A draft waits after the app is closed, can be deleted, and leaves the phone with a logout                                    | Pass   |
-| A guest sees an item without its owner. A member sees the owner. A removed item says so                                      | Pass   |
-| Search, filter, sort, save an item and a search, and the alert for a new match                                               | Pass   |
-| Hide an item, open the page of a student, block, unblock                                                                     | Pass   |
-| A guest searches, finds nothing, and can create an account                                                                   | Pass   |
-| Swap: choose, offer, accepted, plan, a new time, late, arrive, photos of both, check, a wrong code, the right code, record   | Pass   |
-| Give away: two requests, choose one, the listing is locked, agree to a plan, show the code, finished items                   | Pass   |
-| Decline an offer, cancel with a message, show the item again, leave because of safety                                        | Pass   |
-| Two students write to each other, a message fails and is sent again once, a block closes the chat                            | Pass   |
-| Both write a review, and both become visible together                                                                        | Pass   |
-| Report an item, a message and a private image, add a photo, read our answer                                                  | Pass   |
-| A problem with an exchange: both students are heard, and "I do not feel safe" stays secret                                   | Pass   |
-| Help, a question to our team, a paused account and the way back                                                              | Pass   |
-| A guest reports an item                                                                                                      | Pass   |
-| With payments and borrowing on: all eight steps of the tour, with prices                                                     | Pass   |
-| Sell: a price that is too high, the setup at Stripe, publish, change the price, accept, wait for the payment, hand over      | Pass   |
-| Buy: the full price, a price that changed, a refused card, the right card, check, scan, a payment that takes longer, receipt | Pass   |
-| A sale stops: declined, cancelled, the hold ended, the seller was paused, not paid in time, payments switched off            | Pass   |
+| Path                                                                                                                             | Result |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| First opening, tour, each step back and forward, wrong and right practice answer                                                 | Pass   |
+| Look around as a guest, Home, Profile, help, each document, under 18, and back                                                   | Pass   |
+| Age, school email, code, name, username, documents, promises, all preferences, Home                                              | Pass   |
+| Close the app and open it again: Home, without a second tour                                                                     | Pass   |
+| Log in without an account, and create one with the same email                                                                    | Pass   |
+| Stop before the promises, come back, finish                                                                                      | Pass   |
+| Log out: the question, stay, then really log out                                                                                 | Pass   |
+| No connection when asking for a code, then the connection is back                                                                | Pass   |
+| An address that does not exist                                                                                                   | Pass   |
+| List an item with AI: permission, three photos, check the draft, swap, preview, publish                                          | Pass   |
+| List an item by hand: two photos, give away, publish, edit, change the way, pause, remove                                        | Pass   |
+| No label: tips, measurements, or a size from another country                                                                     | Pass   |
+| The camera is refused: photos from the library                                                                                   | Pass   |
+| AI cannot find one item: the form by hand keeps the photos                                                                       | Pass   |
+| The connection stops while publishing, then the same button works                                                                | Pass   |
+| A draft waits after the app is closed, can be deleted, and leaves the phone with a logout                                        | Pass   |
+| A guest sees an item without its owner. A member sees the owner. A removed item says so                                          | Pass   |
+| Search, filter, sort, save an item and a search, and the alert for a new match                                                   | Pass   |
+| Hide an item, open the page of a student, block, unblock                                                                         | Pass   |
+| A guest searches, finds nothing, and can create an account                                                                       | Pass   |
+| Swap: choose, offer, accepted, plan, a new time, late, arrive, photos of both, check, a wrong code, the right code, record       | Pass   |
+| Give away: two requests, choose one, the listing is locked, agree to a plan, show the code, finished items                       | Pass   |
+| Decline an offer, cancel with a message, show the item again, leave because of safety                                            | Pass   |
+| Two students write to each other, a message fails and is sent again once, a block closes the chat                                | Pass   |
+| Both write a review, and both become visible together                                                                            | Pass   |
+| Report an item, a message and a private image, add a photo, read our answer                                                      | Pass   |
+| A problem with an exchange: both students are heard, and "I do not feel safe" stays secret                                       | Pass   |
+| Help, a question to our team, a paused account and the way back                                                                  | Pass   |
+| A guest reports an item                                                                                                          | Pass   |
+| With payments and borrowing on: all eight steps of the tour, with prices                                                         | Pass   |
+| Sell: a price that is too high, the setup at Stripe, publish, change the price, accept, wait for the payment, hand over          | Pass   |
+| Buy: the full price, a price that changed, a refused card, the right card, check, scan, a payment that takes longer, receipt     | Pass   |
+| A sale stops: declined, cancelled, the hold ended, the seller was paused, not paid in time, payments switched off                | Pass   |
+| The money of a seller: not ready yet, ready, choose an amount, a cost that changed, on its way, complete                         | Pass   |
+| The bank returns a withdrawal, another bank account is added, and the safety wait after it                                       | Pass   |
+| A withdrawal that is not possible says why on the first page: Stripe is silent or paused, earnings too small, a new bank account | Pass   |
+| A report stops one payment, the others continue, and the seller can answer                                                       | Pass   |
+| A buyer sees the card hold, then the charge. Earnings stay reachable after selling is switched off                               | Pass   |
 
 ## What the app does differently from Figma, on purpose
 
 | Where                                                     | Difference                                                                                                                                                                                                                                                                               | Reason                                                                                                       |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | Buying, 5.02 and 5.32                                     | The buyer confirms the payment after the seller said yes, not with the offer                                                                                                                                                                                                             | A bank holds an amount only for some days. Nobody's money is blocked while the seller thinks                 |
+| Payments (15.01)                                          | No "Ways to pay" and no own page for the fees                                                                                                                                                                                                                                            | Stripe's sheet keeps the cards. "How earnings work" says every cost                                          |
+| Withdraw (15.24, 15.08)                                   | The name of the bank is shown too. The page says that a new bank account waits some days                                                                                                                                                                                                 | Two accounts can end with the same digits. Nobody should learn the waiting time afterwards                   |
+| How earnings work (15.27)                                 | Not "Your earnings are not a wallet" but "only for your bank"                                                                                                                                                                                                                            | Our own word list forbids this word                                                                          |
+| Tax documents (15.07)                                     | It leads to the page at Stripe. It does not say "there are no documents"                                                                                                                                                                                                                 | Only Stripe knows that                                                                                       |
+| Payment under review (15.33)                              | It does not say who reported, and not "48 hours"                                                                                                                                                                                                                                         | The seller can be the one who reported. The report itself shows the time                                     |
 | Payment sheet, 5.02 and 5.03                              | Stripe's own sheet with Apple Pay, Google Pay and cards                                                                                                                                                                                                                                  | BARTR never sees a card number                                                                               |
 | "The payment is being completed"                          | A screen without a Figma frame                                                                                                                                                                                                                                                           | Both must know that they keep the item until Stripe answers. It needs a frame                                |
 | Price suggestions, another price, saved cards             | Left out for now                                                                                                                                                                                                                                                                         | The first sale must be proven on real phones before we add more                                              |
