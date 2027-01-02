@@ -5,6 +5,8 @@ import { codeFor, newAccount, newEmail, rows } from './practice';
 
 /** Also large text, the accessibility rules and, on request, a picture to look at. */
 async function expectGoodPage(page: Page, name: string) {
+  // After a form, Next.js shows the page a moment before it sets the title.
+  await expect(page).toHaveTitle(/BARTR/);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map(({ id, help }) => `${id}: ${help}`)).toEqual([]);
   const wider = await page.evaluate(
